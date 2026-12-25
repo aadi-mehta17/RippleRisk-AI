@@ -70,9 +70,17 @@ def read_export(path, venue, directory=None):
 
 
 def records(isin, path=OUTPUT):
-    if not path.is_file():
-        return []
-    return [row for row in json.loads(path.read_text(encoding="utf8")) if row["isin"]==isin]
+    return calendar_snapshot(isin,path)["items"]
+
+
+def calendar_snapshot(isin, path=OUTPUT):
+    rows=json.loads(path.read_text(encoding="utf8")) if path.is_file() else []
+    ranges={}
+    for venue in SOURCES:
+        dates=[row["ex_date"] for row in rows if row["venue"]==venue]
+        if dates:
+            ranges[venue]={"earliest_ex_date":min(dates),"latest_ex_date":max(dates),"records":len(dates)}
+    return {"items":[row for row in rows if row["isin"]==isin],"recorded_ranges":ranges}
 
 
 def save_export(path, venue, output=OUTPUT):

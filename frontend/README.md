@@ -72,7 +72,8 @@ Set environment variables for the Uvicorn process and restart it. Keep secrets o
 |---|---|
 | Google sign-in | RR_GOOGLE_CLIENT_ID, RR_GOOGLE_CLIENT_SECRET and RR_APP_ORIGIN. Register the exact callback path /api/auth/google/callback on that origin in the Google application settings. Start at the configured hostname. Existing password accounts keep their original sign-in. Google identities are keyed by provider subject. |
 | Verification, password recovery and email alerts | RR_SMTP_HOST, RR_SMTP_PORT (default 465), RR_SMTP_SENDER and optional RR_SMTP_USERNAME/RR_SMTP_PASSWORD. Connection uses SMTP over TLS. RR_APP_ORIGIN is the base URL for email links and defaults to http://127.0.0.1:5173. Recovery is available after email verification. |
-| Upstox quotes | RR_UPSTOX_ACCESS_TOKEN for an account entitled to receive the requested market data. The signed-in dashboard can request Nifty 50, Sensex and Nifty Bank snapshots. A stock page can request a quote for its selected NSE or BSE venue. Token expiry and unavailable values are reported without replacing the saved close series. |
+| Optional Upstox quotes | RR_UPSTOX_ACCESS_TOKEN for an account entitled to receive the requested market data. The signed-in dashboard can request Nifty 50, Sensex and Nifty Bank snapshots. A stock page can request a quote for its selected NSE or BSE venue. Token expiry and unavailable values are reported without replacing the saved close series. |
+| Kotak Neo quotes and history | RR_KOTAK_ACCESS_TOKEN is the local application token. Visible listings refresh every 30 seconds. Historical requests use bounded 90-day windows and persist completed ranges. |
 | Local research model | RR_OLLAMA_MODEL identifies an installed model on the local Ollama service at 127.0.0.1:11434. Use a local model with Ollama cloud features disabled. The Ask local model button sends a question and compact portfolio summary to that loopback address. The regular research assistant works without Ollama. |
 
 A verified account can opt in under Notifications. Evaluate saved watchlist thresholds with `python -m src.email_alerts` for a dry run. Use `python -m src.email_alerts --send` to deliver only to opted-in accounts, or configure a local scheduler to run that command after the archive refresh. Delivery is deduplicated per account, venue, security, threshold and session. Model estimates do not trigger emails.
@@ -92,17 +93,17 @@ Provider references: [Google OAuth](https://developers.google.com/identity/proto
 From the project root, use PowerShell to enter credentials privately:
 
 ```powershell
-pwsh -File scripts/Configure-RippleRisk.ps1 -Provider Google
-pwsh -File scripts/Configure-RippleRisk.ps1 -Provider Email
-pwsh -File scripts/Configure-RippleRisk.ps1 -Provider Upstox
-pwsh -File scripts/Start-RippleRisk.ps1 -Restart
+.\scripts\Configure-RippleRisk.ps1 -Provider Google
+.\scripts\Configure-RippleRisk.ps1 -Provider Email
+.\scripts\Configure-RippleRisk.ps1 -Provider Kotak
+.\scripts\Start-RippleRisk.ps1 -Restart
 ```
 
-The input prompt hides secrets. The settings file under .local uses Windows per-user encryption and is intended for the same Windows account and computer. No provider secrets belong in this guide, in chat, or in shared files. Upstox's read-only Analytics Token is preferred for this dashboard. Google needs a Web application OAuth client with the exact callback URL `http://127.0.0.1:5173/api/auth/google/callback`. Email needs a direct-TLS SMTP host, port, authorized sender address, SMTP username and an app password or provider-issued SMTP password, if authentication is required.
+The input prompt hides secrets. The settings file under .local uses Windows per-user encryption and is intended for the same Windows account and computer. No provider secrets belong in this guide, in chat, or in shared files. Kotak Neo is the configured read-only market data provider. Its application token can be entered through the private PowerShell setup. Google needs a Web application OAuth client with the exact callback URL `http://127.0.0.1:5173/api/auth/google/callback`. Email needs a direct-TLS SMTP host, port, authorized sender address, SMTP username and an app password or provider-issued SMTP password, if authentication is required.
 
-The **RippleRisk Daily Market Refresh** Windows task is scheduled for 7:25 PM IST. It runs while the Windows user is signed in, skips weekends, and sends only to verified accounts with email alerts enabled after both exchanges publish same-day closes. Confirm your email in Profile, enable threshold emails in Notifications, and save a threshold in Watchlists before testing actual mail. Use `pwsh -File scripts/Invoke-RippleRiskDaily.ps1 -DryRun` to inspect pending events without sending.
+The **RippleRisk Daily Market Refresh** Windows task is scheduled for 7:25 PM IST. It runs while the Windows user is signed in, skips weekends, and sends only to verified accounts with email alerts enabled after both exchanges publish same-day closes. Confirm your email in Profile, enable threshold emails in Notifications, and save a threshold in Watchlists before testing actual mail. Use `.\scripts\Invoke-RippleRiskDaily.ps1 -DryRun` to inspect pending events without sending.
 
-`python -m checks.frozen_review` reports the maturity of the frozen 22 December 2026 scores. After 20 later official NSE sessions exist in the local archive, `--adjusted path-to-data.csv` will evaluate them. The file must have Date, a column for each of the 218 frozen NSE symbols, and a consistently adjusted close for every symbol on the anchor date and each of the following 20 sessions. Missing prices block the check.
+`python -m checks.frozen_review` reports the maturity of the frozen 22 December 2026 scores. After 20 later official NSE sessions exist in the local archive, the Windows task runs `--refresh-adjusted` to retrieve and validate the outcome panel. The manual `--adjusted path-to-data.csv` option is also available. The file must have Date, a column for each of the 218 frozen NSE symbols, and a consistently adjusted close for every symbol on the anchor date and each of the following 20 sessions. Missing prices block the check.
 
 
 ### Installed local assistant

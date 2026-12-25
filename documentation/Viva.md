@@ -36,20 +36,18 @@ Search the directory for a stock and show its ISIN, sector source and trading da
 
 ## Resume wording
 
-Built a private React and FastAPI research dashboard for 5,607 active Indian equities, with SQLite account isolation and read-only Kotak Neo quotes. Evaluated historical risk models over 34,662 stock-date observations and compared constrained portfolio allocations. Verified 8,103 positive quote records across 8,141 exchange listings and passed 80 backend and 20 frontend regression tests.
+Built a private React and FastAPI research dashboard for 5,607 active Indian equities, with SQLite account isolation and read-only Kotak Neo quotes. Evaluated historical risk models over 34,662 stock-date observations and compared constrained portfolio allocations. Verified 8,103 positive quote records across 8,141 exchange listings and passed 86 backend and 20 frontend regression tests.
 
 ## Updated integration questions
 
 **How does live pricing work?** Kotak Neo authenticates market quote requests with an encrypted local application token. The directory maps exchange listings by ISIN. Quote requests batch at most 40 instruments and refresh the visible page every 30 seconds. The 24 December audit returned 3,250 NSE and 4,853 BSE positive quotes. Thirty-five matched instruments returned no positive price, and three listings were missing from the provider master. All remain searchable.
 
-**Why use historical candles separately?** Daily open, high, low, close and volume allow charting and export. The provider sometimes interrupts long requests, so the application retrieves 90-day windows, caches completed windows and reports partial ranges. The exchange archive and adjusted research series retain their original definitions.
+**Why use historical candles separately?** Daily open, high, low, close and volume allow charting and export. The provider sometimes interrupts long requests, so the application retrieves 90-day windows, caches completed windows and reports partial ranges. The separate official closing archive covers 496 trading sessions at both exchanges. It has matched trades for 5,530 of 5,607 active equities. The adjusted research series retains its original definition.
 
-**How did you improve the model?** Added market volatility, market return, return dispersion, relative ranks, drawdown and an interaction between market and tracking volatility. Date-purged annual validation from 2021 to 2025 selected the market-regime and relative-signal candidate. Its 2026 Brier error was 0.19828 versus 0.19927 for tracking, and calibration error was 0.51% versus 1.97%. Previously reviewed 2026 outcomes and a 40-session interval spanning zero limit the strength of the evidence. The frozen model remains the current research estimate.
+**How did you improve the model?** Added market volatility, market return, return dispersion, relative ranks, drawdown and an interaction between market and tracking volatility. Date-purged annual validation from 2021 to 2025 selected the market-regime and relative-signal candidate. Its 2026 Brier error was 0.19828 versus 0.19927 for tracking, and calibration error was 0.51% versus 1.97%. Previously reviewed 2026 outcomes and a 40-session interval spanning zero limit the strength of the evidence. Two additional candidates investigated nonlinear signals and recent-outcome weighting. The original validation winner remains selected. The automatically scheduled independent check awaits 20 later trading sessions.
 
 **What do VaR and expected shortfall measure?** The historical 95% daily VaR is the 95th percentile of realized daily loss fractions. Expected shortfall averages the worst 5% of those daily losses. Both describe the selected historical portfolio and sample, with no guarantee about future losses.
 
 **How are accounts protected?** Passwords are stored with scrypt hashes. Google OAuth uses PKCE and a one-use state. Linking an existing password account requires an authenticated session, a same-origin request and a verified Google email matching the account. Provider credentials are encrypted for the current Windows user. SMTP authentication and a self-addressed test email succeeded.
 
 **What remains before public availability?** Verify unresolved sector labels, obtain usable prices for the remaining provider gaps, expand source-linked relationships, collect independent model outcomes, confirm real email arrival and review exchange redistribution rights. The private local deployment remains the intended environment.
-
-

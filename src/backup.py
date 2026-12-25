@@ -1,6 +1,7 @@
 """Back up the local SQLite workspace without interrupting readers."""
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+import argparse
 from pathlib import Path
 import sqlite3
 from .storage import DB
@@ -24,6 +25,29 @@ def backup(source: Path, destination: Path) -> Path:
     return destination
 
 
+def weekly_backup(source: Path, folder: Path, today=None) -> Path:
+    """Maintain two verified rolling weekly copies plus any manual snapshots."""
+    today=today or date.today()
+    week=(today.toordinal()-1)//7
+    target=folder/f"weekly-{week%2}.sqlite3"
+    if target.exists() and (date.fromtimestamp(target.stat().st_mtime).toordinal()-1)//7==week:
+        return target
+    tag=datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%fZ")
+    staged=backup(source,folder/f"weekly-{tag}.tmp")
+    try:
+        staged.replace(target)
+    finally:
+        staged.unlink(missing_ok=True)
+    return target
+
+
 if __name__ == "__main__":
-    tag = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%fZ")
-    print(backup(DB, DB.parent / "backups" / f"ripple-{tag}.sqlite3"))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--weekly",action="store_true")
+    args=parser.parse_args()
+    folder=DB.parent/"backups"
+    if args.weekly:
+        print(weekly_backup(DB,folder))
+    else:
+        tag=datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%fZ")
+        print(backup(DB,folder/f"ripple-{tag}.sqlite3"))

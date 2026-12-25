@@ -10,7 +10,6 @@ import ShockPath from './ShockPath'
 import { readPortfolioCsv, sampleCost } from './portfolio-models'
 import { company, defaultScenario, depends, evidence, holdingValue, industrialPortfolio, mockPortfolio, money, percent, riskService, scenarioResults, shockProfiles, type Holding, type Scenario, type ShockType } from './risk-service'
 import DependencyNetwork from './DependencyNetwork'
-import ModelPerformance from './ModelPerformance'
 import WorkspaceSettings, { alertId, reportFormats, settingsPages, type ReportFormat, type SettingsPage } from './WorkspaceSettings'
 import type { ReportSheet } from './report-export'
 import EntryFlow, { entryRoutes, isEntryRoute, type DemoIdentity, type EntryRoute, type PortfolioSetup } from './EntryFlow'
@@ -634,8 +633,8 @@ export default function App() {
     go('My Portfolio')
   } }
   const exchangeWorkbench = exchangePortfolio && ['Simulator', 'Analytics', 'Monte Carlo', 'Portfolio Analysis', 'Reports'].includes(page)
-  const exchangePage = exchangePortfolio && ['Dashboard', 'My Portfolio', 'Network', 'AI Risk Predictor', 'Model Performance'].includes(page) || exchangeWorkbench
-  const marketPage = exchangePage || ['Companies', 'Stock Screener', 'Sector Heatmap', 'Data Coverage'].includes(page)
+  const exchangePage = exchangePortfolio && ['Dashboard', 'My Portfolio', 'Network', 'AI Risk Predictor'].includes(page) || exchangeWorkbench
+  const marketPage = exchangePage || ['Companies', 'Stock Screener', 'Sector Heatmap', 'Data Coverage', 'Model Performance'].includes(page)
     || (page === 'Stock Details' && (!activeStock || !!exchangeStock))
     || (page === 'Market News' && !newsId)
   const catalogBlocked = marketPage && page !== 'Market News' && !catalog
@@ -777,8 +776,7 @@ export default function App() {
       {page === 'AI Risk Predictor' && catalog && (exchangePortfolio || stocksById.has(predictionId))
         && <ExchangeResearch key={predictionId} stocks={stocks} id={predictionId} predict />}
       {page === 'AI Risk Predictor' && !exchangePortfolio && !stocksById.has(predictionId) && <ForecastView key={predictionId} defaultId={predictionId} />}
-      {page === 'Model Performance' && exchangePortfolio && catalog && <ExchangeResearch stocks={stocks} id='' predict={false} />}
-      {page === 'Model Performance' && !exchangePortfolio && <ModelPerformance />}
+      {page === 'Model Performance' && catalog && <ExchangeResearch stocks={stocks} id='' predict={false} />}
       {page === 'Monte Carlo' && !exchangePortfolio && <MonteCarloView key={activePortfolio.id} total={total} picker={portfolioPicker} />}
       {page === 'Watchlists' && <WatchlistView inspect={inspect} openNews={openNews} universe={watchUniverse} lists={watchlists} setLists={setWatchlists} updated={updated} />}
 

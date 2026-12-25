@@ -6,7 +6,8 @@ from src.knowledge_graph import build_graph
 
 class DisclosureTests(unittest.TestCase):
     def test_sources(self):
-        symbols=set(pd.read_csv(DATA/"directory.csv").NSE)
+        directory=pd.read_csv(DATA/"directory.csv",keep_default_na=False)
+        symbols=set(directory.NSE)|set(directory.loc[directory.NSE.eq("") & directory.BSE.ne(""),"ISIN"])
         for row in disclosed_links():
             self.assertTrue({row["supplier"],row["customer"]}<=symbols)
             self.assertTrue(row["url"].startswith("https://"))

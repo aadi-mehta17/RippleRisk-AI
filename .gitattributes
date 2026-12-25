@@ -1,0 +1,6 @@
+*.pdf binary
+*.pptx binary
+*.parquet binary
+*.csv.gz binary
+*.xlsx binary
+*.zip binary

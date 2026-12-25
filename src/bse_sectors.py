@@ -1,5 +1,6 @@
 """Verify uncertain equity sector labels against BSE's official quote headers."""
 import csv
+import argparse
 from datetime import date
 from pathlib import Path
 from time import sleep
@@ -32,7 +33,7 @@ def save(records, target):
     stage.replace(target)
 
 
-def collect(directory=DATA/"directory.csv", target=DATA/"bse_sector_review.csv"):
+def collect(directory=DATA/"directory.csv", target=DATA/"bse_sector_review.csv", limit=None):
     stocks = pd.read_csv(directory, dtype=str, keep_default_na=False)
     selected = stocks[stocks.Active.eq("True") & stocks.Type.isin(["Company security", "Alternate equity"])
                       & stocks.SectorSource.str.contains("provisional") & stocks.BSE.str.fullmatch(r"\d{6}")]
@@ -40,12 +41,15 @@ def collect(directory=DATA/"directory.csv", target=DATA/"bse_sector_review.csv")
     if target.is_file():
         with target.open(encoding="utf-8-sig", newline="") as file:
             records = {(r["ISIN"], r["BSE"]): r for r in csv.DictReader(file)}
-    added = 0
+    added = attempted = 0
     with requests.Session() as client:
         for row in selected.itertuples():
             key = row.ISIN, row.BSE
             if key in records:
                 continue
+            if limit is not None and attempted>=limit:
+                break
+            attempted+=1
             try:
                 response = client.get(URL, params={"quotetype":"EQ", "scripcode":row.BSE, "seriesid":""}, headers=HEADERS, timeout=15)
                 if response.status_code in (403, 429):
@@ -66,8 +70,13 @@ def collect(directory=DATA/"directory.csv", target=DATA/"bse_sector_review.csv")
             finally:
                 sleep(.45)
     save(records,target)
-    print("Verified BSE sector records", added, "new of", len(selected), "eligible provisional listings", flush=True)
+    print("Verified BSE sector records", added, "of", attempted, "attempted;", len(selected), "eligible provisional listings", flush=True)
 
 
 if __name__ == "__main__":
-    collect()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--limit",type=int,default=20)
+    args=parser.parse_args()
+    if not 1<=args.limit<=200:
+        parser.error("limit must be between 1 and 200")
+    collect(limit=args.limit)

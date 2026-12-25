@@ -21,6 +21,7 @@ export type RecordRow = {
   sector: string;
   industry: string;
   sector_source: string;
+  sector_evidence?: string;
   simulation: number;
   exchanges: Exchange[];
   quotes: Partial<Record<Exchange, Quote>>;

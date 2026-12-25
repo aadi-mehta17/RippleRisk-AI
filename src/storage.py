@@ -18,7 +18,7 @@ def connect(path, *, check_same_thread=True):
 
 
 def version():
-    return "1:" + ",".join(str((DATA / f).stat().st_mtime_ns) for f in FILES)
+    return "2:" + ",".join(str((DATA / f).stat().st_mtime_ns) for f in FILES)
 
 
 def initialize(path=DB):
@@ -48,14 +48,14 @@ def initialize(path=DB):
         if stocks.eligible.sum() != coverage["active"] or stamp != version():
             raise ValueError("Market files changed or counts disagree. Retry after refresh.")
         stocks["id"] = stocks.ISIN.where(stocks.ISIN.str.len().eq(12), "BSE-" + stocks.BSE)
-        fields = ["id","ISIN","Company","NSE","BSE","BSE_ID","Sector","Industry","SectorSource",
+        fields = ["id","ISIN","Company","NSE","BSE","BSE_ID","Sector","Industry","SectorSource","Evidence",
                   "Type","NSE_status","BSE_status","PriceDays","LastTrade","eligible","simulation"]
         with db:
             db.execute("BEGIN IMMEDIATE")
             for table in ("stocks","prices","adjusted"):
                 db.execute("DROP TABLE IF EXISTS " + table)
             db.execute("""CREATE TABLE stocks(id TEXT PRIMARY KEY, isin TEXT, company TEXT,
-                nse TEXT, bse TEXT, bse_symbol TEXT, sector TEXT, industry TEXT, sector_source TEXT,
+                nse TEXT, bse TEXT, bse_symbol TEXT, sector TEXT, industry TEXT, sector_source TEXT, sector_evidence TEXT,
                 kind TEXT, nse_status TEXT, bse_status TEXT, price_days INTEGER, last_trade TEXT,
                 eligible INTEGER, simulation INTEGER)""")
             db.executemany("INSERT INTO stocks VALUES (" + ",".join("?" * len(fields)) + ")",

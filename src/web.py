@@ -10,7 +10,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from .api import create_app, Allocation, eligible
 from .storage import DB, ROOT, connect
 from .market_quality import audit, quote_coverage
-from .corporate_actions import records as action_records
+from .corporate_actions import calendar_snapshot
 
 app = create_app(accounts=True)
 app.add_middleware(GZipMiddleware, minimum_size=2000, compresslevel=3)
@@ -83,7 +83,7 @@ def market_quality():
 
 @app.get("/api/market/corporate-actions")
 def corporate_actions(isin: str=Query(pattern=r"^IN[A-Z0-9]{9}[0-9]$")):
-    return {"items":action_records(isin)}
+    return calendar_snapshot(isin)
 
 
 @app.post("/api/workbook/history")

@@ -6,9 +6,15 @@ Open the [React dashboard](http://127.0.0.1:5173/) or see [setup and data conven
 
 RippleRisk is a local research dashboard for Indian equities. Search for a company, check when it traded, inspect disclosed supplier relationships and compare hypothetical portfolios. A separate experiment tests whether historical returns help rank future underperformance.
 
+The private integrated application includes account-owned portfolios and watchlists, Google OAuth, password recovery and opt-in alerts, read-only Kotak Neo quotes, historical equity research, an on-device research assistant and a source-linked company network.
+
 ## Run locally
 
 Use Python 3.12. On a new machine, first run `py -3.12 -m venv .venv` and `.\.venv\Scripts\python -m pip install -r requirements.txt`. The project already has a configured environment on Aadi's machine.
+
+Start the integrated dashboard with `.\scripts\Start-RippleRisk.ps1` from the project root. Open [RippleRisk](http://127.0.0.1:5173/) after the service starts. For an existing service, add `-Restart` to apply changed credentials or backend code.
+
+The original Streamlit research interface can also be run locally.
 
 ```powershell
 .\.venv\Scripts\python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
@@ -30,7 +36,7 @@ Open the [dashboard](http://127.0.0.1:8501). The optional [REST API](http://127.
 
 ## Coverage and evidence
 
-The saved directory contains 7,345 records. Among 5,603 active equities, 199 sector assignments are provisional. The price archive includes 5,504 active equities over 138 dates per exchange through 2026-12-23. A total of 4,934 traded in the last session. Missing prices stay blank. The coverage is specific to this saved snapshot.
+The 25 December 2026 snapshot contains 5,607 active equities and 8,141 active exchange listings. All have sector labels, of which 144 remain provisional. The two-year official exchange archive includes 5,530 active equities over 496 trading sessions per exchange through 24 December 2026. A total of 4,935 traded in the last session. The Kotak audit returned 8,103 positive quotes across 8,141 listings, with all returned quotes dated 24 December. The historical supplier network records 46 disclosed links with source attribution. Missing prices stay blank.
 
 The older [automotive study](STUDY.md) and the [multi-sector results](models/multi_sector.json) use different benchmarks. See the [project report](documentation/RippleRisk.pdf), [project history](PROGRESS.md), [API guide](API.md) and [demo questions](documentation/Viva.md).
 
@@ -44,6 +50,7 @@ Run these commands from the project root. The last two require a running API. Th
 .\.venv\Scripts\python -m checks.ui
 .\.venv\Scripts\python -m checks.benchmark
 .\.venv\Scripts\python -m checks.http_load
+.\.venv\Scripts\python -m checks.private_http_load
 node frontend/verify.mjs
 ```
 
@@ -51,7 +58,7 @@ Run `python -m src.multi_sector` inside the virtual environment to rebuild the f
 
 ## Privacy and public release
 
-Keep both servers bound to loopback. Local watchlists and portfolios share unencrypted SQLite storage under .local. The optional API token cannot isolate multiple users and does not protect Streamlit. Exclude local databases, tokens, logs and personal portfolios from shared copies. Public deployment needs user approval, source redistribution checks, access controls, per-user storage, freshness monitoring and a separate review of model claims.
+Keep the services bound to loopback. The integrated React and FastAPI build isolates saved workspaces by authenticated account and encrypts provider credentials for the current Windows user. The database and rolling backups remain private under `.local`. Exclude local databases, credentials, logs and personal portfolios from shared copies. The daily Windows task refreshes market data and maintains two weekly integrity-checked database backups. It also checks frozen-model evaluation readiness once new trading outcomes are available. Public deployment needs user approval, source redistribution checks, hosting security review and independent model validation.
 
 ## Original project notes
 

@@ -71,6 +71,9 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(response.status_code,200)
         self.assertEqual(response.json()["linked_supplier_value"],100000)
         self.assertEqual(len(response.json()["holdings"][0]["paths"]),2)
+        bse=self.client.post("/api/portfolio/connections",json={"source":"INE118Q01018","holdings":{"INE267A01025":10000},"depth":1})
+        self.assertEqual(bse.status_code,200)
+        self.assertEqual(bse.json()["linked_supplier_value"],10000)
 
     def test_research_and_risk(self):
         research=self.client.get("/api/models/research").json()

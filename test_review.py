@@ -48,3 +48,38 @@ class ReviewTests(unittest.TestCase):
         after=build(p)
         cols=sorted(set(sum(SETS.values(),[])))
         pd.testing.assert_frame_equal(before.loc[:cutoff,cols],after.loc[:cutoff,cols])
+
+    def test_independent_model_requires_twenty_complete_sessions(self):
+        from checks.frozen_review import evaluate_frozen
+        dates=pd.bdate_range("2026-01-02",periods=21).strftime("%Y-%m-%d").tolist()
+        adjusted=pd.DataFrame({"A":np.linspace(100,90,21),"B":np.linspace(100,110,21)},index=dates)
+        scores={"A":.7,"B":.2}
+        with self.assertRaises(ValueError):
+            evaluate_frozen(scores,dates[0],adjusted,dates[1:20])
+        with self.assertRaises(ValueError):
+            evaluate_frozen(scores,dates[0],adjusted.drop(dates[10]),dates[1:])
+        result=evaluate_frozen(scores,dates[0],adjusted,dates[1:])
+        self.assertEqual(result["outcome_date"],dates[-1])
+        self.assertEqual(result["positive_events"],1)
+        self.assertAlmostEqual(result["brier"],.065)
+
+    def test_weekly_backup_roundtrip(self):
+        import sqlite3
+        from datetime import date, timedelta
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from contextlib import closing
+        from src.backup import weekly_backup
+        with TemporaryDirectory() as folder:
+            source=Path(folder)/"source.sqlite3"
+            target=Path(folder)/"backups"
+            with closing(sqlite3.connect(source)) as db,db:
+                db.execute("CREATE TABLE accounts (name TEXT)")
+                db.execute("INSERT INTO accounts VALUES ('example')")
+            first=weekly_backup(source,target,date.today())
+            self.assertEqual(weekly_backup(source,target,date.today()),first)
+            second=weekly_backup(source,target,date.today()+timedelta(days=7))
+            self.assertNotEqual(first,second)
+            for copy in (first,second):
+                with closing(sqlite3.connect(copy)) as db:
+                    self.assertEqual(db.execute("SELECT name FROM accounts").fetchone(),("example",))

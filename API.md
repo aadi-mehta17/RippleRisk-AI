@@ -85,10 +85,11 @@ const screen = await api.screen({ venue: "NSE", sort: "change_20", limit: 25 });
 | Saved lists | GET or POST /api/watchlists, PUT or DELETE /api/watchlists/{key} | Use a name and an ids array of ISINs. Confirm deletions. |
 | Stock research | GET /api/stocks/{security_id}/explanation and /api/models/multi-sector | Display the date, benchmark and experimental status. A 404 can mean outside the sample. |
 | Compare weights | POST /api/portfolio/analyze and /api/reports/portfolio | Send holdings keyed by ISIN and a fractional cap. Read the report as a PDF blob. |
-| Model comparison | GET /api/models/challenger | Exploratory market-regime comparison, calibration, fixed review budgets and paired uncertainty interval. |
+| Model comparison | GET /api/models/challenger | Exploratory market-regime comparison, calibration, fixed review budgets, paired uncertainty interval and independent forward-evaluation checkpoint. |
 | Live prices | POST /api/provider/quotes/batch | Signed-in same-origin request with up to 100 `{venue, isin}` listings. Display source and timestamp, retain unavailable prices. |
 | Historical candles | GET /api/provider/history?venue=NSE&isin=...&days=90 | Signed-in, read-only daily OHLCV. Range 7–730 days. `complete: false` indicates an interrupted range. |
+| Data quality | GET /api/market/quality | Exchange price validation, provisional labels, unavailable broker listings, quote timestamp recency and exportable review reasons. |
+| Corporate actions | GET /api/market/corporate-actions?isin=... | Matched ex-date entries and the earliest and latest recorded ex-date per venue. |
 | Link Google | POST /api/auth/google/link | Signed-in same-origin request returns Google URL and temporary state cookie. Callback requires a matching verified Google identity and an active initiating session. |
 
 Display a retry action for network errors, a sign-in prompt for 401 and field validation messages for 422. Cancel stale searches with AbortController. Directory identifiers are lowercase isin in responses, while screener rows use ISIN. Keep BSE codes as strings. See frontend/verify.mjs for an executable example.
-

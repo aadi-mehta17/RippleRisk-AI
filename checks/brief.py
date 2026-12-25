@@ -7,15 +7,22 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import HexColor
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
+from src.market_quality import quote_coverage
 
 root=Path(__file__).resolve().parents[1]
 out=root/"documentation"
 study=json.loads((root/"models/multi_sector.json").read_text())
 challenger=json.loads((root/"models/challenger.json").read_text())
 coverage=json.loads((root/"data/coverage.json").read_text())
-quotes=list(csv.DictReader((root/".local/kotak-quote-coverage.csv").open(encoding="utf-8-sig")))
-quote_counts={venue:(sum(r["venue"]==venue for r in quotes),sum(r["venue"]==venue and r["status"]=="quote" for r in quotes)) for venue in ("NSE","BSE")}
-quote_counts["Total"]=(len(quotes),sum(r["status"]=="quote" for r in quotes))
+audit=quote_coverage(root/".local/kotak-quote-coverage.csv")
+summary=out/"quote-coverage-summary.json"
+if audit:
+    venue_counts=audit["venues"]
+    summary.write_text(json.dumps(venue_counts,indent=2),encoding="utf-8")
+else:
+    venue_counts=json.loads(summary.read_text(encoding="utf-8"))
+quote_counts={venue:(r["checked"],r["quotes"]) for venue,r in venue_counts.items()}
+quote_counts["Total"]=(sum(r["checked"] for r in venue_counts.values()),sum(r["quotes"] for r in venue_counts.values()))
 alloc=json.loads((out/"portfolio-example.json").read_text())
 pdf=Canvas(str(out/"RippleRisk.pdf"),pagesize=A4)
 pdf.setTitle("RippleRisk AI | Indian equities research")
@@ -89,7 +96,7 @@ table(472,rows)
 para(342,"Volatility is annualized over 252 trading sessions. Drawdown measures the largest decline from a prior peak. The optimizer minimizes estimated variance. It cannot guarantee a higher return or a smaller drawdown. These figures exclude taxes and transaction costs.",79)
 sub(236,"Conditions for a wider release")
 para(216,"Keep estimates experimental until a fresh period confirms the result. Expand the panel using historical membership and independently checked adjustments. Validate relationship dates before testing any disruption effect. Review redistribution permissions, separate user accounts and monitor feed freshness before public access.",90)
-para(115,"Local regression checks covered 80 backend tests and 20 frontend tests. The application remains private and bound to the local computer.",45)
+para(115,"Local regression checks covered 86 backend tests and 20 frontend tests. The application remains private and bound to the local computer.",45)
 text(48,64,"Sources     documentation/portfolio-example.json, benchmark.json and http-benchmark.json",8.8,grey)
 pdf.showPage()
 page(4,"Private integration","Live data and model improvements")
@@ -98,16 +105,14 @@ rows=[["Exchange","Listings","Prices","Coverage"]]+[[venue,f"{count:,}",f"{price
 table(601,rows)
 sub(443,"Market-regime challenger")
 rows=[["Model","2026 Brier","Avg. precision","Calibration error"]]
-for name,label in [("tracking","Tracking"),("regime","Market regime"),("regime_relative","Regime + relative signals")]:
+for name,label in [("tracking","Tracking"),("regime_relative","Regime + relative signals"),("regime_recent","Recent-outcome weighting")]:
     r=challenger["test"][name]
     rows.append([label,f"{r['brier']:.5f}",f"{r['average_precision']:.2%}",f"{r['calibration_error']:.2%}"])
 table(406,rows)
-para(268,"The new candidate improved calibration and Brier error on previously reviewed outcomes. Its 40-session uncertainty interval for improvement versus tracking includes zero. The frozen model remains active pending genuinely new outcomes.",68)
+para(268,"Recent weighting lowered reviewed 2026 error. Regime plus relative signals still won earlier validation. Its 40-session uncertainty interval includes zero. Independent evaluation is scheduled after twenty later sessions.",68)
 sub(174,"Remaining data gaps")
-no_price=sum(r["status"]=="no positive quote returned" for r in quotes)
-unmapped=sum(r["status"]=="no provider instrument" for r in quotes)
+no_price=sum(r["no_price"] for r in venue_counts.values())
+unmapped=sum(r["unmapped"] for r in venue_counts.values())
 para(155,f"Kotak supplied no positive quote for {no_price} listings and had no instrument match for {unmapped} listings. Older daily histories can be incomplete during broker service interruptions. The interface identifies missing prices and partial history ranges explicitly.",70)
 text(48,64,"Sources     models/challenger.json and private listing-level Kotak quote coverage audit",8.8,grey)
 pdf.save()
-
-

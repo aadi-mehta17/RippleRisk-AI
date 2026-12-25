@@ -290,12 +290,13 @@ export function Overview({
 }
 
 function CorporateActions({ isin }: { isin: string }) {
-  const { data, error } = useData<{items: { venue: string; ex_date: string; purpose: string; source: string }[]}>(
+  const { data, error } = useData<{items: { venue: string; ex_date: string; purpose: string; source: string }[]; recorded_ranges?: Record<string,{earliest_ex_date:string; latest_ex_date:string; records:number}>}>(
     'market/corporate-actions?' + new URLSearchParams({ isin }),
   )
   return <section className={panel}>
     <h2 className="text-xl font-semibold">Corporate actions</h2>
     <p className="text-sm text-muted">Ex-dates come from imported exchange calendars. The raw price series preserves the exchange closes.</p>
+    {!!Object.keys(data?.recorded_ranges ?? {}).length && <p className="text-sm text-muted">Calendar records · {Object.entries(data?.recorded_ranges ?? {}).map(([venue,r])=>`${venue} ${r.earliest_ex_date} to ${r.latest_ex_date}`).join(' · ')}. Dates outside these ranges may be incomplete.</p>}
     {data ? data.items.length ? data.items.map((action, index) => <p key={index} className="text-sm">
       {action.ex_date} · {action.venue} · {action.purpose} · <a className={link} href={action.source} target="_blank" rel="noopener noreferrer">Exchange calendar ↗</a>
     </p>) : <p className="text-sm">No calendar entries are loaded for this ISIN. Corporate-action filings may be available below.</p> : <p className="text-sm" role={error ? 'alert' : 'status'}>{error || 'Checking the local calendar…'}</p>}
@@ -335,6 +336,7 @@ export function Details({
         <p>
           Sector source · {s.sector_source} · Last trade in archive ·{" "}
           {s.last_trade || "Unavailable"}
+          {s.sector_evidence?.startsWith("https://") && <> · <a href={s.sector_evidence} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-2">View sector evidence</a></>}
         </p>
         <div className={row}>
           {back && <button className={secondary} onClick={back}>Back to list</button>}

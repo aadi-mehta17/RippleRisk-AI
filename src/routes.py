@@ -77,10 +77,17 @@ def attach(api,session,stock,eligible,allocation, *, accounts=False):
         return model_file("multi_sector.json")
 
     @api.get("/api/models/challenger")
-    def challenger():
+    def challenger(db=Depends(session)):
         if not (ROOT/"models"/"challenger.json").is_file():
             raise HTTPException(503,"The challenger study has not been generated.")
-        return model_file("challenger.json")
+        report=model_file("challenger.json")
+        as_of=report["as_of"]
+        available=db.execute("SELECT count(DISTINCT day) FROM prices WHERE exchange='NSE' AND day>?",(as_of,)).fetchone()[0]
+        result_path=ROOT/".local/frozen-model-review.json"
+        result=json.loads(result_path.read_text(encoding="utf-8")) if result_path.is_file() else None
+        if result and (result.get("score_as_of")!=as_of or available<20):
+            result=None
+        return {**report,"checkpoint":{"as_of":as_of,"available_sessions":available,"required_sessions":20,"result":result}}
 
     @api.get("/api/stocks/{security_id}/explanation")
     def explain(security_id:str,db=Depends(session)):

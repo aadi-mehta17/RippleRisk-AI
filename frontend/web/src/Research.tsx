@@ -24,7 +24,7 @@ type Trace = {
 
 function TraceHoldings({ edges, stocks, holdings }: { edges: Edge[]; stocks: Equity[]; holdings: Holdings }) {
   const customers = new Set(edges.map(edge => edge.customer))
-  const sources = stocks.filter(stock => customers.has(stock.nse))
+  const sources = stocks.filter(stock => customers.has(stock.nse || stock.id))
   const [source, setSource] = useState('')
   const [depth, setDepth] = useState(1)
   const [result, setResult] = useState<Trace>()
@@ -70,8 +70,9 @@ function TraceHoldings({ edges, stocks, holdings }: { edges: Edge[]; stocks: Equ
 export function Network({ stocks = [], holdings = {} }: { stocks?: Equity[]; holdings?: Holdings }) {
   const [q, set] = useState("");
   const { data, error } = useData<Edge[]>("relationships?dataset=disclosed");
+  const labels=new Map(stocks.map(stock => [stock.nse || stock.id,stock.symbol]));
   const matches = data?.filter((e) =>
-    [e.customer, e.supplier, e.segment].join(" ").toLowerCase().includes(q.toLowerCase()),
+    [e.customer, e.supplier, labels.get(e.customer), labels.get(e.supplier), e.segment].join(" ").toLowerCase().includes(q.toLowerCase()),
   );
   return (
     <div className="grid gap-4">
@@ -95,7 +96,7 @@ export function Network({ stocks = [], holdings = {} }: { stocks?: Equity[]; hol
             <div key={i} className="border-t border-line pt-3 grid gap-2 md:grid-cols-2">
               <div>
                 <strong>
-                  {e.customer} → {e.supplier}
+                  {labels.get(e.customer) || e.customer} → {labels.get(e.supplier) || e.supplier}
                 </strong>
                 <p>
                   {e.segment} · {e.relationship}
@@ -133,13 +134,13 @@ type Model = {
   };
   brier_gain: { block_dates: number; percentile_95: number[] }[];
 };
-type Challenger = { selected: string; status: string; validation: Record<string, number>; test: Record<string, { brier: number; average_precision: number; calibration_error: number; calibration: { count: number; predicted: number; observed: number }[] }>; interval: { block_dates: number; percentile_95: number[] } };
+type Challenger = { selected: string; status: string; checkpoint?: { as_of: string; available_sessions: number; required_sessions: number; result: { outcome_date: string; brier: number; challenger?: { brier: number } } | null }; validation: Record<string, number>; test: Record<string, { brier: number; average_precision: number; calibration_error: number; calibration: { count: number; predicted: number; observed: number }[] }>; interval: { block_dates: number; percentile_95: number[] } };
 
 function ChallengerEvaluation() {
   const {data, error}=useData<Challenger>('models/challenger');
   if (!data) return <section className={panel}><p>{error || 'Loading model comparison…'}</p></section>;
   const names: Record<string,string> = { constant:'Historical base rate', tracking:'Tracking volatility', regime:'Market regime', regime_relative:'Market regime + relative signals', regime_nonlinear:'Nonlinear relative signals', regime_recent:'Recent-outcome weighting' };
-  return <section className={panel}><h2 className="text-xl font-semibold">Market-regime model comparison</h2><p className="text-sm text-muted">2021–25 date-purged validation · Reviewed 2026 outcomes</p><div className="overflow-auto"><table className="w-full text-left text-sm"><thead><tr>{['Model','Validation Brier','2026 Brier','Average precision','Calibration error'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{Object.entries(data.test).map(([name,m])=><tr key={name} className="border-t border-line"><td className="p-3">{names[name] || name} {name===data.selected && <Badge>Validation winner</Badge>}</td><td>{data.validation[name].toFixed(5)}</td><td>{m.brier.toFixed(5)}</td><td>{percent(m.average_precision)}</td><td>{percent(m.calibration_error)}</td></tr>)}</tbody></table></div><h3 className="font-semibold">Probability calibration</h3><div className="grid gap-2">{data.test[data.selected].calibration.map(b=><div key={b.predicted} className="grid grid-cols-[6rem_1fr_5rem] items-center gap-2 text-sm"><span>{percent(b.predicted)} predicted</span><div className="h-3 rounded bg-depth"><div className="h-full rounded bg-primary" style={{width:`${100*b.observed}%`}} /></div><span>{percent(b.observed)} observed</span></div>)}</div><p className="text-sm text-muted">{data.interval.block_dates}-session 95% range for improvement versus tracking · {data.interval.percentile_95.map(n=>n.toFixed(5)).join(' to ')}. {data.status}</p></section>;
+  return <section className={panel}><h2 className="text-xl font-semibold">Market-regime model comparison</h2><p className="text-sm text-muted">2021–25 date-purged validation · Reviewed 2026 outcomes</p><div className="overflow-auto"><table className="w-full text-left text-sm"><thead><tr>{['Model','Validation Brier','2026 Brier','Average precision','Calibration error'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{Object.entries(data.test).map(([name,m])=><tr key={name} className="border-t border-line"><td className="p-3">{names[name] || name} {name===data.selected && <Badge>Validation winner</Badge>}</td><td>{data.validation[name].toFixed(5)}</td><td>{m.brier.toFixed(5)}</td><td>{percent(m.average_precision)}</td><td>{percent(m.calibration_error)}</td></tr>)}</tbody></table></div><h3 className="font-semibold">Probability calibration</h3><div className="grid gap-2">{data.test[data.selected].calibration.map(b=><div key={b.predicted} className="grid grid-cols-[6rem_1fr_5rem] items-center gap-2 text-sm"><span>{percent(b.predicted)} predicted</span><div className="h-3 rounded bg-depth"><div className="h-full rounded bg-primary" style={{width:`${100*b.observed}%`}} /></div><span>{percent(b.observed)} observed</span></div>)}</div><p className="text-sm text-muted">{data.interval.block_dates}-session 95% range for improvement versus tracking · {data.interval.percentile_95.map(n=>n.toFixed(5)).join(' to ')}. {data.status}</p>{data.checkpoint && <div className="rounded-lg bg-depth p-3 text-sm"><h3 className="font-semibold">Independent forward evaluation</h3><p>Frozen {data.checkpoint.as_of} · {Math.min(data.checkpoint.available_sessions,data.checkpoint.required_sessions)} / {data.checkpoint.required_sessions} required NSE sessions available.</p>{data.checkpoint.result ? <p>Outcome {data.checkpoint.result.outcome_date} · Tracking Brier {data.checkpoint.result.brier.toFixed(5)}{data.checkpoint.result.challenger ? ` · Challenger Brier ${data.checkpoint.result.challenger.brier.toFixed(5)}` : ""}</p> : <p className="text-muted">Automatic review awaits the verified adjusted price panel.</p>}</div>}</section>;
 }
 export function Research({
   stocks,

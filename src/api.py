@@ -172,7 +172,7 @@ def create_app(path=DB, *, accounts=False):
         if len(set(mapping.values())) != len(mapping):
             raise HTTPException(422, "Ambiguous NSE symbols")
         try:
-            result = trace_portfolio(rows[body.source]["nse"],
+            result = trace_portfolio(rows[body.source]["nse"] or body.source,
                 {mapping[k]:v for k,v in body.holdings.items()},body.depth)
         except ValueError as exc:
             raise HTTPException(422,str(exc)) from exc
