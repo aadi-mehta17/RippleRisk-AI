@@ -261,3 +261,25 @@ test('exchange quotes keep the selected venue and leave missing closes empty', (
   assert.equal(missing.quoteVenue, null)
   assert.deepEqual(missing.history, [])
 })
+
+test('portfolio stock picker ranks ticker matches and accepts partial names and exchange identifiers', () => {
+  const { equity } = load('local')
+  const { ExchangePortfolio, holdingSuggestions } = load('ExchangePortfolio')
+  const base = { sector: 'Automobile', industry: 'Components', exchanges: ['NSE', 'BSE'], quotes: {} }
+  const catalog = [
+    equity({ ...base, id: 'INE000000001', isin: 'INE000000001', company: 'Motherson Sumi Wiring India Limited', nse: 'MSUMI', bse: '543498' }),
+    equity({ ...base, id: 'INE775A01035', isin: 'INE775A01035', company: 'Samvardhana Motherson International Limited', nse: 'MOTHERSON', bse: '517334' }),
+  ]
+  assert.equal(holdingSuggestions(catalog, 'mother')[0].symbol, 'MOTHERSON')
+  assert.equal(holdingSuggestions(catalog, 'samvardhana')[0].symbol, 'MOTHERSON')
+  assert.equal(holdingSuggestions(catalog, '517334')[0].symbol, 'MOTHERSON')
+  assert.equal(holdingSuggestions(catalog, 'INE775A01035')[0].symbol, 'MOTHERSON')
+  assert.deepEqual(holdingSuggestions(catalog, 'missing security'), [])
+  const markup = renderToStaticMarkup(createElement(ExchangePortfolio, {
+    portfolio: { id: 'p', name: 'Portfolio', holdings: [] }, stocks: catalog,
+    coverage: { venue_end: { NSE: '2026-12-24', BSE: '2026-12-24' } },
+  }))
+  assert.equal((markup.match(/role="combobox"/g) ?? []).length, 1)
+  assert.doesNotMatch(markup, /Select a security/)
+  assert.match(markup, /Add holding/)
+})

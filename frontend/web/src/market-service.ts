@@ -80,7 +80,7 @@ export const newsArticles: NewsArticle[] = [
   { id: 'lending', headline: 'Kaveri Bank reviews its industrial loan book', publisher: 'RippleRisk Research Desk · Demo', hoursAgo: 14, companyId: 'KAVR', sentiment: 'Neutral', impact: 'Moderate', summary: 'This fictional announcement highlights how stress at a major borrower could travel back to its lenders.', scenario: 'Rate rise' },
 ]
 
-export function searchStocks(stocks: Stock[], term: string) {
+export function searchStocks<T extends Stock>(stocks: T[], term: string) {
   const words = term.toLowerCase().trim().split(/\s+/).filter(Boolean)
   return words.length ? stocks.filter(s => {
     const key = `${s.name} ${s.symbol} ${s.sector} ${s.industry} ${s.isin ?? ''} ${s.bseCode ?? ''} ${s.exchanges.join(' ')} ${s.exchanges.length === 2 ? 'dual listed' : ''}`.toLowerCase()

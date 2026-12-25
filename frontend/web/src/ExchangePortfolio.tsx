@@ -1,5 +1,5 @@
-import { useMemo, useState, type ReactNode } from 'react'
-import { Activity, BriefcaseBusiness, ChartNoAxesCombined, Download, Network } from 'lucide-react'
+import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { Activity, BriefcaseBusiness, ChartNoAxesCombined, Check, Download, Network, Search, X } from 'lucide-react'
 import { CardHead, Metric, card, control, primary, secondary } from './dashboard-ui'
 import { exportCsv } from './MarketDirectory'
 import { searchStocks, quoteMoney } from './market-service'
@@ -19,6 +19,20 @@ export function quoteHoldings(holdings: Holding[], stocks: ReadonlyMap<string, E
   return { values, missing }
 }
 
+export function holdingSuggestions(stocks: Equity[], query: string) {
+  const term = query.trim().toLowerCase()
+  if (!term) return []
+  function rank(stock: Equity) {
+    const symbol = stock.symbol.toLowerCase(), name = stock.name.toLowerCase()
+    if ([symbol, stock.isin.toLowerCase(), stock.bseCode?.toLowerCase()].includes(term)) return 0
+    if (name === term) return 1
+    if (symbol.startsWith(term)) return 2
+    if (name.startsWith(term)) return 3
+    return 4
+  }
+  return searchStocks(stocks, term).sort((a, b) => rank(a) - rank(b)).slice(0, 30)
+}
+
 export function ExchangePortfolio({
   portfolio, stocks, coverage, update, inspect, controls, initialStock,
 }: {
@@ -30,14 +44,22 @@ export function ExchangePortfolio({
   controls: ReactNode
   initialStock?: Equity
 }) {
+  const initialHolding = portfolio.holdings.find(h => h.id === initialStock?.id)
   const [query, setQuery] = useState(initialStock?.symbol ?? '')
   const [selected, select] = useState(initialStock?.id ?? '')
-  const [shares, setShares] = useState('')
-  const [cost, setCost] = useState('')
+  const [shares, setShares] = useState(initialHolding ? String(initialHolding.shares) : '')
+  const [cost, setCost] = useState(initialHolding?.cost == null ? '' : String(initialHolding.cost))
   const [notice, setNotice] = useState('')
+  const [showSuggestions, setShowSuggestions] = useState(false)
+  const [highlighted, setHighlighted] = useState(0)
+  const searchId = useId()
+  const listId = `${searchId}-suggestions`
+  const searchInput = useRef<HTMLInputElement>(null)
+  const shareInput = useRef<HTMLInputElement>(null)
   const byId = useMemo(() => new Map(stocks.map(s => [s.id, s])), [stocks])
-  const matches = useMemo(() => searchStocks(stocks, query).slice(0, 30), [stocks, query])
+  const matches = useMemo(() => holdingSuggestions(stocks, query), [stocks, query])
   const stock = byId.get(selected)
+  const expanded = showSuggestions && !!query.trim() && !stock
   const { values, missing } = quoteHoldings(portfolio.holdings, byId)
   const value = Object.values(values).reduce((a, b) => a + b, 0)
   const fullyPriced = !missing.length
@@ -53,9 +75,39 @@ export function ExchangePortfolio({
   function choose(s: Equity) {
     select(s.id)
     setQuery(s.symbol)
+    setShowSuggestions(false)
+    setNotice('')
     const holding = portfolio.holdings.find(h => h.id === s.id)
     setShares(holding ? String(holding.shares) : '')
     setCost(holding?.cost == null ? '' : String(holding.cost))
+    shareInput.current?.focus()
+  }
+  function changeQuery(value: string) {
+    setQuery(value)
+    select('')
+    setHighlighted(0)
+    setShowSuggestions(true)
+    setNotice('')
+  }
+  function clearSelection() {
+    changeQuery('')
+    setShares('')
+    setCost('')
+  }
+  function searchKey(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Escape') { setShowSuggestions(false); return }
+    if (stock || !matches.length) return
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      const next = !expanded ? 0 : (highlighted + (event.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length
+      setShowSuggestions(true)
+      setHighlighted(next)
+      requestAnimationFrame(() => document.getElementById(`${listId}-${next}`)?.scrollIntoView({ block: 'nearest' }))
+    } else if (event.key === 'Enter' && expanded) {
+      event.preventDefault()
+      const match = matches[highlighted] ?? matches[0]
+      choose(match)
+    }
   }
   return <div className="grid gap-4">
     {controls}
@@ -97,20 +149,34 @@ export function ExchangePortfolio({
       if (entryCost !== undefined && (!Number.isFinite(entryCost) || entryCost <= 0 || entryCost > 1e7)) return setNotice('Enter a valid positive cost per share.')
       if (portfolio.holdings.length >= 100 && !portfolio.holdings.some(h => h.id === stock.id)) return setNotice('This portfolio supports up to 100 holdings.')
       update([...portfolio.holdings.filter(h => h.id !== stock.id), { id: stock.id, shares: count, cost: entryCost }])
+      clearSelection()
       setNotice(stock.symbol + ' updated.')
+      searchInput.current?.focus()
     }}>
       <h2 className="text-lg font-semibold">Add or edit holding</h2>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="grid gap-1 text-sm">Find security<input className={control} type="search" placeholder="Company, symbol or ISIN" value={query} onChange={e => { setQuery(e.target.value); select('') }} /></label>
-        <label className="grid gap-1 text-sm">Security<select className={control} required value={selected} onChange={e => { const next = byId.get(e.target.value); if (next) choose(next); else select('') }}>
-          <option value="">Select a security</option>
-          {stock && !matches.some(item => item.id === stock.id) && <option value={stock.id}>{stock.symbol} · {stock.name}</option>}
-          {matches.map(s => <option key={s.id} value={s.id}>{s.symbol} · {s.name}</option>)}
-        </select></label>
-        <label className="grid gap-1 text-sm">Shares<input className={control} type="number" required min="1" max="10000000" step="1" value={shares} onChange={e => setShares(e.target.value)} /></label>
+        <div className="grid min-w-0 gap-1 text-sm sm:col-span-2">
+          <label htmlFor={searchId}>Search for a stock</label>
+          <div className="relative min-w-0">
+            <Search size={18} className="pointer-events-none absolute left-3 top-3.5 text-muted" aria-hidden="true" />
+            <input ref={searchInput} id={searchId} className={`${control} w-full pl-10 pr-10`} type="text" role="combobox" autoComplete="off" aria-autocomplete="list" aria-expanded={expanded} aria-controls={expanded ? listId : undefined} aria-activedescendant={expanded && matches[highlighted] ? `${listId}-${highlighted}` : undefined} placeholder="Search company name, ticker or ISIN" value={query} onChange={e => changeQuery(e.target.value)} onFocus={() => setShowSuggestions(true)} onBlur={() => setShowSuggestions(false)} onKeyDown={searchKey} />
+            {query && <button type="button" className="absolute right-1.5 top-1.5 grid size-8 place-items-center rounded-md text-muted hover:bg-depth" aria-label="Clear stock search" onClick={() => { clearSelection(); searchInput.current?.focus() }}><X size={17} /></button>}
+            {expanded && <div className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-line bg-surface shadow-lg">
+              <ul id={listId} role="listbox" aria-label="Matching stocks" className="max-h-72 overflow-y-auto">
+                {matches.map((item, i) => <li key={item.id} id={`${listId}-${i}`} role="option" aria-selected={i === highlighted} className={`flex cursor-pointer items-center justify-between gap-3 border-b border-line px-3 py-2.5 last:border-0 ${i === highlighted ? 'bg-depth text-primary' : 'text-ink hover:bg-depth'}`} onMouseDown={e => e.preventDefault()} onMouseEnter={() => setHighlighted(i)} onClick={() => choose(item)}>
+                  <span className="min-w-0"><strong className="block truncate">{item.name}</strong><span className="block text-xs text-muted">{item.symbol} · {item.exchanges.join(' / ')}{item.bseCode ? ` · ${item.bseCode}` : ''}</span></span>
+                  <span className="shrink-0 text-right text-xs text-muted">{item.price == null ? 'No close' : quoteMoney(item.price)}</span>
+                </li>)}
+              </ul>
+              {!matches.length && <p role="status" className="px-3 py-4 text-muted">No matching stocks. Try a different name or ticker.</p>}
+            </div>}
+          </div>
+          {stock && <p className="flex items-center gap-1.5 text-xs text-muted" role="status"><Check size={15} className="shrink-0 text-gain" /><span className="min-w-0 wrap-anywhere">{stock.name} · {stock.exchanges.join(' / ')}</span></p>}
+        </div>
+        <label className="grid gap-1 text-sm">Shares<input ref={shareInput} className={control} type="number" required min="1" max="10000000" step="1" value={shares} onChange={e => setShares(e.target.value)} /></label>
         <label className="grid gap-1 text-sm">Cost per share in INR (optional)<input className={control} type="number" min="0.01" max="10000000" step="0.01" value={cost} onChange={e => setCost(e.target.value)} /></label>
       </div>
-      <div className="flex flex-wrap items-center gap-3"><button className={primary}>Update holding</button>{notice && <span role="status" className="text-sm text-muted">{notice}</span>}</div>
+      <div className="flex flex-wrap items-center gap-3"><button className={primary}>{stock && portfolio.holdings.some(h => h.id === stock.id) ? 'Update holding' : 'Add holding'}</button>{notice && <span role="status" className="text-sm text-muted">{notice}</span>}</div>
     </form>
   </div>
 }
