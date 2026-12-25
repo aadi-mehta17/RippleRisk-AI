@@ -76,7 +76,7 @@ function stockFromHash() { try { return window.location.hash.startsWith('#stock/
 function newsFromHash() { try { return window.location.hash.startsWith('#news/') ? decodeURIComponent(window.location.hash.slice(6)) : '' } catch { return '' } }
 function routeFromHash(): Route {
   const { hash } = window.location
-  return entryRoutes.find(route => pageHash(route) === hash.split('?')[0]) ?? (hash ? pageFromHash() : 'Landing')
+  return entryRoutes.find(route => pageHash(route) === hash.split('?')[0]) ?? (hash ? pageFromHash() : 'Dashboard')
 }
 function Legend({ simulator = false }: { simulator?: boolean }) {
   return <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line px-4 py-3 text-sm text-muted sm:px-5">
@@ -93,8 +93,8 @@ function CompanyOptions() {
 export default function App() {
   const [requestedRoute, setRequestedRoute] = useState<Route>(routeFromHash)
   const [identity, setIdentity] = useState<DemoIdentity | null>(null)
-  const [signedIn, setSignedIn] = useState(false)
   const [account, setAccount] = useState<Account | null>(null)
+  const signedIn = account !== null
   const { data: providerStatus } = useData<{ quotes: boolean; local_model: boolean }>(account ? 'provider/status' : '')
   const [modelBusy, setModelBusy] = useState(false)
   const [checkingAccount, setCheckingAccount] = useState(true)
@@ -158,7 +158,6 @@ export default function App() {
     setSavedContent(saved ? JSON.stringify({ profile: nextProfile, ...preferences, portfolios: nextPortfolios, watchlists: nextWatchlists }) : '')
     setAccount(next)
     setOnboarded(true)
-    setSignedIn(true)
   }
 
   useEffect(() => {
@@ -169,7 +168,7 @@ export default function App() {
         const saved = await loadWorkspace(next, abort.signal)
         if (!abort.signal.aborted) openAccount(next, saved)
       } catch {
-        // Guests can use the demo, including when the local API is unavailable.
+        // Without a valid session, workspace routes require sign-in.
       } finally {
         if (!abort.signal.aborted) setCheckingAccount(false)
       }
@@ -362,12 +361,8 @@ export default function App() {
     }
   }
 
-  function enterDemo(target: 'Dashboard' | 'Simulator' = 'Dashboard') {
-    if (signedIn) { go(onboarded ? target : 'Onboarding'); return }
-    if (identity) { go('Login'); return }
-    setSignedIn(true); setOnboarded(true)
-    if (isEntryRoute(requestedRoute)) go(target)
-    else pendingFocus.current = true
+  function openWorkspace(target: 'Dashboard' | 'Simulator' = 'Dashboard') {
+    go(signedIn && !onboarded ? 'Onboarding' : target)
   }
   function exitSession(showLogin = false) {
     if (account) {
@@ -385,7 +380,6 @@ export default function App() {
       })
       return
     }
-    setSignedIn(false)
     setPlaying(false)
     go(showLogin ? 'Login' : 'Landing')
   }
@@ -624,7 +618,7 @@ export default function App() {
   </tbody></table>{!rows.length && <p className="py-5 text-sm text-muted">No holdings yet. Add a company in My Portfolio.</p>}</div>
 
   if (checkingAccount) return <RippleLoading>Checking your session…</RippleLoading>
-  if (entryRoute) return <EntryFlow route={entryRoute} dark={dark} toggleTheme={() => setDark(!dark)} heading={heading} go={go} identity={identity} signedIn={signedIn} onboarded={onboarded} linkedRoute={!isEntryRoute(requestedRoute)} enterDemo={() => enterDemo()} trySimulation={() => enterDemo('Simulator')} authenticate={authenticate} finish={finishSetup} />
+  if (entryRoute) return <EntryFlow route={entryRoute} dark={dark} toggleTheme={() => setDark(!dark)} heading={heading} go={go} identity={identity} signedIn={signedIn} onboarded={onboarded} openWorkspace={() => openWorkspace()} openSimulator={() => openWorkspace('Simulator')} authenticate={authenticate} finish={finishSetup} />
 
   const stockActions: TableActions = { open: openStock, watch: dashboardWatchlist.symbols, toggleWatch, comparisonUniverse: watchUniverse, setCompare, liveQuotes: providerStatus?.quotes, add: id => {
     const current = holdings.find(h => h.id === id)

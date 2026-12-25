@@ -10,8 +10,6 @@ import { request, useData } from './local'
 export const entryRoutes = ['Landing', 'Sign Up', 'Login', 'Onboarding'] as const
 export type EntryRoute = typeof entryRoutes[number]
 export const isEntryRoute = (route: string): route is EntryRoute => (entryRoutes as readonly string[]).includes(route)
-export const demoEmail = 'investor@example.com'
-export const demoPassword = 'RippleDemo26'
 export type DemoIdentity = { name: string; email: string }
 export type PortfolioSetup = { name: string; holdings: Holding[]; method: 'sample' | 'csv' | 'empty' }
 
@@ -27,8 +25,7 @@ const label = 'grid min-w-0 gap-1.5 text-sm font-semibold'
 type Props = {
   route: EntryRoute; dark: boolean; toggleTheme: () => void; heading: Ref<HTMLHeadingElement>
   go: (route: EntryRoute) => void; identity: DemoIdentity | null; signedIn: boolean; onboarded: boolean
-  linkedRoute?: boolean
-  enterDemo: () => void; trySimulation: () => void; authenticate: (email: string, password: string, name?: string) => Promise<void>; finish: (setup: PortfolioSetup) => void
+  openWorkspace: () => void; openSimulator: () => void; authenticate: (email: string, password: string, name?: string) => Promise<void>; finish: (setup: PortfolioSetup) => void
 }
 
 export default function EntryFlow(p: Props) {
@@ -38,14 +35,14 @@ export default function EntryFlow(p: Props) {
       <div className={`${shell} flex min-h-[68px] flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2`}>
         <a className="flex min-h-11 items-center gap-2 rounded-lg text-lg font-semibold tracking-tight sm:text-[21px]" href="#landing" onClick={e => { e.preventDefault(); p.go('Landing') }}><BrandMark /><span>RippleRisk <span className="text-primary">AI</span></span></a>
         {p.route === 'Landing' && <nav aria-label="Product sections" className="hidden items-center gap-4 lg:flex">{[['Features','features'],['How it works','how-it-works'],['About','about'],['FAQ','faq']].map(([label,id]) => <a className="flex min-h-11 items-center text-sm font-semibold text-muted hover:text-primary" href={`#${id}`} key={id} onClick={e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView(); document.getElementById(id)?.focus({ preventScroll: true }) }}>{label}</a>)}</nav>}
-        <nav aria-label="Prototype navigation" className="flex flex-wrap items-center gap-1 sm:gap-2">
+        <nav aria-label="Account navigation" className="flex flex-wrap items-center gap-1 sm:gap-2">
           <button className={iconButton} aria-label={p.dark ? 'Use light mode' : 'Use dark mode'} title={p.dark ? 'Use light mode' : 'Use dark mode'} onClick={p.toggleTheme}>{p.dark ? <Sun size={18} /> : <Moon size={18} />}</button>
-          {p.route === 'Landing' ? p.signedIn ? <button className={primary} onClick={p.enterDemo}>Open workspace <ArrowRight size={16} /></button> : <><EntryLink target="Login" go={p.go} className={`${secondary} px-3`}>Log in</EntryLink><EntryLink target="Sign Up" go={p.go} className={`${primary} px-3`}>Sign up</EntryLink></> : <EntryLink target="Landing" go={p.go} className={`${secondary} px-3`}><ArrowLeft size={15} /> Home</EntryLink>}
+          {p.route === 'Landing' ? p.signedIn ? <button className={primary} onClick={p.openWorkspace}>Open workspace <ArrowRight size={16} /></button> : <><EntryLink target="Login" go={p.go} className={`${secondary} px-3`}>Log in</EntryLink><EntryLink target="Sign Up" go={p.go} className={`${primary} px-3`}>Sign up</EntryLink></> : <EntryLink target="Landing" go={p.go} className={`${secondary} px-3`}><ArrowLeft size={15} /> Home</EntryLink>}
         </nav>
       </div>
     </header>
     {p.route === 'Landing' ? <Landing {...p} /> : p.route === 'Onboarding' ? <Onboarding heading={p.heading} finish={p.finish} /> : <AuthView key={p.route} {...p} />}
-    <footer className="mt-auto border-t border-line bg-surface text-sm text-muted"><div className={`${shell} flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4`}><span className="flex items-center gap-2"><ShieldCheck size={17} className="shrink-0 text-primary" /> Fictional market data. Not investment advice.</span><span>Clickable prototype · This session only</span></div></footer>
+    <footer className="mt-auto border-t border-line bg-surface text-sm text-muted"><div className={`${shell} flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-4`}><span className="flex items-center gap-2"><ShieldCheck size={17} className="shrink-0 text-primary" /> Market research and hypothetical risk scenarios.</span><span>RippleRisk AI</span></div></footer>
   </div>
 }
 
@@ -70,10 +67,10 @@ function Landing(p: Props) {
         <h1 ref={p.heading} tabIndex={-1} className="max-w-xl text-[clamp(2.65rem,5.45vw,5rem)] leading-[1.01] font-semibold tracking-[-.065em] text-balance">See how financial <span className="text-primary">risk travels.</span></h1>
         <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">See who depends on whom. Simulate a market shock and trace what it could mean for your portfolio.</p>
         <div className="mt-6 flex flex-wrap gap-2.5">
-          <button className={primary} onClick={p.enterDemo}>{p.signedIn && !p.onboarded ? 'Continue setup' : 'Explore the dashboard'} <ArrowRight size={17} /></button>
-          <button className={secondary} onClick={p.trySimulation}>Try a simulation <ArrowUpRight size={16} /></button>
+          <button className={primary} onClick={p.openWorkspace}>{p.signedIn && !p.onboarded ? 'Continue setup' : p.signedIn ? 'Open dashboard' : 'Sign in to explore'} <ArrowRight size={17} /></button>
+          <button className={secondary} onClick={p.openSimulator}>Try a simulation <ArrowUpRight size={16} /></button>
         </div>
-        <p className="mt-4 flex items-start gap-2 text-sm text-muted"><LockKeyhole size={16} className="mt-0.5 shrink-0" /> No brokerage connection. Use sample data or a demo CSV.</p>
+        <p className="mt-4 flex items-start gap-2 text-sm text-muted"><LockKeyhole size={16} className="mt-0.5 shrink-0" /> Your saved portfolios are tied to your account.</p>
       </div>
       <RiskArtwork />
     </section>
@@ -81,9 +78,9 @@ function Landing(p: Props) {
       <p className={kicker}>Inside the workspace</p><h2 id="workflow-title" className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">From market event to portfolio exposure</h2>
       <div className="mt-5 grid divide-y divide-line rounded-xl border border-line bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">{benefits.map(({ title, text, icon: Icon }, i) => <article className="p-4 sm:p-5" key={title}><div className="flex items-center justify-between text-primary"><Icon size={20} /><span className="font-mono text-sm text-muted">0{i + 1}</span></div><h3 className="mt-3 text-lg font-semibold tracking-tight">{title}</h3><p className="mt-1 text-sm leading-relaxed text-muted">{text}</p></article>)}</div>
     </section>
-    <section id="how-it-works" tabIndex={-1} className="grid gap-5 border-t border-line py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"><div><p className={kicker}>How it works</p><h2 className="mt-1 text-2xl font-semibold tracking-tight">Follow an event through the network</h2><p className="mt-2 text-sm leading-relaxed text-muted">Pick a company, choose a hypothetical disruption, and trace which relationships transmit the shock. The result shows possible exposure, not a forecast.</p><button className={`${primary} mt-4`} onClick={p.trySimulation}>Open Shock Simulator <ArrowRight size={16} /></button></div><div className={`${card} p-5`}><p className="font-semibold">Example: a production shutdown</p><ol className="mt-3 grid gap-3 text-sm text-muted">{['An automaker cuts production.', 'Suppliers may receive fewer orders.', 'A portfolio with those holdings may be exposed.'].map((step,i) => <li key={step} className="flex items-center gap-3"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-selected font-semibold text-primary">{i+1}</span>{step}</li>)}</ol></div></section>
-    <section id="about" tabIndex={-1} className="border-t border-line py-7"><h2 className="text-2xl font-semibold tracking-tight">Indian market research, with visible data limits</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">Explore illustrative NSE and BSE listings, fictional portfolio data, and an experimental dependency network. Each view identifies synthetic prices, missing historical records, and model limitations.</p></section>
-    <section id="faq" tabIndex={-1} className="border-t border-line py-7"><h2 className="text-2xl font-semibold tracking-tight">Frequently asked questions</h2><div className="mt-3 divide-y divide-line">{[['Are these live prices?','No. The default preview uses illustrative prices, not a live exchange feed.'],['Do I need an account to explore?','No. Open the dashboard or simulator in demo mode, or create a local account to save your workspace.'],['Does a simulation predict an investment loss?','No. It shows a hypothetical outcome based on selected assumptions and incomplete relationships.']].map(([q,a]) => <details key={q}><summary className="flex min-h-11 items-center font-semibold">{q}</summary><p className="pb-4 text-sm text-muted">{a}</p></details>)}</div></section>
+    <section id="how-it-works" tabIndex={-1} className="grid gap-5 border-t border-line py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"><div><p className={kicker}>How it works</p><h2 className="mt-1 text-2xl font-semibold tracking-tight">Follow an event through the network</h2><p className="mt-2 text-sm leading-relaxed text-muted">Pick a company, choose a hypothetical disruption, and trace which relationships transmit the shock. The result shows possible exposure, not a forecast.</p><button className={`${primary} mt-4`} onClick={p.openSimulator}>Open Shock Simulator <ArrowRight size={16} /></button></div><div className={`${card} p-5`}><p className="font-semibold">Example: a production shutdown</p><ol className="mt-3 grid gap-3 text-sm text-muted">{['An automaker cuts production.', 'Suppliers may receive fewer orders.', 'A portfolio with those holdings may be exposed.'].map((step,i) => <li key={step} className="flex items-center gap-3"><span className="grid size-7 shrink-0 place-items-center rounded-lg bg-selected font-semibold text-primary">{i+1}</span>{step}</li>)}</ol></div></section>
+    <section id="about" tabIndex={-1} className="border-t border-line py-7"><h2 className="text-2xl font-semibold tracking-tight">Indian market research, with visible data limits</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">Explore NSE and BSE listings, historical prices, source-linked company relationships and research results. Each view identifies data availability and model limitations.</p></section>
+    <section id="faq" tabIndex={-1} className="border-t border-line py-7"><h2 className="text-2xl font-semibold tracking-tight">Frequently asked questions</h2><div className="mt-3 divide-y divide-line">{[['Are these live prices?','The workspace shows saved exchange closes and broker quotes when available, with source and date information.'],['Do I need an account to explore?','Yes. Sign in or register to use the dashboard and save your workspace.'],['Does a simulation predict an investment loss?','No. It shows a hypothetical outcome based on selected assumptions and incomplete relationships.']].map(([q,a]) => <details key={q}><summary className="flex min-h-11 items-center font-semibold">{q}</summary><p className="pb-4 text-sm text-muted">{a}</p></details>)}</div></section>
   </main>
 }
 
@@ -196,16 +193,15 @@ function AuthView(p: Props) {
       <button type="button" className={secondary} onClick={returnToLogin}>Back to sign in</button>
     </form> : <>
       <form className="mt-5 grid gap-4" noValidate ref={form} onSubmit={submit}>
-        {signup && <label className={label}>Display name<input className={control} name="name" required autoComplete="nickname" maxLength={40} placeholder="Demo investor" value={name} {...state('name')} onChange={e => { setName(e.target.value); setError(null) }} />{message('name')}</label>}
+        {signup && <label className={label}>Display name<input className={control} name="name" required autoComplete="nickname" maxLength={40} placeholder="Your name" value={name} {...state('name')} onChange={e => { setName(e.target.value); setError(null) }} />{message('name')}</label>}
         <label className={label}>Email<input className={control} name="email" type="email" required autoComplete="username" maxLength={254} value={email} {...state('email')} onChange={e => { setEmail(e.target.value); setError(null) }} />{message('email')}</label>
-        <div className={label}><label htmlFor="demo-password">Password</label><div className="flex gap-2"><input id="demo-password" className={`${control} flex-1`} name="password" type={visible ? 'text' : 'password'} required autoComplete={signup ? 'new-password' : 'current-password'} maxLength={128} value={password} {...state('password')} onChange={e => { setPassword(e.target.value); setError(null) }} /><button type="button" className={iconButton} aria-label={visible ? 'Hide password' : 'Show password'} onClick={() => setVisible(!visible)}>{visible ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>{message('password')}</div>
+        <div className={label}><label htmlFor="account-password">Password</label><div className="flex gap-2"><input id="account-password" className={`${control} flex-1`} name="password" type={visible ? 'text' : 'password'} required autoComplete={signup ? 'new-password' : 'current-password'} maxLength={128} value={password} {...state('password')} onChange={e => { setPassword(e.target.value); setError(null) }} /><button type="button" className={iconButton} aria-label={visible ? 'Hide password' : 'Show password'} onClick={() => setVisible(!visible)}>{visible ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>{message('password')}</div>
         {failure && <p role="alert" className="text-sm text-risk">{failure}</p>}
         <button className={primary} type="submit" disabled={busy}>{busy ? 'Please wait…' : signup ? 'Create account' : 'Sign in'} <ArrowRight size={17} /></button>
       </form>
       {googleError && <p role="alert" className="mt-3 text-sm text-risk">{googleError === 'existing' ? 'Sign in with your existing password, then connect Google in Settings → Profile.' : 'Google sign-in could not be completed. Try again.'}</p>}
       {providers?.google && <a className={`${secondary} mt-3 w-full`} href="/api/auth/google/start">Continue with Google</a>}
       {!signup && providers?.email && <button type="button" className={`${secondary} mt-3 w-full`} disabled={busy} onClick={() => { setRecover(true); setFailure('') }}>Forgot password?</button>}
-      {!p.signedIn && <button className={`${secondary} mt-3 w-full`} disabled={busy} onClick={p.enterDemo}>{p.linkedRoute ? 'Open the linked page in demo mode' : 'Explore demo without an account'} <ArrowRight size={16} /></button>}
       <div className="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-muted">{signup ? 'Already started?' : 'New here?'} <EntryLink target={signup ? 'Login' : 'Sign Up'} go={p.go} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2">{signup ? 'Log in' : 'Sign up'}</EntryLink></div>
   </>
   if (!signup) return <main className="grid min-h-dvh bg-page text-ink lg:grid-cols-2">
@@ -229,7 +225,7 @@ function AuthView(p: Props) {
       <p className="mt-2 text-sm text-muted">Choose a display name and a password of at least 12 characters.</p>
       {fields}
     </section>
-    <aside className="rounded-xl border border-[#355666] bg-ocean p-5 text-foam sm:p-7"><BriefcaseBusiness size={23} className="text-aqua" /><h2 className="mt-4 text-2xl font-semibold tracking-tight">Your first portfolio</h2><p className="mt-2 text-sm leading-relaxed text-mist">Upload a demo CSV, use sample holdings, or start with an empty portfolio.</p><div className="mt-5 border-t border-[#6B8B9B] pt-4 text-sm leading-relaxed text-mist"><p className="font-semibold text-foam">Local account storage</p><p className="mt-1">Saved workspaces are tied to your account on this computer. Market data in this interface is illustrative.</p></div></aside>
+    <aside className="rounded-xl border border-[#355666] bg-ocean p-5 text-foam sm:p-7"><BriefcaseBusiness size={23} className="text-aqua" /><h2 className="mt-4 text-2xl font-semibold tracking-tight">Your first portfolio</h2><p className="mt-2 text-sm leading-relaxed text-mist">Add your holdings and explore portfolio analytics after creating your account.</p><div className="mt-5 border-t border-[#6B8B9B] pt-4 text-sm leading-relaxed text-mist"><p className="font-semibold text-foam">Local account storage</p><p className="mt-1">Saved workspaces are tied to your account on this computer.</p></div></aside>
   </main>
 }
 

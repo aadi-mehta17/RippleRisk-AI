@@ -156,7 +156,7 @@ test('comparison includes selections outside the current filtered rows', () => {
   assert.match(markup, /Compare \(2\)/)
   assert.match(markup, /Remove TCS from comparison/)
 })
-test('news and security links resolve to their views and provide a guest resume action', () => {
+test('news and security links resolve to their views and require account sign-in', () => {
   const { pageFromHash } = load('Workspace')
   assert.equal(pageFromHash(`#news/${newsArticles[0].id}`), 'Market News')
   assert.equal(pageFromHash(`#stock/${encodeURIComponent(stocks[0].id)}`), 'Stock Details')
@@ -167,10 +167,13 @@ test('news and security links resolve to their views and provide a guest resume 
   try {
     assert.match(renderToStaticMarkup(createElement(App)), /Checking your session/)
     const { default: EntryFlow } = load('EntryFlow')
-    const markup = renderToStaticMarkup(createElement(EntryFlow, { route: 'Login', linkedRoute: true }))
-    assert.match(markup, /Open the linked page in demo mode/)
+    const markup = renderToStaticMarkup(createElement(EntryFlow, { route: 'Login' }))
     assert.match(markup, /Sign in to access your saved workspace/)
-    assert.doesNotMatch(markup, /Fill demo details/)
+    assert.doesNotMatch(markup, /demo mode|demo without an account|Fill demo details/)
+    assert.match(markup, /Sign up/)
+    const signup = renderToStaticMarkup(createElement(EntryFlow, { route: 'Sign Up' }))
+    assert.match(signup, /Create your account/)
+    assert.doesNotMatch(signup, /demo|fictional|prototype/i)
   }
   finally { if (savedWindow === undefined) delete globalThis.window; else globalThis.window = savedWindow }
 })

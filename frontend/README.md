@@ -36,7 +36,7 @@ The Python suite covers catalog parity, missing prices, portfolio history and si
 
 ## Current account and data mode
 
-You can explore the Figma workspace as a guest or register with an email address and a password of 12–128 characters. Sign in again to restore your saved portfolios, watchlists and preferences. Click **Save workspace** next to **Sign out** to persist edits. A save from an older tab is rejected if another tab already saved a newer version.
+Register with an email address and a password of 12–128 characters, or sign in to open the workspace. Sign in again to restore your saved portfolios, watchlists and preferences. Click **Save workspace** next to **Sign out** to persist edits. A save from an older tab is rejected if another tab already saved a newer version.
 
 Stock Explorer, Stock Screener, Sector Heatmap, exchange stock details and the main Market News page use saved NSE/BSE records. Exchange portfolios value shares at saved closes and use the historical simulation and reporting APIs. The optional demo portfolios still use illustrative prices. The private workspace is stored separately from the INR-valued portfolios exposed by the earlier connected API and the records in the original Streamlit interface. The local store does not automatically transfer those records to an account.
 
@@ -66,7 +66,7 @@ Provider connections and remaining data coverage limitations are documented belo
 
 ## Private optional providers
 
-Set environment variables for the Uvicorn process and restart it. Keep secrets outside the frontend, Git and shared files. Guest browsing and saved exchange prices work with all of these unset.
+Set environment variables for the Uvicorn process and restart it. Keep secrets outside the frontend, Git and shared files. Password accounts and saved exchange prices work with all of these unset.
 
 | Feature | Local settings |
 |---|---|
