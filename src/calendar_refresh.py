@@ -16,7 +16,7 @@ ENDPOINTS={
 }
 
 
-def request_calendar(venue, start, end, directory):
+def request_calendar(venue, start, end, directory, output=OUTPUT):
     if venue=="NSE":
         parameters={"index":"equities","from_date":start.strftime("%d-%m-%Y"),"to_date":end.strftime("%d-%m-%Y")}
     else:
@@ -34,28 +34,28 @@ def request_calendar(venue, start, end, directory):
         path=Path(temporary)/f"{venue}.csv"
         with path.open("w",encoding="utf-8",newline="") as file:
             writer=csv.DictWriter(file,fieldnames=fields); writer.writeheader();writer.writerows(rows)
-        result=save_export(path,venue)
+        result=save_export(path,venue,output=output)
     return True,f"{result['accepted']} matched records"
 
 
-def refresh():
-    folder=OUTPUT.parent/"corporate-imports";folder.mkdir(parents=True,exist_ok=True)
+def refresh(output=OUTPUT,folder=None):
+    folder=folder or OUTPUT.parent/"corporate-imports";folder.mkdir(parents=True,exist_ok=True)
     for venue in SOURCES:
         for path in sorted(folder.glob(f"{venue}-*.csv")):
             try:
-                result=save_export(path,venue)
+                result=save_export(path,venue,output=output)
                 path.rename(path.with_suffix(".imported"))
                 print(venue,"imported",result["accepted"],flush=True)
             except (ValueError,OSError):
                 print(venue,"calendar export needs review",flush=True)
     today=date.today()
-    ranges=calendar_snapshot("")["recorded_ranges"]
+    ranges=calendar_snapshot("",output)["recorded_ranges"]
     earliest=date.fromisoformat(json.loads((DATA/"coverage.json").read_text())["start"])
     status={}
     for venue in SOURCES:
         status[venue]={"checked_on":today.isoformat(),"recent":"unavailable","historical":"waiting"}
         try:
-            ok,message=request_calendar(venue,today-timedelta(days=14),today+timedelta(days=30),folder)
+            ok,message=request_calendar(venue,today-timedelta(days=14),today+timedelta(days=30),folder,output=output)
             status[venue]["recent"]=message
             print(venue,"recent calendar",message,flush=True)
             if not ok:
@@ -64,7 +64,7 @@ def refresh():
             if boundary>earliest:
                 end=boundary-timedelta(days=1)
                 start=max(earliest,end-timedelta(days=59))
-                _,message=request_calendar(venue,start,end,folder)
+                _,message=request_calendar(venue,start,end,folder,output=output)
                 status[venue]["historical"]=message
                 print(venue,"earlier calendar",message,flush=True)
         except (requests.RequestException,ValueError,OSError,KeyError):

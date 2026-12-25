@@ -48,7 +48,7 @@ def publish(d, folder):
         raise
 
 
-def _refresh():
+def _refresh(fetch_prices=True):
     # Bootstrap the private cache for a fresh local checkout.
     for name in ("susp0.xlsx","susp1.xlsx","master.csv"):
         file=DATA/"raw"/name
@@ -59,7 +59,8 @@ def _refresh():
                 raise ValueError("Invalid reference download")
             file.write_bytes(r.content)
     last=json.loads((DATA/"coverage.json").read_text())["end"]
-    fetch(max(10,(date.today()-date.fromisoformat(last)).days+2))
+    if fetch_prices:
+        fetch(max(10,(date.today()-date.fromisoformat(last)).days+2))
     with tempfile.TemporaryDirectory(dir=DATA) as td:
         folder=Path(td)
         raw=folder/"raw"
@@ -125,9 +126,9 @@ def market_lock():
                 fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
-def refresh():
+def refresh(fetch_prices=True):
     with market_lock():
-        _refresh()
+        _refresh(fetch_prices)
 
 
 if __name__=="__main__":

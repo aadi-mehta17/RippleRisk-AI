@@ -41,9 +41,11 @@ def retry_paired_gaps(limit=10):
 
 def fetch_dates(days):
     DAILY.mkdir(exist_ok=True)
+    unavailable=set()
     with requests.Session() as client:
         for day in days:
             for venue in ("NSE","BSE"):
+                if venue in unavailable:continue
                 path=DAILY/f"{day}-{venue}.csv.gz"
                 if path.exists():continue
                 stem=f"BhavCopy_{venue}_CM_0_0_0_{day:%Y%m%d}_F_0000"
@@ -51,7 +53,10 @@ def fetch_dates(days):
                      else "https://www.bseindia.com/download/BhavCopy/Equity/"+stem+".CSV")
                 try:
                     r=client.get(url,headers=HEADERS,timeout=12)
-                    if r.status_code==429:raise RuntimeError("Rate limited, retry later")
+                    if r.status_code in (401,403,429):
+                        unavailable.add(venue)
+                        print(venue,"source unavailable; stopping this venue for the current run",r.status_code,flush=True)
+                        continue
                     if not r.ok or r.content.lstrip().startswith(b"<"):
                         print(day,venue,"unavailable",r.status_code,flush=True)
                         continue

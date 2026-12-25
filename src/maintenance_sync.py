@@ -19,7 +19,8 @@ REMOTE="https://github.com/aadi-mehta17/RippleRisk-AI.git"
 COMMIT_PREFIX="chore(data): automated maintenance"
 GENERATED={"data/closes.parquet","data/directory.csv","data/coverage.json","data/gaps.csv",
            "data/unmatched_trades.csv","data/bse_sector_review.csv","data/announcements_NSE.parquet",
-           "data/announcements_BSE.parquet","documentation/maintenance-status.json",
+           "data/announcements_BSE.parquet","data/corporate_actions_public.json","documentation/bse-sector-attempts.json",
+           "documentation/maintenance-status.json",
            "documentation/quote-coverage-summary.json"}
 
 
@@ -34,7 +35,9 @@ def write_json(path, value):
     stage=path.with_suffix(".tmp");stage.write_text(content,encoding="utf-8");stage.replace(path)
 
 
-def publish_status():
+def publish_status(cloud=None):
+    status_path=ROOT/"documentation/maintenance-status.json"
+    prior=json.loads(status_path.read_text(encoding="utf-8")) if status_path.is_file() else {}
     with closing(connect(DB)) as db:
         stamp,raw=db.execute("SELECT version,coverage FROM snapshot").fetchone()
         if stamp!=version():
@@ -47,23 +50,38 @@ def publish_status():
         raise ValueError("Market snapshot failed integrity verification")
     provider=quote_coverage(DB.parent/"kotak-quote-coverage.csv")
     quotes=provider["venues"] if provider else None
+    summary_path=ROOT/"documentation/quote-coverage-summary.json"
+    published=json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.is_file() else None
+    latest=lambda venues:max((row.get("latest_quote_date") or "" for row in (venues or {}).values()),default="")
+    if published and (not quotes or latest(published)>latest(quotes)):
+        quotes=published
+        provider=None
     result_path=DB.parent/"frozen-model-review.json"
-    result=json.loads(result_path.read_text()) if result_path.is_file() else None
+    result=json.loads(result_path.read_text()) if result_path.is_file() else prior.get("frozen_model",{}).get("result")
     if not result or result.get("score_as_of")!=model["as_of"] or sessions<20:
         result=None
     calendar_path=DB.parent/"calendar-refresh-status.json"
     calendar_checks=json.loads(calendar_path.read_text(encoding="utf-8")) if calendar_path.is_file() else None
     sector_path=DB.parent/"bse-sector-attempts.json"
     sector_checks=json.loads(sector_path.read_text(encoding="utf-8")) if sector_path.is_file() else {}
+    ranges=calendar_snapshot("")["recorded_ranges"]
     report={"checked_on":date.today().isoformat(),"exchange_snapshot":coverage["snapshot"],
             "archive_start":coverage["start"],"venue_end":coverage["venue_end"],"sessions":coverage["sessions"],
             "active_equities":quality["active"],"provisional_sectors":quality["provisional_count"],
             "missing_historical_equities":quality["missing_history_count"],"invalid_prices":quality["invalid_prices"],
             "duplicate_quote_keys":quality["duplicate_quote_keys"],"broker_coverage":quotes,
-            "corporate_action_recorded_ranges":calendar_snapshot("")["recorded_ranges"],"calendar_checks":calendar_checks,
+            "broker_coverage_source":"local broker audit" if provider else "published aggregate" if quotes else "unavailable",
+            "corporate_action_recorded_ranges":ranges or prior.get("corporate_action_recorded_ranges",{}),"calendar_checks":calendar_checks or prior.get("calendar_checks"),
             "sector_review_check":{"last_attempt":max(sector_checks.values(),default=None),"identifiers_attempted":len(sector_checks)},
             "frozen_model":{"as_of":model["as_of"],"available_sessions":sessions,"required_sessions":20,"result":result}}
-    write_json(ROOT/"documentation/maintenance-status.json",report)
+    if cloud is not None:
+        report["cloud_maintenance"]=cloud
+        report["cloud_calendar_recorded_ranges"]=ranges
+        report["corporate_action_recorded_ranges"]=prior.get("corporate_action_recorded_ranges") or ranges
+    elif prior.get("cloud_maintenance"):
+        report["cloud_maintenance"]=prior["cloud_maintenance"]
+        report["cloud_calendar_recorded_ranges"]=prior.get("cloud_calendar_recorded_ranges",{})
+    write_json(status_path,report)
     if quotes:
         write_json(ROOT/"documentation/quote-coverage-summary.json",quotes)
     return report
@@ -82,6 +100,29 @@ def git(root,*args):
 
 def names(output):
     return {path for path in output.split("\0") if path}
+
+
+def authorized_repository(root,expected_remote):
+    remote=git(root,"remote","get-url","--push","origin").strip()
+    return git(root,"branch","--show-current").strip()=="main" and remote.rstrip("/").removesuffix(".git")==expected_remote.rstrip("/").removesuffix(".git")
+
+
+def pull_cloud(root=ROOT,expected_remote=REMOTE):
+    """Fast-forward only clean checkouts containing exclusively generated cloud updates."""
+    if not authorized_repository(root,expected_remote):
+        return "Cloud pull deferred: unexpected repository or branch"
+    if git(root,"status","--porcelain").strip():
+        return "Cloud pull deferred: working changes are present"
+    git(root,"fetch","--no-tags","origin","main")
+    ahead,behind=map(int,git(root,"rev-list","--left-right","--count","HEAD...origin/main").split())
+    if ahead or not behind:
+        return "Cloud pull deferred: local commits are pending" if ahead else "Cloud data already current"
+    subjects=git(root,"log","--format=%s","HEAD..origin/main").splitlines()
+    paths=names(git(root,"diff","--name-only","-z","HEAD","origin/main"))
+    if any(not subject.startswith(COMMIT_PREFIX) for subject in subjects) or any(not allowed(path) for path in paths):
+        return "Cloud pull deferred: collaborator source changes need review"
+    git(root,"merge","--ff-only","origin/main")
+    return "Cloud data fast-forwarded"
 
 
 def validate_daily_file(root,path):
@@ -107,7 +148,7 @@ def validate_daily_file(root,path):
 
 
 def sync(root=ROOT,expected_remote=REMOTE):
-    if git(root,"branch","--show-current").strip()!="main" or git(root,"remote","get-url","--push","origin").strip()!=expected_remote:
+    if not authorized_repository(root,expected_remote):
         return "Git synchronization deferred: unexpected branch or remote"
     if names(git(root,"diff","--cached","--name-only","-z")):
         return "Git synchronization deferred: a staged change needs review"
@@ -143,8 +184,16 @@ def sync(root=ROOT,expected_remote=REMOTE):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish-only",action="store_true")
+    parser.add_argument("--pull-cloud",action="store_true")
     args=parser.parse_args()
     with market_lock():
+        if args.pull_cloud:
+            outcome=pull_cloud()
+            print(outcome,flush=True)
+            if outcome=="Cloud data fast-forwarded":
+                from .storage import initialize
+                initialize()
+            return
         report=publish_status()
         print("Verified maintenance status",report["exchange_snapshot"],flush=True)
         if not args.publish_only and (DB.parent/"auto-github-sync.enabled").is_file():

@@ -23,6 +23,10 @@ function Invoke-RippleRiskStep {
     & $python @Arguments *>> $log
     return $LASTEXITCODE
 }
+if (Test-Path -LiteralPath (Join-Path $root '.local/cloud-maintenance.enabled')) {
+    $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.maintenance_sync', '--pull-cloud')
+    if ($stepExit -ne 0) { Add-Content -LiteralPath $log -Value 'Cloud synchronization deferred; continuing local maintenance.' }
+}
 if ($now.DayOfWeek -eq 'Monday') {
     $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.daily', '--retry-paired')
     if ($stepExit -ne 0) {

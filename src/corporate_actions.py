@@ -9,6 +9,7 @@ import re
 from .storage import DATA, ROOT
 
 OUTPUT = ROOT / ".local" / "corporate-actions.json"
+PUBLIC_OUTPUT = DATA / "corporate_actions_public.json"
 SOURCES = {
     "NSE": "https://data.nseindia.com/corporate-actions",
     "BSE": "https://www.bseindia.com/corporates/corporate_act",
@@ -79,6 +80,10 @@ def records(isin, path=OUTPUT):
 
 def calendar_snapshot(isin, path=OUTPUT):
     rows=json.loads(path.read_text(encoding="utf8")) if path.is_file() else []
+    if path==OUTPUT and PUBLIC_OUTPUT.is_file():
+        public=json.loads(PUBLIC_OUTPUT.read_text(encoding="utf8"))
+        indexed={(r["venue"],r["isin"],r["ex_date"],r["purpose"]):r for r in [*public,*rows]}
+        rows=sorted(indexed.values(),key=lambda row:row["ex_date"],reverse=True)
     ranges={}
     for venue in SOURCES:
         dates=[row["ex_date"] for row in rows if row["venue"]==venue]

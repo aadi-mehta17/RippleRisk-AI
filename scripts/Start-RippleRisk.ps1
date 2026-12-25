@@ -19,6 +19,15 @@ if ($listener) {
 $python = Join-Path $root '.venv/Scripts/python.exe'
 $logs = Join-Path $root '.local'
 New-Item -Path $logs -ItemType Directory -Force | Out-Null
+if (Test-Path -LiteralPath (Join-Path $logs 'cloud-maintenance.enabled')) {
+    $savedPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        & $python -m src.maintenance_sync --pull-cloud *>> (Join-Path $logs 'cloud-startup-sync.log')
+    } finally {
+        $ErrorActionPreference = $savedPreference
+    }
+}
 
 if ($env:RR_OLLAMA_MODEL) {
     $portable = Join-Path $root '.local/ollama-v0.40.25/ollama.exe'

@@ -8,8 +8,9 @@ import gzip
 
 from src.calendar_refresh import request_calendar
 from src.bse_sectors import collect
-from src.daily import retry_paired_gaps
-from src.maintenance_sync import allowed, git, sync, validate_daily_file
+from src.daily import fetch_dates, retry_paired_gaps
+from src.maintenance_sync import allowed, git, pull_cloud, sync, validate_daily_file
+from src.cloud_maintenance import apply_verified_bse
 from src.refresh import market_lock
 from src.storage import ROOT
 
@@ -42,6 +43,10 @@ class MaintenanceTests(TestCase):
             other=base/"collaborator"
             git(base,"clone","--branch","main",str(remote),str(other))
             git(other,"config","user.name","Collaborator");git(other,"config","user.email","collaborator@example.invalid")
+            (other/"documentation/maintenance-status.json").write_text('{"active": 7}\n')
+            git(other,"add","documentation/maintenance-status.json");git(other,"commit","-m","chore(data): automated maintenance cloud");git(other,"push","origin","main")
+            self.assertEqual(pull_cloud(local,expected),"Cloud data fast-forwarded")
+            self.assertIn('7',report.read_text())
             (other/"README.md").write_text("Collaborator work\n")
             git(other,"add","README.md");git(other,"commit","-m","Collaborator update");git(other,"push","origin","main")
             report.write_text('{"active": 6}\n')
@@ -97,3 +102,21 @@ class MaintenanceTests(TestCase):
             with gzip.open(root/path,"wt",encoding="utf-8") as file:
                 file.write(header+"2026-12-24,INE000000001,AAA,EQ,1,10,100,BSE\n"*100)
             self.assertFalse(validate_daily_file(root,path))
+
+    def test_cloud_sector_review_exact_match(self):
+        import pandas as pd
+        with TemporaryDirectory() as folder:
+            path=Path(folder)/"review.csv"
+            path.write_text("ISIN,BSE,Sector,Industry,Evidence\nINE000000001,500001,Finance,Lending,https://api.bseindia.com/example\n")
+            frame=pd.DataFrame([{"ISIN":"INE000000001","BSE":"500001","Sector":"Services","Industry":"","SectorSource":"provisional","Evidence":""},
+                                {"ISIN":"INE000000002","BSE":"500001","Sector":"Services","Industry":"","SectorSource":"provisional","Evidence":""}])
+            self.assertEqual(apply_verified_bse(frame,path),1)
+            self.assertEqual(frame.loc[0,"SectorSource"],"BSE · ISIN")
+            self.assertEqual(frame.loc[1,"SectorSource"],"provisional")
+
+    def test_denied_archive_source_is_not_repeated(self):
+        with TemporaryDirectory() as folder,patch("src.daily.DAILY",Path(folder)),patch("src.daily.requests.Session") as session,patch("src.daily.time.sleep"):
+            get=session.return_value.__enter__.return_value.get
+            get.return_value=Mock(status_code=403)
+            fetch_dates([date(2026,12,24),date(2026,12,23)])
+            self.assertEqual(get.call_count,2)
