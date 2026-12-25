@@ -21,7 +21,7 @@ GENERATED={"data/closes.parquet","data/directory.csv","data/coverage.json","data
            "data/unmatched_trades.csv","data/bse_sector_review.csv","data/announcements_NSE.parquet",
            "data/announcements_BSE.parquet","data/corporate_actions_public.json","documentation/bse-sector-attempts.json",
            "documentation/maintenance-status.json",
-           "documentation/quote-coverage-summary.json"}
+           "documentation/quote-coverage-summary.json","documentation/broker-audit-cloud-status.json"}
 
 
 def allowed(path):

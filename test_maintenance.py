@@ -40,6 +40,7 @@ class MaintenanceTests(TestCase):
             self.assertEqual(git(local,"status","--porcelain"),"")
             self.assertFalse(allowed(".local/ripple.sqlite3"))
             self.assertFalse(allowed("src/api.py"))
+            self.assertTrue(allowed("documentation/broker-audit-cloud-status.json"))
             other=base/"collaborator"
             git(base,"clone","--branch","main",str(remote),str(other))
             git(other,"config","user.name","Collaborator");git(other,"config","user.email","collaborator@example.invalid")
