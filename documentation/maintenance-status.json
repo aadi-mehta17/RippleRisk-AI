@@ -37,6 +37,7 @@
       "undated_quotes": 0
     }
   },
+  "broker_coverage_source": "published aggregate",
   "corporate_action_recorded_ranges": {
     "NSE": {
       "earliest_ex_date": "2026-06-08",
@@ -57,18 +58,25 @@
     },
     "BSE": {
       "checked_on": "2026-12-25",
-      "recent": "unavailable",
+      "recent": "HTTP 403; source unavailable",
       "historical": "waiting"
     }
   },
   "sector_review_check": {
-    "last_attempt": null,
-    "identifiers_attempted": 0
+    "last_attempt": "2026-12-25",
+    "identifiers_attempted": 1
   },
   "frozen_model": {
     "as_of": "2026-12-22",
     "available_sessions": 2,
     "required_sessions": 20,
     "result": null
-  }
+  },
+  "cloud_maintenance": {
+    "reference_status": "reference source unavailable; previous directory retained",
+    "new_archive_files": 0,
+    "weekly_checks_attempted": true,
+    "frozen_evaluation_check_exit": 0
+  },
+  "cloud_calendar_recorded_ranges": {}
 }
