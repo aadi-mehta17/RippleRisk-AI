@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-25",
+  "checked_on": "2026-12-26",
   "exchange_snapshot": "2026-12-25",
   "archive_start": "2024-12-26",
   "venue_end": {
@@ -75,7 +75,7 @@
   "cloud_maintenance": {
     "reference_status": "reference source unavailable; previous directory retained",
     "new_archive_files": 0,
-    "weekly_checks_attempted": true,
+    "weekly_checks_attempted": false,
     "frozen_evaluation_check_exit": 0
   },
   "cloud_calendar_recorded_ranges": {}
