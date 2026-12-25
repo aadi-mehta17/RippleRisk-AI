@@ -1,0 +1,166 @@
+# RippleRisk AI progress
+
+## Local preview
+
+Run from the project folder in PowerShell, then visit http://127.0.0.1:8501.
+
+```powershell
+.\.venv\Scripts\python -m streamlit run app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
+```
+
+## Completed and checked
+
+| Area | Result |
+| --- | --- |
+| Data | 10 Indian stocks across 1,730 dates in 2019–2025. Nifty Auto has 17 missing closes. |
+| Evaluation | Compared a constant rate, logistic regression and random forest on earlier years and tested on 2025. See STUDY.md. |
+| Graph | Eight hypothetical links with adjustable shock source and size. Exposure follows the strongest path. |
+| Simulation | 3,000 paired paths, joint five-day historical blocks, seed 42. The price response is an assumption. |
+| Dashboard | Portfolio controls, percentile chart, supplier diagram, historical comparison, model results and scenario CSV. Holdings stay in the session unless downloaded. |
+| Checks | 26 tests passed locally. Streamlit checks included BSE search, chart navigation and persistence of edited holdings. Server health check passed. GitHub workflow prepared locally only. |
+
+## Reproduce the example
+
+Leave ₹100,000 in each company. Choose MARUTI, 40% production cut, 25% price response and 20 sessions. The immediate modeled drop is ₹10,000 for MARUTI, ₹2,500 for MOTHERSON and ₹1,500 for BOSCHLTD. The resulting ₹14,000 total is an invented scenario. Setting the cut to zero removes the entire drop. Market volatility still remains.
+
+## Public release review
+
+- Verify each supplier link from dated filings and keep unknown sales shares separate from invented scenarios.
+- Review price redistribution rights before publishing data, model outputs or downloads. Verify benchmark dividend treatment and exchange calendar.
+- Test the design on desktop and mobile browsers, keyboard navigation and contrasting themes. Run hosted CI and review dependency security and hosting privacy.
+- Keep the model exploratory. No reliable alert threshold has been demonstrated.
+- Complete the report, presentation and viva guide. Obtain Aadi's approval before publishing or deploying.
+## Phases 3.1 to 3.3 | 23 December 2026
+
+The local snapshot preserves 9,985 source rows in 7,345 directory entries. The active filter covers 5,603 equity records across NSE and BSE, including 14 alternate classes. Five active rights records are separate. All records also includes funds, historical suspensions and three active BSE records without usable ISINs (523031, 710012, 531562). Those three have provisional sector labels but cannot be linked to trades by ISIN. Counts refer to securities, not unique issuers. They do not establish that every currently listed share has been independently verified.
+
+### Classification coverage
+
+| Label source | Active records |
+| --- | ---: |
+| NSE Indices Total Market and SME Emerge | 1,278 |
+| TradingView India, matching ISIN | 4,109 |
+| Yahoo Finance, ticker and normalized company name | 17 |
+| Secondary list with BSE code and name check, provisional | 167 |
+| Business description, provisional | 25 |
+| Alternate class matched by issuer and name, provisional | 5 |
+| BSE code review, provisional | 2 |
+
+All 5,603 have a working label. The 199 provisional matches require further review. Provider taxonomies differ. For example, Finance and Financial Services can appear separately. Do not combine them into training labels without a reviewed crosswalk. See data/sector_review.csv for business-description evidence and data/directory.csv for source, index sector, vendor sector and industry.
+
+Source files include [NSE main](https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv), [NSE SME](https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv), [BSE](https://www.bseindia.com/corporates/List_Scrips.html), [NSE suspension reports](https://www.nseindia.com/regulations/listing-compliance), [Total Market](https://www.niftyindices.com/IndexConstituent/ind_niftytotalmarket_list.csv), [SME Emerge](https://www.niftyindices.com/IndexConstituent/ind_niftysmelist.csv), [TradingView](https://www.tradingview.com/markets/stocks-india/market-movers-all-stocks/) and the [secondary company list](https://github.com/rupak-sarkar/screener_view/blob/main/BSE%20NSE%20MasterEquity%20list.csv). The latest refresh used a saved copy of BSE suspended records after HTTP 403. NSE suspension files are pinned to December 2026. Review newer releases manually.
+
+### Price history
+
+The 100-calendar-day collection contains 68 trading dates per venue from 15 September to 22 December 2026. 5,483 equities have at least one positive-volume close. data/gaps.csv identifies 120 without matching trades. data/unmatched_trades.csv contains the two Bosch rows with an older or conflicting identifier. Do not join across identifiers without verified corporate-action evidence. data/closes.parquet stores raw daily data by exchange and ISIN and includes other instruments in the exchange files. Filter against the directory first. The 218 adjusted histories for 2019–2025 remain a separate fixed simulation sample.
+
+### Automatic refresh
+
+On app use, the first run after 7 pm India time checks for newer files in a background thread if needed. The app must be running and rendering a page. It does not install a Windows job. A later interaction displays the refreshed data. Closed days, delayed exchange publication and network errors can leave the last closing date unchanged. To retry manually run:
+
+```powershell
+.\.venv\Scripts\python -m src.refresh
+.\.venv\Scripts\python -m unittest
+```
+
+The refresh fetches missing recent daily files, NSE and BSE lists, Nifty lists and TradingView classifications. The supplemental community table, manual research, Yahoo fallbacks, historic suspension reports and simulation dataset are fixed reference material. Check data/coverage.json, the CachedSources column, both gap files and per-exchange date counts after refresh. No holdings go to market data providers. Check data rights before public use.
+
+### Template integration
+
+Use the directory, coverage and recent-history fields as the data contract for future designs. Preserve source labels, last trade dates, hypothetical scenario warnings and missing-data states in any replacement UI.
+
+## Local API and database
+
+FastAPI and SQLite are available alongside Streamlit. All 31 tests passed, including temporary database rebuilds and hypothetical simulations. See [API.md](API.md). Figma integration and account security remain open.
+## Company disclosures
+
+The Supplier map defaults to 15 disclosed relationships covering 11 companies. Four H1 FY2026-27 shares were checked against the Lumax Auto Technologies presentation on PDF page 26. The LIL abbreviation is defined on page 39. Gabriel India pages 102-103 and Lumax Industries page 121 establish historical relationships. TVS and Mahindra are mapped to the vehicle manufacturers in the automotive context. The map omits ambiguous post-reorganization Tata entities. These are selected disclosures, not complete supply chains. Historical links stay separate from the eight simulation assumptions. All 34 tests passed.
+
+## Cross-sector portfolio connections
+
+The supplier map now has 21 links across 20 companies. Six historical contract announcements from BHEL, Suzlon and TCS are recorded with sources in data/contract_links.json. The historical evidence includes contracts at group level and does not confirm ongoing supply or imply revenue percentages. Choose a focus company to check holdings in the dashboard or use the API. A Maruti test confirmed a holding reached through two routes is counted once. All 37 tests passed.
+## Cross-phase review - 23 December 2026
+
+The expanded archive supersedes earlier coverage figures. Each exchange now has 137 dates from June 8 through December 22. Of 5,603 active equities, 5,501 have a trade in the archive, 4,955 traded on the latest date and 102 lack matching prices. Directory filters separate latest-session and missing-price records. Refresh checks both exchanges individually and restores replaced output files on a replacement error.
+
+See STUDY.md for the separate 2026 follow-up. No new model was promoted. Portfolio test compares losses and drawdowns with and without the shock. Supplier map flags shared customers without adding overlapping balances. API.md documents response changes. All 45 tests passed, including portfolio isolation, temporal feature checks, downside calculations and exchange coverage guards. The testing client reports an HTTPX deprecation warning. Public deployment, authentication and data rights remain open.
+## Expanded research and company map
+
+The local dashboard includes six exploratory model comparisons and a business area filter for 32 disclosed links across 30 companies. New disclosures cover automotive, telecom and defence. Five historical sales shares are available, including the Endurance FY2018-19 consolidated sales share. Subros procurement percentages use a different denominator and were left out. Company-level names may represent group relationships. See data/contract_links.json and data/disclosures.json for sources. All 50 tests passed. The HTTPX test-client deprecation warning remains.
+
+## Local research release, 23 December 2026
+
+The dashboard now has ten pages. The local API supports watchlists, screening, linked announcements, historical allocation comparison, PDF export and score explanations. The browser client has passed integration checks on localhost. The Figma design is pending.
+
+The 218-stock study uses 34,662 observations on 159 dates. Its validation winner reduced 2026 Brier error by 0.00259 relative to a fixed rate. A 40-date block bootstrap interval includes zero. No alert crossed 50% for this model. All parameters and per-stock contributions are available under models.
+
+All 69 Python tests and the ten-page Streamlit check passed locally. Forty API reads across three clients succeeded. See documentation/benchmark.json and documentation/http-benchmark.json for timings. The test client reported a deprecation warning. Public release remains pending.
+
+## Figma integration, 23 December 2026
+
+The [connected React dashboard](http://127.0.0.1:5173/) runs on a separate loopback server, sharing the existing SQLite store. See [the setup guide](frontend/README.md). The imported original ZIP and Streamlit dashboard remain separate. The integrated server uses saved snapshots and a local research guide. It omits simulated login, synthetic company fundamentals, fictional index prices, and automated trading alerts.
+
+The initial concurrent load exposed a SQLite thread-affinity failure in the FastAPI session lifecycle. Each request now has its own connection that can move between the request's worker threads. The Python suite includes a regression test and passes all 73 tests. The frontend export passed 19 tests, type checking and a production build. Browser checks included a five-stock portfolio draft, simulation, report download, research and ISIN lookup.
+
+## Local account milestone
+
+Email/password registration, login, logout, session expiration and account-owned portfolios/watchlists are implemented for the integrated React web server. The isolated two-account test passed, including denial of cross-account reads, edits and deletion. The frontend passed its 19 tests, TypeScript check and production build. The running server returned HTTP 401 to unauthenticated portfolio and watchlist requests. Google sign-in, email recovery and hosted authentication remain pending.
+
+
+## Exchange portfolio milestone
+
+The approved Figma interface supports an exchange portfolio with ISINs, share counts, entry costs and one saved close per holding. Incomplete valuations are identified and blocked from whole-portfolio calculations. Browser verification covered Reliance at INR 1,235 per share, a two-stock allocation comparison, a PDF download and Monte Carlo. The real filing view can filter corporate-action notices and other event types. Historical supplier links and the multi-sector study are available on the connected research screens. A local assistant summarizes account portfolio coverage and concentration.
+
+The existing 218-stock model was evaluated at a fixed 10% daily review budget using the saved 2026 outcomes. Precision was 34.31% versus 27.84% for the constant ranking. This captured 12.44% of the events in the historical sample. The previously reported longer-block confidence range for Brier improvement still includes zero. An online SQLite backup passed its integrity check and remains private under .local/backups.
+
+## Private integrations milestone
+
+Configured integrations now cover Google sign-in, verified-email password recovery, opt-in threshold emails, Upstox equity and index snapshots, and a local Ollama model. Account-provider tests use stub delivery and Google responses. No real provider credentials or mail are required for local operation or testing.
+
+Data Sources & Coverage now reconciles the saved archive and exports missing and provisional records for review. NSE's archive calendar supplied 1,118 matched action rows. BSE's calendar returned HTTP 403 and its available filing notices remain linked. The app displays calendar ex-dates separately from raw closes. Portfolio research also supports tracing one or two levels of disclosed supplier relationships to the current holdings.
+
+## Private setup follow-up
+
+The BSE public calendar UI provided the full archive-period CSV even though its standalone endpoint returned HTTP 403. The import matched 1,880 BSE actions and skipped 54 unmapped rows. The user no longer needs to supply a calendar file for this period.
+
+A local Windows task is registered for 19:25 IST. The secure PowerShell setup prompts apply provider configuration from the current Windows account. The frozen 22 December model evaluation reports one of the twenty required later sessions, so the future check remains pending.
+
+
+## Local assistant and header verification
+
+Installed the checksum-verified Ollama Windows runtime and Qwen2.5 1.5B Instruct. Real local inference succeeded, including the authenticated assistant endpoint using an isolated test account and fictional holdings. The dashboard is started with the private model configuration. Google, SMTP and Upstox credentials are still needed for their live integration tests.
+
+The account header no longer displays an email address or a permanent saved badge. The save action appears only for dirty workspaces and a successful confirmation clears after 2.5 seconds. The account email remains available in Profile. An isolated browser test verified all three behaviors, and the frontend build passed 20 tests.
+
+## Kotak Neo private market-data integration — 24 December 2026
+
+Google sign-in and Gmail SMTP authentication were successfully tested with locally encrypted credentials. Kotak Neo is the configured read-only quote source. The 24 December coverage audit queried every mapped active listing using batches of at most 40 instruments. NSE returned 3,238 positive quotes across 3,248 listings. BSE returned 4,849 positive quotes across 4,885 listings, of which four were absent from Kotak's instrument master. All 8,087 positive quotes carried same-day provider timestamps. The 42 listings without positive quotes and four unmapped BSE listings remain in the directory with unavailable provider prices and any saved exchange close. The full listing-level audit is saved privately at `.local/kotak-quote-coverage.csv`.
+
+The Stock Explorer and Screener request live quotes for each visible page every 30 seconds, including both exchanges for dual-listed companies. Stock research offers on-demand daily OHLCV history for up to two years, with date range selection, a chart and CSV export. History requests use 90-day windows, cache completed windows, and report a partial range if a subsequent window fails. Broker service interruptions and rate limits can restrict historical coverage. Saved exchange closes and adjusted model histories retain their original data provenance.
+
+## Private research improvement pass
+
+Regime-aware and relative-signal models were compared with the frozen tracking configuration using outcomes completed before each validation year. The 2021–25 mean Brier error was 0.20820 for the selected challenger versus 0.20902 for tracking. On the reviewed 2026 sample, Brier error fell from 0.19927 to 0.19828 and average precision rose from 32.58% to 32.63%. Calibration error fell from 1.97% to 0.51%. The paired 40-session interval for Brier improvement spans -0.00048 to +0.00251. No model promotion or automatic forecast alert threshold change was made. The dashboard now displays this comparison with calibration bins.
+
+Four issuer-documented relationships extend the historical network to 36 links, including Tata Steel Europe and TCS, IOC and L&T, BPCL and L&T, and Union Bank and Infosys Finacle. Portfolio comparisons now report historical daily 95% VaR and expected shortfall. Rule-based news event tags include cyber incidents and credit upgrades. The assistant supplies factual evaluation metrics directly and includes priced portfolio subtotal and sector concentration when requesting local-model explanations.
+
+Google linking is now initiated through an authenticated profile, same-origin request, PKCE and one-use state. The callback checks that the original initiating session remains valid and that the Google verified email matches the existing account. Existing accounts retain their saved data. The login chooser remains available. Gmail accepted a one-time delivery test addressed to the configured sender, and an online SQLite backup passed integrity verification. The 79 backend regression tests and 20 frontend tests passed. The quote audit is visible in the coverage view and the research report and presentation reflect the updated results.
+
+### Latest exchange reconciliation and overnight continuation
+
+The second 24 December reference refresh returned 5,607 active equities and 8,141 venue listings. All active equities have sector labels after reviewing two newly unmatched issuer names. The official closing archive remained at 23 December because the 24 December close files were unavailable before the scheduled post-close task. The refreshed filing feeds reached 15:50 IST on 24 December. The follow-up quote audit obtained 3,250 of 3,253 NSE prices and 4,853 of 4,888 BSE prices, for 99.53% coverage, with 35 matched instruments lacking a positive quote and three BSE listings lacking a provider instrument. All listings remain searchable. The daily script now refreshes the quote coverage audit atomically after the market reference refresh. An interrupted audit preserves the last complete results.
+
+The local HTTP check completed 60 successful requests with six workers, a median of 95.6 ms and p95 of 428.0 ms. Unauthenticated provider and account endpoints returned 401, an unexpected host returned 400, and security headers were present. Headless desktop and 390-pixel mobile checks verified login, dashboard, stock search and page width. The challenger explanations are frozen from the same 22 December adjusted panel and can be compared when twenty subsequent sessions become available. One subsequent archive session is currently available. The updated PDF and eight-slide presentation are in documentation; their rendered pages and slide package validation passed. The device-only overnight continuation is scheduled, subject to computer availability and service usage limits.
+
+Remaining external or manual checks include the refreshed historical range during intermittent Kotak service interruptions, independent future model outcomes, primary verification for further provisional sector labels, actual inbox receipt of the SMTP test message, and a real Google linking flow initiated by the existing account owner. Public deployment remains deferred.
+
+## Overnight private development — 25 December 2026
+
+The official closing archive now covers 247 sessions on each exchange (26 December 2025 through 24 December 2026). The active directory retains 5,607 equities and 8,141 listings. The local API verified 5,519 equities with matched archived trades, 4,935 with a latest-session trade, 194 provisional sector labels and 88 with no matching archival trade. Zero invalid prices or duplicate quote keys were found. Eight issuer disclosures improved sector provenance. The last complete Kotak audit remains 8,103 positive quotes (99.53%). The actual Windows task completed on 24 December at 23:53:54, result 0; next scheduled run is 25 December at 19:25. The larger archive also enables 60-session raw volatility and drawdown for 3,650 stocks.
+
+Both NSE and BSE returned 61 daily Infosys candles over the requested 90-day window, and the persistent history cache returned identical data after clearing the in-memory cache. Filing history now retains matched records, imports locally captured exchange feeds, supports literal company/excerpt search and displays observed close changes only when both requested session prices exist. The exchange feed refresh confirmed 1,974 NSE matched/current rows and 1,681 BSE matched/current rows. The supplier network now contains 38 disclosed relationships. Two later trading sessions are available for the independent model checkpoint; twenty are required.
+
+TypeScript, 20 frontend tests and the production build passed. Actual desktop and 390-pixel mobile browser checks passed, with no page errors or horizontal overflow. The extended backend suite passed all 80 tests. A focused filing cutoff regression added after the main suite started still needs a separate run. The restarted loopback dashboard successfully served actual coverage, news and risk metrics during the overnight check. The last completed concurrent benchmark remains the prior 60-request run. The updated four-page PDF and eight-slide `documentation/RippleRisk-2026-12-25.pptx` were generated; the presentation package passed integrity/layout validation and rendered all eight slides.
+
+Outstanding items are the focused filing cutoff regression and updated load test, 38 broker quote gaps, primary sector verification for 194 equities, archival matches for 88 equities, earlier corporate-action calendar coverage restricted by source access, future independent model outcomes, and actual user verification of email receipt and same-account Google linking. Public deployment remains deferred. The execution host interrupted the overnight final verification and resumed after the requested morning deadline.
+

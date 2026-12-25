@@ -1,0 +1,87 @@
+{
+  "training": "2019\u20132024",
+  "evaluation_year": 2025,
+  "comparison": {
+    "entered": {
+      "weights": {
+        "TCS": 0.2,
+        "ITC": 0.15,
+        "RELIANCE": 0.3,
+        "SBIN": 0.15,
+        "MARUTI": 0.2
+      },
+      "training_volatility": 0.19543158270011923,
+      "effective_holdings": 4.651162790697675,
+      "evaluation": {
+        "total_return": 0.18540544366685707,
+        "annual_volatility": 0.12810098568667272,
+        "max_drawdown": 0.11694453186033238,
+        "worst_day": -0.022527571197378866
+      }
+    },
+    "equal": {
+      "weights": {
+        "TCS": 0.2,
+        "ITC": 0.2,
+        "RELIANCE": 0.2,
+        "SBIN": 0.2,
+        "MARUTI": 0.2
+      },
+      "training_volatility": 0.19230387914242214,
+      "effective_holdings": 4.999999999999999,
+      "evaluation": {
+        "total_return": 0.16346379145062406,
+        "annual_volatility": 0.12153150055892394,
+        "max_drawdown": 0.11475406665473842,
+        "worst_day": -0.02322996079826539
+      }
+    },
+    "min_variance": {
+      "weights": {
+        "TCS": 0.35,
+        "ITC": 0.33620607900116195,
+        "RELIANCE": 0.12856367393956156,
+        "SBIN": 0.04059599547749883,
+        "MARUTI": 0.14463425158177776
+      },
+      "training_volatility": 0.17934387687417527,
+      "effective_holdings": 3.641259509797504,
+      "evaluation": {
+        "total_return": 0.027298346827309805,
+        "annual_volatility": 0.12170870364139191,
+        "max_drawdown": 0.13636153716845634,
+        "worst_day": -0.02495744461452001
+      }
+    }
+  },
+  "strongest_pairs": [
+    {
+      "a": "SBIN",
+      "b": "MARUTI",
+      "correlation": 0.42038379486687494
+    },
+    {
+      "a": "RELIANCE",
+      "b": "SBIN",
+      "correlation": 0.40667486805528713
+    },
+    {
+      "a": "RELIANCE",
+      "b": "MARUTI",
+      "correlation": 0.4042860277958479
+    },
+    {
+      "a": "ITC",
+      "b": "SBIN",
+      "correlation": 0.3967664352834022
+    },
+    {
+      "a": "TCS",
+      "b": "RELIANCE",
+      "correlation": 0.3448481272227184
+    }
+  ],
+  "turnover": 0.33620607900116195,
+  "cap": 0.35,
+  "note": "Historical comparison using the selected surviving stocks. Excludes fees, taxes and trading constraints. No recommendation."
+}

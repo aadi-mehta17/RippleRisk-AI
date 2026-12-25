@@ -1,0 +1,223 @@
+[
+  {
+    "customer": "NTPC",
+    "supplier": "BHEL",
+    "period": "19 Mar 2024",
+    "relationship": "Singrauli Stage III thermal plant contract",
+    "url": "https://bhel.com/bhel-bags-order-2x800-mw-singrauli-supercritical-thermal-power-plant",
+    "segment": "Power"
+  },
+  {
+    "customer": "ADANIPOWER",
+    "supplier": "BHEL",
+    "period": "Nov 2026",
+    "relationship": "Four thermal power projects",
+    "url": "https://www.bhel.com/bhel-secures-major-orders-adani-power-four-thermal-power-projects",
+    "segment": "Power"
+  },
+  {
+    "customer": "NTPCGREEN",
+    "supplier": "SUZLON",
+    "period": "09 Sep 2024",
+    "relationship": "Wind equipment order announced by Suzlon Group",
+    "page": 1,
+    "url": "https://newsroom.suzlon.com/wp-content/uploads/2025/04/Suzlon_09-09-2024.pdf#page=1",
+    "segment": "Power"
+  },
+  {
+    "customer": "TORNTPOWER",
+    "supplier": "SUZLON",
+    "period": "24 May 2023",
+    "relationship": "Wind project order announced by Suzlon Group",
+    "page": 1,
+    "url": "https://www.suzlon.com/administrator/press_release/doc_439_1_2023-05-23-23-50.pdf#page=1",
+    "segment": "Power"
+  },
+  {
+    "customer": "SBIN",
+    "supplier": "TCS",
+    "period": "06 Oct 2021",
+    "relationship": "Banking technology partnership extension",
+    "url": "https://www.tcs.com/who-we-are/newsroom/press-release/sbi-deepens-partnership-with-tcs-drive-innovation-enhance-customer-experience",
+    "segment": "Banking technology"
+  },
+  {
+    "customer": "BANKBARODA",
+    "supplier": "TCS",
+    "period": "20 Dec 2024",
+    "relationship": "Financial inclusion technology services",
+    "url": "https://www.tcs.com/who-we-are/newsroom/press-release/tcs-expands-deal-with-bank-baroda-bring-banking-doorsteps-unbanked",
+    "segment": "Banking technology"
+  },
+  {
+    "customer": "BHARTIARTL",
+    "supplier": "INDUSTOWER",
+    "segment": "Telecom",
+    "period": "Undated company overview",
+    "relationship": "Tower infrastructure customer",
+    "url": "https://www.industowers.com/about/",
+    "page": null
+  },
+  {
+    "customer": "BHARTIHEXA",
+    "supplier": "INDUSTOWER",
+    "segment": "Telecom",
+    "period": "Undated company overview",
+    "relationship": "Tower infrastructure customer",
+    "url": "https://www.industowers.com/about/",
+    "page": null
+  },
+  {
+    "customer": "IDEA",
+    "supplier": "INDUSTOWER",
+    "segment": "Telecom",
+    "period": "Undated company overview",
+    "relationship": "Tower infrastructure customer",
+    "url": "https://www.industowers.com/about/",
+    "page": null
+  },
+  {
+    "customer": "TCS",
+    "supplier": "TEJASNET",
+    "segment": "Telecom",
+    "period": "16 Aug 2023",
+    "relationship": "BSNL network equipment order",
+    "url": "https://www.tejasnetworks.com/press-and-news/tejas-networks-wins-rs-7492-crore-approx-usd-900-million-order-for-bsnls-pan-india-4g-5g-network/",
+    "page": null
+  },
+  {
+    "customer": "BHARTIARTL",
+    "supplier": "TEJASNET",
+    "segment": "Telecom",
+    "period": "23 Sep 2021",
+    "relationship": "Optical network expansion",
+    "url": "https://www.tejasnetworks.com/press-and-news/airtel-selects-tejas-networks-for-optical-network-expansion/",
+    "page": null
+  },
+  {
+    "customer": "HAL",
+    "supplier": "BEL",
+    "segment": "Defence",
+    "period": "16 Dec 2021",
+    "relationship": "Aircraft avionics order",
+    "url": "https://bel-india.in/news-bel/bel-receives-biggest-avionics-order-ever-from-hal-for-lca-tejas-fighter-aircraft-programme-2/",
+    "page": null
+  },
+  {
+    "customer": "MAZDOCK",
+    "supplier": "BEL",
+    "segment": "Defence",
+    "period": "Release date unconfirmed",
+    "relationship": "Missile system spares order",
+    "url": "https://bel-india.in/news-bel/bel-receives-orders-worth-rs-1034-31-crore/",
+    "page": null
+  },
+  {
+    "customer": "MARUTI",
+    "supplier": "SUBROS",
+    "segment": "Automotive",
+    "period": "10 Nov 2023",
+    "relationship": "Automotive supplier named in earnings call",
+    "url": "https://www.subros.com/zip/transcript%20Q2%202023-24.pdf#page=6",
+    "page": 6
+  },
+  {
+    "customer": "M&M",
+    "supplier": "SUBROS",
+    "segment": "Automotive",
+    "period": "10 Nov 2023",
+    "relationship": "Automotive supplier named in earnings call",
+    "url": "https://www.subros.com/zip/transcript%20Q2%202023-24.pdf#page=6",
+    "page": 6
+  },
+  {
+    "customer": "TATASTEEL",
+    "supplier": "TCS",
+    "segment": "Industrial technology",
+    "period": "13 Mar 2019",
+    "relationship": "Tata Steel Europe group-level IT operations automation deployment",
+    "url": "https://www.tcs.com/who-we-are/newsroom/press-release/tcs-ignio-powers-it-transformation-tata-steel-europe",
+    "page": null
+  },
+  {
+    "customer": "IOC",
+    "supplier": "LT",
+    "segment": "Refining and petrochemicals",
+    "period": "05 Feb 2024",
+    "relationship": "Refinery P-25 expansion projects described in L&T's announcement",
+    "url": "https://www.larsentoubro.com/pressreleases/2024-02-05-lt-wins-large-contract-for-hydrocarbon-business",
+    "page": null
+  },
+  {
+    "customer": "BPCL",
+    "supplier": "LT",
+    "segment": "Refining and petrochemicals",
+    "period": "23 Dec 2025",
+    "relationship": "Bina polyethylene project engineering and construction order",
+    "url": "https://www.larsentoubro.com/pressreleases/2025-12-23-lt-wins-majorstar-order-for-hydrocarbon-onshore-business",
+    "page": null
+  },
+  {
+    "customer": "UNIONBANK",
+    "supplier": "INFY",
+    "segment": "Banking technology",
+    "period": "03 Feb 2022",
+    "relationship": "Finacle conversational banking rollout via Infosys subsidiary EdgeVerve",
+    "url": "https://www.infosys.com/newsroom/press-releases/2022/finacle-offers-whatsapp-banking.html",
+    "page": null
+  },
+  {
+    "customer": "POWERGRID",
+    "supplier": "POWERINDIA",
+    "segment": "Power",
+    "period": "25 Nov 2024",
+    "relationship": "Khavda–Nagpur HVDC consortium project with BHEL",
+    "url": "https://www.hitachienergy.com/news-and-events/press-releases/2024/11/hitachi-energy-hvdc-technology-selected-by-powergrid-to-connect-khavda-to-nagpur",
+    "page": null
+  },
+  {
+    "customer": "POWERGRID",
+    "supplier": "BHEL",
+    "segment": "Power",
+    "period": "25 Nov 2024",
+    "relationship": "Khavda–Nagpur HVDC consortium project with Hitachi Energy India",
+    "url": "https://www.hitachienergy.com/news-and-events/press-releases/2024/11/hitachi-energy-hvdc-technology-selected-by-powergrid-to-connect-khavda-to-nagpur",
+    "page": null
+  },
+  {
+    "customer": "HDFCBANK",
+    "supplier": "INFY",
+    "segment": "Banking technology",
+    "period": "04 Aug 2026",
+    "relationship": "Finacle wealth management deployment through Infosys subsidiary EdgeVerve",
+    "url": "https://www.infosys.com/newsroom/press-releases/2026/bank-transforms-wealth-operations.html",
+    "page": null
+  },
+  {
+    "customer": "HINDZINC",
+    "supplier": "LT",
+    "segment": "Metals and mining",
+    "period": "01 Aug 2025",
+    "relationship": "Minerals and metals engineering procurement and construction order",
+    "url": "https://www.larsentoubro.com/pressreleases/2025-08-01-lt-secures-contract-large-for-minerals-metals-business",
+    "page": null
+  },
+  {
+    "customer": "ADANIENSOL",
+    "supplier": "POWERINDIA",
+    "segment": "Power",
+    "period": "03 Apr 2025",
+    "relationship": "Bhadla–Fatehpur HVDC consortium contract through Rajasthan Part I Power Transmission subsidiary",
+    "url": "https://www.hitachienergy.com/uk-ie/en/news-and-events/press-releases/2025/04/hitachi-energy-hvdc-technology-selected-by-rajasthan-part-i-power-transmission-limited-to-transmit-renewable-energy-from-bhadla-to-fatehpur",
+    "page": null
+  },
+  {
+    "customer": "ADANIENSOL",
+    "supplier": "BHEL",
+    "segment": "Power",
+    "period": "03 Apr 2025",
+    "relationship": "Bhadla–Fatehpur HVDC consortium contract through Rajasthan Part I Power Transmission subsidiary",
+    "url": "https://www.hitachienergy.com/uk-ie/en/news-and-events/press-releases/2025/04/hitachi-energy-hvdc-technology-selected-by-rajasthan-part-i-power-transmission-limited-to-transmit-renewable-energy-from-bhadla-to-fatehpur",
+    "page": null
+  }
+]

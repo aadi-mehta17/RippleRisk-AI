@@ -1,0 +1,226 @@
+{
+  "parameters": {
+    "fields": [
+      "tracking60"
+    ],
+    "mean": [
+      0.021241594969749557
+    ],
+    "scale": [
+      0.008738602216404219
+    ],
+    "coefficients": [
+      0.20140012230090318
+    ],
+    "intercept": -0.8098544152049263
+  },
+  "brier_gain": [
+    {
+      "block_dates": 20,
+      "replicates": 5000,
+      "mean_gain": 0.0025890392412291504,
+      "percentile_95": [
+        0.00015252793006671742,
+        0.00466896358275968
+      ]
+    },
+    {
+      "block_dates": 40,
+      "replicates": 5000,
+      "mean_gain": 0.0025890392412291504,
+      "percentile_95": [
+        -0.0001684374183691517,
+        0.004763056547954409
+      ]
+    }
+  ],
+  "target": "20-session return more than 5 percentage points below the equal-weight mean of the other 217 stocks",
+  "selected": "tracking",
+  "annual": {
+    "2021": {
+      "constant": {
+        "brier": 0.23504928856602886,
+        "average_precision": 0.3725857073877354,
+        "alerts": 0,
+        "hits": 0
+      },
+      "basic": {
+        "brier": 0.23550836210573028,
+        "average_precision": 0.3917388509725007,
+        "alerts": 177,
+        "hits": 102
+      },
+      "tracking": {
+        "brier": 0.2367271546421555,
+        "average_precision": 0.3815375525550262,
+        "alerts": 151,
+        "hits": 65
+      },
+      "expanded": {
+        "brier": 0.23793742244553145,
+        "average_precision": 0.3866892865278424,
+        "alerts": 168,
+        "hits": 93
+      }
+    },
+    "2022": {
+      "constant": {
+        "brier": 0.20751977057414056,
+        "average_precision": 0.2834379526798648,
+        "alerts": 0,
+        "hits": 0
+      },
+      "basic": {
+        "brier": 0.20483029979899717,
+        "average_precision": 0.34176910375082725,
+        "alerts": 33,
+        "hits": 17
+      },
+      "tracking": {
+        "brier": 0.2040526922521264,
+        "average_precision": 0.35207180383832204,
+        "alerts": 0,
+        "hits": 0
+      },
+      "expanded": {
+        "brier": 0.20475924489316527,
+        "average_precision": 0.3399013152916539,
+        "alerts": 85,
+        "hits": 32
+      }
+    },
+    "2023": {
+      "constant": {
+        "brier": 0.20656754430109617,
+        "average_precision": 0.28660550458715595,
+        "alerts": 0,
+        "hits": 0
+      },
+      "basic": {
+        "brier": 0.2051563716935946,
+        "average_precision": 0.3075303863683254,
+        "alerts": 95,
+        "hits": 33
+      },
+      "tracking": {
+        "brier": 0.20526765186963716,
+        "average_precision": 0.30395920370204715,
+        "alerts": 57,
+        "hits": 10
+      },
+      "expanded": {
+        "brier": 0.2054705803024392,
+        "average_precision": 0.30266544267587814,
+        "alerts": 98,
+        "hits": 52
+      }
+    },
+    "2024": {
+      "constant": {
+        "brier": 0.21045219355499117,
+        "average_precision": 0.2999715839896079,
+        "alerts": 0,
+        "hits": 0
+      },
+      "basic": {
+        "brier": 0.20931836302103557,
+        "average_precision": 0.3370473788427484,
+        "alerts": 61,
+        "hits": 28
+      },
+      "tracking": {
+        "brier": 0.2085046677629462,
+        "average_precision": 0.3474136082743907,
+        "alerts": 0,
+        "hits": 0
+      },
+      "expanded": {
+        "brier": 0.20891539689947689,
+        "average_precision": 0.34491010086399754,
+        "alerts": 43,
+        "hits": 29
+      }
+    },
+    "2025": {
+      "constant": {
+        "brier": 0.19509992211121704,
+        "average_precision": 0.25808260886983697,
+        "alerts": 0,
+        "hits": 0
+      },
+      "basic": {
+        "brier": 0.191481984680384,
+        "average_precision": 0.3184971300804933,
+        "alerts": 52,
+        "hits": 39
+      },
+      "tracking": {
+        "brier": 0.19056773639281963,
+        "average_precision": 0.3317932010947945,
+        "alerts": 127,
+        "hits": 70
+      },
+      "expanded": {
+        "brier": 0.19023946726389812,
+        "average_precision": 0.331166047743037,
+        "alerts": 92,
+        "hits": 51
+      }
+    }
+  },
+  "validation": {
+    "constant": 0.21093774382149477,
+    "basic": 0.2092590762599483,
+    "tracking": 0.20902398058393698,
+    "expanded": 0.2094644223609022
+  },
+  "test": {
+    "constant": {
+      "brier": 0.20185412165991182,
+      "average_precision": 0.2784028619237205,
+      "alerts": 0,
+      "hits": 0
+    },
+    "basic": {
+      "brier": 0.19917548853618844,
+      "average_precision": 0.3295859743871863,
+      "alerts": 9,
+      "hits": 5
+    },
+    "tracking": {
+      "brier": 0.19926508241868268,
+      "average_precision": 0.3258066746056979,
+      "alerts": 0,
+      "hits": 0
+    },
+    "expanded": {
+      "brier": 0.19910030487201194,
+      "average_precision": 0.3258356852201875,
+      "alerts": 9,
+      "hits": 5
+    }
+  },
+  "review_budget": {
+    "fraction": 0.1,
+    "reviewed": 3498,
+    "positives": 9650,
+    "results": {
+      "constant": {
+        "precision": 0.27840286192372055,
+        "event_capture": 0.10091743119266056
+      },
+      "tracking": {
+        "precision": 0.34305317324185247,
+        "event_capture": 0.12435233160621761
+      }
+    }
+  },
+  "symbols": 218,
+  "test_rows": 34662,
+  "dates": 159,
+  "first": "2026-04-02",
+  "last": "2026-11-23",
+  "as_of": "2026-12-22",
+  "exploratory": true,
+  "extension_sha256": "5e3a40bff6b42039d5f0201c2a83bd159c656e2c6146645c0f7bea4cd1e28f09"
+}

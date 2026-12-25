@@ -1,0 +1,260 @@
+{
+  "target": "20-session return more than 5 percentage points below the equal-weight mean of the other 217 stocks",
+  "validation": {
+    "constant": 0.21093774382149477,
+    "tracking": 0.20902393178034986,
+    "regime": 0.20830146270327612,
+    "regime_relative": 0.2082042337310904,
+    "regime_nonlinear": 0.2086535036858181,
+    "regime_recent": 0.20823059563939803
+  },
+  "selected": "regime_relative",
+  "test": {
+    "constant": {
+      "brier": 0.20185412165991182,
+      "average_precision": 0.2784028619237205,
+      "calibration_error": 0.030974396903079567,
+      "calibration": [
+        {
+          "count": 34662,
+          "predicted": 0.30937725882680006,
+          "observed": 0.2784028619237205
+        }
+      ]
+    },
+    "tracking": {
+      "brier": 0.1992652253870143,
+      "average_precision": 0.3258066746056979,
+      "calibration_error": 0.01973754871001091,
+      "calibration": [
+        {
+          "count": 22096,
+          "predicted": 0.2784730238668111,
+          "observed": 0.25217233888486607
+        },
+        {
+          "count": 12120,
+          "predicted": 0.3292283125009986,
+          "observed": 0.3212871287128713
+        },
+        {
+          "count": 446,
+          "predicted": 0.4277036558592767,
+          "observed": 0.4125560538116592
+        }
+      ]
+    },
+    "regime": {
+      "brier": 0.1983915008154879,
+      "average_precision": 0.32571853988702126,
+      "calibration_error": 0.01283154383570949,
+      "calibration": [
+        {
+          "count": 23669,
+          "predicted": 0.263708348070516,
+          "observed": 0.2505386792851409
+        },
+        {
+          "count": 10718,
+          "predicted": 0.32928177010762255,
+          "observed": 0.33905579399141633
+        },
+        {
+          "count": 275,
+          "predicted": 0.4156221598756977,
+          "observed": 0.31272727272727274
+        }
+      ]
+    },
+    "regime_relative": {
+      "brier": 0.1982792731475705,
+      "average_precision": 0.3262988599634259,
+      "calibration_error": 0.005118694688380736,
+      "calibration": [
+        {
+          "count": 248,
+          "predicted": 0.19339064716026175,
+          "observed": 0.10887096774193548
+        },
+        {
+          "count": 22756,
+          "predicted": 0.2574150945076511,
+          "observed": 0.2522411671647038
+        },
+        {
+          "count": 11166,
+          "predicted": 0.332776029327759,
+          "observed": 0.330736163353036
+        },
+        {
+          "count": 492,
+          "predicted": 0.4185940664695982,
+          "observed": 0.3861788617886179
+        }
+      ]
+    },
+    "regime_nonlinear": {
+      "brier": 0.19847743275485297,
+      "average_precision": 0.3252746102979139,
+      "calibration_error": 0.0023206869736765896,
+      "calibration": [
+        {
+          "count": 623,
+          "predicted": 0.1876822721034292,
+          "observed": 0.09149277688603531
+        },
+        {
+          "count": 23622,
+          "predicted": 0.2575427314413177,
+          "observed": 0.2579375158750318
+        },
+        {
+          "count": 10048,
+          "predicted": 0.3320353767118455,
+          "observed": 0.3331011146496815
+        },
+        {
+          "count": 369,
+          "predicted": 0.4159335058768863,
+          "observed": 0.4146341463414634
+        }
+      ]
+    },
+    "regime_recent": {
+      "brier": 0.19802710498743273,
+      "average_precision": 0.3260828662829376,
+      "calibration_error": 0.003806205890873605,
+      "calibration": [
+        {
+          "count": 889,
+          "predicted": 0.19180805036619275,
+          "observed": 0.11023622047244094
+        },
+        {
+          "count": 22045,
+          "predicted": 0.2547150991565237,
+          "observed": 0.2543433885234747
+        },
+        {
+          "count": 11202,
+          "predicted": 0.3356827338381548,
+          "observed": 0.33645777539725047
+        },
+        {
+          "count": 526,
+          "predicted": 0.41546953491133276,
+          "observed": 0.33460076045627374
+        }
+      ]
+    }
+  },
+  "review_budgets": [
+    {
+      "fraction": 0.05,
+      "reviewed": 1749,
+      "positives": 9650,
+      "results": {
+        "constant": {
+          "precision": 0.27840286192372055,
+          "event_capture": 0.05045871559633028
+        },
+        "tracking": {
+          "precision": 0.37735849056603776,
+          "event_capture": 0.06839378238341969
+        },
+        "regime": {
+          "precision": 0.37735849056603776,
+          "event_capture": 0.06839378238341969
+        },
+        "regime_relative": {
+          "precision": 0.35906232132647226,
+          "event_capture": 0.06507772020725389
+        },
+        "regime_nonlinear": {
+          "precision": 0.3584905660377358,
+          "event_capture": 0.0649740932642487
+        },
+        "regime_recent": {
+          "precision": 0.3493424814179531,
+          "event_capture": 0.0633160621761658
+        }
+      }
+    },
+    {
+      "fraction": 0.1,
+      "reviewed": 3498,
+      "positives": 9650,
+      "results": {
+        "constant": {
+          "precision": 0.27840286192372055,
+          "event_capture": 0.10091743119266056
+        },
+        "tracking": {
+          "precision": 0.34305317324185247,
+          "event_capture": 0.12435233160621761
+        },
+        "regime": {
+          "precision": 0.34305317324185247,
+          "event_capture": 0.12435233160621761
+        },
+        "regime_relative": {
+          "precision": 0.3333333333333333,
+          "event_capture": 0.12082901554404145
+        },
+        "regime_nonlinear": {
+          "precision": 0.3324757004002287,
+          "event_capture": 0.12051813471502591
+        },
+        "regime_recent": {
+          "precision": 0.3330474556889651,
+          "event_capture": 0.12072538860103627
+        }
+      }
+    },
+    {
+      "fraction": 0.2,
+      "reviewed": 6996,
+      "positives": 9650,
+      "results": {
+        "constant": {
+          "precision": 0.27840286192372055,
+          "event_capture": 0.2018348623853211
+        },
+        "tracking": {
+          "precision": 0.34662664379645514,
+          "event_capture": 0.25129533678756477
+        },
+        "regime": {
+          "precision": 0.34662664379645514,
+          "event_capture": 0.25129533678756477
+        },
+        "regime_relative": {
+          "precision": 0.32818753573470555,
+          "event_capture": 0.23792746113989638
+        },
+        "regime_nonlinear": {
+          "precision": 0.3330474556889651,
+          "event_capture": 0.24145077720207253
+        },
+        "regime_recent": {
+          "precision": 0.3320468839336764,
+          "event_capture": 0.24072538860103626
+        }
+      }
+    }
+  ],
+  "interval": {
+    "block_dates": 40,
+    "mean_gain": 0.0009859522394438274,
+    "percentile_95": [
+      -0.00047729205352333917,
+      0.002511398015477581
+    ]
+  },
+  "test_rows": 34662,
+  "dates": 159,
+  "symbols": 218,
+  "as_of": "2026-12-22",
+  "extension_sha256": "5e3a40bff6b42039d5f0201c2a83bd159c656e2c6146645c0f7bea4cd1e28f09",
+  "status": "Exploratory comparison on previously reviewed 2026 outcomes; frozen model retained pending independent evaluation."
+}

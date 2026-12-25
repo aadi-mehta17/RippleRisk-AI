@@ -1,0 +1,180 @@
+{
+  "dataset_sha256": "2e092f8e8f5830f68040351fdaeec9e6008e732e974d0bc79a1f4ce918290bf9",
+  "missing_benchmark": [
+    "2019-10-27",
+    "2020-11-14",
+    "2021-01-01",
+    "2021-01-22",
+    "2021-02-15",
+    "2021-02-17",
+    "2021-05-05",
+    "2021-05-11",
+    "2021-05-20",
+    "2021-05-25",
+    "2021-05-31",
+    "2021-07-05",
+    "2022-12-26",
+    "2024-01-01",
+    "2024-02-19",
+    "2025-01-01",
+    "2025-02-01"
+  ],
+  "validation": {
+    "2021": {
+      "train_rows": 4190,
+      "test_rows": 1820,
+      "positives": 343,
+      "prevalence": 0.18846153846153846,
+      "constant": {
+        "brier": 0.15395660855113694,
+        "average_precision": 0.18846153846153846,
+        "alerts": 0,
+        "hits": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "logistic": {
+        "brier": 0.15360067899400312,
+        "average_precision": 0.233247120093913,
+        "alerts": 10,
+        "hits": 1,
+        "precision": 0.1,
+        "recall": 0.0029154518950437317
+      },
+      "forest": {
+        "brier": 0.16052621178320253,
+        "average_precision": 0.21352030944718225,
+        "alerts": 53,
+        "hits": 10,
+        "precision": 0.18867924528301888,
+        "recall": 0.029154518950437316
+      }
+    },
+    "2022": {
+      "train_rows": 6180,
+      "test_rows": 2270,
+      "positives": 381,
+      "prevalence": 0.16784140969162994,
+      "constant": {
+        "brier": 0.14160410987964622,
+        "average_precision": 0.16784140969162994,
+        "alerts": 0,
+        "hits": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "logistic": {
+        "brier": 0.13941938040906543,
+        "average_precision": 0.21663365982569288,
+        "alerts": 7,
+        "hits": 6,
+        "precision": 0.8571428571428571,
+        "recall": 0.015748031496062992
+      },
+      "forest": {
+        "brier": 0.1482882137033793,
+        "average_precision": 0.18363722819960865,
+        "alerts": 8,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    },
+    "2023": {
+      "train_rows": 8650,
+      "test_rows": 2240,
+      "positives": 298,
+      "prevalence": 0.13303571428571428,
+      "constant": {
+        "brier": 0.11968316348691904,
+        "average_precision": 0.13303571428571428,
+        "alerts": 0,
+        "hits": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "logistic": {
+        "brier": 0.12272908781581136,
+        "average_precision": 0.1717951489194777,
+        "alerts": 0,
+        "hits": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "forest": {
+        "brier": 0.12784588528473742,
+        "average_precision": 0.14448389259547506,
+        "alerts": 0,
+        "hits": 0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "2024": {
+      "train_rows": 11080,
+      "test_rows": 2210,
+      "positives": 489,
+      "prevalence": 0.22126696832579185,
+      "constant": {
+        "brier": 0.17370157156505867,
+        "average_precision": 0.22126696832579185,
+        "alerts": 0,
+        "hits": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "logistic": {
+        "brier": 0.1709174933259752,
+        "average_precision": 0.2826096007267643,
+        "alerts": 0,
+        "hits": 0,
+        "precision": null,
+        "recall": 0.0
+      },
+      "forest": {
+        "brier": 0.17400681030481716,
+        "average_precision": 0.25593375986537625,
+        "alerts": 3,
+        "hits": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    }
+  },
+  "mean_brier": {
+    "constant": 0.1472363633706902,
+    "logistic": 0.14666666013621377,
+    "forest": 0.1526667802690341
+  },
+  "selected": "logistic",
+  "holdout_2025": {
+    "train_rows": 13480,
+    "test_rows": 2240,
+    "positives": 333,
+    "prevalence": 0.14866071428571428,
+    "constant": {
+      "brier": 0.12838689632356917,
+      "average_precision": 0.14866071428571428,
+      "alerts": 0,
+      "hits": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "logistic": {
+      "brier": 0.1262203803161246,
+      "average_precision": 0.18884983336456912,
+      "alerts": 0,
+      "hits": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "forest": {
+      "brier": 0.13295963230492489,
+      "average_precision": 0.16177386598437804,
+      "alerts": 1,
+      "hits": 0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  }
+}

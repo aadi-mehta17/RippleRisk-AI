@@ -1,0 +1,9 @@
+customer,supplier,share,status
+MARUTI,MOTHERSON,0.25,hypothetical
+MARUTI,BOSCHLTD,0.15,hypothetical
+M&M,BHARATFORG,0.12,hypothetical
+M&M,BOSCHLTD,0.10,hypothetical
+BAJAJ-AUTO,BHARATFORG,0.08,hypothetical
+HEROMOTOCO,APOLLOTYRE,0.06,hypothetical
+EICHERMOT,BOSCHLTD,0.08,hypothetical
+TVSMOTOR,APOLLOTYRE,0.05,hypothetical

@@ -1,0 +1,2182 @@
+{
+  "MARUTI": {
+    "score": 0.2818087485140674,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12565284124593165
+    },
+    "inputs": {
+      "tracking60": 0.01578961120496978
+    }
+  },
+  "M&M": {
+    "score": 0.2832463129177571,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11856095094968251
+    },
+    "inputs": {
+      "tracking60": 0.01609732307501873
+    }
+  },
+  "BAJAJ-AUTO": {
+    "score": 0.2804608686735612,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1323222868658845
+    },
+    "inputs": {
+      "tracking60": 0.015500228896702701
+    }
+  },
+  "HEROMOTOCO": {
+    "score": 0.2975870901561292,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.04896008439905706
+    },
+    "inputs": {
+      "tracking60": 0.01911725315129864
+    }
+  },
+  "EICHERMOT": {
+    "score": 0.2746325966954696,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.16138968207696502
+    },
+    "inputs": {
+      "tracking60": 0.014239016136180426
+    }
+  },
+  "TVSMOTOR": {
+    "score": 0.2820604174823674,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12440970900936599
+    },
+    "inputs": {
+      "tracking60": 0.015843549792462323
+    }
+  },
+  "BOSCHLTD": {
+    "score": 0.28896838658623336,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.09054518376630176
+    },
+    "inputs": {
+      "tracking60": 0.017312906473906556
+    }
+  },
+  "MOTHERSON": {
+    "score": 0.30291667467120953,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.02359277034057123
+    },
+    "inputs": {
+      "tracking60": 0.02021792212966456
+    }
+  },
+  "BHARATFORG": {
+    "score": 0.2823799194709285,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12283248164665007
+    },
+    "inputs": {
+      "tracking60": 0.01591198452015832
+    }
+  },
+  "APOLLOTYRE": {
+    "score": 0.288203060739407,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.0942729541614742
+    },
+    "inputs": {
+      "tracking60": 0.017151161276012235
+    }
+  },
+  "ASHOKLEY": {
+    "score": 0.2986776641847852,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.04374824331359848
+    },
+    "inputs": {
+      "tracking60": 0.01934339107783321
+    }
+  },
+  "BALKRISIND": {
+    "score": 0.2859335525463478,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.10536215639292539
+    },
+    "inputs": {
+      "tracking60": 0.01667000900018028
+    }
+  },
+  "CEATLTD": {
+    "score": 0.27439730838424403,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1625711063843427
+    },
+    "inputs": {
+      "tracking60": 0.014187755010054894
+    }
+  },
+  "CUMMINSIND": {
+    "score": 0.32659885213714773,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.08624586984841713
+    },
+    "inputs": {
+      "tracking60": 0.02498373941734361
+    }
+  },
+  "ENDURANCE": {
+    "score": 0.30045768015431445,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.035264964582986356
+    },
+    "inputs": {
+      "tracking60": 0.01971147426204769
+    }
+  },
+  "ESCORTS": {
+    "score": 0.3107529112534953,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.013252687930570196
+    },
+    "inputs": {
+      "tracking60": 0.02181661928850527
+    }
+  },
+  "EXIDEIND": {
+    "score": 0.3091511227183488,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.005763544457414106
+    },
+    "inputs": {
+      "tracking60": 0.02149167089718447
+    }
+  },
+  "GABRIEL": {
+    "score": 0.35205699781978766,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.1998447704337167
+    },
+    "inputs": {
+      "tracking60": 0.029912711620015055
+    }
+  },
+  "JKTYRE": {
+    "score": 0.2914831049167644,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07833744492112786
+    },
+    "inputs": {
+      "tracking60": 0.017842591225390156
+    }
+  },
+  "LUMAXIND": {
+    "score": 0.2922804341330908,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07447977435997627
+    },
+    "inputs": {
+      "tracking60": 0.01800997269532527
+    }
+  },
+  "MRF": {
+    "score": 0.26042590996965315,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.2339016452493905
+    },
+    "inputs": {
+      "tracking60": 0.01109277573247469
+    }
+  },
+  "SCHAEFFLER": {
+    "score": 0.28524376634278037,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.10874300221913016
+    },
+    "inputs": {
+      "tracking60": 0.016523316602516023
+    }
+  },
+  "SKFINDIA": {
+    "score": 0.27393701961212324,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.16488412116582501
+    },
+    "inputs": {
+      "tracking60": 0.014087395010939112
+    }
+  },
+  "SUNDRMFAST": {
+    "score": 0.2847583117005885,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11112530459708758
+    },
+    "inputs": {
+      "tracking60": 0.016419950265880633
+    }
+  },
+  "SUPRAJIT": {
+    "score": 0.2973824470090027,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.04993929642784926
+    },
+    "inputs": {
+      "tracking60": 0.019074765866249486
+    }
+  },
+  "TIINDIA": {
+    "score": 0.2825450658924882,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12201765770315405
+    },
+    "inputs": {
+      "tracking60": 0.01594733912787785
+    }
+  },
+  "UNOMINDA": {
+    "score": 0.30294841241910353,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.023442471591020354
+    },
+    "inputs": {
+      "tracking60": 0.020224443481146093
+    }
+  },
+  "VGUARD": {
+    "score": 0.2860598422536499,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.10474370336037232
+    },
+    "inputs": {
+      "tracking60": 0.016696843219441256
+    }
+  },
+  "AARTIIND": {
+    "score": 0.29754673749221766,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.049153140090887115
+    },
+    "inputs": {
+      "tracking60": 0.019108876607743245
+    }
+  },
+  "ABB": {
+    "score": 0.28843815857611144,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.09312720756885663
+    },
+    "inputs": {
+      "tracking60": 0.017200874372505427
+    }
+  },
+  "ACC": {
+    "score": 0.26730112165025527,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1985045757561533
+    },
+    "inputs": {
+      "tracking60": 0.012628628374439196
+    }
+  },
+  "AIAENG": {
+    "score": 0.2912680768830845,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07937886470413301
+    },
+    "inputs": {
+      "tracking60": 0.017797404791936162
+    }
+  },
+  "APLAPOLLO": {
+    "score": 0.3805346104106383,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.3225747175028971
+    },
+    "inputs": {
+      "tracking60": 0.035237873170193036
+    }
+  },
+  "AUBANK": {
+    "score": 0.2959561248961592,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.056775044966594954
+    },
+    "inputs": {
+      "tracking60": 0.01877816779744485
+    }
+  },
+  "AXISCADES": {
+    "score": 0.347854383961197,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.18137049604376615
+    },
+    "inputs": {
+      "tracking60": 0.029111126530164504
+    }
+  },
+  "AAVAS": {
+    "score": 0.2850860409923595,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1095167502703879
+    },
+    "inputs": {
+      "tracking60": 0.01648974424735351
+    }
+  },
+  "ABBOTINDIA": {
+    "score": 0.27586860358167875,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1551937691011679
+    },
+    "inputs": {
+      "tracking60": 0.014507852213559044
+    }
+  },
+  "ABCAPITAL": {
+    "score": 0.28051737805266813,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1320422809880155
+    },
+    "inputs": {
+      "tracking60": 0.015512378144463814
+    }
+  },
+  "ABFRL": {
+    "score": 0.29589758582533177,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.0570560044315823
+    },
+    "inputs": {
+      "tracking60": 0.018765977174244584
+    }
+  },
+  "ACE": {
+    "score": 0.29928392952279376,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.04085563492343467
+    },
+    "inputs": {
+      "tracking60": 0.019468899214574602
+    }
+  },
+  "ADANIENSOL": {
+    "score": 0.30177958376072295,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.028983524482354556
+    },
+    "inputs": {
+      "tracking60": 0.019984021298059818
+    }
+  },
+  "ADANIENT": {
+    "score": 0.28437345688761795,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11301566448836244
+    },
+    "inputs": {
+      "tracking60": 0.016337928949572714
+    }
+  },
+  "ADANIGREEN": {
+    "score": 0.3018451085985128,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.028672570022859053
+    },
+    "inputs": {
+      "tracking60": 0.019997513381867435
+    }
+  },
+  "ADANIPORTS": {
+    "score": 0.2820304415897396,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12455774117535394
+    },
+    "inputs": {
+      "tracking60": 0.015837126786363703
+    }
+  },
+  "ADANIPOWER": {
+    "score": 0.28562987412833235,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.10684997010929813
+    },
+    "inputs": {
+      "tracking60": 0.016605453864408978
+    }
+  },
+  "ATGL": {
+    "score": 0.24444838440863198,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.3185895040353663
+    },
+    "inputs": {
+      "tracking60": 0.0074182322315329485
+    }
+  },
+  "ABREL": {
+    "score": 0.31176547061424265,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.01797595801940898
+    },
+    "inputs": {
+      "tracking60": 0.022021558481170385
+    }
+  },
+  "ADVENZYMES": {
+    "score": 0.2840957958198026,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11438045925031831
+    },
+    "inputs": {
+      "tracking60": 0.016278711515166463
+    }
+  },
+  "AJANTPHARM": {
+    "score": 0.28540175407969415,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.10796822468641434
+    },
+    "inputs": {
+      "tracking60": 0.016556933626116908
+    }
+  },
+  "ALKEM": {
+    "score": 0.2771083858399058,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.14899617018143504
+    },
+    "inputs": {
+      "tracking60": 0.014776761442796979
+    }
+  },
+  "ALKYLAMINE": {
+    "score": 0.31573157809219116,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.03639656106723912
+    },
+    "inputs": {
+      "tracking60": 0.022820814811217553
+    }
+  },
+  "AMBER": {
+    "score": 0.32624991563122785,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.08465886779432899
+    },
+    "inputs": {
+      "tracking60": 0.02491488057302487
+    }
+  },
+  "AMBUJACEM": {
+    "score": 0.2841661455281171,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11403459143247843
+    },
+    "inputs": {
+      "tracking60": 0.016293718463747373
+    }
+  },
+  "ANANTRAJ": {
+    "score": 0.2887435256011388,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.09163983361561805
+    },
+    "inputs": {
+      "tracking60": 0.01726541042727988
+    }
+  },
+  "ARE&M": {
+    "score": 0.2611133271233359,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.23033562536866647
+    },
+    "inputs": {
+      "tracking60": 0.011247502695285957
+    }
+  },
+  "APARINDS": {
+    "score": 0.33495298145908736,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.12398684059679374
+    },
+    "inputs": {
+      "tracking60": 0.026621292199651585
+    }
+  },
+  "APOLLO": {
+    "score": 0.3524001112999901,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.20134857516302046
+    },
+    "inputs": {
+      "tracking60": 0.029977960593999785
+    }
+  },
+  "APOLLOHOSP": {
+    "score": 0.302073585794973,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.02758860895796811
+    },
+    "inputs": {
+      "tracking60": 0.02004454565005047
+    }
+  },
+  "ARVIND": {
+    "score": 0.29157786379461825,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07787865404787367
+    },
+    "inputs": {
+      "tracking60": 0.017862497821752074
+    }
+  },
+  "ASAHIINDIA": {
+    "score": 0.2916100016409242,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.0777230732428145
+    },
+    "inputs": {
+      "tracking60": 0.017869248357711972
+    }
+  },
+  "ASHAPURMIN": {
+    "score": 0.306634884393845,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.006044569430239165
+    },
+    "inputs": {
+      "tracking60": 0.020979325576777792
+    }
+  },
+  "ASHOKA": {
+    "score": 0.32407258985021326,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.07473625980906065
+    },
+    "inputs": {
+      "tracking60": 0.024484345957941436
+    }
+  },
+  "ASIANPAINT": {
+    "score": 0.2745442351499357,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.16183328725633636
+    },
+    "inputs": {
+      "tracking60": 0.01421976843583459
+    }
+  },
+  "ASTERDM": {
+    "score": 0.31530703489684125,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.03443078161149908
+    },
+    "inputs": {
+      "tracking60": 0.02273552109583824
+    }
+  },
+  "ASTRAL": {
+    "score": 0.28475248518041474,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11115391228107063
+    },
+    "inputs": {
+      "tracking60": 0.016418708999649985
+    }
+  },
+  "ASTRAMICRO": {
+    "score": 0.30776942166899357,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.0007138189280360974
+    },
+    "inputs": {
+      "tracking60": 0.02121062289487997
+    }
+  },
+  "ATUL": {
+    "score": 0.2775886300705815,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.14660005604409565
+    },
+    "inputs": {
+      "tracking60": 0.014880727061447538
+    }
+  },
+  "AURIONPRO": {
+    "score": 0.37773113470067554,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.31066481521578176
+    },
+    "inputs": {
+      "tracking60": 0.03472111132648448
+    }
+  },
+  "AUROPHARMA": {
+    "score": 0.27690191741807557,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.15002710356898183
+    },
+    "inputs": {
+      "tracking60": 0.014732030006279172
+    }
+  },
+  "AVANTIFEED": {
+    "score": 0.3345004206160486,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.12195454641465889
+    },
+    "inputs": {
+      "tracking60": 0.02653311245953278
+    }
+  },
+  "DMART": {
+    "score": 0.2902431814865044,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.08434885858669473
+    },
+    "inputs": {
+      "tracking60": 0.017581760436503342
+    }
+  },
+  "AXISBANK": {
+    "score": 0.286960698488247,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1003368577078317
+    },
+    "inputs": {
+      "tracking60": 0.01688805299005454
+    }
+  },
+  "BAJAJCON": {
+    "score": 0.33889165801630144,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.14161714603382625
+    },
+    "inputs": {
+      "tracking60": 0.027386258101398928
+    }
+  },
+  "BALAMINES": {
+    "score": 0.34819606712490153,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.1828763473481495
+    },
+    "inputs": {
+      "tracking60": 0.02917646430352692
+    }
+  },
+  "BALRAMCHIN": {
+    "score": 0.3241069302425524,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.07489302546273971
+    },
+    "inputs": {
+      "tracking60": 0.024491147903605844
+    }
+  },
+  "BANCOINDIA": {
+    "score": 0.3349149615807053,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.12381615897539681
+    },
+    "inputs": {
+      "tracking60": 0.026613886450449455
+    }
+  },
+  "BATAINDIA": {
+    "score": 0.2692068341210815,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18879607346580204
+    },
+    "inputs": {
+      "tracking60": 0.01304987310191595
+    }
+  },
+  "BERGEPAINT": {
+    "score": 0.28316776581036157,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11894788096695796
+    },
+    "inputs": {
+      "tracking60": 0.016080534468001378
+    }
+  },
+  "BLS": {
+    "score": 0.32633643727893685,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.0850524594164293
+    },
+    "inputs": {
+      "tracking60": 0.024931958222144196
+    }
+  },
+  "BSE": {
+    "score": 0.3147087866855676,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.03165826286996753
+    },
+    "inputs": {
+      "tracking60": 0.02261522356005238
+    }
+  },
+  "BBOX": {
+    "score": 0.3743259968289223,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.2961520084799465
+    },
+    "inputs": {
+      "tracking60": 0.03409141138559498
+    }
+  },
+  "BHARTIARTL": {
+    "score": 0.2775653662612908,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.14671606881210505
+    },
+    "inputs": {
+      "tracking60": 0.014875693353324245
+    }
+  },
+  "BIOCON": {
+    "score": 0.2822171755959447,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12363573434443771
+    },
+    "inputs": {
+      "tracking60": 0.015877131980224245
+    }
+  },
+  "BIRLACORPN": {
+    "score": 0.2732376462859881,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.16840320692775018
+    },
+    "inputs": {
+      "tracking60": 0.013934704484798662
+    }
+  },
+  "BLUESTARCO": {
+    "score": 0.30906582087652507,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.005364117258078144
+    },
+    "inputs": {
+      "tracking60": 0.021474340046688786
+    }
+  },
+  "BPCL": {
+    "score": 0.2701187169590527,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18416592493825312
+    },
+    "inputs": {
+      "tracking60": 0.013250771818971687
+    }
+  },
+  "BRIGADE": {
+    "score": 0.2992048600225497,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.041232700070250296
+    },
+    "inputs": {
+      "tracking60": 0.019452538636983846
+    }
+  },
+  "BSOFT": {
+    "score": 0.33942882501450183,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.1440138163203747
+    },
+    "inputs": {
+      "tracking60": 0.027490247850951968
+    }
+  },
+  "BRITANNIA": {
+    "score": 0.2843095838459041,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11332955016406904
+    },
+    "inputs": {
+      "tracking60": 0.016324309682463584
+    }
+  },
+  "CASTROLIND": {
+    "score": 0.263605914466009,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.2174557628746382
+    },
+    "inputs": {
+      "tracking60": 0.011806350394341166
+    }
+  },
+  "CCL": {
+    "score": 0.29144529062500324,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07852055361118333
+    },
+    "inputs": {
+      "tracking60": 0.017834646274878303
+    }
+  },
+  "CESC": {
+    "score": 0.2661272170075911,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.20450682433493753
+    },
+    "inputs": {
+      "tracking60": 0.012368195251883254
+    }
+  },
+  "CIEINDIA": {
+    "score": 0.2751970231290357,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1585581577949817
+    },
+    "inputs": {
+      "tracking60": 0.014361873878686529
+    }
+  },
+  "CEMPRO": {
+    "score": 0.3270816062219379,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.08844005037418862
+    },
+    "inputs": {
+      "tracking60": 0.025078943286073394
+    }
+  },
+  "CERA": {
+    "score": 0.2675002225149628,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.19748822374420455
+    },
+    "inputs": {
+      "tracking60": 0.012672727135863943
+    }
+  },
+  "CHAMBLFERT": {
+    "score": 0.2691494057137446,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18908800128081757
+    },
+    "inputs": {
+      "tracking60": 0.013037206570127488
+    }
+  },
+  "CHENNPETRO": {
+    "score": 0.38203927591797016,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.32895293289265964
+    },
+    "inputs": {
+      "tracking60": 0.03551461921436082
+    }
+  },
+  "COALINDIA": {
+    "score": 0.2648306458828656,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.21115592167909558
+    },
+    "inputs": {
+      "tracking60": 0.012079695840239716
+    }
+  },
+  "COFORGE": {
+    "score": 0.3082681219819322,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.0016259243815608074
+    },
+    "inputs": {
+      "tracking60": 0.02131214262504435
+    }
+  },
+  "COLPAL": {
+    "score": 0.28391529002175836,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11526813568589224
+    },
+    "inputs": {
+      "tracking60": 0.016240195891746103
+    }
+  },
+  "CONCOR": {
+    "score": 0.2575446168512246,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.24891538921159145
+    },
+    "inputs": {
+      "tracking60": 0.010441340496161399
+    }
+  },
+  "COROMANDEL": {
+    "score": 0.2927358206326536,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07227927713595741
+    },
+    "inputs": {
+      "tracking60": 0.01810545064091595
+    }
+  },
+  "CROMPTON": {
+    "score": 0.32254112674641106,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.0677362208786577
+    },
+    "inputs": {
+      "tracking60": 0.02418061945066185
+    }
+  },
+  "CUPID": {
+    "score": 0.3679427132893125,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.2688016372779345
+    },
+    "inputs": {
+      "tracking60": 0.03290469902576684
+    }
+  },
+  "CYIENT": {
+    "score": 0.33819377827462366,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.1385006582539441
+    },
+    "inputs": {
+      "tracking60": 0.02725103600366859
+    }
+  },
+  "DABUR": {
+    "score": 0.2898620750052773,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.08619959010498665
+    },
+    "inputs": {
+      "tracking60": 0.017501458565963503
+    }
+  },
+  "DALBHARAT": {
+    "score": 0.3016314809351005,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.029686502064800738
+    },
+    "inputs": {
+      "tracking60": 0.019953519621149867
+    }
+  },
+  "DATAMATICS": {
+    "score": 0.2938316945314645,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.06699205105563817
+    },
+    "inputs": {
+      "tracking60": 0.018334859466572363
+    }
+  },
+  "DEEPAKFERT": {
+    "score": 0.32899622892422536,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.0971259466291982
+    },
+    "inputs": {
+      "tracking60": 0.02545581789468004
+    }
+  },
+  "DLF": {
+    "score": 0.2709206995077268,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18010193439752842
+    },
+    "inputs": {
+      "tracking60": 0.013427105360088227
+    }
+  },
+  "DBL": {
+    "score": 0.2789885931797147,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.13962964646240364
+    },
+    "inputs": {
+      "tracking60": 0.015183167973220241
+    }
+  },
+  "DEEPAKNTR": {
+    "score": 0.2856615104800381,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.10669492964926182
+    },
+    "inputs": {
+      "tracking60": 0.016612180955198334
+    }
+  },
+  "DIXON": {
+    "score": 0.31488500017644416,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.032475201442573924
+    },
+    "inputs": {
+      "tracking60": 0.022650669919963614
+    }
+  },
+  "EIDPARRY": {
+    "score": 0.26517497473651036,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.20938810468040292
+    },
+    "inputs": {
+      "tracking60": 0.012156400111153178
+    }
+  },
+  "EIHOTEL": {
+    "score": 0.2884047337316494,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.09329006928049659
+    },
+    "inputs": {
+      "tracking60": 0.017193807923398818
+    }
+  },
+  "EMBDL": {
+    "score": 0.2897764584712659,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.08661555962160954
+    },
+    "inputs": {
+      "tracking60": 0.0174834099565665
+    }
+  },
+  "ENGINERSIN": {
+    "score": 0.346729772240851,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.17640926868921053
+    },
+    "inputs": {
+      "tracking60": 0.02889586254789228
+    }
+  },
+  "FIEMIND": {
+    "score": 0.3310172204332403,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.10626649546775124
+    },
+    "inputs": {
+      "tracking60": 0.025852419542321505
+    }
+  },
+  "FSL": {
+    "score": 0.31265890451072315,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.022136580584805415
+    },
+    "inputs": {
+      "tracking60": 0.022202084814303757
+    }
+  },
+  "GAIL": {
+    "score": 0.28491192632215534,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11037119781174157
+    },
+    "inputs": {
+      "tracking60": 0.016452670401055053
+    }
+  },
+  "GMRAIRPORT": {
+    "score": 0.2887821635571045,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.0914517034681191
+    },
+    "inputs": {
+      "tracking60": 0.017273573255112976
+    }
+  },
+  "GODREJIND": {
+    "score": 0.31352234404543483,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.02615136870391314
+    },
+    "inputs": {
+      "tracking60": 0.022376283498769356
+    }
+  },
+  "GODREJPROP": {
+    "score": 0.29146012967679175,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07844869658972976
+    },
+    "inputs": {
+      "tracking60": 0.01783776409784566
+    }
+  },
+  "GOKEX": {
+    "score": 0.33876087932144655,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.14103337258406756
+    },
+    "inputs": {
+      "tracking60": 0.027360928603563185
+    }
+  },
+  "GESHIP": {
+    "score": 0.33077687547350476,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.10518094706004485
+    },
+    "inputs": {
+      "tracking60": 0.02580531840050877
+    }
+  },
+  "GMDCLTD": {
+    "score": 0.2952154918990922,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.06033210793260061
+    },
+    "inputs": {
+      "tracking60": 0.01862382946853269
+    }
+  },
+  "GOLDIAM": {
+    "score": 0.30282008525164783,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.02405023846952356
+    },
+    "inputs": {
+      "tracking60": 0.020198072926198712
+    }
+  },
+  "GPPL": {
+    "score": 0.2936901696438794,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.06767421231089739
+    },
+    "inputs": {
+      "tracking60": 0.018305260994689376
+    }
+  },
+  "GRASIM": {
+    "score": 0.2737600613833495,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.16577400461401748
+    },
+    "inputs": {
+      "tracking60": 0.014048783626875016
+    }
+  },
+  "GRAVITA": {
+    "score": 0.28109211038458026,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12919641470693793
+    },
+    "inputs": {
+      "tracking60": 0.01563585817569368
+    }
+  },
+  "HCC": {
+    "score": 0.29127075566538646,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07936588809088094
+    },
+    "inputs": {
+      "tracking60": 0.017797967837578987
+    }
+  },
+  "HFCL": {
+    "score": 0.3729244424265363,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.29016320723880046
+    },
+    "inputs": {
+      "tracking60": 0.033831561733064515
+    }
+  },
+  "HGINFRA": {
+    "score": 0.2910886637351221,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.08024814173474498
+    },
+    "inputs": {
+      "tracking60": 0.017759687505076595
+    }
+  },
+  "HINDALCO": {
+    "score": 0.26938028943552567,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18791458077062437
+    },
+    "inputs": {
+      "tracking60": 0.013088120417418147
+    }
+  },
+  "HINDCOPPER": {
+    "score": 0.27702384494976584,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.14941824050964703
+    },
+    "inputs": {
+      "tracking60": 0.014758448123701367
+    }
+  },
+  "HINDPETRO": {
+    "score": 0.2828309400303644,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12060785147833349
+    },
+    "inputs": {
+      "tracking60": 0.016008509576337215
+    }
+  },
+  "HINDZINC": {
+    "score": 0.2767952774953779,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.150559761337281
+    },
+    "inputs": {
+      "tracking60": 0.014708918380022612
+    }
+  },
+  "ICIL": {
+    "score": 0.35544379561188977,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.2146595276396405
+    },
+    "inputs": {
+      "tracking60": 0.030555512968277174
+    }
+  },
+  "IGL": {
+    "score": 0.29127954320191235,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.0793233198161849
+    },
+    "inputs": {
+      "tracking60": 0.01779981484350608
+    }
+  },
+  "IMFA": {
+    "score": 0.2694183724883518,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18772109226193823
+    },
+    "inputs": {
+      "tracking60": 0.013096515740576528
+    }
+  },
+  "INDIACEM": {
+    "score": 0.33799517464355905,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.1376131894150401
+    },
+    "inputs": {
+      "tracking60": 0.02721252938771406
+    }
+  },
+  "INDIGO": {
+    "score": 0.2842894373231011,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1134285632676147
+    },
+    "inputs": {
+      "tracking60": 0.016320013577197052
+    }
+  },
+  "INDUSTOWER": {
+    "score": 0.2777391926812839,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.14584936990939829
+    },
+    "inputs": {
+      "tracking60": 0.014913298777122512
+    }
+  },
+  "IOC": {
+    "score": 0.26407365587801956,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.21504755882366283
+    },
+    "inputs": {
+      "tracking60": 0.011910840585394602
+    }
+  },
+  "IRB": {
+    "score": 0.29249645602970187,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.0734356729844796
+    },
+    "inputs": {
+      "tracking60": 0.01805527548109237
+    }
+  },
+  "IRCON": {
+    "score": 0.32064677779521605,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.059053350041995245
+    },
+    "inputs": {
+      "tracking60": 0.02380387611271766
+    }
+  },
+  "ITI": {
+    "score": 0.38028844055907135,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.3215302910128713
+    },
+    "inputs": {
+      "tracking60": 0.035192556277947186
+    }
+  },
+  "JAIBALAJI": {
+    "score": 0.4016091269606718,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.41108953554979916
+    },
+    "inputs": {
+      "tracking60": 0.03907846560048773
+    }
+  },
+  "JAMNAAUTO": {
+    "score": 0.33859000822530855,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.14027046794698048
+    },
+    "inputs": {
+      "tracking60": 0.027327826736114495
+    }
+  },
+  "JBMA": {
+    "score": 0.25492060774075076,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.2626842097994858
+    },
+    "inputs": {
+      "tracking60": 0.009843921563481305
+    }
+  },
+  "JKCEMENT": {
+    "score": 0.2961592723049047,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.05580028456677475
+    },
+    "inputs": {
+      "tracking60": 0.018820461929608314
+    }
+  },
+  "JKPAPER": {
+    "score": 0.2914977683384675,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07826644378515825
+    },
+    "inputs": {
+      "tracking60": 0.01784567191211995
+    }
+  },
+  "JPPOWER": {
+    "score": 0.2841617447028443,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.11405622616765458
+    },
+    "inputs": {
+      "tracking60": 0.0162927797486036
+    }
+  },
+  "JSWENERGY": {
+    "score": 0.29158408788457923,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.0778485221518098
+    },
+    "inputs": {
+      "tracking60": 0.01786380522241658
+    }
+  },
+  "JSWSTEEL": {
+    "score": 0.2722940236168662,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.17316022116707383
+    },
+    "inputs": {
+      "tracking60": 0.013728301158423752
+    }
+  },
+  "JSL": {
+    "score": 0.2749915696368728,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1595884263384611
+    },
+    "inputs": {
+      "tracking60": 0.014317171289260643
+    }
+  },
+  "KITEX": {
+    "score": 0.43257734368907896,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.5385111032991721
+    },
+    "inputs": {
+      "tracking60": 0.04460719309891873
+    }
+  },
+  "KNRCON": {
+    "score": 0.279098130566327,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.13908516695493423
+    },
+    "inputs": {
+      "tracking60": 0.015206792535988133
+    }
+  },
+  "KPRMILL": {
+    "score": 0.28867843750486694,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.09195678464291172
+    },
+    "inputs": {
+      "tracking60": 0.017251658156834573
+    }
+  },
+  "NETWORK18": {
+    "score": 0.2757806651292055,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.15563402179608998
+    },
+    "inputs": {
+      "tracking60": 0.014488749975031719
+    }
+  },
+  "NHPC": {
+    "score": 0.2802303767165768,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.13346473907863549
+    },
+    "inputs": {
+      "tracking60": 0.015450658740913193
+    }
+  },
+  "NLCINDIA": {
+    "score": 0.30110962817819176,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.03216506733876792
+    },
+    "inputs": {
+      "tracking60": 0.019845976508717035
+    }
+  },
+  "OBEROIRLTY": {
+    "score": 0.27956747164664625,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.13675368555814557
+    },
+    "inputs": {
+      "tracking60": 0.015307953787871798
+    }
+  },
+  "PAGEIND": {
+    "score": 0.30814027121722815,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.001026289534220679
+    },
+    "inputs": {
+      "tracking60": 0.021286124912909245
+    }
+  },
+  "PDSL": {
+    "score": 0.3527973628903158,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.20308882412881832
+    },
+    "inputs": {
+      "tracking60": 0.030053468708373696
+    }
+  },
+  "PFOCUS": {
+    "score": 0.3759532283519936,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.3030938380519538
+    },
+    "inputs": {
+      "tracking60": 0.03439261223190435
+    }
+  },
+  "PGIL": {
+    "score": 0.3129201419901058,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.02335190866869901
+    },
+    "inputs": {
+      "tracking60": 0.022254817000194407
+    }
+  },
+  "PHOENIXLTD": {
+    "score": 0.29202468034595286,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.07571649820626287
+    },
+    "inputs": {
+      "tracking60": 0.017956312163143
+    }
+  },
+  "REFEX": {
+    "score": 0.2952303919856769,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.06026049574676568
+    },
+    "inputs": {
+      "tracking60": 0.0186269366682638
+    }
+  },
+  "SAREGAMA": {
+    "score": 0.3391435559209099,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.14274126538690732
+    },
+    "inputs": {
+      "tracking60": 0.027435032807978602
+    }
+  },
+  "SHREECEM": {
+    "score": 0.2709201416298813,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18010475877305387
+    },
+    "inputs": {
+      "tracking60": 0.013426982812524975
+    }
+  },
+  "IDEA": {
+    "score": 0.28244388180039187,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12251686052986761
+    },
+    "inputs": {
+      "tracking60": 0.015925679086771036
+    }
+  },
+  "RAMCOCEM": {
+    "score": 0.26598713334341473,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.20522420603846225
+    },
+    "inputs": {
+      "tracking60": 0.012337068590822627
+    }
+  },
+  "STLTECH": {
+    "score": 0.40299934756800343,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.4168711519694214
+    },
+    "inputs": {
+      "tracking60": 0.03932932565698474
+    }
+  },
+  "SUNTV": {
+    "score": 0.369620080653038,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.2760074000592625
+    },
+    "inputs": {
+      "tracking60": 0.033217351738647115
+    }
+  },
+  "TATACOMM": {
+    "score": 0.3079896932042556,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.00031988427577938754
+    },
+    "inputs": {
+      "tracking60": 0.021255474511675268
+    }
+  },
+  "TEJASNET": {
+    "score": 0.31852653450659624,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.04930288266735652
+    },
+    "inputs": {
+      "tracking60": 0.023380810551299116
+    }
+  },
+  "TIPSMUSIC": {
+    "score": 0.3335568485894179,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.11771288479851591
+    },
+    "inputs": {
+      "tracking60": 0.0263490699019782
+    }
+  },
+  "TRIDENT": {
+    "score": 0.3100540574119058,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.009987825782972838
+    },
+    "inputs": {
+      "tracking60": 0.02167495933679669
+    }
+  },
+  "TTML": {
+    "score": 0.413214090212132,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.4591602180612291
+    },
+    "inputs": {
+      "tracking60": 0.041164216929430994
+    }
+  },
+  "ULTRACEMCO": {
+    "score": 0.27306276507950067,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.16928404676574874
+    },
+    "inputs": {
+      "tracking60": 0.013896485496286177
+    }
+  },
+  "VTL": {
+    "score": 0.278977017969919,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.13968719122624976
+    },
+    "inputs": {
+      "tracking60": 0.015180671148515552
+    }
+  },
+  "WABAG": {
+    "score": 0.3106700102246396,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.012865607164300632
+    },
+    "inputs": {
+      "tracking60": 0.02179982414060066
+    }
+  },
+  "WELSPUNLIV": {
+    "score": 0.35039756853512627,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.19256230327195478
+    },
+    "inputs": {
+      "tracking60": 0.029596730760849618
+    }
+  },
+  "ZEEL": {
+    "score": 0.35254451506088397,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.20198127126319304
+    },
+    "inputs": {
+      "tracking60": 0.030005412809421074
+    }
+  },
+  "BAJAJFINSV": {
+    "score": 0.26780431701910035,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.19593683607021964
+    },
+    "inputs": {
+      "tracking60": 0.012740040698594217
+    }
+  },
+  "BAJFINANCE": {
+    "score": 0.29356379450257,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.06828351289743002
+    },
+    "inputs": {
+      "tracking60": 0.018278823893285955
+    }
+  },
+  "BEL": {
+    "score": 0.2616563835403898,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.227522776223682
+    },
+    "inputs": {
+      "tracking60": 0.0113695501374223
+    }
+  },
+  "CIPLA": {
+    "score": 0.2743567134509738,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.16277500443715892
+    },
+    "inputs": {
+      "tracking60": 0.01417890802448257
+    }
+  },
+  "DRREDDY": {
+    "score": 0.28889486989970337,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.09090301601677614
+    },
+    "inputs": {
+      "tracking60": 0.017297380397450532
+    }
+  },
+  "HAL": {
+    "score": 0.2763435051858937,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1528177340435549
+    },
+    "inputs": {
+      "tracking60": 0.01461094661580419
+    }
+  },
+  "HCLTECH": {
+    "score": 0.32310933221503046,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.07033540625986617
+    },
+    "inputs": {
+      "tracking60": 0.024293396180256575
+    }
+  },
+  "HDFCBANK": {
+    "score": 0.2754358136818939,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.157361316325748
+    },
+    "inputs": {
+      "tracking60": 0.01441380394405215
+    }
+  },
+  "HDFCLIFE": {
+    "score": 0.2940077374770156,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.06614377768768377
+    },
+    "inputs": {
+      "tracking60": 0.018371665420057574
+    }
+  },
+  "HINDUNILVR": {
+    "score": 0.27090458697983616,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18018350897659738
+    },
+    "inputs": {
+      "tracking60": 0.013423565899489544
+    }
+  },
+  "ICICIBANK": {
+    "score": 0.2908633564237004,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.08134022860894372
+    },
+    "inputs": {
+      "tracking60": 0.01771230266404298
+    }
+  },
+  "IEX": {
+    "score": 0.2805178708047033,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.1320398395364425
+    },
+    "inputs": {
+      "tracking60": 0.015512484077240237
+    }
+  },
+  "INDUSINDBK": {
+    "score": 0.3036689902104346,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.020032460662511326
+    },
+    "inputs": {
+      "tracking60": 0.020372401331009315
+    }
+  },
+  "INFY": {
+    "score": 0.32020387636332115,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.057019386729007186
+    },
+    "inputs": {
+      "tracking60": 0.02371562395024674
+    }
+  },
+  "ITC": {
+    "score": 0.28162577018230384,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.12655709597678574
+    },
+    "inputs": {
+      "tracking60": 0.015750376261589608
+    }
+  },
+  "KOTAKBANK": {
+    "score": 0.27523094476904825,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.15838810000190334
+    },
+    "inputs": {
+      "tracking60": 0.014369252560439716
+    }
+  },
+  "LT": {
+    "score": 0.2634250751744699,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.21838756358864236
+    },
+    "inputs": {
+      "tracking60": 0.011765920251143543
+    }
+  },
+  "NESTLEIND": {
+    "score": 0.29100316045963087,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.08066252588878875
+    },
+    "inputs": {
+      "tracking60": 0.017741707683388307
+    }
+  },
+  "NTPC": {
+    "score": 0.2706342861556059,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18155244418633573
+    },
+    "inputs": {
+      "tracking60": 0.013364168814119056
+    }
+  },
+  "ONGC": {
+    "score": 0.26945533433656094,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.18753331676440546
+    },
+    "inputs": {
+      "tracking60": 0.013104663180410129
+    }
+  },
+  "PNB": {
+    "score": 0.3022995626370533,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.026516967604082165
+    },
+    "inputs": {
+      "tracking60": 0.020091043375092894
+    }
+  },
+  "POWERGRID": {
+    "score": 0.2766541112702576,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.15126507005980322
+    },
+    "inputs": {
+      "tracking60": 0.014678315556670433
+    }
+  },
+  "RELIANCE": {
+    "score": 0.289634515783519,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.0873053511406673
+    },
+    "inputs": {
+      "tracking60": 0.017453480413185743
+    }
+  },
+  "SBILIFE": {
+    "score": 0.2711302293968007,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.17904140296600685
+    },
+    "inputs": {
+      "tracking60": 0.01347312103382359
+    }
+  },
+  "SBIN": {
+    "score": 0.2736913868107556,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.16611945023488586
+    },
+    "inputs": {
+      "tracking60": 0.01403379499710816
+    }
+  },
+  "SUNPHARMA": {
+    "score": 0.2788139442710872,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.14049804816365444
+    },
+    "inputs": {
+      "tracking60": 0.015145488666253676
+    }
+  },
+  "TATAPOWER": {
+    "score": 0.2644419871196417,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.2131531002768187
+    },
+    "inputs": {
+      "tracking60": 0.011993039739333565
+    }
+  },
+  "TATASTEEL": {
+    "score": 0.2792366062282364,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.13839703081774918
+    },
+    "inputs": {
+      "tracking60": 0.015236650253574862
+    }
+  },
+  "TCS": {
+    "score": 0.31299438936089996,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.02369722116173952
+    },
+    "inputs": {
+      "tracking60": 0.02226979985364336
+    }
+  },
+  "TECHM": {
+    "score": 0.3154314608492735,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.03500706384786349
+    },
+    "inputs": {
+      "tracking60": 0.02276052555547032
+    }
+  },
+  "TITAN": {
+    "score": 0.2802785422844517,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.13322595510714544
+    },
+    "inputs": {
+      "tracking60": 0.015461019400671816
+    }
+  },
+  "TRENT": {
+    "score": 0.3121574311900751,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": 0.01980207555593204
+    },
+    "inputs": {
+      "tracking60": 0.022100792369262236
+    }
+  },
+  "WIPRO": {
+    "score": 0.30499759524499614,
+    "base_log_odds": -0.8098544152049263,
+    "contributions": {
+      "tracking60": -0.013756998299328329
+    },
+    "inputs": {
+      "tracking60": 0.020644688997418673
+    }
+  }
+}

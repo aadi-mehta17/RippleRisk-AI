@@ -1,0 +1,18 @@
+customer,supplier,period,page,relationship,share
+MARUTI,LUMAXIND,FY2023-24,121,Lighting customer,
+M&M,LUMAXIND,FY2023-24,121,Lighting customer,
+HEROMOTOCO,LUMAXIND,FY2023-24,121,Lighting customer,
+TVSMOTOR,LUMAXIND,FY2023-24,121,Lighting customer,
+TVSMOTOR,GABRIEL,FY2024-25,102,Two-wheeler customer,
+BAJAJ-AUTO,GABRIEL,FY2024-25,102,Two-wheeler customer,
+ATHERENERG,GABRIEL,FY2024-25,102,Electric vehicle customer,
+OLAELEC,GABRIEL,FY2024-25,102,Electric vehicle customer,
+MARUTI,GABRIEL,FY2024-25,103,Passenger vehicle customer,
+M&M,GABRIEL,FY2024-25,103,Passenger vehicle customer,
+ASHOKLEY,GABRIEL,FY2024-25,103,Commercial vehicle partner,
+M&M,LUMAXTECH,H1 FY2026-27,26,Customer revenue,0.30
+BAJAJ-AUTO,LUMAXTECH,H1 FY2026-27,26,Customer revenue,0.16
+MARUTI,LUMAXTECH,H1 FY2026-27,26,Customer revenue,0.10
+LUMAXIND,LUMAXTECH,H1 FY2026-27,26,Customer revenue,0.06
+BAJAJ-AUTO,ENDURANCE,FY2018-19,4,Consolidated sales,0.389
+HEROMOTOCO,ENDURANCE,FY2018-19,4,Indian automotive customer,

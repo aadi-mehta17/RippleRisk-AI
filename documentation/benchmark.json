@@ -1,0 +1,26 @@
+{
+  "screener": {
+    "first_ms": 177.97,
+    "warm_median_ms": 0.29,
+    "warm_p95_ms": 0.39,
+    "runs": 31
+  },
+  "announcements": {
+    "first_ms": 11.32,
+    "warm_median_ms": 0.53,
+    "warm_p95_ms": 0.75,
+    "runs": 31
+  },
+  "portfolio_100": {
+    "first_ms": 357.21,
+    "warm_median_ms": 220.15,
+    "warm_p95_ms": 242.5,
+    "runs": 6
+  },
+  "simulation_100": {
+    "first_ms": 58.89,
+    "warm_median_ms": 62.61,
+    "warm_p95_ms": 68.21,
+    "runs": 6
+  }
+}

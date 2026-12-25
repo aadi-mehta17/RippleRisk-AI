@@ -1,0 +1,113 @@
+"""Render the December 2026 local research brief from the verified snapshot."""
+from pathlib import Path
+import json
+import csv
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.colors import HexColor
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import Paragraph
+
+root=Path(__file__).resolve().parents[1]
+out=root/"documentation"
+study=json.loads((root/"models/multi_sector.json").read_text())
+challenger=json.loads((root/"models/challenger.json").read_text())
+coverage=json.loads((root/"data/coverage.json").read_text())
+quotes=list(csv.DictReader((root/".local/kotak-quote-coverage.csv").open(encoding="utf-8-sig")))
+quote_counts={venue:(sum(r["venue"]==venue for r in quotes),sum(r["venue"]==venue and r["status"]=="quote" for r in quotes)) for venue in ("NSE","BSE")}
+quote_counts["Total"]=(len(quotes),sum(r["status"]=="quote" for r in quotes))
+alloc=json.loads((out/"portfolio-example.json").read_text())
+pdf=Canvas(str(out/"RippleRisk.pdf"),pagesize=A4)
+pdf.setTitle("RippleRisk AI | Indian equities research")
+pdf.setAuthor("Aadi")
+navy,green,grey,light=map(HexColor,["#102B40","#006F63","#445A6E","#E5F1EF"])
+def text(x,y,label,size=11,color=navy,bold=False,right=False):
+    pdf.setFillColor(color)
+    pdf.setFont("Helvetica-Bold" if bold else "Helvetica",size)
+    (pdf.drawRightString if right else pdf.drawString)(x,y,label)
+def para(y,copy,space):
+    p=Paragraph(copy,ParagraphStyle("p",fontName="Helvetica",fontSize=11.5,leading=17,textColor=grey))
+    _,h=p.wrap(498,space)
+    assert h<=space,(copy,h)
+    p.drawOn(pdf,48,y-h)
+def page(n,section,title):
+    text(48,789,"RippleRisk AI     /     "+section.upper(),10,green,True)
+    text(547,789,"25 DEC 2026",10,grey,right=True)
+    text(48,734,title,24,navy,True)
+    text(48,36,"Aadi     /     Local research project",9,grey)
+    text(547,36,f"{n}   /   4",9,grey,right=True)
+def sub(y,copy):
+    text(48,y,copy,15,green,True)
+def table(y,rows):
+    for i,row in enumerate(rows):
+        pdf.setFillColor(navy if i==0 else light if i%2 else HexColor("#FFFFFF"))
+        pdf.rect(48,y-10,499,32,fill=1,stroke=0)
+        for j,word in enumerate(row):
+            text([58,314,425,537][j],y,word,10,HexColor("#FFFFFF") if not i else navy,i==0,j>0)
+        y-=32
+page(1,"Data coverage","What can a portfolio owner see?")
+para(704,"RippleRisk brings exchange records, company filings and historical portfolio tests into one local application. The first question for any holding is whether the available evidence can support the analysis a user wants.",73)
+sub(608,"From exchange listings to research data")
+for i,(label,value) in enumerate([("Active equities",coverage["active"]),("Traded during the archive",coverage["recent"]),("Traded in latest session",coverage["latest_session"]),("Adjusted research panel",study["symbols"])]):
+    y=563-44*i
+    text(48,y,label,11)
+    pdf.setFillColor(light)
+    pdf.rect(214,y-2,272,12,fill=1,stroke=0)
+    pdf.setFillColor(green)
+    pdf.rect(214,y-2,272*value/coverage["active"],12,fill=1,stroke=0)
+    text(547,y,f"{value:,}",11,navy,True,True)
+para(397,f"The directory includes inactive and other securities and matches them by ISIN across NSE and BSE. The saved close archive runs from {coverage['start']} to {coverage['end']}. Kotak Neo supplements the archive with timestamped quotes from both venues.",86)
+sub(279,"What a missing price means")
+para(260,f"The archive has no matching trade for {coverage['active']-coverage['recent']} active equities. The screener uses each venue's latest session and leaves missing comparisons blank. The research model uses a separate adjusted series.",80)
+sub(162,"What a supplier link means")
+para(144,f"The project records {len(json.loads((root/'data/contract_links.json').read_text()))+len(list(csv.DictReader((root/'data/disclosed_links.csv').open(encoding='utf-8-sig'))))} disclosed links. Historical sales shares exist for a small subset. A named customer establishes a relationship, while the size and timing of any loss remain unknown. Hypothetical links support a separate demonstration.",70)
+text(48,64,"Sources     data/coverage.json, data/directory.csv, data/disclosures.json and data/contract_links.json",8.8,grey)
+pdf.showPage()
+page(2,"Model evaluation","How well did the model rank risk?")
+para(704,"For each of 218 stocks, the model estimates the chance of trailing the average return of the other 217 stocks by more than five percentage points over 20 trading sessions. The test includes 34,662 stock observations across 159 dates from 2 April to 23 November 2026.",80)
+sub(598,"The simplest signal won earlier validation")
+para(580,"Each annual fit used outcomes known before that year. Across 2021-2025, the lowest mean probability error came from a logistic model using one input, the 60-session volatility of daily returns relative to peers.",67)
+rows=[["Model","Validation Brier","2026 Brier","Avg. precision"]]
+for name,label in [("constant","Fixed training rate"),("basic","Basic features"),("tracking","Relative volatility"),("expanded","All eight features")]:
+    r=study["test"][name]
+    rows.append([label,"%.5f"%study["validation"][name],"%.5f"%r["brier"],f"{r['average_precision']:.2%}"])
+table(475,rows)
+para(316,"Lower Brier scores indicate smaller probability errors. Higher average precision indicates better ranking. The eight-feature model performed slightly better on 2026 error, but changing the winner after viewing those results would bias the comparison.",70)
+sub(220,"How much confidence should we place in the gain?")
+para(200,"The selected model reduced mean squared error by 0.00259. Resampling complete dates in consecutive blocks preserves common market moves and some overlap between outcomes. Across 5,000 resamples, the 95% range was +0.00015 to +0.00467 for 20-day blocks and -0.00017 to +0.00476 for 40-day blocks. The longer range includes zero. No estimate reached the 50% alert threshold in this test.",115)
+text(48,64,"Sources     models/multi_sector.json and models/multi_predictions.csv. The sample favours surviving companies.",8.8,grey)
+pdf.showPage()
+page(3,"Portfolio comparison","Did the fitted weights reduce risk?")
+para(704,"In the five-stock example, the fitted portfolio had lower volatility than the entered portfolio in 2025. Equal weights produced slightly lower volatility still, with a much higher return than the fitted portfolio.",70)
+sub(611,"Same holdings, different starting weights")
+para(592,"The example invests INR 1 million across TCS, ITC, Reliance, SBI and Maruti. The optimizer uses 2019-2024 adjusted returns and a shrinkage covariance estimate. Each weight must be between zero and 35%. The test holds the starting shares throughout 2025.",80)
+rows=[["Allocation","Return","Volatility","Max drawdown"]]
+for key,label in [("entered","Entered"),("equal","Equal weight"),("min_variance","Minimum variance")]:
+    r=alloc["comparison"][key]["evaluation"]
+    rows.append([label]+[f"{r[k]:.2%}" for k in ["total_return","annual_volatility","max_drawdown"]])
+table(472,rows)
+para(342,"Volatility is annualized over 252 trading sessions. Drawdown measures the largest decline from a prior peak. The optimizer minimizes estimated variance. It cannot guarantee a higher return or a smaller drawdown. These figures exclude taxes and transaction costs.",79)
+sub(236,"Conditions for a wider release")
+para(216,"Keep estimates experimental until a fresh period confirms the result. Expand the panel using historical membership and independently checked adjustments. Validate relationship dates before testing any disruption effect. Review redistribution permissions, separate user accounts and monitor feed freshness before public access.",90)
+para(115,"Local regression checks covered 80 backend tests and 20 frontend tests. The application remains private and bound to the local computer.",45)
+text(48,64,"Sources     documentation/portfolio-example.json, benchmark.json and http-benchmark.json",8.8,grey)
+pdf.showPage()
+page(4,"Private integration","Live data and model improvements")
+para(704,"Google sign-in, Gmail SMTP, Kotak Neo read-only market quotes and a local language model are configured. Quote coverage was audited on 24 December 2026 by exchange listing, including securities listed on both venues.",75)
+rows=[["Exchange","Listings","Prices","Coverage"]]+[[venue,f"{count:,}",f"{priced:,}",f"{priced/count:.2%}"] for venue,(count,priced) in quote_counts.items()]
+table(601,rows)
+sub(443,"Market-regime challenger")
+rows=[["Model","2026 Brier","Avg. precision","Calibration error"]]
+for name,label in [("tracking","Tracking"),("regime","Market regime"),("regime_relative","Regime + relative signals")]:
+    r=challenger["test"][name]
+    rows.append([label,f"{r['brier']:.5f}",f"{r['average_precision']:.2%}",f"{r['calibration_error']:.2%}"])
+table(406,rows)
+para(268,"The new candidate improved calibration and Brier error on previously reviewed outcomes. Its 40-session uncertainty interval for improvement versus tracking includes zero. The frozen model remains active pending genuinely new outcomes.",68)
+sub(174,"Remaining data gaps")
+no_price=sum(r["status"]=="no positive quote returned" for r in quotes)
+unmapped=sum(r["status"]=="no provider instrument" for r in quotes)
+para(155,f"Kotak supplied no positive quote for {no_price} listings and had no instrument match for {unmapped} listings. Older daily histories can be incomplete during broker service interruptions. The interface identifies missing prices and partial history ranges explicitly.",70)
+text(48,64,"Sources     models/challenger.json and private listing-level Kotak quote coverage audit",8.8,grey)
+pdf.save()
+
+

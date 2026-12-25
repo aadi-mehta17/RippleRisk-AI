@@ -1,0 +1,302 @@
+{
+  "exploratory": true,
+  "annual": {
+    "2022": {
+      "constant": {
+        "brier": 0.14218511186043717,
+        "average_precision": 0.16784140969162994,
+        "top_two_precision": null,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.14205242344407504,
+        "average_precision": 0.19975702252980732,
+        "top_two_precision": 0.1696035242290749,
+        "alerts": 5,
+        "hits": 4
+      },
+      "extended": {
+        "brier": 0.144993157057864,
+        "average_precision": 0.20269540585867102,
+        "top_two_precision": 0.1828193832599119,
+        "alerts": 5,
+        "hits": 4
+      },
+      "boosted": {
+        "brier": 0.1461571282048462,
+        "average_precision": 0.16265729669541606,
+        "top_two_precision": 0.16519823788546256,
+        "alerts": 0,
+        "hits": 0
+      },
+      "ensemble": {
+        "brier": 0.14367215763164332,
+        "average_precision": 0.19691452429083556,
+        "top_two_precision": 0.16519823788546256,
+        "alerts": 0,
+        "hits": 0
+      },
+      "calibrated": {
+        "brier": 0.14088586681420068,
+        "average_precision": 0.1723918668349396,
+        "top_two_precision": 0.1828193832599119,
+        "alerts": 0,
+        "hits": 0
+      }
+    },
+    "2023": {
+      "constant": {
+        "brier": 0.11914669638988656,
+        "average_precision": 0.131390134529148,
+        "top_two_precision": null,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.12244054892898293,
+        "average_precision": 0.16213081257599427,
+        "top_two_precision": 0.13228699551569506,
+        "alerts": 0,
+        "hits": 0
+      },
+      "extended": {
+        "brier": 0.11762027827081908,
+        "average_precision": 0.15338113503236067,
+        "top_two_precision": 0.11883408071748879,
+        "alerts": 0,
+        "hits": 0
+      },
+      "boosted": {
+        "brier": 0.16575229682423562,
+        "average_precision": 0.1445729485719287,
+        "top_two_precision": 0.15022421524663676,
+        "alerts": 108,
+        "hits": 30
+      },
+      "ensemble": {
+        "brier": 0.12907783103336684,
+        "average_precision": 0.14489821829953187,
+        "top_two_precision": 0.12780269058295965,
+        "alerts": 0,
+        "hits": 0
+      },
+      "calibrated": {
+        "brier": 0.11648779305231964,
+        "average_precision": 0.12971429575313032,
+        "top_two_precision": 0.11659192825112108,
+        "alerts": 0,
+        "hits": 0
+      }
+    },
+    "2024": {
+      "constant": {
+        "brier": 0.17343899619271683,
+        "average_precision": 0.22100456621004566,
+        "top_two_precision": null,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.1711096413464534,
+        "average_precision": 0.27896363676895886,
+        "top_two_precision": 0.2762557077625571,
+        "alerts": 0,
+        "hits": 0
+      },
+      "extended": {
+        "brier": 0.17084806518859225,
+        "average_precision": 0.2756339181678854,
+        "top_two_precision": 0.3013698630136986,
+        "alerts": 0,
+        "hits": 0
+      },
+      "boosted": {
+        "brier": 0.16927967154094162,
+        "average_precision": 0.28082692082295574,
+        "top_two_precision": 0.3036529680365297,
+        "alerts": 0,
+        "hits": 0
+      },
+      "ensemble": {
+        "brier": 0.16986709768201752,
+        "average_precision": 0.27973252220689604,
+        "top_two_precision": 0.24429223744292236,
+        "alerts": 0,
+        "hits": 0
+      },
+      "calibrated": {
+        "brier": 0.17560450819807658,
+        "average_precision": 0.16667054180459484,
+        "top_two_precision": 0.0365296803652968,
+        "alerts": 0,
+        "hits": 0
+      }
+    },
+    "2025": {
+      "constant": {
+        "brier": 0.1279436762581538,
+        "average_precision": 0.14774774774774774,
+        "top_two_precision": null,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.12584732509377738,
+        "average_precision": 0.1855404272726683,
+        "top_two_precision": 0.14189189189189189,
+        "alerts": 0,
+        "hits": 0
+      },
+      "extended": {
+        "brier": 0.12198383006423179,
+        "average_precision": 0.28813899340462185,
+        "top_two_precision": 0.23423423423423423,
+        "alerts": 0,
+        "hits": 0
+      },
+      "boosted": {
+        "brier": 0.12433387088052078,
+        "average_precision": 0.23520866190219394,
+        "top_two_precision": 0.25225225225225223,
+        "alerts": 0,
+        "hits": 0
+      },
+      "ensemble": {
+        "brier": 0.123637359594109,
+        "average_precision": 0.24635880256331594,
+        "top_two_precision": 0.25225225225225223,
+        "alerts": 0,
+        "hits": 0
+      },
+      "calibrated": {
+        "brier": 0.1271966134652086,
+        "average_precision": 0.11180103914384305,
+        "top_two_precision": 0.08558558558558559,
+        "alerts": 0,
+        "hits": 0
+      }
+    },
+    "2026": {
+      "constant": {
+        "brier": 0.12964770476360904,
+        "average_precision": 0.150970184571699,
+        "top_two_precision": null,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.12484843891702736,
+        "average_precision": 0.27809134524297846,
+        "top_two_precision": 0.2535211267605634,
+        "alerts": 0,
+        "hits": 0
+      },
+      "extended": {
+        "brier": 0.1260617129812607,
+        "average_precision": 0.20592418303297969,
+        "top_two_precision": 0.1807511737089202,
+        "alerts": 0,
+        "hits": 0
+      },
+      "boosted": {
+        "brier": 0.12739050257994144,
+        "average_precision": 0.2067048784121148,
+        "top_two_precision": 0.16666666666666666,
+        "alerts": 0,
+        "hits": 0
+      },
+      "ensemble": {
+        "brier": 0.12545011018423408,
+        "average_precision": 0.2526934083945934,
+        "top_two_precision": 0.16666666666666666,
+        "alerts": 0,
+        "hits": 0
+      },
+      "calibrated": {
+        "brier": 0.12784252676829438,
+        "average_precision": 0.2526934083945934,
+        "top_two_precision": 0.16666666666666666,
+        "alerts": 0,
+        "hits": 0
+      }
+    }
+  },
+  "mean_brier": {
+    "constant": 0.1384724370929607,
+    "logistic": 0.13725967554606322,
+    "extended": 0.13630140871255356,
+    "boosted": 0.14658269400609714,
+    "ensemble": 0.13834091122507414,
+    "calibrated": 0.13760346165961995
+  },
+  "dataset_sha256": "abd87b1bd34ab1cea586110dbf79ca0f3027b68b0d9757f90420cffc37d5ace3",
+  "rows": 11023,
+  "dates": 1104,
+  "pooled": {
+    "constant": {
+      "brier": 0.1384622425830805,
+      "average_precision": 0.15717520375484592,
+      "top_two_precision": null,
+      "alerts": 0,
+      "hits": 0
+    },
+    "logistic": {
+      "brier": 0.13729632160194863,
+      "average_precision": 0.1955812523976358,
+      "top_two_precision": 0.19384057971014493,
+      "alerts": 5,
+      "hits": 4
+    },
+    "extended": {
+      "brier": 0.13632926173458162,
+      "average_precision": 0.2045218260151756,
+      "top_two_precision": 0.2033514492753623,
+      "alerts": 5,
+      "hits": 4
+    },
+    "boosted": {
+      "brier": 0.14672268066078933,
+      "average_precision": 0.1722389567013448,
+      "top_two_precision": 0.20742753623188406,
+      "alerts": 108,
+      "hits": 30
+    },
+    "ensemble": {
+      "brier": 0.13839601978318655,
+      "average_precision": 0.18756991632150466,
+      "top_two_precision": 0.1911231884057971,
+      "alerts": 0,
+      "hits": 0
+    },
+    "calibrated": {
+      "brier": 0.1375905207369015,
+      "average_precision": 0.15787486820430127,
+      "top_two_precision": 0.11775362318840579,
+      "alerts": 0,
+      "hits": 0
+    }
+  },
+  "deltas": {
+    "constant": [
+      -0.0004785498697999656,
+      0.0029150232233314064
+    ],
+    "extended": [
+      -0.0028254470933609535,
+      0.0007829262812208604
+    ],
+    "boosted": [
+      0.004095649328236834,
+      0.015292220936862468
+    ],
+    "ensemble": [
+      -0.0002463212176816335,
+      0.0023766808658932694
+    ],
+    "calibrated": [
+      -0.001715969946576833,
+      0.0024947111629647863
+    ]
+  }
+}

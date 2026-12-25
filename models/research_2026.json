@@ -1,0 +1,176 @@
+{
+  "dataset_sha256": "abd87b1bd34ab1cea586110dbf79ca0f3027b68b0d9757f90420cffc37d5ace3",
+  "mean_brier": {
+    "constant": 0.1449229092894828,
+    "logistic": 0.1447350026314447,
+    "tracking": 0.1431693185976362,
+    "multiscale": 0.14372442397647242
+  },
+  "validation": {
+    "2021": {
+      "constant": {
+        "brier": 0.1619000657462196,
+        "average_precision": 0.20246913580246914,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.16222507434393477,
+        "average_precision": 0.2443567242233433,
+        "alerts": 6,
+        "hits": 1
+      },
+      "tracking": {
+        "brier": 0.16474943355455401,
+        "average_precision": 0.17810879208781974,
+        "alerts": 0,
+        "hits": 0
+      },
+      "multiscale": {
+        "brier": 0.16396453055971932,
+        "average_precision": 0.21761094691293126,
+        "alerts": 1,
+        "hits": 0
+      }
+    },
+    "2022": {
+      "constant": {
+        "brier": 0.14218511186043717,
+        "average_precision": 0.16784140969162994,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.14205242344407504,
+        "average_precision": 0.19975702252980732,
+        "alerts": 5,
+        "hits": 4
+      },
+      "tracking": {
+        "brier": 0.13941399749591854,
+        "average_precision": 0.2795070642213797,
+        "alerts": 0,
+        "hits": 0
+      },
+      "multiscale": {
+        "brier": 0.1422647060463657,
+        "average_precision": 0.19653082223305332,
+        "alerts": 5,
+        "hits": 4
+      }
+    },
+    "2023": {
+      "constant": {
+        "brier": 0.11914669638988656,
+        "average_precision": 0.131390134529148,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.12244054892898293,
+        "average_precision": 0.16213081257599427,
+        "alerts": 0,
+        "hits": 0
+      },
+      "tracking": {
+        "brier": 0.11538701454072313,
+        "average_precision": 0.1368809111395315,
+        "alerts": 0,
+        "hits": 0
+      },
+      "multiscale": {
+        "brier": 0.11593454957825501,
+        "average_precision": 0.15172410757532856,
+        "alerts": 0,
+        "hits": 0
+      }
+    },
+    "2024": {
+      "constant": {
+        "brier": 0.17343899619271683,
+        "average_precision": 0.22100456621004566,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.1711096413464534,
+        "average_precision": 0.27896363676895886,
+        "alerts": 0,
+        "hits": 0
+      },
+      "tracking": {
+        "brier": 0.17142375734635704,
+        "average_precision": 0.26772963417594414,
+        "alerts": 0,
+        "hits": 0
+      },
+      "multiscale": {
+        "brier": 0.17209614816425284,
+        "average_precision": 0.26552994259595963,
+        "alerts": 0,
+        "hits": 0
+      }
+    },
+    "2025": {
+      "constant": {
+        "brier": 0.1279436762581538,
+        "average_precision": 0.14774774774774774,
+        "alerts": 0,
+        "hits": 0
+      },
+      "logistic": {
+        "brier": 0.12584732509377738,
+        "average_precision": 0.1855404272726683,
+        "alerts": 0,
+        "hits": 0
+      },
+      "tracking": {
+        "brier": 0.12487239005062818,
+        "average_precision": 0.19168919298829593,
+        "alerts": 0,
+        "hits": 0
+      },
+      "multiscale": {
+        "brier": 0.12436218553376932,
+        "average_precision": 0.19298312297244485,
+        "alerts": 0,
+        "hits": 0
+      }
+    }
+  },
+  "selected": "tracking",
+  "holdout": {
+    "constant": {
+      "brier": 0.12964770476360904,
+      "average_precision": 0.150970184571699,
+      "alerts": 0,
+      "hits": 0
+    },
+    "logistic": {
+      "brier": 0.12484843891702736,
+      "average_precision": 0.27809134524297846,
+      "alerts": 0,
+      "hits": 0
+    },
+    "tracking": {
+      "brier": 0.12764500865161607,
+      "average_precision": 0.17874372496020702,
+      "alerts": 0,
+      "hits": 0
+    },
+    "multiscale": {
+      "brier": 0.12631177232117247,
+      "average_precision": 0.1939813559838634,
+      "alerts": 0,
+      "hits": 0
+    }
+  },
+  "rows": 2113,
+  "dates": 213,
+  "positives": 319,
+  "last_outcome": "2026-12-21",
+  "brier_delta_95": [
+    -0.0005963220346747593,
+    0.00679993433443783
+  ]
+}

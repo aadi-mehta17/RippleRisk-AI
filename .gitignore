@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.cache/
+models/*.pkl
+.env
+.env.*
+.streamlit/secrets.toml
+data/raw/
+
+.local/
+*.sqlite3*
+
+Notes.txt

@@ -1,0 +1,58 @@
+"""Download public UDiFF cash market closes. Keep venue, date and ISIN intact."""
+from datetime import date, timedelta
+from io import BytesIO
+from pathlib import Path
+import time
+import requests
+import pandas as pd
+from .data_collection import ROOT
+
+DATA=ROOT/"data"
+DAILY=DATA/"daily"
+HEADERS={"User-Agent":"Mozilla/5.0","Referer":"https://www.bseindia.com/"}
+
+
+def parse(content, venue, day):
+    cols=["TradDt","ISIN","TckrSymb","SctySrs","FinInstrmId","ClsPric","TtlTradgVol"]
+    frame=pd.read_csv(BytesIO(content),usecols=cols,dtype=str,compression="zip" if venue=="NSE" else None)
+    if len(frame)<100 or not frame.TradDt.eq(str(day)).all():
+        raise ValueError("Wrong date or incomplete file")
+    frame=frame[cols].copy()
+    frame["Exchange"]=venue
+    frame["ClsPric"]=pd.to_numeric(frame.ClsPric,errors="coerce")
+    frame["TtlTradgVol"]=pd.to_numeric(frame.TtlTradgVol,errors="coerce")
+    return frame[frame.ISIN.notna() & frame.ClsPric.between(0,1e10,inclusive="neither")]
+
+
+def fetch(days=10):
+    DAILY.mkdir(exist_ok=True)
+    today=date.today()
+    with requests.Session() as client:
+        for offset in range(days):
+            day=today-timedelta(days=offset)
+            for venue in ("NSE","BSE"):
+                path=DAILY/f"{day}-{venue}.csv.gz"
+                if path.exists():continue
+                stem=f"BhavCopy_{venue}_CM_0_0_0_{day:%Y%m%d}_F_0000"
+                url=("https://nsearchives.nseindia.com/content/cm/"+stem+".csv.zip" if venue=="NSE"
+                     else "https://www.bseindia.com/download/BhavCopy/Equity/"+stem+".CSV")
+                try:
+                    r=client.get(url,headers=HEADERS,timeout=12)
+                    if r.status_code==429:raise RuntimeError("Rate limited, retry later")
+                    if not r.ok or r.content.lstrip().startswith(b"<"):
+                        print(day,venue,"unavailable",r.status_code,flush=True)
+                        continue
+                    df=parse(r.content,venue,day)
+                    if len(df)<100:raise ValueError("Too few prices")
+                    temp=path.with_suffix(".tmp")
+                    df.to_csv(temp,index=False,compression="gzip")
+                    temp.replace(path)
+                except (requests.RequestException,ValueError,OSError) as error:
+                    print(day,venue,str(error)[:100],flush=True)
+                finally:time.sleep(.32)
+
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--days",type=int,default=10)
+    fetch(parser.parse_args().days)
