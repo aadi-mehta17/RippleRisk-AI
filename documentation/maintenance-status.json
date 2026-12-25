@@ -1,0 +1,74 @@
+{
+  "checked_on": "2026-12-25",
+  "exchange_snapshot": "2026-12-25",
+  "archive_start": "2024-12-26",
+  "venue_end": {
+    "BSE": "2026-12-24",
+    "NSE": "2026-12-24"
+  },
+  "sessions": {
+    "BSE": 496,
+    "NSE": 496
+  },
+  "active_equities": 5607,
+  "provisional_sectors": 144,
+  "missing_historical_equities": 77,
+  "invalid_prices": 0,
+  "duplicate_quote_keys": 0,
+  "broker_coverage": {
+    "NSE": {
+      "checked": 3253,
+      "quotes": 3250,
+      "unmapped": 0,
+      "no_price": 3,
+      "failed": 0,
+      "latest_quote_date": "2026-12-24",
+      "latest_date_quotes": 3250,
+      "undated_quotes": 0
+    },
+    "BSE": {
+      "checked": 4888,
+      "quotes": 4853,
+      "unmapped": 3,
+      "no_price": 32,
+      "failed": 0,
+      "latest_quote_date": "2026-12-24",
+      "latest_date_quotes": 4853,
+      "undated_quotes": 0
+    }
+  },
+  "corporate_action_recorded_ranges": {
+    "NSE": {
+      "earliest_ex_date": "2026-06-08",
+      "latest_ex_date": "2026-12-30",
+      "records": 1120
+    },
+    "BSE": {
+      "earliest_ex_date": "2026-06-08",
+      "latest_ex_date": "2026-12-23",
+      "records": 1880
+    }
+  },
+  "calendar_checks": {
+    "NSE": {
+      "checked_on": "2026-12-25",
+      "recent": "unavailable",
+      "historical": "waiting"
+    },
+    "BSE": {
+      "checked_on": "2026-12-25",
+      "recent": "unavailable",
+      "historical": "waiting"
+    }
+  },
+  "sector_review_check": {
+    "last_attempt": null,
+    "identifiers_attempted": 0
+  },
+  "frozen_model": {
+    "as_of": "2026-12-22",
+    "available_sessions": 2,
+    "required_sessions": 20,
+    "result": null
+  }
+}
