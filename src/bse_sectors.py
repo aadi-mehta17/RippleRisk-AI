@@ -1,6 +1,7 @@
 """Verify uncertain equity sector labels against BSE's official quote headers."""
 import csv
 import argparse
+import json
 from datetime import date
 from pathlib import Path
 from time import sleep
@@ -33,7 +34,7 @@ def save(records, target):
     stage.replace(target)
 
 
-def collect(directory=DATA/"directory.csv", target=DATA/"bse_sector_review.csv", limit=None):
+def collect(directory=DATA/"directory.csv", target=DATA/"bse_sector_review.csv", limit=None, attempts_path=None):
     stocks = pd.read_csv(directory, dtype=str, keep_default_na=False)
     selected = stocks[stocks.Active.eq("True") & stocks.Type.isin(["Company security", "Alternate equity"])
                       & stocks.SectorSource.str.contains("provisional") & stocks.BSE.str.fullmatch(r"\d{6}")]
@@ -41,6 +42,10 @@ def collect(directory=DATA/"directory.csv", target=DATA/"bse_sector_review.csv",
     if target.is_file():
         with target.open(encoding="utf-8-sig", newline="") as file:
             records = {(r["ISIN"], r["BSE"]): r for r in csv.DictReader(file)}
+    attempts_path=attempts_path or DATA.parent/".local/bse-sector-attempts.json"
+    attempts=json.loads(attempts_path.read_text(encoding="utf-8")) if attempts_path.is_file() else {}
+    selected=selected.assign(_last_attempt=selected.ISIN.map(lambda isin: attempts.get(isin,"")))
+    selected=selected.sort_values(["_last_attempt","ISIN"])
     added = attempted = 0
     with requests.Session() as client:
         for row in selected.itertuples():
@@ -50,6 +55,7 @@ def collect(directory=DATA/"directory.csv", target=DATA/"bse_sector_review.csv",
             if limit is not None and attempted>=limit:
                 break
             attempted+=1
+            attempts[row.ISIN]=date.today().isoformat()
             try:
                 response = client.get(URL, params={"quotetype":"EQ", "scripcode":row.BSE, "seriesid":""}, headers=HEADERS, timeout=15)
                 if response.status_code in (403, 429):
@@ -70,6 +76,10 @@ def collect(directory=DATA/"directory.csv", target=DATA/"bse_sector_review.csv",
             finally:
                 sleep(.45)
     save(records,target)
+    attempts_path.parent.mkdir(parents=True,exist_ok=True)
+    stage=attempts_path.with_suffix(".tmp")
+    stage.write_text(json.dumps(attempts,indent=2),encoding="utf-8")
+    stage.replace(attempts_path)
     print("Verified BSE sector records", added, "of", attempted, "attempted;", len(selected), "eligible provisional listings", flush=True)
 
 

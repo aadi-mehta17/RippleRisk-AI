@@ -20,6 +20,10 @@ def field(label):
 
 
 def date_value(raw):
+    try:
+        return datetime.fromisoformat(raw).date().isoformat()
+    except ValueError:
+        pass
     for pattern in ("%Y-%m-%d","%d-%b-%Y","%d %b %Y","%d-%m-%Y","%d/%m/%Y"):
         try:
             return datetime.strptime(raw,pattern).date().isoformat()
@@ -45,8 +49,8 @@ def read_export(path, venue, directory=None):
                 raise ValueError("Missing corporate-action column: "+"/".join(aliases))
             return result
         ticker=(key("symbol","tickersymbol","nse","securitysymbol") if venue=="NSE"
-                else key("scripcode","securitycode","bsecode","bse"))
-        ex=key("exdate","exdividenddate")
+                else key("scripcode","scripcd","securitycode","bsecode","bse"))
+        ex=key("exdate","exdt","exdividenddate")
         purpose=key("purpose","subject","corporateaction","action")
         isin_column=key("isin","isincode",required=False)
         rows=[]

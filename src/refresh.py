@@ -1,6 +1,7 @@
 """Refresh locally with validation and a staged replacement. No holdings are sent."""
 import json
 import tempfile, shutil
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 import os
@@ -95,7 +96,8 @@ def _refresh():
         collect()
 
 
-def refresh():
+@contextmanager
+def market_lock():
     lock = DATA.parent / ".local" / "market-refresh.lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open("a+b") as handle:
@@ -114,13 +116,18 @@ def refresh():
         except (BlockingIOError, PermissionError, OSError) as error:
             raise RuntimeError("Another RippleRisk market refresh holds the lock.") from error
         try:
-            _refresh()
+            yield
         finally:
             handle.seek(0)
             if os.name == "nt":
                 msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
             else:
                 fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+def refresh():
+    with market_lock():
+        _refresh()
 
 
 if __name__=="__main__":

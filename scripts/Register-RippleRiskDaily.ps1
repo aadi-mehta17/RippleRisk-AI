@@ -4,10 +4,12 @@ $job = Join-Path $PSScriptRoot 'Invoke-RippleRiskDaily.ps1'
 $zone = [System.TimeZoneInfo]::FindSystemTimeZoneById('India Standard Time')
 $evening = [DateTime]::SpecifyKind([DateTime]::Today.AddHours(19).AddMinutes(25), 'Unspecified')
 $localTime = [System.TimeZoneInfo]::ConvertTime($evening, $zone, [System.TimeZoneInfo]::Local)
-$action = New-ScheduledTaskAction -Execute (Get-Process -Id $PID).Path -Argument ('-NoProfile -NonInteractive -WindowStyle Hidden -File "{0}"' -f $job) -WorkingDirectory $root
+$runner = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+if (!(Test-Path -LiteralPath $runner)) { $runner = (Get-Process -Id $PID).Path }
+$action = New-ScheduledTaskAction -Execute $runner -Argument ('-NoProfile -NonInteractive -WindowStyle Hidden -File "{0}"' -f $job) -WorkingDirectory $root
 $trigger = New-ScheduledTaskTrigger -Daily -At $localTime
 $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 35)
-Register-ScheduledTask -TaskName 'RippleRisk Daily Market Refresh' -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Description 'Refreshes saved exchange data and emails opted-in alerts only after both same-day closes are present.' -Force
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 35) -RestartCount 2 -RestartInterval (New-TimeSpan -Minutes 30)
+Register-ScheduledTask -TaskName 'RippleRisk Daily Market Refresh' -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Description 'Refreshes exchange data, retries unresolved dependencies, verifies backups and synchronizes generated GitHub maintenance results.' -Force
 Get-ScheduledTaskInfo -TaskName 'RippleRisk Daily Market Refresh' | Select-Object NextRunTime,LastTaskResult

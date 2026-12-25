@@ -15,37 +15,58 @@ if ($now.DayOfWeek -in 'Saturday','Sunday' -or $now.Hour -lt 19) {
     return
 }
 $log = Join-Path $root ('.local/daily-job-{0}.log' -f $now.ToString('yyyy-MM-dd'))
-& $python -m src.refresh *>> $log
-if ($LASTEXITCODE -ne 0) {
+New-Item -ItemType Directory -Path (Split-Path -Parent $log) -Force | Out-Null
+
+function Invoke-RippleRiskStep {
+    param([string[]]$Arguments)
+    $ErrorActionPreference = 'Continue'
+    & $python @Arguments *>> $log
+    return $LASTEXITCODE
+}
+if ($now.DayOfWeek -eq 'Monday') {
+    $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.daily', '--retry-paired')
+    if ($stepExit -ne 0) {
+        Add-Content -LiteralPath $log -Value 'Older one-venue archive review deferred.'
+    }
+    $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.bse_sectors', '--limit', '10')
+    if ($stepExit -ne 0) {
+        Add-Content -LiteralPath $log -Value 'BSE sector review is waiting for source availability. Existing verified records are retained.'
+    }
+    $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.calendar_refresh')
+    if ($stepExit -ne 0) {
+        Add-Content -LiteralPath $log -Value 'Corporate-action calendar review did not finish. Existing records are retained.'
+    }
+}
+$stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.refresh')
+if ($stepExit -ne 0) {
     throw "Market refresh did not succeed. See $log."
 }
 $coverage = Get-Content (Join-Path $root 'data/coverage.json') -Raw | ConvertFrom-Json
-& $python -m src.backup --weekly *>> $log
-if ($LASTEXITCODE -ne 0) {
+$stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.backup', '--weekly')
+if ($stepExit -ne 0) {
     Add-Content -LiteralPath $log -Value 'The rolling weekly backup did not finish. Existing verified backups are retained.'
 }
 $session = $now.ToString('yyyy-MM-dd')
 if ($coverage.venue_end.NSE -ne $session -or $coverage.venue_end.BSE -ne $session) {
     Add-Content -LiteralPath $log -Value 'Both same-day closes are required for the market quote audit and automated alert delivery.'
+    $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.maintenance_sync')
     return
 }
-if ($now.DayOfWeek -eq 'Monday') {
-    & $python -m src.bse_sectors --limit 10 *>> $log
-    if ($LASTEXITCODE -ne 0) {
-        Add-Content -LiteralPath $log -Value 'BSE sector review is waiting for source availability. Existing verified records are retained.'
-    }
-}
-& $python -m checks.frozen_review --refresh-adjusted *>> $log
-if ($LASTEXITCODE -ne 0) {
+$stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'checks.frozen_review', '--refresh-adjusted')
+if ($stepExit -ne 0) {
     Add-Content -LiteralPath $log -Value 'Frozen research evaluation is waiting for verified adjusted outcomes. The prior result is retained.'
 }
 if ($env:RR_KOTAK_ACCESS_TOKEN) {
-    & $python -m src.kotak_coverage *>> $log
-    if ($LASTEXITCODE -ne 0) {
+    $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.kotak_coverage')
+    if ($stepExit -ne 0) {
         Add-Content -LiteralPath $log -Value 'Kotak quote coverage audit did not finish. The last complete audit is retained.'
     }
 }
+$stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.maintenance_sync')
+if ($stepExit -ne 0) {
+    Add-Content -LiteralPath $log -Value 'GitHub maintenance synchronization deferred. Local verified results are retained.'
+}
 $send = $env:RR_SMTP_HOST -and $env:RR_SMTP_SENDER
-if ($send) { & $python -m src.email_alerts --send *>> $log }
-else { & $python -m src.email_alerts *>> $log }
-exit $LASTEXITCODE
+if ($send) { $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.email_alerts', '--send') }
+else { $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.email_alerts') }
+exit $stepExit

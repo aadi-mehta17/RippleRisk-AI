@@ -25,11 +25,24 @@ def parse(content, venue, day):
 
 
 def fetch(days=10):
-    DAILY.mkdir(exist_ok=True)
     today=date.today()
+    fetch_dates(today-timedelta(days=offset) for offset in range(days))
+
+
+def retry_paired_gaps(limit=10):
+    nse={date.fromisoformat(path.name[:10]) for path in DAILY.glob("????-??-??-NSE.csv.gz")}
+    bse={date.fromisoformat(path.name[:10]) for path in DAILY.glob("????-??-??-BSE.csv.gz")}
+    gaps=sorted(nse^bse)
+    if gaps:
+        offset=(date.today().toordinal()//7*limit)%len(gaps)
+        fetch_dates((gaps[offset:]+gaps[:offset])[:limit])
+    print("One-venue archive dates identified",len(gaps),flush=True)
+
+
+def fetch_dates(days):
+    DAILY.mkdir(exist_ok=True)
     with requests.Session() as client:
-        for offset in range(days):
-            day=today-timedelta(days=offset)
+        for day in days:
             for venue in ("NSE","BSE"):
                 path=DAILY/f"{day}-{venue}.csv.gz"
                 if path.exists():continue
@@ -55,4 +68,9 @@ if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument("--days",type=int,default=10)
-    fetch(parser.parse_args().days)
+    parser.add_argument("--retry-paired",action="store_true")
+    args=parser.parse_args()
+    if args.retry_paired:
+        retry_paired_gaps()
+    else:
+        fetch(args.days)

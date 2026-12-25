@@ -60,6 +60,12 @@ Run `python -m src.multi_sector` inside the virtual environment to rebuild the f
 
 Keep the services bound to loopback. The integrated React and FastAPI build isolates saved workspaces by authenticated account and encrypts provider credentials for the current Windows user. The database and rolling backups remain private under `.local`. Exclude local databases, credentials, logs and personal portfolios from shared copies. The daily Windows task refreshes market data and maintains two weekly integrity-checked database backups. It also checks frozen-model evaluation readiness once new trading outcomes are available. Public deployment needs user approval, source redistribution checks, hosting security review and independent model validation.
 
+### Automated dependency checks and GitHub collaboration
+
+The existing Windows task runs at 19:25 IST on weekdays using built-in Windows PowerShell, with two restart attempts at 30-minute intervals if a run fails. It refreshes exchange files and checks broker quote coverage after both exchanges publish their latest closes. Monday runs additionally retry older one-venue archive gaps, rotate through up to ten provisional BSE sector records, attempt the official corporate-action calendars and import any official CSV exports placed under `.local/corporate-imports/` with names beginning `NSE-` or `BSE-`. Source failures preserve verified records and are retried at the next scheduled check.
+
+`documentation/maintenance-status.json` records current archive coverage, unresolved counts, aggregate quote coverage, calendar ranges and independent model-evaluation readiness. On the authorized local computer, `.local/auto-github-sync.enabled` enables automatic Git commits for generated exchange files, BSE sector reviews and aggregate maintenance reports. The job checks the expected repository and branch, uses a normal fast-forward push and defers if collaborator changes, unpublished user commits or unrelated local edits need review. Account databases, secrets, listing-level broker audits, backups and logs remain local. Run `python -m src.maintenance_sync --publish-only` to regenerate the status without committing or pushing.
+
 ## Original project notes
 
 
