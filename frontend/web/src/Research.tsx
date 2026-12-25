@@ -291,11 +291,11 @@ export function Workbench({
     held = stocks.filter((s) => ids.includes(s.id)),
     unsupported = held.filter((s) => !s.simulation);
   const [source, set] = useState(ids[0]),
-    [shock, change] = useState(10),
-    [days, duration] = useState(20),
-    [paths, runs] = useState(1000);
+    [shock, change] = useState("10"),
+    [days, duration] = useState("20"),
+    [paths, runs] = useState("1000");
   const [mode, select] = useState("price_drop"),
-    [cap, limit] = useState(Math.max(35, Math.ceil(100 / (ids.length || 1))));
+    [cap, limit] = useState(String(Math.max(35, Math.ceil(100 / (ids.length || 1)))));
   const [result, show] = useState<Shock>(),
     [analysis, compare] = useState<Analysis>(),
     [busy, wait] = useState(false),
@@ -309,11 +309,11 @@ export function Workbench({
       : held;
   const issuer = sources.find((s) => s.id === source) ?? sources[0];
   const symbol = (id: string) => held.find((s) => s.id === id)?.symbol || id;
-  const body = { holdings: h, cap: cap / 100 };
   async function run(pdf = false) {
     fail("");
     wait(true);
     try {
+      const body = { holdings: h, cap: Number(cap) / 100 };
       if (pdf) download(await request<Blob>("reports/portfolio", body), "RippleRisk-portfolio.pdf");
       else if (allocation) compare(await request<Analysis>("portfolio/analyze", body));
       else
@@ -321,9 +321,9 @@ export function Workbench({
           await request<Shock>(mc ? "simulate/monte-carlo" : "simulate/shock", {
             source: issuer.id,
             mode,
-            shock_pct: shock,
+            shock_pct: Number(shock),
             holdings: h,
-            ...(mc ? { days, paths } : {}),
+            ...(mc ? { days: Number(days), paths: Number(paths) } : {}),
           }),
         );
     } catch (e) {
@@ -396,7 +396,8 @@ export function Workbench({
                       value={cap}
                       min={Math.ceil(100 / ids.length)}
                       max={100}
-                      onChange={(e) => limit(+e.target.value)}
+                      required
+                      onChange={(e) => limit(e.target.value)}
                     />
                   </label>
                 </>
@@ -438,7 +439,7 @@ export function Workbench({
                         max={100}
                         required
                         value={shock}
-                        onChange={(e) => change(+e.target.value)}
+                        onChange={(e) => change(e.target.value)}
                       />
                     </label>
                   </div>
@@ -451,8 +452,9 @@ export function Workbench({
                           type="number"
                           min={1}
                           max={60}
+                          required
                           value={days}
-                          onChange={(e) => duration(+e.target.value)}
+                          onChange={(e) => duration(e.target.value)}
                         />
                       </label>
                       <label>
@@ -462,8 +464,9 @@ export function Workbench({
                           className={control}
                           min={100}
                           max={3000}
+                          required
                           value={paths}
-                          onChange={(e) => runs(+e.target.value)}
+                          onChange={(e) => runs(e.target.value)}
                         />
                       </label>
                     </div>
@@ -475,7 +478,9 @@ export function Workbench({
                   {busy ? "Calculating…" : allocation ? "Compare allocations" : "Run simulation"}
                 </button>
                 {allocation && (
-                  <button className={secondary} type="button" onClick={() => run(true)}>
+                  <button className={secondary} type="button" onClick={(e) => {
+                    if (e.currentTarget.form?.reportValidity()) void run(true);
+                  }}>
                     Download PDF
                   </button>
                 )}
