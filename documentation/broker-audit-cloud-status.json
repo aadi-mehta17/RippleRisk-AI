@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-25T11:36:38+05:30",
+  "status": "complete",
+  "venues": {
+    "NSE": {
+      "checked": 3253,
+      "quotes": 3250,
+      "unmapped": 0,
+      "no_price": 3,
+      "failed": 0,
+      "latest_quote_date": null,
+      "latest_date_quotes": 0,
+      "undated_quotes": 3250
+    },
+    "BSE": {
+      "checked": 4888,
+      "quotes": 4853,
+      "unmapped": 3,
+      "no_price": 32,
+      "failed": 0,
+      "latest_quote_date": null,
+      "latest_date_quotes": 0,
+      "undated_quotes": 4853
+    }
+  }
+}
