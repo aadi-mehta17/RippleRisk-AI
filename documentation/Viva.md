@@ -10,6 +10,20 @@ Search the directory for a stock and show its ISIN, sector source and trading da
 
 ## Questions to prepare
 
+**What changed in the graph experiment?** A two-layer trainable directed
+PyTorch network now complements the earlier fixed-message experiment. With
+three seeds and earlier completed events as training data, its Brier error on
+72 supplier observations across four test events was 0.24906 versus 0.23852
+for the no-edge ablation. The result does not support promoting graph learning
+to the predictor. A synthetic chain test verifies that information can move
+two hops in the correct direction; this is a functional test, not market proof.
+
+**What caused the failed-test notification?** A clean GitHub runner lacked the
+private RAG index and discovery tables that existed locally. It also exposed
+an exchange-date/count mismatch. Tests now initialize their own fixtures and
+the status endpoint creates its schema. CI additionally builds the frontend
+and container and checks a new installation's API startup.
+
 **Why match on ISIN?** Exchange codes differ between venues. ISIN identifies the security. Two securities of one issuer may have different identifiers, so security count and company count can differ.
 
 **Why are there only 218 modelled stocks?** The historical panel requires consistent adjusted prices. This filters out many securities, including newer listings, and introduces survivorship bias. The directory and research panel serve different purposes.

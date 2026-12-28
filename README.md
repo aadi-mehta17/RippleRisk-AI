@@ -139,6 +139,18 @@ To enable the optional semantic layer, install `requirements-rag-optional.txt` a
 
 The automated local setup is `.venv\Scripts\python.exe -m scripts.setup_rag` after installing that requirements file. It saves MiniLM inside `.local/models`; the application detects it automatically and performs embedding inference offline. See [semantic RAG setup and evaluation](documentation/semantic-rag.md).
 
+## Directed graph learning
+
+Install `requirements-graph-optional.txt`, then run
+`.venv\Scripts\python.exe -m scripts.train_directed_gnn` to reproduce the
+two-layer directed GNN experiment. It uses a matched no-edge model, three fixed
+seeds, training-only scaling and completed training windows before each test
+event. Results and limitations appear in Model Performance and
+`documentation/directed-gnn-evaluation.json`. The graph model currently has
+worse Brier error on the small historical sample and is not the production
+predictor. [Completion audit](documentation/completion-audit.md) maps the
+original proposal to implemented features and remaining research constraints.
+
 ### Supplier research results
 
 The graph experiment uses one directed customer-to-supplier step, four hidden units and a fixed three-seed ensemble. The comparator removes edge messages. On the six external-case events, the prior frequency of underperformance beat both neural models for production cuts and recalls. The timing sensitivity check preserved all eight labels. The study page includes the event-level results and downloadable per-supplier predictions.
