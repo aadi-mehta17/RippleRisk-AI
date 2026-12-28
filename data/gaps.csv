@@ -1,31 +1,46 @@
 ISIN,Company,NSE,BSE,Sector,SectorSource,PriceDays,LastTrade
 INE067R01015,Adhiraj Distributors Ltd,,780018,Media Entertainment & Publication,Business description · provisional,0,
+INE136T01014,Ahimsa Industries Limited,AHIMSA,,Unclassified,Pending,67,2026-12-11
 INE07I701011,Alna Trading & Exports Ltd,,506120,Services,Community list · provisional,0,
 INE758W01019,Apex Capital And Finance Ltd,,541133,Financial Services,Issuer disclosure · reviewed,0,
 INE0LKP01014,Ardi Alliances Ltd,,504370,Financial Services,Business description · provisional,0,
 INE508W01018,Asutosh Enterprise Ltd,,512433,Services,Community list · provisional,0,
+INE805R01018,Atma Industries Ltd,,539246,Unclassified,Pending,57,2026-11-02
+INE433O01024,Avishkar Infra Realty Ltd,,508929,Unclassified,Pending,131,2026-11-30
 INE471D01019,Avon Mercantile Ltd,,512265,Financial Services,Issuer disclosure · reviewed,0,
+INE919M01026,Axentra Corp Ltd,,511634,Unclassified,Pending,166,2026-12-14
 INE553H01015,Bajaj Global Ltd,,512261,Services,Community list · provisional,0,
 INE523W01017,Bengal Steel Industries Ltd,,512404,Capital Goods,Community list · provisional,0,
 INE496M01017,Bentley Commercial Enterprises Ltd,,512195,Services,Community list · provisional,0,
-INE646O01013,Birla Transasia Carpets Ltd,,503823,Textiles,Business description · provisional,0,
+INE201N01019,Bharat Textiles & Proofing Industries Ltd,,531029,Unclassified,Pending,59,2026-11-23
+INE18PB01017,Bhavik Enterprises Ltd,,544551,Unclassified,Pending,183,2026-12-14
 INE06AE01018,Bombay Potteries & Tiles Ltd,,502216,Construction Materials,Business description · provisional,0,
+INE052I20024,Camlin Fine Sciences Limited-RE,CAMLIN-RE1,751171,Unclassified,Pending,1,2026-12-28
+INE081B01028,Carnation Industries Ltd,,530609,Unclassified,Pending,70,2026-12-14
 INE669W01018,Chadha Papers Ltd,,531946,Forest Materials,Issuer disclosure · reviewed,0,
+INE795B01031,Citurgia Biochemicals Ltd,,506373,Unclassified,Pending,95,2026-12-14
+INE324P01014,Cityon Systems (India) Ltd,,780013,Unclassified,Pending,0,
 INE495D01018,Coromandel Agro Products & Oils Ltd,,507543,Fast Moving Consumer Goods,Issuer disclosure · reviewed,0,
 INE218T01010,Craftroot Retail Ltd,,526349,Miscellaneous,Business description · provisional,0,
 INE07LH01016,Devinsu Trading Ltd,,512445,Realty,Issuer disclosure · reviewed,0,
 INE407F01018,Easy Fincorp Ltd,,511074,Financial Services,Issuer disclosure · reviewed,0,
+INE552Q01018,Encash Entertainment Ltd,,538684,Unclassified,Pending,2,2026-03-23
 INE0HMN01013,Esquire Money Guarantees Ltd,,512439,Financial Services,Issuer disclosure · reviewed,0,
 INE219D01012,Hariyana Ventures Ltd,,506024,Capital Goods,Community list · provisional,0,
 INE888Q01016,Has Lifestyle Ltd,,780014,Consumer Services,Business description · provisional,0,
 INE160N01017,Healthy Investments Ltd,,503689,Services,Community list · provisional,0,
 INE083O01019,Hindustan Housing Company Ltd,,509650,Commercial Services,Issuer disclosure · reviewed,0,
 INE582K01018,Hindusthan Udyog Ltd,,513039,Capital Goods,Issuer disclosure · reviewed,0,
+INE287D01027,Infra Industries Ltd,,530777,Unclassified,Pending,0,
+INE190P01019,Jaisukh Dealers Ltd,,780001,Unclassified,Pending,0,
+INE091E01039,Jaybharat Textiles and Real Estate Ltd,,512233,Unclassified,Pending,38,2026-11-16
 INE987E01012,Jeet Machine Tools Ltd,,513012,Services,Community list · provisional,0,
 INE122N01017,Jumbo Finance Ltd,,511060,Financial Services,Issuer disclosure · reviewed,0,
 INE926E01010,Kabra Commercial Ltd,,539393,Oil Gas & Consumable Fuels,Issuer disclosure · reviewed,0,
 INE956V01011,Kajal Synthetics & Silk Mills Ltd,,512147,Financial Services,Community list · provisional,0,
 INE175Q01018,Kusam Electrical Industries Ltd,,511048,Electronic Technology,Issuer disclosure · reviewed,0,
+INE995E01015,Laser Diamonds Ltd,,531164,Unclassified,Pending,4,2026-09-07
+INE01MO01013,Mahesh Developers Ltd,,542677,Unclassified,Pending,77,2026-12-14
 INE994N01019,Malt Land Distilleries Ltd,,539560,Distribution Services,Business description · provisional,0,
 INE800W01019,Manas Properties Ltd,,540402,Realty,Community list · provisional,0,
 INE776V01013,Mansoon Trading Company Ltd,,512303,Services,Community list · provisional,0,
@@ -33,23 +48,30 @@ INE721V01019,Meenakshi Steel Industries Ltd,,512505,Capital Goods,Community list
 INE809F01015,Microse India Ltd,,523343,Financial Services,Community list · provisional,0,
 INE046M01036,Midland Polymers Ltd,,531597,Chemicals,Community list · provisional,0,
 INE886E01016,Multiplus Holdings Ltd,,505594,Services,Community list · provisional,0,
+INE643D01013,ND Metal Industries Ltd,,512024,Unclassified,Pending,47,2026-09-21
 INE582V01015,Nilkanth Engineering Ltd,,512004,Services,Community list · provisional,0,
 INE552F01011,Nivi Trading Ltd,,512245,Financial Services,Issuer disclosure · reviewed,0,
 INE880P01015,Oseaspre Consultants Ltd,,509782,Services,Community list · provisional,0,
 INE615W01011,PB Global Ltd,,506580,Distribution Services,Issuer disclosure · reviewed,0,
 INE704F01018,Pet Plastics Ltd,,524046,Capital Goods,Community list · provisional,0,
+INE747D01012,Pithampur Poly Products Ltd,,530683,Unclassified,Pending,21,2025-11-24
 INE821R01015,Prabhu Steel Industries Ltd,,506042,Capital Goods,Community list · provisional,0,
 INE07NX01019,Punctual Trading Ltd,,512461,Services,Community list · provisional,0,
 INE883L01018,Pyxis Finvest Ltd,,534109,Financial Services,Community list · provisional,0,
 INE836D01013,Real Growth Corporation Ltd,,539691,Services,Community list · provisional,0,
+INE270D01015,Revati Media Ltd,,524504,Unclassified,Pending,22,2026-11-16
 INE07LK01010,Ridhi Synthetics Ltd,,504365,Financial Services,Community list · provisional,0,
 INE771Z01015,Sagar Systech Ltd,,511254,Financial Services,Community list · provisional,0,
+INE00Y701026,Salasar Exteriors and Contour Limited,SECL,,Unclassified,Pending,107,2026-10-12
+INE612D01018,Santosh Fine Fab Ltd,,530035,Unclassified,Pending,72,2026-12-11
 INE978L01016,Sarvamangal Mercantile Company Ltd,,506190,Services,Community list · provisional,0,
 INE07MC01015,Satyam Silk Mills Ltd,,503893,Financial Services,Community list · provisional,0,
+INE331F01028,Seshachal Technologies Ltd,,531794,Unclassified,Pending,113,2026-12-14
 INE495M01019,Sheraton Properties & Finance Ltd,,512367,Financial Services,Community list · provisional,0,
 INE02BV01019,Shikhar Leasing & Trading Ltd,,507952,Financial Services,Community list · provisional,0,
 INE429R01017,Shivkamal Impex Ltd,,539683,Financial Services,Community list · provisional,0,
 INE403L01015,Sidh Automobiles Ltd,,539983,Automobile and Auto Components,Business description · provisional,0,
+INE0SFA01011,Sihora Industries Ltd,,544585,Unclassified,Pending,130,2026-12-11
 INE440E01012,SMC Credits Ltd,,532138,Financial Services,Issuer disclosure · reviewed,0,
 INE268X01017,Sophia Traexpo Ltd,,541633,Forest Materials,Community list · provisional,0,
 INE497M01015,Speedage Commercials Ltd,,512291,Financial Services,Community list · provisional,0,
@@ -62,6 +84,7 @@ INE122V01010,Terraform Magnum Ltd,,506162,Financial Services,Community list · p
 INE123V01018,Terraform Realstate Ltd,,512157,Services,Community list · provisional,0,
 INE027S01017,Tirupati Finlease Ltd,,539488,Financial Services,Community list · provisional,0,
 INE747V01014,Tivoli Construction Ltd,,511096,Realty,Community list · provisional,0,
+INE182E01010,TMT India Ltd,,522171,Unclassified,Pending,35,2026-12-14
 INE331E01013,Triochem Products Ltd,,512101,Healthcare,Community list · provisional,0,
 INE664X01025,TTL Enterprises Ltd,,514236,Fast Moving Consumer Goods,Issuer disclosure · reviewed,0,
 INE436U01016,Twin Roses Trades & Agencies Ltd,,512117,Services,Community list · provisional,0,
@@ -71,8 +94,10 @@ INE130N01010,Unijolly Investments Company Ltd,,503671,Financial Services,Communi
 INE728J01019,Uniworth Securities Ltd,,512408,Textiles,Community list · provisional,0,
 INE834E01016,Valley Magnesite Company Ltd,,539543,Financial Services,Community list · provisional,0,
 INE139J01019,Ventura Guaranty Ltd,,512060,Services,Community list · provisional,0,
+INE709Z01015,Vera Synthetic Limited,VERA,,Unclassified,Pending,32,2026-12-14
 INE132V01019,Vinayak Vanijya Ltd,,512517,Services,Community list · provisional,0,
 INE489F01016,VSD Confin Ltd,,531696,Services,Community list · provisional,0,
 INE562Q01017,Web Element Solutions Ltd,,780016,Information Technology,Business description · provisional,0,
 INE416X01012,White Hall Commercial Company Ltd,,512431,Services,Community list · provisional,0,
 INE837E01019,Winro Commercial India Ltd,,512022,Financial Services,Community list · provisional,0,
+INE374J01020,Woodsvilla Ltd,,526959,Unclassified,Pending,33,2026-10-19

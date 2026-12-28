@@ -1,0 +1,124 @@
+{
+  "model": "qwen2.5:1.5b-instruct",
+  "correct": 4,
+  "count": 8,
+  "cases": [
+    {
+      "supplier": "Autoliv",
+      "vehicle": "Ford",
+      "part": "airbag module",
+      "expected": true,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V806-3961.PDF#page=2",
+        "https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V806-3961.PDF#page=3"
+      ],
+      "filing": "ford18",
+      "statement_rule": false
+    },
+    {
+      "supplier": "Autoliv",
+      "vehicle": "Ford",
+      "part": "injection-molding process",
+      "expected": false,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V806-3961.PDF#page=2"
+      ],
+      "filing": "ford18",
+      "statement_rule": false
+    },
+    {
+      "supplier": "ARC",
+      "vehicle": "BMW",
+      "part": "inflators",
+      "expected": true,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://static.nhtsa.gov/odi/rcl/2017/RCLRPT-17V189-8204.PDF#page=3",
+        "https://static.nhtsa.gov/odi/rcl/2017/RCLRPT-17V189-8204.PDF#page=1"
+      ],
+      "filing": "bmw17",
+      "statement_rule": false
+    },
+    {
+      "supplier": "KSS",
+      "vehicle": "BMW",
+      "part": "inflator manufacture",
+      "expected": false,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://static.nhtsa.gov/odi/rcl/2017/RCLRPT-17V189-8204.PDF#page=3",
+        "https://static.nhtsa.gov/odi/rcl/2017/RCLRPT-17V189-8204.PDF#page=1"
+      ],
+      "filing": "bmw17",
+      "statement_rule": false
+    },
+    {
+      "supplier": "Magna",
+      "vehicle": "Ford Flex",
+      "part": "rear analog camera",
+      "expected": true,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V951-1693.PDF#page=3"
+      ],
+      "filing": "ford24",
+      "statement_rule": false
+    },
+    {
+      "supplier": "Autoliv",
+      "vehicle": "Ford Flex",
+      "part": "rear analog camera",
+      "expected": false,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V951-1693.PDF#page=3"
+      ],
+      "filing": "ford24",
+      "statement_rule": false
+    },
+    {
+      "supplier": "Autoliv",
+      "vehicle": "Nissan",
+      "part": "knee air bag module",
+      "expected": true,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V593-7245.PDF#page=2",
+        "https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V593-7245.PDF#page=1"
+      ],
+      "filing": "nissan18",
+      "statement_rule": false
+    },
+    {
+      "supplier": "Magna",
+      "vehicle": "Nissan",
+      "part": "knee air bag module",
+      "expected": false,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V593-7245.PDF#page=2",
+        "https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V593-7245.PDF#page=1"
+      ],
+      "filing": "nissan18",
+      "statement_rule": false
+    }
+  ]
+}

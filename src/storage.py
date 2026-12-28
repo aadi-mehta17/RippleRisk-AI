@@ -48,6 +48,13 @@ def initialize(path=DB):
         if stocks.eligible.sum() != coverage["active"] or stamp != version():
             raise ValueError("Market files changed or counts disagree. Retry after refresh.")
         stocks["id"] = stocks.ISIN.where(stocks.ISIN.str.len().eq(12), "BSE-" + stocks.BSE)
+        # Some exchange snapshots contain a repeated BSE-only listing. Keep
+        # both rows, but make the API identifiers deterministic and unique.
+        duplicate_number = stocks.groupby("id", sort=False).cumcount()
+        stocks.loc[duplicate_number.gt(0), "id"] = (
+            stocks.loc[duplicate_number.gt(0), "id"] + "-" +
+            (duplicate_number[duplicate_number.gt(0)] + 1).astype(str)
+        )
         fields = ["id","ISIN","Company","NSE","BSE","BSE_ID","Sector","Industry","SectorSource","Evidence",
                   "Type","NSE_status","BSE_status","PriceDays","LastTrade","eligible","simulation"]
         with db:

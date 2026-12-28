@@ -64,6 +64,8 @@ Keep the services bound to loopback. The integrated React and FastAPI build isol
 
 The existing Windows task runs at 19:25 IST on weekdays using built-in Windows PowerShell, with two restart attempts at 30-minute intervals if a run fails. It refreshes exchange files and checks broker quote coverage after both exchanges publish their latest closes. Monday runs additionally retry older one-venue archive gaps, rotate through up to ten provisional BSE sector records, attempt the official corporate-action calendars and import any official CSV exports placed under `.local/corporate-imports/` with names beginning `NSE-` or `BSE-`. Source failures preserve verified records and are retried at the next scheduled check.
 
+The same task scans refreshed NSE and BSE announcements for supplier and disruption candidates. It records source URLs and detection times, registers eligible event-link pairs, and freezes a forecast for the 20-session prospective evaluator. The API exposes these counts at `/api/research/prospective-suppliers`. Run `\.\.venv\Scripts\python -m src.prospective_suppliers` to run the discovery and evaluator manually.
+
 `documentation/maintenance-status.json` records current archive coverage, unresolved counts, aggregate quote coverage, calendar ranges and independent model-evaluation readiness. On the authorized local computer, `.local/auto-github-sync.enabled` enables automatic Git commits for generated exchange files, BSE sector reviews and aggregate maintenance reports. The job checks the expected repository and branch, uses a normal fast-forward push and defers if collaborator changes, unpublished user commits or unrelated local edits need review. Account databases, secrets, listing-level broker audits, backups and logs remain local. Run `python -m src.maintenance_sync --publish-only` to regenerate the status without committing or pushing.
 
 ## Original project notes
@@ -120,3 +122,25 @@ The [cloud market workflow](https://github.com/aadi-mehta17/RippleRisk-AI/action
 A separate private repository handles the Kotak audit at 19:55 IST, with a 12-minute weekday job limit. Its broker credential is encrypted in GitHub Actions. A repository-scoped publishing credential enables aggregate-only updates to the shared repository in `documentation/broker-audit-cloud-status.json`, with the dated quote summary updated only when trade dates support it. The local installation imports verified automated data when it starts and can perform supplementary provider, alert and backup tasks at 20:45 IST when cloud maintenance is enabled. Private accounts, passwords, email credentials and database backups stay on the laptop. No dashboard hosting is required for these checks.
 
 Public standard GitHub-hosted runners are free; the private job is designed to fit within the GitHub Free monthly Actions allowance, subject to the account's remaining quota. See [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+
+## Supplier disruption research
+
+Open **Model Performance → Explore event results** in the dashboard or open [the standalone study](frontend/web/public/supplier-study.html). The exhibit includes primary disclosures, both model predictions, realized outcomes and a downloadable CSV. The leave-one-event-out calculation shows how much the comparison depends on a single event.
+
+With the local research assistant enabled, ask which components Fiem supplied for Suzuki Access or how Endurance was linked to Chetak. The assistant retrieves matching historical case records and attaches their source links. Customer mix and component provenance refer to the dated disclosures in the study.
+
+To rebuild the exhibit after updating the research, use the project Python interpreter on these scripts in order: compare_disruptions.py, customer_share_study.py, non_lumax_study.py, product_match_study.py and publish_supplier_study.py, all under scripts/. Rebuild frontend/web to serve the refreshed static files.
+
+The full research rebuild is also available as a single script, `scripts/rebuild_supplier_research.py`. For document questions, the private local RAG index contains passages from the November 2020 Fiem call, the August 2021 Endurance call, the May 2023 Lumax presentation and reviewed exchange-filing excerpts. Retrieval blends word and character TF-IDF, keeps issuer filters and source URLs, and optionally adds local sentence-transformer embeddings when `RR_RAG_EMBEDDING_MODEL` is configured. For example, ask "What does the Endurance transcript say it supplies for Bajaj Chetak?" in the on-device research assistant. The indexer requires pypdf and network access to refresh issuer PDFs. Run scripts/index_supplier_documents.py to rebuild the index under .local.
+
+The document indexer uses pypdf 6.21.4. The dashboard reads the generated local index without importing pypdf. In a fresh environment, install the optional indexer dependency with the project interpreter before rebuilding the documents.
+
+To enable the optional semantic layer, install `requirements-rag-optional.txt` and set `RR_RAG_EMBEDDING_MODEL` to a locally available sentence-transformer model. Without that optional model, the audited hybrid TF-IDF retriever remains the default and requires no model download.
+
+### Supplier research results
+
+The graph experiment uses one directed customer-to-supplier step, four hidden units and a fixed three-seed ensemble. The comparator removes edge messages. On the six external-case events, the prior frequency of underperformance beat both neural models for production cuts and recalls. The timing sensitivity check preserved all eight labels. The study page includes the event-level results and downloadable per-supplier predictions.
+
+For local extraction evaluation, run scripts/evaluate_supplier_extraction.py with the configured Ollama model, then scripts/extract_supplier_statements.py and scripts/compare_supplier_extraction.py. The five development cases use two vehicles and contain two positives. Exact management statements recovered both positives. The LLM with source-quote verification missed both. A separate blind set is needed before unattended graph updates.
+
+Endurance management linked Chetak volumes to its Bajaj business in February 2024. An analyst listed individual Chetak parts in August 2021. The product study records the vehicle-level relationship only.

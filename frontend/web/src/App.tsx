@@ -72,6 +72,10 @@ type PortfolioChoice = keyof typeof portfolioLabels
 type RunSnapshot = { scenario: Scenario; holdings: Holding[]; portfolio: PortfolioChoice }
 type ReportExport = { id: string; name: string; format: ReportFormat; date: Date; sheets: ReportSheet[] }
 type Route = Page | EntryRoute
+type ProspectiveStatus = {
+  counts: { observations: number; forecasts: number; results: number }
+  discovery: { filing_discovery: number; disruption_events: number; event_forecasts: number }
+}
 function stockFromHash() { try { return window.location.hash.startsWith('#stock/') ? decodeURIComponent(window.location.hash.slice(7)) : '' } catch { return '' } }
 function newsFromHash() { try { return window.location.hash.startsWith('#news/') ? decodeURIComponent(window.location.hash.slice(6)) : '' } catch { return '' } }
 function routeFromHash(): Route {
@@ -96,6 +100,7 @@ export default function App() {
   const [account, setAccount] = useState<Account | null>(null)
   const signedIn = account !== null
   const { data: providerStatus } = useData<{ quotes: boolean; local_model: boolean }>(account ? 'provider/status' : '')
+  const { data: prospectiveStatus } = useData<ProspectiveStatus>('research/prospective-suppliers')
   const [modelBusy, setModelBusy] = useState(false)
   const [checkingAccount, setCheckingAccount] = useState(true)
   const [revision, setRevision] = useState(0)
@@ -583,7 +588,7 @@ export default function App() {
         pricedSubtotalINR:Math.round(subtotal), pricedHoldings:values.length, topSectorValuesINR:[...sectors].sort(([,a],[,b])=>b-a).slice(0,6).map(([name,value])=>[name,Math.round(value)]),
         missingPrices: exchangeValue?.missing.length, scope: exchangePortfolio ? 'saved exchange closes' : 'illustrative demo' })
       const result=await request<{ answer: string; source: string }>('provider/research',{question:input,summary})
-      setTurns(items => [...items,{question:input,text:result.answer,sources:[{label:'Check against My Portfolio',page:'My Portfolio'}]}])
+      setTurns(items => [...items,{question:input,text:result.answer,sources:result.answer.includes('https://') ? [{label:'Supplier study and evaluation',page:'Model Performance'}] : [{label:'Check against My Portfolio',page:'My Portfolio'}]}])
     } catch (error) {
       setTurns(items => [...items,{question:input,text:error instanceof Error ? error.message : 'Unable to reach the local model.',sources:[]}])
     } finally {
@@ -770,6 +775,10 @@ export default function App() {
       {page === 'AI Risk Predictor' && catalog && (exchangePortfolio || stocksById.has(predictionId))
         && <ExchangeResearch key={predictionId} stocks={stocks} id={predictionId} predict />}
       {page === 'AI Risk Predictor' && !exchangePortfolio && !stocksById.has(predictionId) && <ForecastView key={predictionId} defaultId={predictionId} />}
+      {page === 'Model Performance' && <>
+        <section className={card + ' mb-5 p-5'}><h2 className="text-xl font-semibold">Supplier disruption study</h2><p className="my-2 text-muted">Compare production cuts and recalls across six historical events. Inspect supplier evidence and download the predictions.</p><a className={secondary} href="/supplier-study.html">Explore event results</a></section>
+        <section className={card + ' mb-5 p-5'}><h2 className="text-xl font-semibold">Prospective validation</h2><p className="my-2 text-muted">New supplier disclosures are recorded automatically. Forecasts are frozen before evaluation and scored only after 20 complete trading sessions.</p>{prospectiveStatus ? <div className="mt-3 grid gap-3 text-sm sm:grid-cols-3"><Metric label="Observed disclosures" value={prospectiveStatus.counts.observations.toLocaleString('en-IN')} detail="Baseline and new records" icon={Network} /><Metric label="Frozen forecasts" value={prospectiveStatus.counts.forecasts.toLocaleString('en-IN')} detail="Immutable predictions" icon={ChartNoAxesCombined} /><Metric label="Completed scores" value={prospectiveStatus.counts.results.toLocaleString('en-IN')} detail="20-session outcomes" icon={Activity} /></div> : <p className="mt-3 text-sm text-muted">Loading validation ledger…</p>}<p className="mt-3 text-xs text-muted">Discovery candidates: {prospectiveStatus?.discovery.filing_discovery.toLocaleString('en-IN') ?? '—'} · disruption events: {prospectiveStatus?.discovery.disruption_events.toLocaleString('en-IN') ?? '—'}</p></section>
+      </>}
       {page === 'Model Performance' && catalog && <ExchangeResearch stocks={stocks} id='' predict={false} />}
       {page === 'Monte Carlo' && !exchangePortfolio && <MonteCarloView key={activePortfolio.id} total={total} picker={portfolioPicker} />}
       {page === 'Watchlists' && <WatchlistView inspect={inspect} openNews={openNews} universe={watchUniverse} lists={watchlists} setLists={setWatchlists} updated={updated} />}
@@ -840,7 +849,7 @@ export default function App() {
           <div className="rounded-lg bg-depth p-3 text-sm"><p className="font-semibold">Ask about this workspace</p><p className="mt-1 text-muted">{exchangePortfolio ? 'Ask about holdings, valuation, filings or the historical evaluation.' : 'I can explain the current portfolio, simulated risk, and how to read the demo’s results.'}</p></div>
           <div className="grid gap-2">{(exchangePortfolio ? ['Which holding has the largest weight?', ...prompts.slice(1)] : prompts).map(prompt => <button key={prompt} className={`${secondary} justify-between text-left`} onClick={() => ask(prompt)}>{prompt}<ArrowRight size={16} className="shrink-0 text-primary" /></button>)}</div>
           <div role="log" aria-label="Assistant conversation" className="space-y-5">{turns.map((answer, index) => <article key={index} className="space-y-3 text-sm">
-            <p className="ml-5 rounded-lg bg-depth p-3 font-medium wrap-anywhere"><span className="sr-only">You asked: </span>{answer.question}</p><p><span className="sr-only">Assistant: </span>{answer.text}</p>
+            <p className="ml-5 rounded-lg bg-depth p-3 font-medium wrap-anywhere"><span className="sr-only">You asked: </span>{answer.question}</p><p className="whitespace-pre-line wrap-anywhere"><span className="sr-only">Assistant: </span>{answer.text.split(/(https:\/\/[^\s|]+)/g).map((piece, i) => /^https:\/\/(?:www\.)?(?:endurancegroup\.com|lumaxworld\.in|fiemindustries\.com|siam\.in|bajajauto\.com|heromotocorp\.com|royalenfield\.com\.au|stagecdn\.eicher\.in)\//i.test(piece) ? <a className="text-primary underline" key={i} href={piece} target="_blank" rel="noreferrer">Open source{piece.includes("#page=") ? " · page " + piece.split("#page=")[1] : ""}</a> : piece)}</p>
             <div className="rounded-lg border border-line px-3 pt-3"><p className="font-semibold">Sources</p><ul className="divide-y divide-line">{answer.sources.map(s => <li key={s.label}><a href={pageHash(s.page)} className="flex min-h-11 items-center justify-between gap-2 py-2 font-medium text-primary hover:underline" onClick={e => { e.preventDefault(); dialog.current?.close(); if (s.edge) { select(s.edge, 'edge'); openNetwork() } else go(s.page) }}>{s.label}<ArrowUpRight size={15} className="shrink-0" /></a></li>)}</ul></div>
             {!exchangePortfolio && !!answer.ids?.length && <button className={secondary} onClick={() => { const ids = answer.ids!; setHighlights(ids); select(ids[0], 'node'); dialog.current?.close(); openNetwork() }}><Network size={16} /> Highlight companies on the map</button>}
           </article>)}</div>

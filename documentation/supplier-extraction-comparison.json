@@ -1,0 +1,60 @@
+{
+  "evaluation": "Five development examples from two vehicles. Scores are in-sample.",
+  "cases": [
+    {
+      "supplier": "Fiem",
+      "vehicle": "Suzuki Access",
+      "part": "tail lamp",
+      "expected": true,
+      "llm": false,
+      "statement": true,
+      "source": "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17"
+    },
+    {
+      "supplier": "Fiem",
+      "vehicle": "Suzuki Access",
+      "part": "ignition coil",
+      "expected": false,
+      "llm": false,
+      "statement": false,
+      "source": null
+    },
+    {
+      "supplier": "Fiem",
+      "vehicle": "Suzuki Access",
+      "part": "mirrors",
+      "expected": true,
+      "llm": false,
+      "statement": true,
+      "source": "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17"
+    },
+    {
+      "supplier": "Endurance",
+      "vehicle": "Bajaj Chetak",
+      "part": "suspension",
+      "expected": false,
+      "llm": false,
+      "statement": false,
+      "source": null
+    },
+    {
+      "supplier": "Endurance",
+      "vehicle": "Bajaj Chetak",
+      "part": "rare earth magnet",
+      "expected": false,
+      "llm": false,
+      "statement": false,
+      "source": null
+    }
+  ],
+  "llm": {
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 2
+  },
+  "statement": {
+    "true_positives": 2,
+    "false_positives": 0,
+    "false_negatives": 0
+  }
+}

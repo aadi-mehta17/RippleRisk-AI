@@ -108,7 +108,22 @@ def model_answer(model,body):
     evidence=(f"Frozen exploratory research: {report['symbols']} stocks, {report['test_rows']} reviewed observations; "
               f"Brier {evaluation['brier']:.5f}, average precision {evaluation['average_precision']:.2%}; "
               "40-session bootstrap improvement range includes zero. Automated forecast alerts are disabled.")
-    if re.search(r"\b(model|brier|precision|calibration|forecast alerts?|backtest)\b",body.question,re.I):
+    from .supplier_evidence import LINKS, context, retrieve
+    from .supplier_documents import search_pages
+    document_query = re.search(r"\b(transcript|investor presentation|issuer document)\b", body.question, re.I)
+    pages = search_pages(body.question) if document_query else []
+    if document_query and not pages:
+        return "No matching passage was found in the locally indexed Endurance, Fiem and Lumax documents."
+    if pages:
+        evidence = "Answer only from the following issuer passages. Identify speakers. Do not attribute an analyst question or assertion to management. Cite [1] or [2] and acknowledge missing facts.\n" + "\n".join(f"[{i}] {p['title']}: {p['text']}" for i,p in enumerate(pages, 1))
+    studies = [] if pages else retrieve(body.question)
+    if studies:
+        citations = [f"[{i}] {row['event']}: " + " | ".join(LINKS[row['event']]) for i, row in enumerate(studies, 1)]
+        if re.search(r"\b(parts?|components?|supply|supplied|made|maker|manufactured)\b", body.question, re.I):
+            facts = [f"[{i}] {row['symbol']} — {row['evidence'] or 'The specific vehicle or part supplied is unverified in this record.'}" for i, row in enumerate(studies, 1)]
+            return "\n".join(facts + citations)
+        evidence = "Historical supplier observations. Cite the numbered records. A vehicle link does not establish who made a recalled part.\n" + context(studies)
+    if not pages and not studies and re.search(r"\b(model|brier|precision|calibration|forecast alerts?|backtest)\b",body.question,re.I):
         return (f"The frozen research model was evaluated on {report['test_rows']:,} observations across {report['symbols']} stocks. "
                 f"Brier error was {evaluation['brier']:.5f} and average precision was {evaluation['average_precision']:.2%}. "
                 "Lower Brier error is better. These figures evaluate historical model predictions. Portfolio performance is a separate calculation. "
@@ -128,6 +143,11 @@ def model_answer(model,body):
         answer=reply.json()["message"]["content"]
         if not isinstance(answer,str) or not answer.strip():
             raise ValueError("Model response was empty.")
+        if pages:
+            sources = [f"[{i}] {p['title']}: {p['url']}" for i,p in enumerate(pages, 1)]
+            return answer.strip()[:2200] + "\n" + "\n".join(sources)
+        if studies:
+            return answer.strip()[:2200] + "\n\n" + "\n".join(citations)
         return answer.strip()[:3000]
 
 

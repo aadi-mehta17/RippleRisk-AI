@@ -38,6 +38,17 @@ class WebTests(unittest.TestCase):
         infy=next(r for r in rows if r["nse"]=="INFY")
         self.assertIsNotNone(infy["quotes"]["NSE"]["raw_volatility60"])
 
+    def test_prospective_supplier_status(self):
+        body = web.prospective_supplier_status()
+        self.assertEqual(set(body["counts"]), {"observations", "forecasts", "results"})
+        self.assertEqual(set(body["discovery"]), {"filing_discovery", "disruption_events", "event_forecasts"})
+
+    def test_rag_status(self):
+        body = web.rag_status()
+        self.assertTrue(body["available"])
+        self.assertGreater(body["passages"], 100)
+        self.assertIn(body["backend"], {"hybrid-tfidf", "hybrid+embeddings"})
+
     def test_portfolio_history(self):
         ids=[s["id"] for s in self.data["items"] if s["simulation"] and s["quotes"]]
         result=web.history(web.Allocation(holdings={ids[0]:10000,ids[1]:25000}))

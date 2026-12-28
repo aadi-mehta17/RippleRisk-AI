@@ -1,0 +1,71 @@
+{
+  "model": "qwen2.5:1.5b-instruct",
+  "correct": 3,
+  "count": 5,
+  "cases": [
+    {
+      "supplier": "Fiem",
+      "vehicle": "Suzuki Access",
+      "part": "tail lamp",
+      "expected": true,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6"
+      ]
+    },
+    {
+      "supplier": "Fiem",
+      "vehicle": "Suzuki Access",
+      "part": "ignition coil",
+      "expected": false,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6"
+      ]
+    },
+    {
+      "supplier": "Fiem",
+      "vehicle": "Suzuki Access",
+      "part": "mirrors",
+      "expected": true,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6"
+      ]
+    },
+    {
+      "supplier": "Endurance",
+      "vehicle": "Bajaj Chetak",
+      "part": "suspension",
+      "expected": false,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=15",
+        "https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=8"
+      ]
+    },
+    {
+      "supplier": "Endurance",
+      "vehicle": "Bajaj Chetak",
+      "part": "rare earth magnet",
+      "expected": false,
+      "model_support": false,
+      "supported": false,
+      "citation": null,
+      "retrieved": [
+        "https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=15"
+      ]
+    }
+  ]
+}

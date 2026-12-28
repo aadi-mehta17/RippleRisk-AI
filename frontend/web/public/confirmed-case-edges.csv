@@ -1,0 +1,12 @@
+case,supplier,customer,source,identity_known
+subros16,Subros,Maruti Suzuki,https://www.marutisuzuki.com/content/dam/arena-eds/corporate/press-release/assets/documents/2016/may/May_30_2016_Temporary_Production_Suspension.pdf,True
+bmw17,ARC,Key Safety Systems,https://static.nhtsa.gov/odi/rcl/2017/RCLRPT-17V189-8204.PDF,True
+bmw17,Key Safety Systems,BMW,https://static.nhtsa.gov/odi/rcl/2017/RCLRPT-17V189-8204.PDF,True
+nissan18,Unidentified tier 2,Autoliv,https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V593-7245.PDF,False
+nissan18,Autoliv,Nissan,https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V593-7245.PDF,True
+ford18,DEMO,Eissmann,https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V806-3961.PDF,True
+ford18,Eissmann,Autoliv,https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V806-3961.PDF,True
+ford18,Autoliv,Ford,https://static.nhtsa.gov/odi/rcl/2018/RCLRPT-18V806-3961.PDF,True
+ford24,Magna,Ford,https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V951-1693.PDF,True
+japan11,Renesas Electronics,Denso,https://doi.org/10.1016/j.ijpe.2014.07.010,True
+japan11,Denso,Toyota,https://doi.org/10.1016/j.ijpe.2014.07.010,True

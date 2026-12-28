@@ -1,0 +1,26 @@
+[
+  {
+    "case": "honda20",
+    "expected": "DENSO International America, Inc.",
+    "found": [
+      [
+        8,
+        "DENSO International America, Inc."
+      ]
+    ],
+    "source": "https://static.nhtsa.gov/odi/rcl/2020/RCLRPT-20V314-4001.PDF",
+    "exact": true
+  },
+  {
+    "case": "hyundai21",
+    "expected": "Mando",
+    "found": [
+      [
+        2,
+        "Mando"
+      ]
+    ],
+    "source": "https://static.nhtsa.gov/odi/rcl/2021/RCLRPT-21V161-4299.PDF",
+    "exact": true
+  }
+]

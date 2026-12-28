@@ -1,0 +1,8 @@
+case,kind,symbol,depth,outcome,one_hop,all_hops,excess_pp
+subros16,production,MARUTI.NS,1,0,1,1,-0.8274938574526325
+bmw17,recall,BMW.DE,2,0,0,1,1.0833673271436028
+ford18,recall,ALV,2,1,0,1,-7.723648901101465
+ford18,recall,F,3,0,0,1,-2.231944685634446
+ford24,recall,F,1,0,1,1,-0.010878600098473967
+japan11,production,6902.T,1,0,1,1,-1.4616004842977093
+japan11,production,7203.T,2,0,0,1,1.0182874704724454

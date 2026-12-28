@@ -190,3 +190,12 @@ Focused checks verified actual local Git commits, conflict protection for anothe
 ## Hosted maintenance automation
 
 The shared repository includes a weekday GitHub Actions workflow for public exchange archives, sector and calendar retries, issuer announcements and independent model outcome review. It validates and commits permitted generated data, retaining the previous verified snapshot when official sources are unavailable. A separate private Actions repository isolates the Kotak token and runs the read-only aggregate broker coverage audit at 19:55 IST. Only aggregate quote coverage can be published back through a separately scoped credential. Local account, alert and backup maintenance remains supplementary when the laptop is running. GitHub-hosted standard runners perform the public checks at 19:25 IST independently of laptop uptime.
+## Prospective supplier validation
+
+The local daily maintenance workflow now includes `src.prospective_suppliers` after exchange and model maintenance. `src.supplier_discovery` scans the saved NSE and BSE announcement snapshots, records supplier and disruption candidates with source metadata, and registers recent recall or production events. Event-link forecasts are frozen with the existing historical-frequency protocol and scored only after 20 complete benchmark sessions.
+
+The current ledger contains 46 initial relationship observations, zero newly observed eligible events, zero prospective forecasts, and zero completed prospective scores. The zero counts are expected until a new qualifying disclosure or disruption appears after the initial inventory. The API endpoint `/api/research/prospective-suppliers` exposes the counts and completed results.
+
+The local RAG layer now uses hybrid word/character retrieval with source and score metadata. It contains 211 passages and passed a fixed three-question retrieval check at 100% hit rate within the top four results (`documentation/rag-retrieval-evaluation.json`). A sentence-transformer embedding layer is optional; when configured it is blended into the same auditable retriever. The daily job refreshes the index after discovery and caches full PDFs when the optional `pypdf` dependency is installed.
+
+The confirmed disruption research remains in `documentation/confirmed-disruption-study.md`. The extraction transfer tests and structured recall-field validation are in `documentation/new-filing-extraction.json` and `documentation/recall-field-validation.json`.

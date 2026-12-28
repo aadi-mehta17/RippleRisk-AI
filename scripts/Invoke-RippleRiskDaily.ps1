@@ -70,6 +70,13 @@ $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.maintenance_sync')
 if ($stepExit -ne 0) {
     Add-Content -LiteralPath $log -Value 'GitHub maintenance synchronization deferred. Local verified results are retained.'
 }
+$stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.prospective_suppliers')
+if ($stepExit -eq 0) {
+    $stepExit = Invoke-RippleRiskStep -Arguments @('scripts/index_supplier_documents.py')
+    if ($stepExit -ne 0) {
+        Add-Content -LiteralPath $log -Value 'RAG filing-index refresh deferred; existing local index retained.'
+    }
+}
 $send = $env:RR_SMTP_HOST -and $env:RR_SMTP_SENDER
 if ($send) { $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.email_alerts', '--send') }
 else { $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.email_alerts') }

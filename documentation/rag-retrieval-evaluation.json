@@ -1,0 +1,45 @@
+{
+  "retriever": {
+    "available": true,
+    "passages": 211,
+    "backend": "hybrid-tfidf"
+  },
+  "cases": [
+    {
+      "question": "Endurance transcript on Chetak suspension braking casting",
+      "expected": "#page=15",
+      "returned": [
+        "https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=15",
+        "https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=8",
+        "https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=4",
+        "https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=10"
+      ],
+      "hit_at_4": true,
+      "top_score": 0.35998
+    },
+    {
+      "question": "Fiem transcript on Suzuki Access tail lamp winkers mirrors",
+      "expected": "#page=17",
+      "returned": [
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=13",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6"
+      ],
+      "hit_at_4": true,
+      "top_score": 0.36625
+    },
+    {
+      "question": "Lumax investor presentation customer concentration",
+      "expected": "lumaxworld.in",
+      "returned": [
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=23",
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=1",
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=19",
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=20"
+      ],
+      "hit_at_4": true,
+      "top_score": 0.08658
+    }
+  ],
+  "hit_rate_at_4": 1.0
+}

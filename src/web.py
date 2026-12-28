@@ -86,6 +86,27 @@ def corporate_actions(isin: str=Query(pattern=r"^IN[A-Z0-9]{9}[0-9]$")):
     return calendar_snapshot(isin)
 
 
+@app.get("/api/research/prospective-suppliers")
+def prospective_supplier_status():
+    """Return immutable prospective-validation counts and completed results."""
+    from .prospective_suppliers import connect as supplier_connect, DB as supplier_db
+    with supplier_connect(supplier_db) as db:
+        counts = {table: db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+                  for table in ("observations", "forecasts", "results")}
+        discovery = {table: db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+                     for table in ("filing_discovery", "disruption_events", "event_forecasts")}
+        results = [dict(row) for row in db.execute(
+            "SELECT id,entry,exit,excess,outcome,brier FROM results ORDER BY exit DESC LIMIT 100")]
+    return {"counts": counts, "discovery": discovery, "results": results}
+
+
+@app.get("/api/research/rag-status")
+def rag_status():
+    """Expose local retrieval health without exposing document contents."""
+    from .supplier_documents import status
+    return status()
+
+
 @app.post("/api/workbook/history")
 def history(body: Allocation):
     """Fixed quantities implied by amounts at the common latest close."""
