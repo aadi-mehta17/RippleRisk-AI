@@ -54,6 +54,11 @@ $session = $now.ToString('yyyy-MM-dd')
 if ($coverage.venue_end.NSE -ne $session -or $coverage.venue_end.BSE -ne $session) {
     Add-Content -LiteralPath $log -Value 'Both same-day closes are required for the market quote audit and automated alert delivery.'
     $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.maintenance_sync')
+    # Filing discovery does not depend on both exchanges publishing today's closes.
+    $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'src.prospective_suppliers')
+    if ($stepExit -eq 0) {
+        $stepExit = Invoke-RippleRiskStep -Arguments @('scripts/index_supplier_documents.py')
+    }
     return
 }
 $stepExit = Invoke-RippleRiskStep -Arguments @('-m', 'checks.frozen_review', '--refresh-adjusted')

@@ -3,6 +3,8 @@ from contextlib import asynccontextmanager, closing
 from typing import Annotated, Literal
 from uuid import uuid4
 import json
+import os
+from urllib.parse import urlparse
 
 import numpy as np
 import pandas as pd
@@ -86,7 +88,11 @@ def create_app(path=DB, *, accounts=False):
 
     api = FastAPI(title="RippleRisk AI", version="0.1.0", lifespan=lifespan,
                   description="Local single-user research API. Historical data and hypothetical scenarios.")
-    api.add_middleware(TrustedHostMiddleware,allowed_hosts=["localhost","127.0.0.1","testserver"])
+    hosts = ["localhost", "127.0.0.1", "testserver"]
+    configured_host = urlparse(os.getenv("RR_APP_ORIGIN", "")).hostname
+    if configured_host:
+        hosts.append(configured_host)
+    api.add_middleware(TrustedHostMiddleware,allowed_hosts=hosts)
     api.add_middleware(CORSMiddleware,
         allow_origins=[f"http://{host}:{port}" for host in ("localhost","127.0.0.1") for port in (3000,5173)],
         allow_methods=["GET","POST","PUT","DELETE"],allow_headers=["Content-Type","Authorization"])
@@ -192,6 +198,10 @@ def create_app(path=DB, *, accounts=False):
     @api.get("/api/models/performance")
     def performance():
         return json.loads((ROOT/"models/walk_forward.json").read_text())
+
+    @api.get("/api/models/graph-learning")
+    def graph_learning():
+        return json.loads((ROOT/"documentation/directed-gnn-evaluation.json").read_text())
 
     if not accounts:
         @api.get("/api/portfolios")

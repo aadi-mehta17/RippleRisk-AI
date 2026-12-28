@@ -25,7 +25,8 @@ class WebTests(unittest.TestCase):
         c=self.data["coverage"]
         rows=self.data["items"]
         self.assertEqual(len(set(s["id"] for s in rows)),c["active"])
-        self.assertEqual(sum(bool(s["quotes"]) for s in rows),c["latest_session"])
+        self.assertEqual(sum(bool(s["quotes"]) for s in rows),c["quoted_equities"])
+        self.assertEqual(sum(s["last_trade"] == c["end"] for s in rows), c["latest_session"])
         for r in rows:
             self.assertTrue(r["exchanges"])
             for v,q in r["quotes"].items():
@@ -39,15 +40,17 @@ class WebTests(unittest.TestCase):
         self.assertIsNotNone(infy["quotes"]["NSE"]["raw_volatility60"])
 
     def test_prospective_supplier_status(self):
-        body = web.prospective_supplier_status()
+        from src import prospective_suppliers
+        with TemporaryDirectory() as folder, patch.object(prospective_suppliers, "DB", Path(folder)/"fresh.db"):
+            body = web.prospective_supplier_status()
+            self.assertEqual(body["counts"]["observations"], 0)
         self.assertEqual(set(body["counts"]), {"observations", "forecasts", "results"})
         self.assertEqual(set(body["discovery"]), {"filing_discovery", "disruption_events", "event_forecasts"})
 
     def test_rag_status(self):
-        body = web.rag_status()
-        self.assertTrue(body["available"])
-        self.assertGreater(body["passages"], 100)
-        self.assertIn(body["backend"], {"hybrid-tfidf", "hybrid+embeddings"})
+        from src import supplier_documents
+        with TemporaryDirectory() as folder, patch.object(supplier_documents, "INDEX", Path(folder)/"missing.json"):
+            self.assertEqual(web.rag_status(), {"available": False, "passages": 0, "backend": "unavailable"})
 
     def test_portfolio_history(self):
         ids=[s["id"] for s in self.data["items"] if s["simulation"] and s["quotes"]]

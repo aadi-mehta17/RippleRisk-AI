@@ -2,6 +2,10 @@
 .venv
 frontend/web/node_modules
 frontend/web/.pnpm-store
-.local/*.sqlite3
+.local
+.env
+.env.*
+.streamlit/secrets.toml
+data/raw
 __pycache__
 *.pyc

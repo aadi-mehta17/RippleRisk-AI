@@ -35,7 +35,7 @@ def catalog(version):
             venues = []
             if "Trading list" in r["nse_status"]:
                 venues.append("NSE")
-            if r["bse_status"] == "Active":
+            if "Active" in r["bse_status"]:
                 venues.append("BSE")
             r["exchanges"] = venues
             r["quotes"] = {}
@@ -62,6 +62,7 @@ def catalog(version):
                     week=change(5),month=change(20),trend=[book[d][0] for d in days[:7][::-1] if d in book],
                     raw_volatility60=volatility,raw_drawdown60=drawdown)
         stats["directory"] = db.execute("SELECT count(*) FROM stocks").fetchone()[0]
+        stats["quoted_equities"] = sum(bool(r["quotes"]) for r in rows)
     return json.dumps(dict(coverage=stats,items=rows),allow_nan=False,separators=(",",":")).encode()
 
 
@@ -90,7 +91,9 @@ def corporate_actions(isin: str=Query(pattern=r"^IN[A-Z0-9]{9}[0-9]$")):
 def prospective_supplier_status():
     """Return immutable prospective-validation counts and completed results."""
     from .prospective_suppliers import connect as supplier_connect, DB as supplier_db
+    from .supplier_discovery import setup
     with supplier_connect(supplier_db) as db:
+        setup(db)
         counts = {table: db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
                   for table in ("observations", "forecasts", "results")}
         discovery = {table: db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]

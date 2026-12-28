@@ -1,0 +1,16 @@
+{
+  "protocol": "Expanding window; only training labels ending before test event; 3 fixed seeds; train-only scaling; 150 epochs",
+  "limitations": "Small retrospective panel. Recorded event links may have retrospective ascertainment bias. Not prospective validation or causal evidence.",
+  "rows": 72,
+  "events": 4,
+  "metrics": {
+    "no_edges": {
+      "brier": 0.23851902782917023,
+      "average_precision": 0.28967138248151114
+    },
+    "directed_gnn": {
+      "brier": 0.2490624338388443,
+      "average_precision": 0.26836439257617895
+    }
+  }
+}

@@ -208,4 +208,22 @@ overstatement in its answer prompted stricter grounding instructions; broader
 answer correctness remains an evaluation limitation, not a completed accuracy
 claim. See `documentation/semantic-rag.md` for reproducible installation.
 
+## CI and project completion audit
+
+The failure notification corresponded to GitHub Actions run 52346761202.
+The clean runner exposed missing discovery schema initialization, a test that
+required private RAG files, and inconsistent quote-count expectations. The
+full local run then exposed mixed Active/Suspended BSE listing handling.
+Those issues are fixed; all five web tests pass after correction.
+Frontend verification passes all 21 tests. A synthetic end-to-end supplier
+pipeline test verifies event discovery, frozen forecasting and duplicate-safe
+20-session scoring. Container and frontend checks now run in GitHub CI.
+
+The original proposal audit is `documentation/completion-audit.md`. A trainable
+two-layer directed PyTorch GNN and temporal no-edge ablation now run offline.
+On 72 observations across four test events, graph Brier error was 0.24906
+versus 0.23852 without edges. It is shown as an experiment, with no predictor
+promotion. The container now builds frontend assets itself and excludes local
+credentials and model files. Public deployment is still unprovisioned.
+
 The confirmed disruption research remains in `documentation/confirmed-disruption-study.md`. The extraction transfer tests and structured recall-field validation are in `documentation/new-filing-extraction.json` and `documentation/recall-field-validation.json`.

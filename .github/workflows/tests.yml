@@ -9,6 +9,36 @@ permissions:
   contents: read
 
 jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ripplerisk-ci .
+      - name: Verify fresh-volume startup and APIs
+        run: |
+          docker run -d --name ripplerisk-ci -p 8000:8000 ripplerisk-ci
+          trap 'docker logs ripplerisk-ci; docker stop ripplerisk-ci' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8000/api/health; then break; fi
+            sleep 3
+          done
+          curl --fail http://127.0.0.1:8000/api/health
+          curl --fail http://127.0.0.1:8000/api/research/prospective-suppliers
+          curl --fail http://127.0.0.1:8000/api/research/rag-status
+          curl --fail http://127.0.0.1:8000/
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend/web
+      - run: pnpm run verify
+        working-directory: frontend/web
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 10
