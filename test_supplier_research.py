@@ -21,7 +21,7 @@ class SupplierResearchTests(TestCase):
         from src.supplier_documents import INDEX, search_pages, status
         if not INDEX.is_file():
             self.skipTest("Private issuer-document index is unavailable")
-        self.assertEqual(status()["backend"], "hybrid-tfidf")
+        self.assertIn(status()["backend"], {"hybrid-tfidf", "hybrid+embeddings"})
         self.assertGreater(status()["passages"], 100)
         pages = search_pages("Endurance transcript on Chetak suspension braking casting")
         self.assertTrue(pages[0]["url"].endswith("#page=15"))
@@ -30,6 +30,22 @@ class SupplierResearchTests(TestCase):
 
     def test_unrelated_question(self):
         self.assertEqual(retrieve("What is my account balance?"), [])
+
+    def test_document_search_empty_and_invalid_limit(self):
+        from src.supplier_documents import search_pages
+        self.assertEqual(search_pages(""), [])
+        self.assertEqual(search_pages("Chetak", limit=0), [])
+
+    def test_embedding_cache_is_normalized(self):
+        from src.supplier_documents import INDEX, load_index
+        import numpy as np
+        if not INDEX.exists():
+            self.skipTest("Local passage index is unavailable")
+        pages, _, _, _, _, _, vectors = load_index(INDEX.stat().st_mtime_ns)
+        if vectors is None:
+            self.skipTest("Embedding model is unavailable")
+        self.assertEqual(vectors.shape, (len(pages), 384))
+        np.testing.assert_allclose(np.linalg.norm(vectors, axis=1), 1, atol=1e-5)
 
     def test_source_and_score_integrity(self):
         with DATA.open(newline="") as source:

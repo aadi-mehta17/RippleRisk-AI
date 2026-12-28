@@ -1,3 +1,4 @@
 # Optional semantic layer for the local hybrid RAG index.
 # The default TF-IDF/character retriever works without this file.
 sentence-transformers>=3.0,<6
+pypdf>=7,<8

@@ -41,7 +41,7 @@ def build():
                     chunk = words[start:start + 145]
                     if len(chunk) >= 18:
                         passages.append(dict(title=title, url=f"{url}#page={page}", text=" ".join(chunk)))
-    if {p["title"] for p in passages} != set(DOCUMENTS):
+    if not set(DOCUMENTS).issubset({p["title"] for p in passages}):
         raise ValueError("All documents must contain searchable text")
     # Feed reviewed exchange discoveries into the same local retrieval index.
     # The excerpt is deliberately treated as evidence, not as an authoritative
@@ -51,7 +51,7 @@ def build():
         with sqlite3.connect(ledger) as db:
             rows = db.execute(
                 "SELECT issuer, source, excerpt, published FROM filing_discovery "
-                "WHERE length(trim(excerpt)) >= 18 ORDER BY published DESC"
+                "ORDER BY published DESC"
             ).fetchall()
         for issuer, source, excerpt, published in rows:
             words = str(excerpt).split()
@@ -84,6 +84,9 @@ def build():
                     pass
     unique = {}
     for passage in passages:
+        passage["chunk_id"] = hashlib.sha256((passage["url"] + passage["text"]).encode()).hexdigest()
+        passage["source_type"] = "pdf" if ".pdf" in passage["url"].lower() else "exchange_excerpt"
+        passage["page"] = passage["url"].split("#page=")[-1] if "#page=" in passage["url"] else None
         unique[(passage["url"], passage["text"])] = passage
     passages = list(unique.values())
     target.parent.mkdir(exist_ok=True)

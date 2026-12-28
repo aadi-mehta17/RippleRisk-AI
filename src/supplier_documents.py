@@ -6,6 +6,7 @@ retrieve. If sentence-transformers and RR_RAG_EMBEDDING_MODEL are installed,
 semantic embeddings are added without changing the answer/citation contract.
 """
 import json
+import hashlib
 import os
 import re
 from functools import lru_cache
@@ -19,12 +20,13 @@ INDEX = Path(__file__).resolve().parents[1] / ".local/supplier-document-index.js
 
 
 def _embedding_backend():
-    model_name = os.getenv("RR_RAG_EMBEDDING_MODEL", "").strip()
+    local = INDEX.parent / "models" / "all-MiniLM-L6-v2"
+    model_name = os.getenv("RR_RAG_EMBEDDING_MODEL", str(local) if local.exists() else "").strip()
     if not model_name:
         return None
     try:
         from sentence_transformers import SentenceTransformer
-        return SentenceTransformer(model_name)
+        return SentenceTransformer(model_name, local_files_only=True, trust_remote_code=False)
     except (ImportError, OSError, RuntimeError, ValueError):
         return None
 
@@ -41,7 +43,13 @@ def load_index(stamp):
     embeddings = None
     if encoder is not None:
         try:
-            embeddings = normalize(np.asarray(encoder.encode(texts, normalize_embeddings=True)))
+            fingerprint = hashlib.sha256((json.dumps(texts) + str(encoder)).encode()).hexdigest()
+            cache = INDEX.parent / ("rag-vectors-" + fingerprint + ".npy")
+            if cache.exists():
+                embeddings = np.load(cache, allow_pickle=False)
+            else:
+                embeddings = normalize(np.asarray(encoder.encode(texts, normalize_embeddings=True)))
+                np.save(cache, embeddings, allow_pickle=False)
         except (RuntimeError, ValueError, OSError):
             embeddings = None
     return pages, word, word_matrix, char, char_matrix, encoder, embeddings
@@ -56,7 +64,7 @@ def status():
 
 
 def search_pages(question, limit=4):
-    if not INDEX.exists() or not question.strip():
+    if limit < 1 or not INDEX.exists() or not question.strip():
         return []
     pages, word, word_matrix, char, char_matrix, encoder, embeddings = load_index(INDEX.stat().st_mtime_ns)
     names = [name for name in ("endurance", "lumax", "fiem") if name in question.lower()]
@@ -65,17 +73,32 @@ def search_pages(question, limit=4):
     query_char = normalize(char.transform([terms]))
     scores = (.62 * (word_matrix @ query_word.T).toarray().ravel() +
               .38 * (char_matrix @ query_char.T).toarray().ravel())
+    lexical_scores = scores.copy()
+    semantic_scores = np.zeros(len(pages))
     if embeddings is not None and encoder is not None:
         try:
             query_embedding = normalize(np.asarray(encoder.encode([question], normalize_embeddings=True)))
-            scores = .72 * scores + .28 * (embeddings @ query_embedding[0])
+            semantic_scores = embeddings @ query_embedding[0]
+            scores = .72 * scores + .28 * semantic_scores
         except (RuntimeError, ValueError, OSError):
             pass
     selected = []
-    for i in scores.argsort()[::-1]:
+    selected_indices = []
+    # Greedy diversity reranking reduces overlapping chunks while retaining
+    # the hybrid relevance score and explicit issuer filter.
+    ranked = list(scores.argsort()[::-1][:40])
+    while ranked:
+        def rank_score(i):
+            redundancy = max(((word_matrix[i] @ word_matrix[j].T).toarray()[0, 0]
+                              for j in selected_indices), default=0)
+            return float(scores[i]) - .08 * redundancy
+        i = max(ranked, key=rank_score)
+        ranked.remove(i)
         page = pages[i]
+        if lexical_scores[i] < .055 and semantic_scores[i] < .4:
+            continue
         if scores[i] < .055:
-            break
+            continue
         if names and not any(n in page["title"].lower() for n in names):
             continue
         if any(existing["url"] == page["url"] for existing in selected):
@@ -84,6 +107,7 @@ def search_pages(question, limit=4):
         result["retrieval_score"] = round(float(scores[i]), 5)
         result["retrieval_backend"] = "hybrid+embeddings" if embeddings is not None else "hybrid-tfidf"
         selected.append(result)
+        selected_indices.append(i)
         if len(selected) == limit:
             break
     return selected

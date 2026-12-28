@@ -198,4 +198,14 @@ The current ledger contains 46 initial relationship observations, zero newly obs
 
 The local RAG layer now uses hybrid word/character retrieval with source and score metadata. It contains 211 passages and passed a fixed three-question retrieval check at 100% hit rate within the top four results (`documentation/rag-retrieval-evaluation.json`). A sentence-transformer embedding layer is optional; when configured it is blended into the same auditable retriever. The daily job refreshes the index after discovery and caches full PDFs when the optional `pypdf` dependency is installed.
 
+Semantic RAG is now installed on this laptop: MiniLM-L6-v2 loads offline from
+`.local/models`, with 384-dimensional cached normalized vectors and diversity
+reranking. All 11 targeted tests pass. Five development retrieval questions
+(including two paraphrases) found their expected sources within four results.
+This replaces the earlier three-question smoke report; it is not held-out
+validation. Local Ollama generation was exercised with source URLs. A causal
+overstatement in its answer prompted stricter grounding instructions; broader
+answer correctness remains an evaluation limitation, not a completed accuracy
+claim. See `documentation/semantic-rag.md` for reproducible installation.
+
 The confirmed disruption research remains in `documentation/confirmed-disruption-study.md`. The extraction transfer tests and structured recall-field validation are in `documentation/new-filing-extraction.json` and `documentation/recall-field-validation.json`.

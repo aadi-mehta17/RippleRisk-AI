@@ -137,6 +137,8 @@ The document indexer uses pypdf 6.21.4. The dashboard reads the generated local 
 
 To enable the optional semantic layer, install `requirements-rag-optional.txt` and set `RR_RAG_EMBEDDING_MODEL` to a locally available sentence-transformer model. Without that optional model, the audited hybrid TF-IDF retriever remains the default and requires no model download.
 
+The automated local setup is `.venv\Scripts\python.exe -m scripts.setup_rag` after installing that requirements file. It saves MiniLM inside `.local/models`; the application detects it automatically and performs embedding inference offline. See [semantic RAG setup and evaluation](documentation/semantic-rag.md).
+
 ### Supplier research results
 
 The graph experiment uses one directed customer-to-supplier step, four hidden units and a fixed three-seed ensemble. The comparator removes edge messages. On the six external-case events, the prior frequency of underperformance beat both neural models for production cuts and recalls. The timing sensitivity check preserved all eight labels. The study page includes the event-level results and downloadable per-supplier predictions.
