@@ -1,0 +1,152 @@
+from contextlib import closing
+import io
+import json
+from pathlib import Path
+import sqlite3
+import subprocess
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import Mock, patch
+import zipfile
+
+import pandas as pd
+from fastapi.testclient import TestClient
+from src.api import create_app
+from src.accounts import ATTEMPTS
+from src import share_maintenance as share
+
+
+def git(root, *args):
+    return subprocess.run(['git', '-C', str(root), *args], check=True, capture_output=True).stdout
+
+
+class SharedMaintenanceTests(TestCase):
+    def fixture(self, folder):
+        source, target = Path(folder)/'source', Path(folder)/'public'
+        source.mkdir(); target.mkdir(); (target/'.local').mkdir()
+        (target/'.local'/share.MARKER).write_text('{"accounts":"public-only"}')
+        (source/'data').mkdir(); (source/'models').mkdir(); (source/'.local').mkdir()
+        for name in share.FILES:
+            (source/'data'/name).write_text('fixture')
+        (source/'data/coverage.json').write_text('{"active":1}')
+        pd.DataFrame([{'Active':'True','Type':'Company security'}]).to_csv(source/'data/directory.csv',index=False)
+        pd.DataFrame([{'ISIN':'INE002A01018','Exchange':'NSE','TradDt':'2026-01-01','ClsPric':100}]).to_parquet(source/'data/closes.parquet')
+        (source/'models/model.json').write_text('{"test":1}')
+        (source/'.local/private-secret').write_text('never-copy')
+        git(source,'init','-b','main')
+        git(source,'config','user.name','Fixture'); git(source,'config','user.email','fixture@example.test')
+        git(source,'remote','add','origin',share.REMOTE+'.git')
+        git(source,'add','.'); git(source,'commit','-m','Fixture')
+        database = target/'.local/ripple.sqlite3'
+        with closing(sqlite3.connect(database)) as db, db:
+            db.execute('CREATE TABLE accounts(email TEXT)')
+            db.execute("INSERT INTO accounts VALUES('public@example.test')")
+        return source, target
+
+    def test_only_committed_public_data_is_synced_and_accounts_survive(self):
+        with TemporaryDirectory() as folder:
+            source,target=self.fixture(folder)
+            result=share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
+            self.assertGreater(result['changed_files'],0)
+            self.assertFalse((target/'.local/private-secret').exists())
+            with closing(sqlite3.connect(target/'.local/ripple.sqlite3')) as db:
+                self.assertEqual(db.execute('SELECT email FROM accounts').fetchall(),[('public@example.test',)])
+            (source/'data/coverage.json').write_text('{"active":999}')  # Uncommitted edits are excluded.
+            second=share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
+            self.assertEqual(second['changed_files'],0)
+            self.assertEqual(json.loads((target/'data/coverage.json').read_text())['active'],1)
+
+    def test_failed_database_refresh_rolls_back_files_and_keeps_accounts(self):
+        with TemporaryDirectory() as folder:
+            source,target=self.fixture(folder)
+            share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
+            old=(target/'models/model.json').read_bytes()
+            (source/'models/model.json').write_text('{"test":2}')
+            git(source,'add','.'); git(source,'commit','-m','Changed model')
+            with self.assertRaises(RuntimeError):
+                share.sync_public_files(source,target,fetch=False,initialize_db=Mock(side_effect=RuntimeError('Failed')))
+            self.assertEqual((target/'models/model.json').read_bytes(),old)
+            with closing(sqlite3.connect(target/'.local/ripple.sqlite3')) as db:
+                self.assertEqual(db.execute('SELECT count(*) FROM accounts').fetchone()[0],1)
+
+    def test_invalid_prices_and_duplicates_are_rejected_before_publication(self):
+        with TemporaryDirectory() as folder:
+            source,target=self.fixture(folder)
+            row={'ISIN':'INE002A01018','Exchange':'NSE','TradDt':'2026-01-01','ClsPric':-1}
+            pd.DataFrame([row]).to_parquet(source/'data/closes.parquet')
+            with self.assertRaises(ValueError): share.validate(source)
+            row['ClsPric']=100
+            pd.DataFrame([row,row]).to_parquet(source/'data/closes.parquet')
+            with self.assertRaises(ValueError): share.validate(source)
+
+    def test_archive_traversal_and_source_instance_mixup_are_rejected(self):
+        self.assertFalse(share.allowed('../data/coverage.json'))
+        self.assertFalse(share.allowed('data/../../.local/accounts.sqlite3'))
+        self.assertFalse(share.allowed('C:/data/coverage.json'))
+        with TemporaryDirectory() as folder:
+            source,target=self.fixture(folder)
+            with self.assertRaises(ValueError): share.sync_public_files(source,source,fetch=False)
+            payload=io.BytesIO()
+            with zipfile.ZipFile(payload,'w') as archive: archive.writestr('../outside','no')
+            original=share.git
+            def altered(root,*args):
+                return payload.getvalue() if args[0]=='archive' else original(root,*args)
+            with patch.object(share,'git',side_effect=altered),self.assertRaises(ValueError):
+                share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
+            self.assertFalse((target/'outside').exists())
+
+    def test_public_backups_restore_account_rows_without_private_workspace(self):
+        with TemporaryDirectory() as folder:
+            _,target=self.fixture(folder)
+            self.assertEqual(share.backup_public(target),1)
+            copies=list((target/'.local/backups').rglob('*.sqlite3'))
+            self.assertEqual(len(copies),1)
+            restored=target/'.local/restored.sqlite3'
+            with closing(sqlite3.connect(copies[0])) as source,closing(sqlite3.connect(restored)) as dest:
+                source.backup(dest)
+                self.assertEqual(dest.execute('PRAGMA quick_check').fetchone()[0],'ok')
+                self.assertEqual(dest.execute('SELECT email FROM accounts').fetchone()[0],'public@example.test')
+
+    def test_refresh_failure_is_reported_without_exposing_exception_or_credentials(self):
+        with TemporaryDirectory() as folder:
+            _,target=self.fixture(folder)
+            with patch.object(share,'sync_public_files',side_effect=RuntimeError('secret-token-not-for-output')):
+                report=share.run_cycle(Path(folder)/'source',target)
+            self.assertEqual(report['status'],'failed')
+            self.assertNotIn('secret-token',json.dumps(report))
+
+    def test_older_market_dates_are_not_published(self):
+        with TemporaryDirectory() as folder:
+            source,target=self.fixture(folder)
+            share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
+            (target/'data/coverage.json').write_text('{"active":1,"venue_end":{"NSE":"2026-01-02"}}')
+            (source/'data/coverage.json').write_text('{"active":1,"venue_end":{"NSE":"2026-01-01"}}')
+            git(source,'add','.'); git(source,'commit','-m','Older snapshot')
+            with self.assertRaises(ValueError):
+                share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
+            self.assertEqual(json.loads((target/'data/coverage.json').read_text())['venue_end']['NSE'],'2026-01-02')
+
+    def test_overlapping_refresh_does_not_overwrite_current_status(self):
+        from src.refresh import market_lock
+        with TemporaryDirectory() as folder:
+            source,target=self.fixture(folder)
+            share.write_json(target/'.local'/share.STATUS,{'status':'running','checked_at':'earlier'})
+            with market_lock(target/'.local/share-refresh.lock'):
+                self.assertEqual(share.run_cycle(source,target)['checked_at'],'earlier')
+
+    def test_password_account_and_saved_workspace_survive_app_restart(self):
+        ATTEMPTS.clear()
+        self.addCleanup(ATTEMPTS.clear)
+        with TemporaryDirectory() as folder,patch('src.api.initialize'):
+            path=Path(folder)/'public.sqlite3'
+            credentials={'email':'persistent@example.test','password':'PersistentPassword2026!'}
+            headers={'Origin':'http://testserver'}
+            with TestClient(create_app(path,accounts=True)) as first:
+                owner=first.post('/api/auth/register',json=credentials,headers=headers).json()['id']
+                body={'owner':owner,'revision':0,'profile':'Public investor','dark':False,'format':'PDF','enabledAlerts':{'high':True,'watch':True,'info':True},'portfolios':[{'id':'core','name':'Keep me','market':'exchange','holdings':[]}],'watchlists':[]}
+                self.assertEqual(first.put('/api/auth/workspace',json=body,headers=headers).status_code,200)
+            with TestClient(create_app(path,accounts=True)) as restarted:
+                self.assertEqual(restarted.post('/api/auth/login',json=credentials,headers=headers).status_code,200)
+                saved=restarted.get('/api/auth/workspace').json()
+                self.assertEqual(saved['owner'],owner)
+                self.assertEqual(saved['state']['portfolios'][0]['name'],'Keep me')

@@ -36,10 +36,10 @@ is not proof that no such agreement can ever be obtained.
 | True live prices on shared dashboard | Private provider adapter exists; public provider is unconfigured | Obtain a confirmed free public-display feed. Owner may need provider sign-in or written permission. No quote has been enabled under this requirement. |
 | Live portfolio values, screening and alerts | Broker snapshots, when configured, are separate from saved prices. Portfolios, ranking, filters, sector moves and email threshold checks use saved closes | Connect an eligible feed to these calculations, retaining price timestamps and unavailable states; verify venue selection and stale data behavior. A quote card alone does not complete this. |
 | Stable hosting | Temporary Cloudflare tunnel depends on the laptop and its running processes | Cloud deployment with a stable address, capacity for the backend and AI, and a hosting account. Owner deferred this. |
-| Shared account persistence and backups | Restarting the sharing script creates a fresh clean copy and account database | Durable hosting storage, restore checks and an explicit migration policy for accounts created on the shared version. Original private accounts remain excluded. |
-| Public Google sign-in | Local flow exists and owner reports it tested; public configuration is excluded | Register the stable public callback and configure a public OAuth application. Owner account action is required. |
-| Public verification, recovery and email alerts | Local email delivery was reported received; clean public copy has no SMTP configuration | Configure a sender for the public instance and verify delivery there. Saved-close alerts are not real-time prediction alerts. |
-| Shared-copy maintenance | Repository cloud maintenance and local daily tasks exist. They do not automatically update the running isolated public checkout, its account DB or its local RAG/prospective state | Add a tested publication/update process for the deployed instance. Source refresh success must not be reported as shared-app refresh success. |
+| Shared account persistence and backups | Fixed on this laptop: sharing reuses the approved public instance, code updates retain `.local`, verified rolling backups are implemented and a disposable restore passed | Off-laptop cloud storage remains dependent on hosting. Original private accounts remain excluded. |
+| Public Google sign-in | OAuth implementation and a separate encrypted public configuration command are ready; private settings remain excluded | Owner creates/authorizes a public Google OAuth client and registers the exact callback. Changed tunnel domains require a matching redirect. A stable host avoids repeated changes. |
+| Public verification, recovery and email alerts | Dedicated public sender configuration is ready; the shared worker runs opted-in saved-close alerts once configured | Owner authorizes a public SMTP sender and checks inbox delivery. This is separate from the previously tested local sender. |
+| Shared-copy maintenance | Implemented: locked 15-minute sync of committed public data/models, validation and rollback, account-preserving market rebuild, public RAG/ledger maintenance and status reporting; browser revision checks retain unsaved edits | Upstream source failures and absent future observations remain explicit. Source-code releases use `Share-RippleRisk.ps1 -Update`; automatic data sync does not execute newly fetched code. |
 | Market-data completeness | Recorded maintenance snapshot reports 164 provisional sectors and 79 equities without matched history; some corporate-action source requests fail | Continue primary-source verification and source retries. These are counts from `maintenance-status.json`, not a fresh provider audit. |
 | Broad financial features | Exchange records and selected supplier revenue shares exist; debt, cash reserves and alternative-customer coverage are not comprehensive | Build and validate a dated financial-feature dataset. Missing fundamentals must remain missing rather than being inferred from demo data. |
 | Full dependency coverage | Selected disclosed supplier links and traced paths exist, alongside a fictional demo graph | Broader lending, ownership, shared-holder, raw-material and geographic relationships with pre-event evidence and financial features. The original broad graph vision is incomplete. |
@@ -62,6 +62,12 @@ is not proof that no such agreement can ever be obtained.
   fictional demo. It previously described all data as synthetic.
 - Profile settings explain when Google sign-in is unconfigured.
 
-These fixes improve visibility; they do not enable a live feed. This audit is
+Additional login/refresh work: persistent public-instance reuse, process-identity
+checks, a Windows logon starter, public backup verification, separate provider
+setup, browser revision polling and tests of saved/unsaved workspace retention.
+See `deploy/free-sharing.md`, `shared-refresh-browser-check.json` and
+`live-feed-research.md`. These improvements do not enable a live quote feed.
+
+This audit is
 based on repository code, saved verification artifacts and provider documents.
 It is not a claim that every service was newly exercised during this audit.

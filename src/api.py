@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager, closing
 from typing import Annotated, Literal
 from uuid import uuid4
 import json
+import hashlib
 import os
 from urllib.parse import urlparse
 
@@ -84,7 +85,14 @@ def create_app(path=DB, *, accounts=False):
         if accounts:
             from .accounts import initialize_accounts
             initialize_accounts(path)
-        yield
+        from .share_maintenance import PublicWorker
+        worker = PublicWorker()
+        if accounts:
+            worker.start()
+        try:
+            yield
+        finally:
+            worker.close()
 
     api = FastAPI(title="RippleRisk AI", version="0.1.0", lifespan=lifespan,
                   description="Local single-user research API. Historical data and hypothetical scenarios.")
@@ -107,6 +115,7 @@ def create_app(path=DB, *, accounts=False):
     def health(db=Depends(session)):
         row = db.execute("SELECT version,coverage FROM snapshot").fetchone()
         return {"status":"ok","snapshot":json.loads(row["coverage"])["snapshot"],
+                "revision":hashlib.sha256(row["version"].encode()).hexdigest()[:20],
                 "reload_required":row["version"]!=version()}
 
     @api.get("/api/data/coverage")

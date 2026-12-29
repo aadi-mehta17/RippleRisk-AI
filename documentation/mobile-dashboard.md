@@ -35,7 +35,8 @@ tests on physical phones or Safari.
 ## Updating the shared copy
 
 The clean Cloudflare copy is isolated from the working project. After rebuilding
-the frontend and committing source changes, stop and restart
-`scripts/Share-RippleRisk.ps1` to publish the updated clean copy. This generates
-a new temporary link and fresh demo accounts. Future cloud hosting can use
+the frontend and committing source changes, run
+`scripts/Share-RippleRisk.ps1 -Update` to update the public code while retaining
+public accounts and its current active tunnel. Restarting the tunnel changes
+its temporary link but retains the same accounts. Future cloud hosting can use
 the same responsive frontend.

@@ -214,6 +214,10 @@ export default function App() {
   const [catalog, setCatalog] = useState<Snapshot | null>(null)
   const [catalogError, setCatalogError] = useState('')
   const [catalogAttempt, setCatalogAttempt] = useState(0)
+  const [marketNotice, setMarketNotice] = useState('')
+  const [shareStatus, setShareStatus] = useState<{ shared: boolean; status: string; checked_at?: string; last_success?: string; steps?: Record<string,string> }>()
+  const catalogRevision = useRef<string | undefined>(undefined)
+  const sharedCommit = useRef<string | undefined>(undefined)
   const [detailVenue, setDetailVenue] = useState<Exchange | null>(null)
   const demoCatalog = useMemo(() => demoStocks(updated), [updated])
   const stocks = useMemo(() => catalog?.items.map(stock => equity(stock)) ?? [], [catalog])
@@ -232,11 +236,49 @@ export default function App() {
         if (!data.coverage || !Array.isArray(data.items) || data.items.length !== data.coverage.active) {
           throw new Error('The exchange catalog is incomplete.')
         }
-        if (!abort.signal.aborted) setCatalog(data)
+        if (!abort.signal.aborted) {
+          setCatalog(data)
+          if (catalogAttempt > 0) setMarketNotice(`Saved prices refreshed through ${data.coverage.end}. Your workspace changes are retained.`)
+        }
       })
       .catch(error => { if (!abort.signal.aborted) setCatalogError(error instanceof Error ? error.message : 'Unable to load the exchange catalog.') })
     return () => abort.abort()
   }, [signedIn, catalogAttempt])
+  useEffect(() => {
+    if (catalogRevision.current && catalog?.revision && catalogRevision.current !== catalog.revision) {
+      setMarketNotice('Saved market data updated. Your workspace changes are retained.')
+      window.dispatchEvent(new Event('rr:market-updated'))
+    }
+    catalogRevision.current = catalog?.revision
+  }, [catalog?.revision])
+  useEffect(() => {
+    if (!signedIn) return
+    const abort = new AbortController()
+    let busy = false
+    async function check() {
+      if (busy || document.visibilityState === 'hidden') return
+      busy = true
+      try {
+        const results = await Promise.allSettled([
+          request<{ revision: string; reload_required: boolean }>('health', undefined, 'GET', abort.signal),
+          request<{ shared: boolean; status: string; checked_at?: string; last_success?: string; commit?: string; steps?: Record<string,string> }>('sharing/status', undefined, 'GET', abort.signal),
+        ])
+        if (abort.signal.aborted) return
+        const [health, sharing] = results
+        if (sharing.status === 'fulfilled') {
+          setShareStatus(sharing.value)
+          if (sharedCommit.current && sharing.value.commit && sharedCommit.current !== sharing.value.commit) window.dispatchEvent(new Event('rr:market-updated'))
+          sharedCommit.current = sharing.value.commit
+        }
+        if (health.status === 'fulfilled' && catalog?.revision && health.value.revision !== catalog.revision && !health.value.reload_required) setCatalogAttempt(value => value + 1)
+        if (health.status === 'rejected') setMarketNotice('The market-data check failed. Showing the last loaded snapshot; retry with Refresh saved prices.')
+      } finally { busy = false }
+    }
+    void check()
+    const timer = window.setInterval(check, 60_000)
+    document.addEventListener('visibilitychange', check)
+    return () => { abort.abort(); window.clearInterval(timer); document.removeEventListener('visibilitychange', check) }
+  }, [signedIn, catalog?.revision])
   const [networkEntry, setNetworkEntry] = useState(0)
   const [selected, setSelected] = useState<{ id: string; kind: 'node' | 'edge' }>({ id: 'VYRA', kind: 'node' })
   const [highlights, setHighlights] = useState<string[]>([])
@@ -641,6 +683,7 @@ export default function App() {
   return <Workspace marketSource={marketPage ? page === 'Market News' ? 'Exchange filings' : catalog?.coverage.end ? `Saved closes through ${catalog.coverage.end}` : 'Exchange snapshot' : undefined} page={page} dark={dark} toggleTheme={() => setDark(!dark)} updated={updated} unread={unread} alerts={alerts.filter(a => enabledAlerts[a.type])} initials={profile.split(/\s+/).slice(0, 2).map(word => Array.from(word)[0]).join('').toUpperCase()} profile={profile} openAssistant={openAssistant} go={go} stocks={stocks} inspect={openStock} openAlert={a => { setSeen(items => [...new Set([...items, alertId(a)])]); dashboardGo(a.area) }}>
     <div className="flex flex-wrap items-center justify-end gap-2 px-4 pt-2 text-sm sm:px-6">
       <span role="status" className={accountNotice ? 'text-muted' : 'sr-only'}>{accountNotice}</span>
+      <button type="button" className={secondary} onClick={() => { setCatalogAttempt(value => value + 1); window.dispatchEvent(new Event('rr:market-updated')); setMarketNotice('Reloading the latest saved exchange snapshot…') }}><RotateCcw size={16} /> Refresh saved prices</button>
       {account && workspaceDirty && <button type="button" className={secondary} disabled={accountBusy} onClick={saveWorkspace}>
         {accountBusy ? 'Saving…' : 'Save workspace'}
       </button>}
@@ -653,6 +696,9 @@ export default function App() {
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">{description}</p></div>
         {page === 'Dashboard' && !exchangePortfolio ? <div className="flex flex-wrap items-center gap-2 sm:gap-3"><button className={primary} onClick={() => go('Simulator')}><Zap size={16} /> Run a simulation</button><button className={iconButton} aria-label="Refresh mock data" title="Refresh mock data" disabled={refreshing} onClick={refresh}><RotateCcw size={17} /></button><span role="status" className="sr-only">{refreshing ? 'Refreshing mock data…' : `Demo updated ${snapshotTime(updated)}`}</span></div> : page === 'Network' && !exchangePortfolio ? <Badge><Network size={14} /> Fictional pilot dataset</Badge> : page === 'AI Risk Predictor' ? <button className={secondary} onClick={() => go('Model Performance')}><ChartNoAxesCombined size={17} /> Model Performance</button> : page === 'Simulator' ? <Badge tone="amber"><ShieldAlert size={14} /> Hypothetical simulation</Badge> : null}
       </div>
+
+      {marketNotice && <p role="status" className="mb-4 text-sm text-muted">{marketNotice}</p>}
+      {shareStatus?.shared && <div className="mb-4 rounded-lg border border-line bg-depth p-3 text-sm text-muted"><strong className="text-ink">Automatic saved-data refresh</strong> · Checks committed public updates every 15 minutes while this laptop is online. Status: {shareStatus.status.replaceAll('_', ' ')}.{shareStatus.last_success && <span> Last completed market refresh: {new Date(shareStatus.last_success).toLocaleString('en-IN', {timeZone:'Asia/Kolkata'})} IST.</span>}{shareStatus.status === 'failed' && <p className="text-risk">The latest check failed. The previous verified snapshot is retained.</p>}{shareStatus.status === 'partial' && <p>Market data refreshed; one or more document or ledger steps need a retry.</p>}<p>Saved closes are not a live quote feed. Open pages check for changes every minute.</p></div>}
 
       {page === 'Dashboard' && exchangePortfolio && catalog && exchangeValue && <>
         {providerStatus?.quotes === false && <p role="status" className="mb-4 rounded-lg border border-line bg-depth p-3 text-sm text-muted"><strong className="text-ink">Live market feed unavailable.</strong> This dashboard uses saved exchange closes through {catalog.coverage.end}. Portfolio values and charts do not update with live trades.</p>}

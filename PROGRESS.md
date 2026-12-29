@@ -295,3 +295,17 @@ sign-in. `documentation/outstanding-work.md` is the current detailed gap list,
 including saved-close valuations/alerts, isolated-copy maintenance, account
 persistence, external services, data coverage and research validation. It
 supersedes broad earlier claims that all implementation work was complete.
+
+Public login and refresh follow-up: the sharing script now reuses the isolated
+public instance and retains its accounts across tunnel/server restarts. Committed
+source updates preserve `.local`. A locked worker validates committed public
+data/models from the expected GitHub repository, updates only changed files,
+retains account tables during market rebuilds, and maintains public ledgers,
+filing retrieval and configured opt-in saved-close alerts. Failed steps report
+their state without exposing credentials. Rolling backups and a disposable
+restore were checked. Open browser tabs compare revisions every minute and
+retain unsaved edits when refreshing data. Nine focused backend tests and real
+Chrome checks at 390/1366 pixels passed. Dedicated public Google/SMTP setup and
+an ordinary-user Windows logon starter are supplied; real public OAuth consent
+and sender authorization still need the owner. Free true-live redistribution
+research is recorded in `documentation/live-feed-research.md`.

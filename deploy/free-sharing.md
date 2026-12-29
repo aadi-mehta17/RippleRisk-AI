@@ -3,19 +3,56 @@
 The user approved Cloudflare Quick Tunnel publication of a separate clean
 copy, excluding existing accounts, portfolios and private provider credentials.
 
-`scripts/Share-RippleRisk.ps1` creates a fresh archive of the public Git source,
+`scripts/Share-RippleRisk.ps1` initially creates an archive of the public Git source,
 copies the built frontend, public issuer passage index and MiniLM weights,
 and starts a separate server on loopback port 5190. It does not copy account
 databases, provider settings, backups or logs. The sharing process clears all
 inherited `RR_*` values before setting its public origin and local model name.
-Google, SMTP and private broker integrations remain disabled in this copy.
+Google and SMTP stay disabled until dedicated public settings are supplied.
+Private broker integrations remain excluded.
 
 Run the script after placing the checksum-verified official Windows
 `cloudflared.exe` in `.local/cloudflared`. The active URL and process IDs are
 saved privately in `.local/share-state.json`. Existing active sharing reuses
 that URL. `scripts/Share-RippleRisk.ps1 -Stop` ends sharing without stopping
-the normal dashboard. Restarting creates a new URL and a fresh clean account
-database. Accounts created on an earlier clean copy are not migrated.
+the normal dashboard. Subsequent starts reuse the same approved public instance
+and its accounts. The temporary URL changes when the tunnel restarts, but
+public accounts and saved work remain. Original private accounts stay separate.
+
+Use `scripts/Share-RippleRisk.ps1 -Update` after committing and rebuilding to
+update public code without overwriting its `.local` state. `-RestartServer`
+restarts only the application and retains the current tunnel URL. Process
+identity is checked before any stop; stale process IDs are not trusted.
+
+The instance checks the expected public GitHub repository every 15 minutes.
+Only committed `data/` and `models/` files are synchronized. Incoming market
+files are validated; failed imports restore previous files. The SQL market
+rebuild retains account tables. A process lock prevents overlapping runs.
+The public ledger, filing index and configured saved-close email alerts are
+maintained inside this instance. Failed steps retain prior records and are
+reported at `/api/sharing/status`; no provider settings or error secrets are
+returned. Source failures are retried rather than filled with invented data.
+
+Open browsers check snapshot revisions every minute and refresh changed data
+without reloading the entire app or discarding unsaved workspace edits.
+`Refresh saved prices` also reloads the saved snapshot. This is not live pricing.
+
+Verified rolling SQLite backups are kept under the public instance's own
+`.local/backups/`. Two weekly generations are retained. Recovery was tested on
+a disposable backup copy, not by replacing the running user database.
+
+`scripts/Register-RippleRiskShare.ps1` installs an ordinary-user Windows logon
+task that starts sharing after Windows sign-in. It does not make the laptop
+an always-on cloud host. Run the sharing script to print the new current link.
+
+For Google, use `scripts/Configure-RippleRiskShare.ps1 -Provider Google`.
+It prints the exact current redirect URI and stores only newly supplied public
+client settings using Windows-user encryption in a separate ignored file.
+A changed tunnel origin disables unmatched Google settings until the registered
+redirect is updated. `-Provider Email` configures a separately authorized sender.
+Apply either with `Share-RippleRisk.ps1 -RestartServer`. The private provider
+settings file is never imported by these scripts. Provider account sign-in,
+OAuth app creation and authorization of a public sender need the owner.
 
 This is temporary sharing, not an always-on cloud deployment. Keep this laptop
 awake, online and running the tunnel. Another laptop needs only a browser.

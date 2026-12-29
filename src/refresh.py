@@ -98,8 +98,8 @@ def _refresh(fetch_prices=True):
 
 
 @contextmanager
-def market_lock():
-    lock = DATA.parent / ".local" / "market-refresh.lock"
+def market_lock(lock=None):
+    lock = Path(lock) if lock is not None else DATA.parent / ".local" / "market-refresh.lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open("a+b") as handle:
         handle.seek(0, os.SEEK_END)

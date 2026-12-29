@@ -1,5 +1,6 @@
 """Local single-origin server for the exported Figma application."""
 from contextlib import closing
+import hashlib
 from functools import lru_cache
 import json
 from math import sqrt
@@ -14,6 +15,12 @@ from .corporate_actions import calendar_snapshot
 
 app = create_app(accounts=True)
 app.add_middleware(GZipMiddleware, minimum_size=2000, compresslevel=3)
+
+
+@app.get("/api/sharing/status")
+def sharing_status():
+    from .share_maintenance import read_status
+    return read_status()
 
 
 @lru_cache(maxsize=1)
@@ -63,7 +70,7 @@ def catalog(version):
                     raw_volatility60=volatility,raw_drawdown60=drawdown)
         stats["directory"] = db.execute("SELECT count(*) FROM stocks").fetchone()[0]
         stats["quoted_equities"] = sum(bool(r["quotes"]) for r in rows)
-    return json.dumps(dict(coverage=stats,items=rows),allow_nan=False,separators=(",",":")).encode()
+    return json.dumps(dict(coverage=stats,items=rows,revision=hashlib.sha256(version.encode()).hexdigest()[:20]),allow_nan=False,separators=(",",":")).encode()
 
 
 @app.get("/api/workspace")

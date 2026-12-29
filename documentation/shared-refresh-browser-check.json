@@ -1,0 +1,33 @@
+{
+  "method": "Real Chrome with synthetic isolated accounts; simulated newer health revision exercises the browser update path without inventing market prices",
+  "results": [
+    {
+      "width": 390,
+      "passed": true,
+      "checks": [
+        "shared login guidance",
+        "automatic revision polling",
+        "catalog refetch",
+        "unsaved edit retained",
+        "workspace save and reload",
+        "returning password login",
+        "portfolio retained",
+        "no page errors or horizontal overflow"
+      ]
+    },
+    {
+      "width": 1366,
+      "passed": true,
+      "checks": [
+        "shared login guidance",
+        "automatic revision polling",
+        "catalog refetch",
+        "unsaved edit retained",
+        "workspace save and reload",
+        "returning password login",
+        "portfolio retained",
+        "no page errors or horizontal overflow"
+      ]
+    }
+  ]
+}

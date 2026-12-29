@@ -41,7 +41,7 @@ export type Coverage = {
   sessions: Record<string, number>;
   venue_end: Record<string, string>;
 };
-export type Snapshot = { coverage: Coverage; items: RecordRow[] };
+export type Snapshot = { coverage: Coverage; items: RecordRow[]; revision?: string };
 export type Holdings = Record<string, number>;
 export type Portfolio = { name: string; id: string; holdings: Holdings };
 export type List = { name: string; id: string; ids: string[] };
@@ -100,6 +100,7 @@ export async function request<T>(
   signal?: AbortSignal,
 ): Promise<T> {
   const res = await fetch("/api/" + path, {
+    cache: "no-store",
     method,
     signal,
     headers: body ? { "Content-Type": "application/json" } : {},
@@ -118,6 +119,12 @@ export async function request<T>(
   return res.json();
 }
 export function useData<T>(path: string, post?: string) {
+  const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    const refresh = () => setRevision(value => value + 1);
+    window.addEventListener('rr:market-updated', refresh);
+    return () => window.removeEventListener('rr:market-updated', refresh);
+  }, []);
   const key = path + (post ?? "");
   const [state, set] = useState<{ path: string; data?: T; error?: string }>({ path: "" });
   useEffect(() => {
@@ -131,7 +138,7 @@ export function useData<T>(path: string, post?: string) {
         if (!abort.signal.aborted) set({ path: key, error: e.message });
       });
     return () => abort.abort();
-  }, [path, post, key]);
+  }, [path, post, key, revision]);
   return state.path === key ? state : { path };
 }
 export function download(blob: Blob, name: string) {

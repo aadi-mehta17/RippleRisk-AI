@@ -11,6 +11,12 @@ not live NSE/BSE prices. Private broker, Google and email credentials are not
 copied. [Outstanding work](documentation/outstanding-work.md) separates local
 implementation, public configuration and research-validation gaps.
 
+The public sharing instance now retains its own accounts across restarts,
+backs them up, and checks committed public data for updates automatically.
+See [sharing and refresh](deploy/free-sharing.md),
+[public Google/email setup](documentation/shared-login-setup.md), and
+[true-live feed findings](documentation/live-feed-research.md).
+
 The private integrated application includes account-owned portfolios and watchlists, Google OAuth, password recovery and opt-in alerts, read-only Kotak Neo quotes, historical equity research, an on-device research assistant and a source-linked company network.
 
 ## Run locally

@@ -138,7 +138,9 @@ def attach_delivery(api, session, current, same_origin, issue, digest, password_
 
     @api.get("/api/auth/providers")
     def providers():
-        return {"email":mail_config() is not None,"google":google_config() is not None}
+        from .storage import ROOT
+        return {"email":mail_config() is not None,"google":google_config() is not None,
+                "password":True,"shared":(ROOT / ".local/public-instance.json").is_file()}
 
     @api.get("/api/auth/delivery")
     def delivery(user=Depends(current), db=Depends(session)):
