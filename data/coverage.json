@@ -1,14 +1,14 @@
 {
   "snapshot": "2026-12-29",
   "active": 5743,
-  "classified": 5722,
-  "recent": 5664,
+  "classified": 5725,
+  "recent": 5665,
   "by_source": {
     "TradingView \u00b7 ISIN": 4204,
     "NSE Indices \u00b7 ISIN": 1279,
     "Community list \u00b7 provisional": 144,
-    "Issuer disclosure \u00b7 reviewed": 60,
-    "Pending": 21,
+    "Issuer disclosure \u00b7 reviewed": 63,
+    "Pending": 18,
     "Yahoo Finance \u00b7 ticker and name": 14,
     "Business description \u00b7 provisional": 13,
     "Issuer class \u00b7 provisional": 5,
@@ -16,15 +16,15 @@
     "BSE \u00b7 ISIN": 1
   },
   "start": "2024-12-26",
-  "end": "2026-12-28",
+  "end": "2026-12-29",
   "sessions": {
-    "BSE": 497,
-    "NSE": 497
+    "BSE": 498,
+    "NSE": 498
   },
   "venue_end": {
-    "BSE": "2026-12-28",
-    "NSE": "2026-12-28"
+    "BSE": "2026-12-29",
+    "NSE": "2026-12-29"
   },
-  "latest_session": 5094,
-  "older_than_30_days": 114
+  "latest_session": 4968,
+  "older_than_30_days": 111
 }

@@ -3,16 +3,16 @@
   "exchange_snapshot": "2026-12-29",
   "archive_start": "2024-12-26",
   "venue_end": {
-    "BSE": "2026-12-28",
-    "NSE": "2026-12-28"
+    "BSE": "2026-12-29",
+    "NSE": "2026-12-29"
   },
   "sessions": {
-    "BSE": 497,
-    "NSE": 497
+    "BSE": 498,
+    "NSE": 498
   },
   "active_equities": 5743,
   "provisional_sectors": 164,
-  "missing_historical_equities": 79,
+  "missing_historical_equities": 78,
   "invalid_prices": 0,
   "duplicate_quote_keys": 0,
   "broker_coverage": {
@@ -63,12 +63,12 @@
     }
   },
   "sector_review_check": {
-    "last_attempt": "2026-12-28",
-    "identifiers_attempted": 2
+    "last_attempt": "2026-12-29",
+    "identifiers_attempted": 4
   },
   "frozen_model": {
     "as_of": "2026-12-22",
-    "available_sessions": 3,
+    "available_sessions": 4,
     "required_sessions": 20,
     "result": null
   },

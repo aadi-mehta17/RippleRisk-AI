@@ -3,6 +3,9 @@
 Password login and saved public accounts already work. The original private
 installation's providers do not configure the clean public copy. Authorize the
 public settings below. Keep secrets out of chat and GitHub.
+The approved login update always shows **Forgot password?**. If public email
+delivery is unavailable, opening recovery explains that limitation; the visible
+link does not itself enable SMTP. Setup diagnostics stay off the sign-in form.
 
 Open PowerShell in `C:\Users\Shefa\Desktop\AI-ML Project` for these commands.
 

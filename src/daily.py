@@ -42,6 +42,8 @@ def retry_paired_gaps(limit=10):
 def fetch_dates(days):
     DAILY.mkdir(exist_ok=True)
     unavailable=set()
+    attempts=[]
+    downloaded=[]
     with requests.Session() as client:
         for day in days:
             for venue in ("NSE","BSE"):
@@ -55,9 +57,11 @@ def fetch_dates(days):
                     r=client.get(url,headers=HEADERS,timeout=12)
                     if r.status_code in (401,403,429):
                         unavailable.add(venue)
+                        attempts.append({'day':str(day),'venue':venue,'http_status':r.status_code,'result':'source_unavailable'})
                         print(venue,"source unavailable; stopping this venue for the current run",r.status_code,flush=True)
                         continue
                     if not r.ok or r.content.lstrip().startswith(b"<"):
+                        attempts.append({'day':str(day),'venue':venue,'http_status':r.status_code,'result':'not_available'})
                         print(day,venue,"unavailable",r.status_code,flush=True)
                         continue
                     df=parse(r.content,venue,day)
@@ -65,9 +69,13 @@ def fetch_dates(days):
                     temp=path.with_suffix(".tmp")
                     df.to_csv(temp,index=False,compression="gzip")
                     temp.replace(path)
+                    downloaded.append(path.name)
+                    attempts.append({'day':str(day),'venue':venue,'http_status':r.status_code,'result':'downloaded'})
                 except (requests.RequestException,ValueError,OSError) as error:
+                    attempts.append({'day':str(day),'venue':venue,'result':'failed','error_type':type(error).__name__})
                     print(day,venue,str(error)[:100],flush=True)
                 finally:time.sleep(.32)
+    return {'downloaded':downloaded,'attempts':attempts}
 
 if __name__=="__main__":
     import argparse

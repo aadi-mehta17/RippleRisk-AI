@@ -1,0 +1,25 @@
+{
+  "method": "Four manually reviewed disclosures from a naturally scanned issuer annual report. Monetary unit on the original balance sheet is Rupees in Hundreds. Knowledge is conservatively bounded by this review time, not the fiscal period or audit signature date.",
+  "issuer": "Woodsvilla Ltd",
+  "isin": "INE374J01020",
+  "period_end": "2026-03-31",
+  "known_at": "2026-12-29T14:48:27.202602+00:00",
+  "fields": [
+    "cash_and_cash_equivalents",
+    "total_assets",
+    "total_equity",
+    "reported_no_borrowings_during_year"
+  ],
+  "cash_inr": "4248830.00",
+  "source_pdf_sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3",
+  "page_sources": [
+    "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=44",
+    "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=51"
+  ],
+  "checks": {
+    "excluded_from_2025_backtest": true,
+    "unit_multiplier_verified": true,
+    "missing_total_debt_not_imputed": true
+  },
+  "limits": "One-issuer pilot, not comprehensive fundamentals. Borrowing narrative is not an inferred total-debt balance. No active or frozen model was retrained using these records."
+}

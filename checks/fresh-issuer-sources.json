@@ -1,0 +1,40 @@
+[
+  {
+    "id": "bharat",
+    "issuer": "Bharat Textiles and Proofing Industries",
+    "aliases": [
+      "Bharat Textiles",
+      "Bharat"
+    ],
+    "title": "Bharat Textiles and Proofing Industries FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf",
+    "pdf_sha256": "685cf1c848460f970183cd716b5a896fdfbe6a4485aa4438395b4118582ac443",
+    "reviewed_business_page": 48
+  },
+  {
+    "id": "mahesh",
+    "issuer": "Mahesh Developers",
+    "aliases": [
+      "Mahesh Developers",
+      "Mahesh"
+    ],
+    "title": "Mahesh Developers FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf",
+    "pdf_sha256": "8c80ab438fb69440f26baaf9db18f788a5d3f76061e2dccdbb8c95acbac20767",
+    "reviewed_business_page": 46
+  },
+  {
+    "id": "woodsvilla",
+    "issuer": "Woodsvilla",
+    "aliases": [
+      "Woodsvilla"
+    ],
+    "title": "Woodsvilla FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf",
+    "pdf_sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3",
+    "reviewed_business_page": 28
+  }
+]

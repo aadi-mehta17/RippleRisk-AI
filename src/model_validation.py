@@ -3,6 +3,15 @@ import itertools
 import numpy as np
 import pandas as pd
 
+def shifted_event_date(anchor, sessions, offset):
+    """Advance on observed benchmark sessions, never guessed weekdays."""
+    if not isinstance(offset,int) or offset<0:
+        raise ValueError('Offset must be a nonnegative number of sessions')
+    available=sorted({str(day)for day in sessions if str(day)>=anchor})
+    if len(available)<=offset:
+        raise ValueError('Insufficient observed benchmark sessions')
+    return available[offset]
+
 
 def check_temporal_split(train, test):
     if train.empty or test.empty or not (train.end < test.date.min()).all():

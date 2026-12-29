@@ -15,18 +15,23 @@ sys.path.insert(0,str(ROOT))
 from compare_disruptions import event_rows
 from train_directed_gnn import graph
 from src.graph_learning import fit_graphs
-from src.model_validation import check_temporal_split,event_comparison
+from src.model_validation import check_temporal_split,event_comparison,shifted_event_date
 
 
-def evaluate():
+def evaluate(anchor_offset=0):
     torch.set_num_threads(1)
     protocol=json.loads((ROOT/'checks/gnn-transfer-protocol.json').read_text(encoding='utf-8'))
     train_panel=pd.read_csv(ROOT/'documentation/customer-share-predictions.csv')
     sample=pd.read_csv(ROOT/'documentation/product-match-results.csv')
     cases=[(date,g.event.iloc[0],set(g.symbol))for date,g in sample.groupby('date')]
+    original_dates={name:day for day,name,_ in cases}
+    if anchor_offset:
+        sessions=pd.read_csv(ROOT/'data/study_prices.csv',usecols=['Date','NIFTY_AUTO']).dropna().Date
+        cases=[(shifted_event_date(day,sessions,anchor_offset),name,links)for day,name,links in cases]
     external=event_rows(cases,('FIEMIND',))
     kind=sample.set_index('event').kind.to_dict()
     external['kind']=external.event.map(kind)
+    if anchor_offset:external['original_anchor']=external.event.map(original_dates)
     rows=[]
     splits=[]
     for date,test in external.groupby('date',sort=True):
@@ -57,20 +62,28 @@ def evaluate():
         rows.append(out)
     rows=pd.concat(rows,ignore_index=True)
     # The eight previously reviewed supplier outcomes must not silently change.
-    reviewed=sample.merge(rows,on=['date','event','symbol'],suffixes=('_saved','_fresh'),validate='one_to_one')
-    if len(reviewed)!=len(sample) or not reviewed.outcome_saved.equals(reviewed.outcome_fresh):
-        raise ValueError('Previously reviewed outcome labels changed')
+    if not anchor_offset:
+        reviewed=sample.merge(rows,on=['date','event','symbol'],suffixes=('_saved','_fresh'),validate='one_to_one')
+        if len(reviewed)!=len(sample) or not reviewed.outcome_saved.equals(reviewed.outcome_fresh):
+            raise ValueError('Previously reviewed outcome labels changed')
     names=['historical_rate','price_logit','link_logit','no_edges','directed_gnn']
     report=event_comparison(rows,names)
     report.update({'protocol':protocol,'splits':splits,
         'broader_supplier_rows':len(rows),'previously_reviewed_supplier_rows':len(sample),
-        'previously_reviewed_outcomes_preserved':True,
+        'previously_reviewed_outcomes_preserved':True if not anchor_offset else None,
+        'anchor_offset_sessions':anchor_offset,
         'inputs_sha256':{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in
             ['checks/gnn-transfer-protocol.json','data/study_prices.csv','data/extended_prices.csv','data/expanded.csv','documentation/customer-share-predictions.csv','documentation/product-match-results.csv']},
         'limits':'These six event dates were already reviewed in earlier analyses. Broader supplier labels are recomputed from saved prices, not new prospective evidence. Links are retrospective recorded customer relationships, not confirmed makers of every recalled part. No tuning or model promotion based on these results.'})
-    rows.to_csv(ROOT/'documentation/gnn-transfer-predictions.csv',index=False)
-    (ROOT/'documentation/gnn-transfer-evaluation.json').write_text(json.dumps(report,indent=2)+'\n')
+    prefix='gnn-transfer' if not anchor_offset else f'gnn-transfer-delay{anchor_offset}'
+    rows.to_csv(ROOT/f'documentation/{prefix}-predictions.csv',index=False)
+    (ROOT/f'documentation/{prefix}-evaluation.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({key:report[key]for key in ['rows','events','event_weighted_brier','by_kind_event_weighted_brier','paired_comparisons']},indent=2))
 
 
-if __name__=='__main__':evaluate()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--anchor-offset',type=int,choices=[0,1],default=0)
+    args=parser.parse_args()
+    evaluate(args.anchor_offset)

@@ -158,6 +158,11 @@ The [coverage/model/RAG validation addendum](documentation/coverage-model-rag-va
 records four additional issuer reviews, the 114-observation GNN transfer and
 twenty actual retrieval/generation checks, including the remaining answer failures.
 For public Google login and email, follow the [exact owner setup steps](documentation/shared-login-setup.md).
+The [29 December follow-up](documentation/dec29-price-rag-followup.md) records
+today's published closes, the explicitly approved login repair, complete business
+answers, three more issuer reviews, new transfer/timing checks and the remaining
+natural-scan limits. Saved closing prices now refresh independently of GitHub;
+this does not enable a true-live quote feed.
 The earlier decks remain available as historical versions.
 
 Reproduce the additional regulatory-field transfer check with

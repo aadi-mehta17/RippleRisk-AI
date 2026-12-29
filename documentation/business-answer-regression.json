@@ -1,0 +1,55 @@
+{
+  "method": "Actual local hybrid retrieval, repeated three times per previously incomplete case. Generator calls are forbidden for the explicit declaration branch. This is a targeted regression check, not general factual accuracy.",
+  "retriever": {
+    "available": true,
+    "passages": 1366,
+    "backend": "hybrid+embeddings"
+  },
+  "business_reader_sha256": "f8ae4e2d2f9f879513e89e2d9c8d13f0e80e5d6847476e917f6b63fcb747030f",
+  "passed": 6,
+  "total": 6,
+  "cases": [
+    {
+      "case": "ahimsa-products",
+      "repeat": 1,
+      "complete_required_facts": true,
+      "citation_present": true,
+      "answer": "The filing states its core business is production of PET packaging in the form of preforms and bottles. Source: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=31"
+    },
+    {
+      "case": "ahimsa-products",
+      "repeat": 2,
+      "complete_required_facts": true,
+      "citation_present": true,
+      "answer": "The filing states its core business is production of PET packaging in the form of preforms and bottles. Source: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=31"
+    },
+    {
+      "case": "ahimsa-products",
+      "repeat": 3,
+      "complete_required_facts": true,
+      "citation_present": true,
+      "answer": "The filing states its core business is production of PET packaging in the form of preforms and bottles. Source: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=31"
+    },
+    {
+      "case": "vera-products",
+      "repeat": 1,
+      "complete_required_facts": true,
+      "citation_present": true,
+      "answer": "The filing states the company is engaged in Manufacturing of Fishing Nets, Agri nets, Ropes and Twine. Source: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61"
+    },
+    {
+      "case": "vera-products",
+      "repeat": 2,
+      "complete_required_facts": true,
+      "citation_present": true,
+      "answer": "The filing states the company is engaged in Manufacturing of Fishing Nets, Agri nets, Ropes and Twine. Source: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61"
+    },
+    {
+      "case": "vera-products",
+      "repeat": 3,
+      "complete_required_facts": true,
+      "citation_present": true,
+      "answer": "The filing states the company is engaged in Manufacturing of Fishing Nets, Agri nets, Ropes and Twine. Source: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61"
+    }
+  ]
+}

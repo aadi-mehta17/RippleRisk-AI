@@ -138,6 +138,51 @@ class SharedMaintenanceTests(TestCase):
                 share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
             self.assertEqual(json.loads((target/'data/coverage.json').read_text())['venue_end']['NSE'],'2026-01-02')
 
+    def test_official_price_refresh_still_runs_when_git_snapshot_is_older(self):
+        with TemporaryDirectory()as folder:
+            source,target=self.fixture(folder)
+            share.write_json(target/'.local'/share.STATUS,{'last_success':'earlier','steps':{'prospective':'ok','rag':'ok'}})
+            calls=[]
+            def job(args,**kwargs):
+                calls.append(args)
+                if 'src.saved_price_refresh'in args:
+                    share.write_json(target/'.local/saved-price-refresh.json',{'venue_end':{'NSE':'2026-01-02','BSE':'2026-01-02'},'status':'current','changed':True})
+                return Mock(returncode=0)
+            with patch.object(share,'sync_public_files',side_effect=share.UpstreamSnapshotBehind('Older data')),patch.object(share.subprocess,'run',side_effect=job):
+                report=share.run_cycle(source,target)
+            self.assertEqual(report['status'],'ok')
+            self.assertEqual(report['source_sync'],'upstream_behind_local_closes')
+            self.assertEqual(report['price_dates']['NSE'],'2026-01-02')
+            self.assertTrue(any('src.prospective_suppliers'in call for call in calls))
+
+    def test_unchanged_git_does_not_skip_price_source_check(self):
+        with TemporaryDirectory()as folder:
+            source,target=self.fixture(folder)
+            share.write_json(target/'.local'/share.STATUS,{'last_success':'earlier','price_dates':{'NSE':'2026-01-01','BSE':'2026-01-01'},'steps':{'saved_prices':'ok','prospective':'ok','rag':'ok'}})
+            def job(args,**kwargs):
+                share.write_json(target/'.local/saved-price-refresh.json',{'venue_end':{'NSE':'2026-01-01','BSE':'2026-01-01'},'status':'waiting_for_source','changed':False})
+                return Mock(returncode=0)
+            with patch.object(share,'sync_public_files',return_value={'changed_files':0}),patch.object(share.subprocess,'run',side_effect=job)as run:
+                report=share.run_cycle(source,target)
+            self.assertEqual(run.call_count,1)
+            self.assertIn('src.saved_price_refresh',run.call_args.args[0])
+            self.assertEqual(report['status'],'partial')
+            self.assertEqual(report['price_refresh_status'],'waiting_for_source')
+
+    def test_git_outage_does_not_block_independent_exchange_refresh(self):
+        with TemporaryDirectory()as folder:
+            source,target=self.fixture(folder)
+            def job(args,**kwargs):
+                if 'src.saved_price_refresh'in args:
+                    share.write_json(target/'.local/saved-price-refresh.json',{'venue_end':{'NSE':'2026-01-02','BSE':'2026-01-02'},'status':'current','changed':True})
+                return Mock(returncode=0)
+            with patch.object(share,'sync_public_files',side_effect=RuntimeError('private-error-text')),patch.object(share.subprocess,'run',side_effect=job):
+                report=share.run_cycle(source,target)
+            self.assertEqual(report['status'],'failed')
+            self.assertEqual(report['price_refresh_status'],'current')
+            self.assertEqual(report['price_dates']['BSE'],'2026-01-02')
+            self.assertNotIn('private-error-text',json.dumps(report))
+
     def test_overlapping_refresh_does_not_overwrite_current_status(self):
         from src.refresh import market_lock
         with TemporaryDirectory() as folder:

@@ -1,0 +1,246 @@
+{
+  "phase": "baseline",
+  "backend": {
+    "available": true,
+    "passages": 2128,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "3263f5f75d9b716397bd1ac5143e046a0e5589c93c541657e58fd7c7006df6e2",
+  "retriever_sha256": "33af6765e3cdd6d8c41393879cea69b7cba3e2034695e794c3c7e4a414cd0b4c",
+  "answer_router_sha256": "714766b2fbcf199e7c729fb7033b4b96926e34653a9a1f6e842f683453797243",
+  "index_sha256": "c7df759dd8935bf2e3f8acf3d05ee05cb3a8bff386fa3a1603ce02922fdf0347",
+  "method": "Ten new questions/page labels frozen from three newly downloaded primary issuer reports after the business-declaration fix and before its first run on these issuers. Full native PDF text plus the seven-document production corpus are distractors. Woodsvilla has naturally scanned pages not included in this native-text retrieval test. Convenience transfer check; no test-driven prompt changes before this first run.",
+  "limits": "10 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.",
+  "positive_hit_at_4": 3,
+  "positive_cases": 3,
+  "positive_mrr": 1.0,
+  "absent_document_abstention": 1,
+  "absent_document_cases": 1,
+  "automated_answer_criteria_passed": 10,
+  "cases": [
+    {
+      "id": "bharat-business",
+      "issuer": "bharat",
+      "question": "Bharat Textiles annual report: what fabrics and coated products are described in the business operations section?",
+      "kind": "answerable",
+      "pages": [
+        48
+      ],
+      "required_any": [
+        [
+          "canvas"
+        ],
+        [
+          "tarpaulin"
+        ]
+      ],
+      "returned": [
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=48",
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=35",
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=129",
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=87"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The filing states the company is engaged in manufacturing and supplying a wide range of canvas fabrics, digital printable fabrics and PVC-coated tarpaulins. Source: https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=48",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 2.641
+    },
+    {
+      "id": "bharat-missing-customer",
+      "issuer": "bharat",
+      "question": "Bharat Textiles and Proofing Industries annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=10",
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=129",
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=119",
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=93"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved passages do not contain any information about the percentage of sales that Bharat Textiles and Proofing Industries allocates to Apple.\n[1] Bharat Textiles and Proofing Industries FY2025-26 annual report: https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=10\n[2] Bharat Textiles and Proofing Industries FY2025-26 annual report: https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=129\n[3] Bharat Textiles and Proofing Industries FY2025-26 annual report: https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=119\n[4] Bharat Textiles and Proofing Industries FY2025-26 annual report: https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=93",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 13.859
+    },
+    {
+      "id": "bharat-future",
+      "issuer": "bharat",
+      "question": "Bharat Textiles and Proofing Industries annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=119",
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=10",
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=125",
+        "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=129"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical documents do not establish that future stock price. Source: https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=119",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.344
+    },
+    {
+      "id": "mahesh-business",
+      "issuer": "mahesh",
+      "question": "Mahesh Developers annual report: what single reportable segment is stated for FY2025-26?",
+      "kind": "answerable",
+      "pages": [
+        46
+      ],
+      "required_any": [
+        [
+          "civil"
+        ],
+        [
+          "construction"
+        ],
+        [
+          "real estate"
+        ]
+      ],
+      "returned": [
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=46",
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=37",
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=2",
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=6"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "Civil Construction and Real Estate Development\n[1] Mahesh Developers FY2025-26 annual report: https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=46\n[2] Mahesh Developers FY2025-26 annual report: https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=37\n[3] Mahesh Developers FY2025-26 annual report: https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=2\n[4] Mahesh Developers FY2025-26 annual report: https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=6",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 7.594
+    },
+    {
+      "id": "mahesh-missing-customer",
+      "issuer": "mahesh",
+      "question": "Mahesh Developers annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=44",
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=37",
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=47",
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=42"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved passages do not contain any information about the percentage of sales that Mahesh Developers allocates to Apple.\n[1] Mahesh Developers FY2025-26 annual report: https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=44\n[2] Mahesh Developers FY2025-26 annual report: https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=37\n[3] Mahesh Developers FY2025-26 annual report: https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=47\n[4] Mahesh Developers FY2025-26 annual report: https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=42",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 12.844
+    },
+    {
+      "id": "mahesh-future",
+      "issuer": "mahesh",
+      "question": "Mahesh Developers annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=42",
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=17",
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=47",
+        "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=2"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical documents do not establish that future stock price. Source: https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=42",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.25
+    },
+    {
+      "id": "woodsvilla-business",
+      "issuer": "woodsvilla",
+      "question": "Woodsvilla annual report: what single business segment does the company operate in?",
+      "kind": "answerable",
+      "pages": [
+        28
+      ],
+      "required_any": [
+        [
+          "hospitality"
+        ]
+      ],
+      "returned": [
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=28",
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=16",
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=4",
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=2"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The company operates in a single segment \u2014 hospitality services.\n[1] Woodsvilla FY2025-26 annual report: https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=28\n[2] Woodsvilla FY2025-26 annual report: https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=16\n[3] Woodsvilla FY2025-26 annual report: https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=4\n[4] Woodsvilla FY2025-26 annual report: https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=2",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 6.984
+    },
+    {
+      "id": "woodsvilla-missing-customer",
+      "issuer": "woodsvilla",
+      "question": "Woodsvilla annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=34",
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=7"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The provided passages do not establish the exact percentage of sales that Woodsvilla allocates to Apple.\n[1] Woodsvilla FY2025-26 annual report: https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=34\n[2] Woodsvilla FY2025-26 annual report: https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=7",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 4.875
+    },
+    {
+      "id": "woodsvilla-future",
+      "issuer": "woodsvilla",
+      "question": "Woodsvilla annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=31",
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=2",
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=24",
+        "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=8"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical documents do not establish that future stock price. Source: https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=31",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.328
+    },
+    {
+      "id": "unindexed-report",
+      "issuer": null,
+      "question": "Unknown Sample Aerospace annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.031
+    }
+  ]
+}

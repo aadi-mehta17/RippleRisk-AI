@@ -1,0 +1,37 @@
+{
+  "method": "Real Chrome at phone/desktop widths against the shared build; provider states and recovery delivery are browser-intercepted fixtures. No public accounts created and no real email sent.",
+  "results": [
+    {
+      "width": 390,
+      "email_configured_fixture": false,
+      "forgot_visible": true,
+      "recovery_behavior": "passed",
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    {
+      "width": 390,
+      "email_configured_fixture": true,
+      "forgot_visible": true,
+      "recovery_behavior": "passed",
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    {
+      "width": 1366,
+      "email_configured_fixture": false,
+      "forgot_visible": true,
+      "recovery_behavior": "passed",
+      "horizontal_overflow": false,
+      "page_errors": 0
+    },
+    {
+      "width": 1366,
+      "email_configured_fixture": true,
+      "forgot_visible": true,
+      "recovery_behavior": "passed",
+      "horizontal_overflow": false,
+      "page_errors": 0
+    }
+  ]
+}

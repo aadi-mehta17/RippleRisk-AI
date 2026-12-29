@@ -1,0 +1,68 @@
+{
+  "method": {
+    "protocol": "One-observed-session delay sensitivity over the six previously reviewed transfer dates",
+    "base": "documentation/gnn-transfer-evaluation.json and its unchanged saved predictions",
+    "alternative": "Move each anchor to the next observed NIFTY_AUTO session after the first session on/after its original date; recompute features, strictly earlier completed training labels, predictions and twenty-session outcomes",
+    "fixed_settings": "Existing three seeds, 150 epochs, train-only scaling and comparator definitions",
+    "selection": "No best-timing or model selection; report both windows, label changes and production/recall metrics",
+    "limitation": "Previously reviewed cases and uncertain announcement times; not prospective accuracy or causal evidence"
+  },
+  "rows": 114,
+  "events": 6,
+  "label_changes": 6,
+  "base_brier": {
+    "historical_rate": 0.20272363006281138,
+    "price_logit": 0.22166084709487902,
+    "link_logit": 0.22788710804163545,
+    "no_edges": 0.23547300932376244,
+    "directed_gnn": 0.23939441790095206
+  },
+  "delayed_brier": {
+    "historical_rate": 0.21091076456573532,
+    "price_logit": 0.23533327276961544,
+    "link_logit": 0.2416414557596637,
+    "no_edges": 0.24761198595532052,
+    "directed_gnn": 0.2505078970386756
+  },
+  "base_by_kind": {
+    "production": {
+      "historical_rate": 0.18696772796188002,
+      "price_logit": 0.20978195745916903,
+      "link_logit": 0.22110131569747607,
+      "no_edges": 0.2451326946859438,
+      "directed_gnn": 0.25060508754592953
+    },
+    "recall": {
+      "historical_rate": 0.21847953216374272,
+      "price_logit": 0.23353973673058906,
+      "link_logit": 0.2346729003857948,
+      "no_edges": 0.22581332396158108,
+      "directed_gnn": 0.22818374825597462
+    }
+  },
+  "delayed_by_kind": {
+    "production": {
+      "historical_rate": 0.203341996967728,
+      "price_logit": 0.22962978067035686,
+      "link_logit": 0.24123811724052083,
+      "no_edges": 0.26496381940673946,
+      "directed_gnn": 0.2703033214962836
+    },
+    "recall": {
+      "historical_rate": 0.21847953216374272,
+      "price_logit": 0.24103676486887396,
+      "link_logit": 0.24204479427880665,
+      "no_edges": 0.2302601525039015,
+      "directed_gnn": 0.23071247258106764
+    }
+  },
+  "changed_labels_by_event": {
+    "Bajaj magnet shortage update": 3,
+    "Hero supply pause": 1,
+    "Royal Enfield reflector recall": 1,
+    "Royal Enfield shutdown": 0,
+    "Suzuki Access recall": 0,
+    "Yamaha brake recall": 1
+  },
+  "decision": "No window or model was selected from these reviewed outcomes; active/frozen forecasts unchanged."
+}

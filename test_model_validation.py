@@ -1,9 +1,16 @@
 import unittest
 import pandas as pd
-from src.model_validation import check_temporal_split, event_comparison
+from src.model_validation import check_temporal_split, event_comparison, shifted_event_date
 
 
 class ModelValidationTests(unittest.TestCase):
+    def test_timing_shift_uses_observed_sessions_including_nontrading_anchors(self):
+        days=['2026-12-24','2026-12-28','2026-12-29']
+        self.assertEqual(shifted_event_date('2026-12-26',days,0),'2026-12-28')
+        self.assertEqual(shifted_event_date('2026-12-26',days,1),'2026-12-29')
+        with self.assertRaises(ValueError):shifted_event_date('2026-12-29',days,1)
+        with self.assertRaises(ValueError):shifted_event_date('2026-12-26',days,-1)
+
     def test_temporal_cutoff_excludes_unfinished_labels(self):
         train=pd.DataFrame({'end':['2020-03-20','2020-03-23'],'outcome':[0,1]})
         test=pd.DataFrame({'date':['2020-03-23']})

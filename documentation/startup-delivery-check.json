@@ -2,13 +2,13 @@
   "report": {
     "file": "RippleRisk.pdf",
     "pages": 12,
-    "sha256": "351858e7be03d5c5a3ce95a03f7250451b2c3c8694bb137e84edace2c858e367",
+    "sha256": "5dbcc821aa2e060f6d089621fd9931395cf2be5f129dbc2927597102d85651e2",
     "rendered_pages_reviewed": 12
   },
   "slides": {
     "file": "RippleRisk-final.pptx",
     "slides": 17,
-    "sha256": "119110597476f5e18a32461aaff5b8dc1d188362f89fbb0ae5268c93820868f2",
+    "sha256": "1daaec13c702d0a7c1e22c5918f72d88bc30b34729a30129eb65113099bac2f6",
     "native_tables": 12,
     "original_table_values_preserved": true,
     "new_table_values_match_evaluation_files": true,
@@ -19,8 +19,9 @@
     "native_powerpoint_application": "not tested"
   },
   "validation_limits": [
-    "Two generated product answers remained incomplete in the final full RAG run",
-    "A later deterministic abstention guard has separate focused and live-model follow-up checks",
-    "Six previously reviewed disruption clusters are retrospective, not prospective evidence"
+    "The repaired twenty-case RAG run and ten fresh-issuer criteria are narrow convenience checks, not general factual accuracy",
+    "Two natural image-only pages failed strict OCR labels and remain review-only",
+    "Six previously reviewed disruption clusters are retrospective, not prospective evidence",
+    "Native PowerPoint application behavior was not tested"
   ]
 }

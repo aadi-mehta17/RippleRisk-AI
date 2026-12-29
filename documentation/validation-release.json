@@ -47,5 +47,6 @@
     "state": "Ready",
     "result": 0,
     "existing_link_reused": true
-  }
+  },
+  "latest_followup": "dec29-followup-release.json"
 }

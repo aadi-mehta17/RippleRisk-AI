@@ -151,6 +151,7 @@ function AuthView(p: Props) {
   async function confirmEmailLink(event: FormEvent) {
     event.preventDefault()
     if (busy) return
+    if (recover && !providers?.email) return
     setBusy(true)
     setFailure('')
     setMessageText('')
@@ -186,10 +187,12 @@ function AuthView(p: Props) {
   }
   const fields = resetCode || verifyCode || recover ? <form className="mt-5 grid gap-4" onSubmit={confirmEmailLink}>
       {!finished && resetCode && <label className={label}>New password<input className={control} type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={password} onChange={e => setPassword(e.target.value)} /></label>}
-      {recover && <label className={label}>Email<input className={control} type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} /></label>}
+      {recover && providers?.email && <label className={label}>Email<input className={control} type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} /></label>}
+      {recover && !providers && <p role="status" className="text-sm text-muted">Checking password recovery…</p>}
+      {recover && providers && !providers.email && <p role="status" className="text-sm text-muted">Password recovery is currently unavailable. Please contact the dashboard owner.</p>}
       {messageText && <p role="status" className="text-sm text-muted">{messageText}</p>}
       {failure && <p role="alert" className="text-sm text-risk">{failure}</p>}
-      {!finished && <button className={primary} disabled={busy}>{busy ? 'Please wait…' : resetCode ? 'Set new password' : verifyCode ? 'Verify email' : 'Send reset link'}</button>}
+      {!finished && (!recover || providers?.email) && <button className={primary} disabled={busy}>{busy ? 'Please wait…' : resetCode ? 'Set new password' : verifyCode ? 'Verify email' : 'Send reset link'}</button>}
       <button type="button" className={secondary} onClick={returnToLogin}>Back to sign in</button>
     </form> : <>
       <form className="mt-5 grid gap-4" noValidate ref={form} onSubmit={submit}>
@@ -201,10 +204,9 @@ function AuthView(p: Props) {
       </form>
       {googleError && <p role="alert" className="mt-3 text-sm text-risk">{googleError === 'existing' ? 'Sign in with your existing password, then connect Google in Settings → Profile.' : 'Google sign-in could not be completed. Try again.'}</p>}
       {providers?.google && <a className={`${secondary} mt-3 w-full`} href="/api/auth/google/start">Continue with Google</a>}
-      {providers?.shared && <p className="mt-3 text-sm text-muted">Use the account you created on this shared dashboard. It stays available after a restart, even if the sharing link changes. Private local accounts are separate.</p>}
-      {providers && !providers.google && <p className="mt-3 text-sm text-muted">Google sign-in is not configured here. Email/password sign-in is available.</p>}
-      {!signup && providers && !providers.email && <p className="mt-2 text-sm text-muted">Email password recovery is unavailable until a sender is configured.</p>}
-      {!signup && providers?.email && <button type="button" className={`${secondary} mt-3 w-full`} disabled={busy} onClick={() => { setRecover(true); setFailure('') }}>Forgot password?</button>}
+      {signup && providers?.shared && <p className="mt-3 text-sm text-muted">Use the account you created on this shared dashboard. It stays available after a restart, even if the sharing link changes. Private local accounts are separate.</p>}
+      {signup && providers && !providers.google && <p className="mt-3 text-sm text-muted">Google sign-in is not configured here. Email/password sign-in is available.</p>}
+      {!signup && <button type="button" className={`${secondary} mt-3 w-full`} disabled={busy} onClick={() => { setRecover(true); setFailure('') }}>Forgot password?</button>}
       <div className="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-muted">{signup ? 'Already started?' : 'New here?'} <EntryLink target={signup ? 'Login' : 'Sign Up'} go={p.go} className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-2">{signup ? 'Log in' : 'Sign up'}</EntryLink></div>
   </>
   if (!signup) return <main className="grid min-h-dvh bg-page text-ink lg:grid-cols-2">

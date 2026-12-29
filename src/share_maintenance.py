@@ -27,6 +27,9 @@ REMOTE = "https://github.com/aadi-mehta17/RippleRisk-AI"
 MARKER = "public-instance.json"
 STATUS = "share-refresh.json"
 
+class UpstreamSnapshotBehind(ValueError):
+    """The public copy has newer official closes than the Git snapshot."""
+
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -130,7 +133,7 @@ def sync_public_files(source, root=ROOT, *, fetch=True, initialize_db=None):
                 raise ValueError("Public directory regressed")
             for venue, end in old.get("venue_end", {}).items():
                 if incoming.get("venue_end", {}).get(venue, "") < end:
-                    raise ValueError("Public market dates regressed")
+                    raise UpstreamSnapshotBehind("Public market dates regressed")
         changed = []
         for name in entries:
             incoming, target = stage / name, root / name
@@ -186,39 +189,65 @@ def run_cycle(source, root=ROOT):
 def _run_cycle(source, root=ROOT):
     state = read_status(root)
     previous_steps = state.get("steps", {}).copy()
-    state.update(status="running", checked_at=now(), steps={})
+    state.update(status="running", checked_at=now(), steps={}, saved_prices_changed=False, price_refresh_status="not_checked")
     write_json(root / ".local" / STATUS, state)
     try:
         state["backups_checked"] = backup_public(root)
-        state.update(sync_public_files(source, root))
-        state["steps"]["market"] = "ok"
     except Exception as error:
         state.update(status="failed", error_type=type(error).__name__)
+        state['steps']['backups']='failed'
         write_json(root / ".local" / STATUS, state)
         return state
-    jobs = [("prospective", ["-m", "src.prospective_suppliers"]),
+    try:
+        state.update(sync_public_files(source, root))
+        state["source_sync"] = "ok"
+        state["steps"]["market"] = "ok"
+    except UpstreamSnapshotBehind:
+        state.update(source_sync="upstream_behind_local_closes",changed_files=0)
+        state["steps"]["market"] = "ok"
+    except Exception as error:
+        # GitHub availability must not block a permitted exchange archive check.
+        # Retain all local files and report the Git failure separately.
+        state.update(source_sync="unavailable_local_files_retained",changed_files=0,error_type=type(error).__name__)
+        state['steps']['market']='failed_previous_data_retained'
+    jobs = [("saved_prices", ["-m", "src.saved_price_refresh"]),
+            ("prospective", ["-m", "src.prospective_suppliers"]),
             ("rag", ["scripts/index_supplier_documents.py"])]
     from .account_delivery import mail_config
     if mail_config() is not None:
         jobs.append(("email_alerts", ["-m", "src.email_alerts", "--send"]))
     for name, args in jobs:
-        if state.get("changed_files") == 0 and state.get("last_success") and previous_steps.get(name) == "ok":
+        if name != "saved_prices" and not state['saved_prices_changed'] and state.get("changed_files") == 0 and state.get("last_success") and previous_steps.get(name) == "ok":
             state["steps"][name] = "ok"
             continue
         try:
             import sys
             result = subprocess.run([sys.executable, *args], cwd=root, capture_output=True, timeout=180)
             state["steps"][name] = "ok" if result.returncode == 0 else "failed_previous_data_retained"
-        except (OSError, subprocess.TimeoutExpired):
+            if name == "saved_prices" and result.returncode != 0:
+                state['price_refresh_status'] = state['steps'][name]
+            if name == "saved_prices" and result.returncode == 0:
+                prices = json.loads((root / '.local/saved-price-refresh.json').read_text(encoding='utf-8'))
+                previous_dates = state.get('price_dates')
+                state['price_dates'] = prices['venue_end']
+                state['price_refresh_status'] = prices['status']
+                state['saved_prices_changed'] = bool(prices['changed'] or previous_dates != prices['venue_end'])
+                if prices['status'] != 'current':
+                    state['steps'][name] = prices['status']
+        except (OSError, ValueError, subprocess.TimeoutExpired):
             state["steps"][name] = "failed_previous_data_retained"
+            if name == "saved_prices":
+                state['price_refresh_status'] = state['steps'][name]
     # Back up ledgers created on the first successful discovery run as well.
     try:
         state["backups_checked"] = backup_public(root)
     except Exception:
         state["steps"]["backups"] = "failed"
-    state.update(status="ok" if all(v == "ok" for v in state["steps"].values()) else "partial",
-                 last_success=now())
-    state.pop("error_type", None)
+    status="failed" if state['steps'].get('market')=='failed_previous_data_retained' else "ok" if all(v == "ok" for v in state["steps"].values()) else "partial"
+    state.update(status=status,completed_at=now())
+    if status=='ok':
+        state['last_success']=state['completed_at']
+        state.pop("error_type", None)
     write_json(root / ".local" / STATUS, state)
     return state
 

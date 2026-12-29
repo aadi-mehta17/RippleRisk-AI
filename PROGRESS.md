@@ -416,3 +416,49 @@ Show-RippleRiskShareSetup.ps1 prints the current callback and provider flags
 without reading secrets. Real public Google consent and email delivery remain
 owner-authorized steps. Broader financial/relationship coverage, independent
 held-out validation and actual future outcomes remain outstanding.
+
+
+## 29 December: approved recovery UI, current closes and broader validation
+
+The owner approved restoring Forgot password, removing the three long login
+paragraphs, and explaining unavailable recovery after opening that screen.
+Only those login UI changes were made. Four Chrome cases passed across phone
+and desktop widths with configured/unconfigured provider fixtures; no email
+was sent or public account created by that check. Frontend verification passed
+21 tests, type checking and the production build.
+
+Official NSE and BSE closes now reach 29 December. Eight public stock/venue
+prices matched exact-ISIN archive rows. The public worker independently checks
+archives every 15 minutes even when Git is unchanged or unavailable, retains
+newer local closes against older Git snapshots, preserves reviewed sectors,
+and rolls back failed publication/imports. Its target is a weekday/19:00 IST
+convention, not a verified exchange holiday calendar or a true-live quote feed.
+
+The generic complete-business-declaration reader fixes the Ahimsa PET and Vera
+twine omissions without issuer/product hardcoding. The repeated actual hybrid
+RAG run passed all 20 narrow criteria; six targeted repeats also passed. Three
+new primary annual reports and ten questions were frozen before first use:
+all three labelled pages were retrieved and ten narrow criteria passed. That
+temporary corpus contains 2,128 passages; production remains 1,366 across seven
+documents. These small convenience checks do not establish general accuracy.
+
+Three additional primary-source sector reviews bring issuer-reviewed coverage
+to 63. The final exact-ISIN audit covers 996 archives: 18 active equities remain
+unclassified and 78 have no archived trade observation. No prices were imputed.
+A fixed one-observed-session timing delay changed 6 of 114 model labels; the
+historical-rate baseline still beat GNN for production cuts and recalls. No
+active or frozen model was promoted.
+
+Two natural image-only pages exposed OCR spacing and monetary punctuation
+failures: the preserved strict score is 0/2, with review required. A separate
+manually verified Woodsvilla financial pilot records four fields, explicit
+hundreds-of-rupees units, source pages and conservative review-time knowledge
+bounds. It is not connected to active/frozen models and never infers total debt.
+
+All 157 backend tests passed. The twelve-page report and seventeen-slide deck
+were regenerated, rendered and checked against recorded metrics; twelve native
+tables survive reimport and disposable cell editing. Native PowerPoint itself
+was not tested. See dec29-price-rag-followup.md and dec29-followup-release.json.
+Google OAuth, actual public SMTP delivery, permitted true-live data and stable
+hosting still require provider/owner setup; broader independent validation and
+future observed sessions remain outstanding.

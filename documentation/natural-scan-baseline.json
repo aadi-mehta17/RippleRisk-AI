@@ -1,0 +1,36 @@
+{
+  "method": "Original image-only pages copied directly from an issuer-hosted annual report; not rasterizations of originally searchable text. Labels fixed from visual source review before OCR.",
+  "original_pdf_sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3",
+  "cases": [
+    {
+      "original_page": 44,
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=44",
+      "native_status": "ocr_required",
+      "native_text_chars": 0,
+      "ocr_status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "balance sheet": false,
+        "hundreds": true,
+        "42,488.30": false
+      },
+      "all_labels_recovered": false
+    },
+    {
+      "original_page": 51,
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=51",
+      "native_status": "ocr_required",
+      "native_text_chars": 0,
+      "ocr_status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "did not have any borrowings": false,
+        "no borrowing costs": false
+      },
+      "all_labels_recovered": false
+    }
+  ],
+  "passed": 0,
+  "total": 2,
+  "limits": "Two convenience pages from one naturally mixed/scanned report. Confidence filtering and manual review remain required; not a broad OCR accuracy estimate."
+}

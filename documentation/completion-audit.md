@@ -2,6 +2,11 @@
 
 This tracks implementation separately from evidence of predictive usefulness.
 
+The [29 December follow-up](dec29-price-rag-followup.md) records the current
+approved login fix, independent closing-price refresh, repaired product answers,
+fresh-source checks, timing sensitivity and reviewed financial-feature pilot.
+Its limitations supersede older result counts below.
+
 For current public-instance gaps, live-price requirements and external-service
 differences, read [outstanding-work.md](outstanding-work.md). That newer audit
 supersedes blanket completion claims and the earlier deployment exclusion below.

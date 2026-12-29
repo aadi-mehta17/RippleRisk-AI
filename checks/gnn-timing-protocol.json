@@ -1,0 +1,8 @@
+{
+  "protocol": "One-observed-session delay sensitivity over the six previously reviewed transfer dates",
+  "base": "documentation/gnn-transfer-evaluation.json and its unchanged saved predictions",
+  "alternative": "Move each anchor to the next observed NIFTY_AUTO session after the first session on/after its original date; recompute features, strictly earlier completed training labels, predictions and twenty-session outcomes",
+  "fixed_settings": "Existing three seeds, 150 epochs, train-only scaling and comparator definitions",
+  "selection": "No best-timing or model selection; report both windows, label changes and production/recall metrics",
+  "limitation": "Previously reviewed cases and uncertain announcement times; not prospective accuracy or causal evidence"
+}

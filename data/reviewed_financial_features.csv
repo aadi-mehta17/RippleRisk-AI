@@ -1,0 +1,5 @@
+ISIN,Company,PeriodEnd,KnownAt,Metric,ReportedValue,ReportedUnit,Source,Page,ReviewStatus
+INE374J01020,Woodsvilla Ltd,2026-03-31,2026-12-29T14:48:27.202602+00:00,cash_and_cash_equivalents,"42,488.30",INR_hundreds,https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf,44,manual_verified
+INE374J01020,Woodsvilla Ltd,2026-03-31,2026-12-29T14:48:27.202602+00:00,total_assets,"5,41,546.14",INR_hundreds,https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf,44,manual_verified
+INE374J01020,Woodsvilla Ltd,2026-03-31,2026-12-29T14:48:27.202602+00:00,total_equity,"4,90,930.57",INR_hundreds,https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf,44,manual_verified
+INE374J01020,Woodsvilla Ltd,2026-03-31,2026-12-29T14:48:27.202602+00:00,reported_no_borrowings_during_year,true,boolean,https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf,51,manual_verified

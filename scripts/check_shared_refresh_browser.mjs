@@ -15,7 +15,8 @@ try {
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(base+'/#login');
-    await page.getByText(/Use the account you created on this shared dashboard/).waitFor();
+    await page.getByRole('button',{name:'Forgot password?',exact:true}).waitFor();
+    if(await page.getByText(/Use the account you created on this shared dashboard/).count())throw Error('Long shared-account explanation returned on login');
     const credentials={email:`share-refresh-${randomUUID()}@example.test`,password:randomUUID()+'Aa1'};
     const response=await context.request.post(base+'/api/auth/register',{headers:{Origin:base},data:credentials});
     if(!response.ok())throw Error('Disposable registration failed');

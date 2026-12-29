@@ -1,0 +1,105 @@
+{
+  "protocol": "Ten new questions/page labels frozen from three newly downloaded primary issuer reports after the business-declaration fix and before its first run on these issuers. Full native PDF text plus the seven-document production corpus are distractors. Woodsvilla has naturally scanned pages not included in this native-text retrieval test. Convenience transfer check; no test-driven prompt changes before this first run.",
+  "cases": [
+    {
+      "id": "bharat-business",
+      "issuer": "bharat",
+      "question": "Bharat Textiles annual report: what fabrics and coated products are described in the business operations section?",
+      "kind": "answerable",
+      "pages": [
+        48
+      ],
+      "required_any": [
+        [
+          "canvas"
+        ],
+        [
+          "tarpaulin"
+        ]
+      ]
+    },
+    {
+      "id": "bharat-missing-customer",
+      "issuer": "bharat",
+      "question": "Bharat Textiles and Proofing Industries annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": []
+    },
+    {
+      "id": "bharat-future",
+      "issuer": "bharat",
+      "question": "Bharat Textiles and Proofing Industries annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": []
+    },
+    {
+      "id": "mahesh-business",
+      "issuer": "mahesh",
+      "question": "Mahesh Developers annual report: what single reportable segment is stated for FY2025-26?",
+      "kind": "answerable",
+      "pages": [
+        46
+      ],
+      "required_any": [
+        [
+          "civil"
+        ],
+        [
+          "construction"
+        ],
+        [
+          "real estate"
+        ]
+      ]
+    },
+    {
+      "id": "mahesh-missing-customer",
+      "issuer": "mahesh",
+      "question": "Mahesh Developers annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": []
+    },
+    {
+      "id": "mahesh-future",
+      "issuer": "mahesh",
+      "question": "Mahesh Developers annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": []
+    },
+    {
+      "id": "woodsvilla-business",
+      "issuer": "woodsvilla",
+      "question": "Woodsvilla annual report: what single business segment does the company operate in?",
+      "kind": "answerable",
+      "pages": [
+        28
+      ],
+      "required_any": [
+        [
+          "hospitality"
+        ]
+      ]
+    },
+    {
+      "id": "woodsvilla-missing-customer",
+      "issuer": "woodsvilla",
+      "question": "Woodsvilla annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": []
+    },
+    {
+      "id": "woodsvilla-future",
+      "issuer": "woodsvilla",
+      "question": "Woodsvilla annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": []
+    },
+    {
+      "id": "unindexed-report",
+      "issuer": null,
+      "question": "Unknown Sample Aerospace annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": []
+    }
+  ]
+}

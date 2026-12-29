@@ -1,0 +1,23 @@
+{
+  "method": "Three new primary annual-report business reviews; target only pending/provisional labels and retain the existing directory and price identities",
+  "before": {
+    "classified": 5722,
+    "unclassified": 21
+  },
+  "after": {
+    "classified": 5725,
+    "unclassified": 18
+  },
+  "reviewed_records_added": 3,
+  "sources": [
+    "https://bharatcanvas.com/assets/ANNUAL%20REPORT%20BHARAT%202025-26.pdf#page=48",
+    "https://maheshdevelopers.in/wp-content/uploads/2026/09/MDL_Annual-Report_2026_final.pdf#page=46",
+    "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=28"
+  ],
+  "market_dates": {
+    "BSE": "2026-12-29",
+    "NSE": "2026-12-29"
+  },
+  "missing_history_equities": 78,
+  "limits": "Reviewed sector mappings from business descriptions, not official exchange sector codes. Dates and incomplete/scanned financial text remain explicit; no missing prices inferred."
+}

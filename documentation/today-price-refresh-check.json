@@ -1,0 +1,106 @@
+{
+  "method": "Public HTTPS catalog prices checked against exact-ISIN official NSE/BSE archive rows after publication; no accounts queried",
+  "venue_end": {
+    "BSE": "2026-12-29",
+    "NSE": "2026-12-29"
+  },
+  "feed": "Official end-of-day closes, not true-live quotes",
+  "samples": [
+    {
+      "isin": "INE002A01018",
+      "company": "Reliance Industries Limited",
+      "venue": "NSE",
+      "date": "2026-12-29",
+      "official_close": 1221.0,
+      "public_dashboard_price": 1221.0,
+      "matched": true
+    },
+    {
+      "isin": "INE467B01029",
+      "company": "Tata Consultancy Services Limited",
+      "venue": "NSE",
+      "date": "2026-12-29",
+      "official_close": 2470.7,
+      "public_dashboard_price": 2470.7,
+      "matched": true
+    },
+    {
+      "isin": "INE009A01021",
+      "company": "Infosys Limited",
+      "venue": "NSE",
+      "date": "2026-12-29",
+      "official_close": 1088.5,
+      "public_dashboard_price": 1088.5,
+      "matched": true
+    },
+    {
+      "isin": "INE040A01034",
+      "company": "HDFC Bank Limited",
+      "venue": "NSE",
+      "date": "2026-12-29",
+      "official_close": 850.75,
+      "public_dashboard_price": 850.75,
+      "matched": true
+    },
+    {
+      "isin": "INE002A01018",
+      "company": "Reliance Industries Limited",
+      "venue": "BSE",
+      "date": "2026-12-29",
+      "official_close": 1220.0,
+      "public_dashboard_price": 1220.0,
+      "matched": true
+    },
+    {
+      "isin": "INE467B01029",
+      "company": "Tata Consultancy Services Limited",
+      "venue": "BSE",
+      "date": "2026-12-29",
+      "official_close": 2467.2,
+      "public_dashboard_price": 2467.2,
+      "matched": true
+    },
+    {
+      "isin": "INE009A01021",
+      "company": "Infosys Limited",
+      "venue": "BSE",
+      "date": "2026-12-29",
+      "official_close": 1080.05,
+      "public_dashboard_price": 1080.05,
+      "matched": true
+    },
+    {
+      "isin": "INE040A01034",
+      "company": "HDFC Bank Limited",
+      "venue": "BSE",
+      "date": "2026-12-29",
+      "official_close": 850.0,
+      "public_dashboard_price": 850.0,
+      "matched": true
+    }
+  ],
+  "public_refresh_status": {
+    "shared": true,
+    "status": "ok",
+    "last_success": "2026-12-29T14:50:27.130917+00:00",
+    "checked_at": "2026-12-29T14:50:18.796551+00:00",
+    "steps": {
+      "market": "ok",
+      "saved_prices": "ok",
+      "prospective": "ok",
+      "rag": "ok"
+    },
+    "backups_checked": 2,
+    "commit": "bbaaf81fb44e99bbefd3e307153a8626875098d2",
+    "changed_files": 0,
+    "saved_prices_changed": false,
+    "price_refresh_status": "current",
+    "source_sync": "ok",
+    "price_dates": {
+      "BSE": "2026-12-29",
+      "NSE": "2026-12-29"
+    }
+  },
+  "nse_archive_sha256": "fe2d336d2c69ab9c1ed3101aa75651149a48ea9d123d879376f29a7fe6570c96",
+  "bse_archive_sha256": "b547414816675ed42a2c5f9f3d6a8a5e4870560d1d901e474af6a0f15bd4281f"
+}

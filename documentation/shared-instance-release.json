@@ -1,9 +1,8 @@
 {
   "scope": "Persistent clean public instance and automatic saved-data refresh; not permanent cloud hosting or live NSE/BSE quotes",
   "backend_tests": {
-    "passed": 139,
-    "result": "OK",
-    "latest_focused_guard_tests": 7
+    "passed": 157,
+    "result": "OK"
   },
   "frontend_tests": {
     "passed": 21,
@@ -76,5 +75,6 @@
   "current_public_route": {
     "http_status": 200,
     "verified_public_health": true
-  }
+  },
+  "latest_followup": "dec29-followup-release.json"
 }

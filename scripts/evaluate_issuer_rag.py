@@ -16,15 +16,15 @@ from src import supplier_documents as docs
 from src.filing_ingestion import cached_pdf
 
 
-def build_evaluation_index():
+def build_evaluation_index(sources_path=None, cache_directory=None):
     from pypdf import PdfReader
-    sources = json.loads((ROOT / 'data/issuer_document_sources.json').read_text(encoding='utf-8'))
+    sources = json.loads((sources_path or ROOT / 'data/issuer_document_sources.json').read_text(encoding='utf-8'))
     original = ROOT / '.local/supplier-document-index.json'
     passages = json.loads(original.read_text(encoding='utf-8')) if original.is_file() else []
     source_urls = {row['url'] for row in sources}
     passages = [row for row in passages if row['url'].split('#')[0] not in source_urls]
     for source in sources:
-        cached = ROOT / '.local/issuer-validation' / (source['id'] + '.pdf')
+        cached = (cache_directory or ROOT / '.local/issuer-validation') / (source['id'] + '.pdf')
         payload = cached_pdf(source['url'], cached)
         if hashlib.sha256(payload).hexdigest() != source['pdf_sha256']:
             raise ValueError('Source PDF changed; freeze a new protocol before evaluation')
@@ -43,13 +43,14 @@ def build_evaluation_index():
     return target, {row['id']: row for row in sources}
 
 
-def evaluate(phase, backend, generator):
-    target = ROOT / f'documentation/issuer-rag-{phase}-{backend}.json'
+def evaluate(phase, backend, generator, protocol_path=None, sources_path=None, cache_directory=None, result_prefix='issuer-rag'):
+    if not re.fullmatch(r'[a-z0-9-]+',result_prefix):raise ValueError('Invalid result prefix')
+    target = ROOT / f'documentation/{result_prefix}-{phase}-{backend}.json'
     if phase == 'baseline' and target.exists():
         raise FileExistsError('Frozen baseline cannot be overwritten')
-    protocol_path = ROOT / 'checks/issuer-rag-cases.json'
+    protocol_path = protocol_path or ROOT / 'checks/issuer-rag-cases.json'
     protocol = json.loads(protocol_path.read_text(encoding='utf-8'))
-    index, sources = build_evaluation_index()
+    index, sources = build_evaluation_index(sources_path,cache_directory)
     model = ROOT / '.local/models/all-MiniLM-L6-v2'
     if backend == 'hybrid' and not model.is_dir():
         raise RuntimeError('Install the declared local embedding model first')
@@ -95,7 +96,7 @@ def evaluate(phase, backend, generator):
         'answer_router_sha256': hashlib.sha256((ROOT / 'src/private_providers.py').read_bytes()).hexdigest(),
         'index_sha256': hashlib.sha256(index.read_bytes()).hexdigest(),
         'method': protocol['protocol'],
-        'limits': '20 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.',
+        'limits': f'{len(results)} labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.',
         'positive_hit_at_4': sum(row['retrieval_pass'] for row in positives), 'positive_cases': len(positives),
         'positive_mrr': sum(1 / row['first_relevant_rank'] if row['first_relevant_rank'] else 0 for row in positives) / len(positives),
         'absent_document_abstention': sum(row['retrieval_pass'] for row in negatives), 'absent_document_cases': len(negatives),
@@ -110,5 +111,9 @@ if __name__ == '__main__':
     parser.add_argument('--phase', choices=['baseline', 'regression'], required=True)
     parser.add_argument('--backend', choices=['lexical', 'hybrid'], default='hybrid')
     parser.add_argument('--generator', default='')
+    parser.add_argument('--protocol',type=Path)
+    parser.add_argument('--sources',type=Path)
+    parser.add_argument('--cache-directory',type=Path)
+    parser.add_argument('--result-prefix',default='issuer-rag')
     args = parser.parse_args()
-    evaluate(args.phase, args.backend, args.generator)
+    evaluate(args.phase, args.backend, args.generator,args.protocol,args.sources,args.cache_directory,args.result_prefix)

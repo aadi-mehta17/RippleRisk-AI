@@ -1,0 +1,60 @@
+{
+  "backend_tests": 157,
+  "frontend_tests": 21,
+  "login_ui_approval": "explicit owner approval before edits; restore recovery link, remove login diagnostics, explain unavailable recovery after opening it",
+  "login_browser_cases": 4,
+  "actual_public_email_delivery": "not configured; configured-delivery browser branch uses an intercepted fixture",
+  "price_dates": {
+    "BSE": "2026-12-29",
+    "NSE": "2026-12-29"
+  },
+  "public_price_samples_matched": 8,
+  "price_feed": "official daily closes; true-live NSE/BSE provider remains unconfigured",
+  "known_rag_cases": {
+    "retrieved": 8,
+    "positive_cases": 8,
+    "narrow_answer_criteria": 20,
+    "total": 20
+  },
+  "repaired_cases_repeated": {
+    "passed": 6,
+    "total": 6
+  },
+  "new_issuer_transfer": {
+    "retrieved": 3,
+    "positive_cases": 3,
+    "narrow_answer_criteria": 10,
+    "total": 10,
+    "temporary_validation_passages": 2128
+  },
+  "production_passages": 1366,
+  "coverage": {
+    "active_equities": 5743,
+    "unclassified": 18,
+    "missing_history": 78,
+    "issuer_reviewed": 63
+  },
+  "model_timing_check": {
+    "observations": 114,
+    "events": 6,
+    "label_changes": 6,
+    "active_model_changed": false
+  },
+  "financial_feature_pilot": {
+    "issuers": 1,
+    "reviewed_fields": 4,
+    "knowledge_date_gate": "review timestamp, not fiscal year or audit signature date",
+    "active_model_integration": false
+  },
+  "natural_scan_ocr": {
+    "strict_passed": 0,
+    "total": 2,
+    "review_required": true
+  },
+  "limitations": [
+    "Narrow case criteria and a convenience transfer sample do not establish general factual accuracy",
+    "OCR punctuation and spacing require review; no automatic financial-number correction",
+    "Holiday timing uses a weekday/19:00 IST convention and reports actual available dates",
+    "Broader financial and relationship coverage and future out-of-time outcomes remain research work"
+  ]
+}

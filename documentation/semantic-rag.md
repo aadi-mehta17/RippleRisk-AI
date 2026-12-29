@@ -60,8 +60,12 @@ dispatch failure and cross-issuer retrieval. The revised route uses documents,
 filters issuer/fiscal scope before top-k, and rejects unsupported report names
 in the explicit leading-issuer annual-report form. This is not a universal
 entity recognizer. Pure lexical retrieval found six of eight labelled pages;
-hybrid retrieval found eight. The final full local-generation run passed 18/20
-narrow answer criteria and still produced two incomplete product summaries.
+hybrid retrieval found eight. The earlier full local-generation run passed 18/20
+narrow answer criteria and produced two incomplete product summaries. A generic
+business-declaration reader now preserves complete explicit clauses, qualifiers
+and source pages. Both repaired cases passed three actual retrieval repeats;
+the current twenty-case run passes all twenty narrow criteria. Ambiguous,
+incomplete or subsidiary fields defer to the existing answer path.
 Manual review found unrelated repetitive background after one abstention; a
 generic stop-after-abstention guard and a separate targeted follow-up address it.
 
@@ -69,3 +73,10 @@ These reports are convenience transfer cases that became regression cases after
 fixes. Answer criteria, appended citations and small-sample success do not prove
 general factual accuracy. Stochastic answer variation remains a limitation.
 See `coverage-model-rag-validation.md` and the preserved raw evaluation files.
+Three newly collected issuer reports were also checked in a separate temporary
+2,128-passage corpus: three labelled pages and ten narrow answer checks passed
+on the first run. They have not been added to the production seven-document
+index. Two naturally scanned pages exposed spacing and numeric-punctuation
+errors; the strict original 0/2 result and review flags remain. Financial pilot
+values are visually source-reviewed, not automatically imported OCR numbers.
+See `dec29-price-rag-followup.md` for the complete follow-up and limitations.

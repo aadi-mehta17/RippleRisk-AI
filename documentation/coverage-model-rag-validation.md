@@ -1,5 +1,11 @@
 # Broader coverage, model transfer and actual RAG checks
 
+This is the earlier release record. The [29 December follow-up](dec29-price-rag-followup.md)
+supersedes its current counts and repairs the two incomplete answers. Its 18/20
+table refers to the preserved `issuer-rag-pre-business-fix-hybrid.json`; the
+current regression file now records 20/20 narrow checks. Neither is a general
+accuracy estimate.
+
 This addendum supersedes earlier release counts where they differ. It records
 implementation changes separately from research evidence and public availability.
 

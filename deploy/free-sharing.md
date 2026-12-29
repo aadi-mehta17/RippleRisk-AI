@@ -43,6 +43,15 @@ maintained inside this instance. Failed steps retain prior records and are
 reported at `/api/sharing/status`; no provider settings or error secrets are
 returned. Source failures are retried rather than filled with invented data.
 
+The worker also fetches official saved-close archives independently every cycle,
+including when Git has not changed. Newer local closing dates survive an older
+upstream snapshot; a Git outage is reported separately and does not block the
+exchange-source check. Status includes actual per-venue price dates and source
+availability. The completed-weekday/19:00 IST convention does not infer exchange
+holidays. A changed price date runs dependent evaluation jobs. Classifications
+and account tables are retained; failed imports restore the prior market-file
+snapshot. These are end-of-day prices, not a live feed.
+
 Open browsers check snapshot revisions every minute and refresh changed data
 without reloading the entire app or discarding unsaved workspace edits.
 `Refresh saved prices` also reloads the saved snapshot. This is not live pricing.

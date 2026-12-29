@@ -1,0 +1,225 @@
+{
+  "rows": 114,
+  "events": 6,
+  "baseline": "historical_rate",
+  "event_weighted_brier": {
+    "historical_rate": 0.21091076456573532,
+    "price_logit": 0.23533327276961544,
+    "link_logit": 0.2416414557596637,
+    "no_edges": 0.24761198595532052,
+    "directed_gnn": 0.2505078970386756
+  },
+  "by_kind_event_weighted_brier": {
+    "production": {
+      "historical_rate": 0.203341996967728,
+      "price_logit": 0.22962978067035686,
+      "link_logit": 0.24123811724052083,
+      "no_edges": 0.26496381940673946,
+      "directed_gnn": 0.2703033214962836
+    },
+    "recall": {
+      "historical_rate": 0.21847953216374272,
+      "price_logit": 0.24103676486887396,
+      "link_logit": 0.24204479427880665,
+      "no_edges": 0.2302601525039015,
+      "directed_gnn": 0.23071247258106764
+    }
+  },
+  "event_scores": [
+    {
+      "event": "Bajaj magnet shortage update",
+      "kind": "production",
+      "historical_rate": 0.26760233918128656,
+      "price_logit": 0.27572003017728025,
+      "link_logit": 0.27895879608609464,
+      "no_edges": 0.2803129536408848,
+      "directed_gnn": 0.292966037998117
+    },
+    {
+      "event": "Hero supply pause",
+      "kind": "production",
+      "historical_rate": 0.21847953216374272,
+      "price_logit": 0.2152239817252374,
+      "link_logit": 0.21800764668376751,
+      "no_edges": 0.2175894853674354,
+      "directed_gnn": 0.2269047350113141
+    },
+    {
+      "event": "Royal Enfield reflector recall",
+      "kind": "recall",
+      "historical_rate": 0.07111111111111111,
+      "price_logit": 0.044146120704168235,
+      "link_logit": 0.04644352435954276,
+      "no_edges": 0.052502837562844885,
+      "directed_gnn": 0.04639671924990135
+    },
+    {
+      "event": "Royal Enfield shutdown",
+      "kind": "production",
+      "historical_rate": 0.12394411955815465,
+      "price_logit": 0.19794533010855292,
+      "link_logit": 0.2267479089517003,
+      "no_edges": 0.2969890192118983,
+      "directed_gnn": 0.2910391914794197
+    },
+    {
+      "event": "Suzuki Access recall",
+      "kind": "recall",
+      "historical_rate": 0.21847953216374272,
+      "price_logit": 0.229673645871634,
+      "link_logit": 0.2319262102105448,
+      "no_edges": 0.22264452647739874,
+      "directed_gnn": 0.2226637470167454
+    },
+    {
+      "event": "Yamaha brake recall",
+      "kind": "recall",
+      "historical_rate": 0.3658479532163743,
+      "price_logit": 0.4492905280308197,
+      "link_logit": 0.44776464826633233,
+      "no_edges": 0.4156330934714609,
+      "directed_gnn": 0.4230769514765561
+    }
+  ],
+  "paired_comparisons": {
+    "price_logit": {
+      "brier_minus_baseline": 0.02442250820388007,
+      "event_resampling_95": [
+        -0.006342142379185636,
+        0.05643873996921165
+      ],
+      "leave_one_event_out_delta": {
+        "Bajaj magnet shortage update": 0.02768347164545735,
+        "Hero supply pause": 0.02995811993235715,
+        "Royal Enfield reflector recall": 0.03470000792604466,
+        "Royal Enfield shutdown": 0.014506767734576435,
+        "Suzuki Access recall": 0.027068187103077835,
+        "Yamaha brake recall": 0.01261849488176701
+      }
+    },
+    "link_logit": {
+      "brier_minus_baseline": 0.030730691193928378,
+      "event_resampling_95": [
+        -0.003897598061580493,
+        0.06818526496163581
+      ],
+      "leave_one_event_out_delta": {
+        "Bajaj magnet shortage update": 0.03460553805175244,
+        "Hero supply pause": 0.0369712065287091,
+        "Royal Enfield reflector recall": 0.041810346783027724,
+        "Royal Enfield shutdown": 0.016316071554004923,
+        "Suzuki Access recall": 0.034187493823353635,
+        "Yamaha brake recall": 0.02049349042272245
+      }
+    },
+    "no_edges": {
+      "brier_minus_baseline": 0.036701221389585155,
+      "event_resampling_95": [
+        -0.0036868386526488057,
+        0.0945232909372838
+      ],
+      "leave_one_event_out_delta": {
+        "Bajaj magnet shortage update": 0.04149934277558254,
+        "Hero supply pause": 0.044219475026763655,
+        "Royal Enfield reflector recall": 0.04776312037715543,
+        "Royal Enfield shutdown": 0.009432485736753458,
+        "Suzuki Access recall": 0.04320846680477099,
+        "Yamaha brake recall": 0.03408443761648487
+      }
+    },
+    "directed_gnn": {
+      "brier_minus_baseline": 0.03959713247294027,
+      "event_resampling_95": [
+        -0.0012119087253353866,
+        0.09448044062166372
+      ],
+      "leave_one_event_out_delta": {
+        "Bajaj magnet shortage update": 0.042443819204162236,
+        "Hero supply pause": 0.04583151839801404,
+        "Royal Enfield reflector recall": 0.05245943733977028,
+        "Royal Enfield shutdown": 0.01409754458327531,
+        "Suzuki Access recall": 0.04667971599692779,
+        "Yamaha brake recall": 0.03607075931549196
+      }
+    }
+  },
+  "resampling": "exact 6^6 event resamples with replacement",
+  "interpretation": "Positive Brier difference favors the baseline. Small, previously reviewed event clusters make these intervals exploratory. No causal claim or model promotion.",
+  "protocol": {
+    "protocol": "Fixed expanding-window transfer over all eligible suppliers at the six previously reviewed product-study events; no test-driven tuning",
+    "training": "Only customer-share panel labels ending strictly before each test event; fit scaling on that training subset",
+    "architecture": "Existing two-layer native PyTorch directed model and identical no-edge ablation",
+    "seeds": [
+      7,
+      19,
+      31
+    ],
+    "epochs": 150,
+    "label": "Supplier underperforms NIFTY_AUTO by more than five percentage points over the next twenty available sessions",
+    "comparators": [
+      "training historical rate",
+      "price and disruption-kind logistic",
+      "price plus recorded customer-link logistic",
+      "no-edge neural model"
+    ],
+    "aggregation": "Equal event weights; production and recall separately; event-cluster resampling and leave-one-event-out differences",
+    "decision": "Diagnostic transfer only; active/frozen model and prospective predictions remain unchanged"
+  },
+  "splits": [
+    {
+      "test_date": "2021-05-14",
+      "test_rows": 19,
+      "training_rows": 18,
+      "training_events": 1,
+      "latest_training_outcome_end": "2020-04-23"
+    },
+    {
+      "test_date": "2024-02-16",
+      "test_rows": 19,
+      "training_rows": 90,
+      "training_events": 5,
+      "latest_training_outcome_end": "2023-09-14"
+    },
+    {
+      "test_date": "2024-07-26",
+      "test_rows": 19,
+      "training_rows": 90,
+      "training_events": 5,
+      "latest_training_outcome_end": "2023-09-14"
+    },
+    {
+      "test_date": "2024-10-01",
+      "test_rows": 19,
+      "training_rows": 90,
+      "training_events": 5,
+      "latest_training_outcome_end": "2023-09-14"
+    },
+    {
+      "test_date": "2025-04-17",
+      "test_rows": 19,
+      "training_rows": 90,
+      "training_events": 5,
+      "latest_training_outcome_end": "2023-09-14"
+    },
+    {
+      "test_date": "2025-08-07",
+      "test_rows": 19,
+      "training_rows": 90,
+      "training_events": 5,
+      "latest_training_outcome_end": "2023-09-14"
+    }
+  ],
+  "broader_supplier_rows": 114,
+  "previously_reviewed_supplier_rows": 8,
+  "previously_reviewed_outcomes_preserved": null,
+  "anchor_offset_sessions": 1,
+  "inputs_sha256": {
+    "checks/gnn-transfer-protocol.json": "f2ca21dd3626e30552bf27553a2ea6161db58cad12155b7098285a6ef74940d3",
+    "data/study_prices.csv": "2e092f8e8f5830f68040351fdaeec9e6008e732e974d0bc79a1f4ce918290bf9",
+    "data/extended_prices.csv": "4da2b503847570a6d7d463a0805c4c223ab443cf48b375d35ae8275dcc2c9544",
+    "data/expanded.csv": "c9dcacba0afa672fde062395e91dfcd51cb55163d8925b41f856e321d5ec4224",
+    "documentation/customer-share-predictions.csv": "c1e1ed2c1fc5e6fb00438c468cf6cae8e7ee33f2c76f3d3667f9bb48fca322b5",
+    "documentation/product-match-results.csv": "c23e0a135772ab3dfba4556a8c7c7e6cd10e0c2992dc099e67b264e7b5a4be39"
+  },
+  "limits": "These six event dates were already reviewed in earlier analyses. Broader supplier labels are recomputed from saved prices, not new prospective evidence. Links are retrospective recorded customer relationships, not confirmed makers of every recalled part. No tuning or model promotion based on these results."
+}
