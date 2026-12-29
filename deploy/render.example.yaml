@@ -1,0 +1,20 @@
+# Reviewable example only. This file does not create or bill any resources.
+# Requires a connected Render account and approved compute/storage budget.
+services:
+  - type: web
+    name: ripplerisk-ai
+    runtime: docker
+    repo: https://github.com/aadi-mehta17/RippleRisk-AI
+    branch: main
+    dockerfilePath: ./Dockerfile
+    plan: 1c-2g
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: '8000'
+      - key: RR_APP_ORIGIN
+        sync: false
+    disk:
+      name: ripplerisk-data
+      mountPath: /app/.local
+      sizeGB: 1
