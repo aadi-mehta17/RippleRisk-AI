@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Activity, ChartNoAxesCombined, Crosshair, Target } from 'lucide-react'
-import { Badge, CardHead, Metric, card, control, figure } from './dashboard-ui'
+import { Badge, CardHead, Metric, TableScroll, card, control, figure } from './dashboard-ui'
 import { percent } from './risk-service'
 import { evaluate, evaluationScores as scores, evaluationVersions as versions, evaluationWindow } from './demo-evaluation'
 const metrics = [
@@ -58,9 +58,9 @@ export default function ModelPerformance() {
       <details><summary className="flex min-h-11 items-center text-sm font-semibold text-primary">View curve data</summary><table className="w-full text-left text-sm"><thead><tr>{['Cutoff','Recall','Precision'].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{result.pr.slice(1).map(p => <tr key={p.cutoff} className="border-t border-line"><td className="py-2">{percent(p.cutoff)}</td><td>{percent(p.recall)}</td><td>{percent(p.precision)}</td></tr>)}</tbody></table></details></figure>
     </section>
     <section className={card}><CardHead title="Version comparison" subtitle="Both examples share the same test window and class balance. Change the selected version to reverse the comparison." />
-      <div className="px-5 pb-5"><table className="w-full table-fixed text-left text-sm"><thead><tr className="text-muted"><th scope="col" className="w-[33%] pb-2">Metric</th><th scope="col" className="pb-2 text-right">{version.name}</th><th scope="col" className="pb-2 text-right">{other.name}</th><th scope="col" className="pb-2 text-right">Δ (pp)</th></tr></thead><tbody>
+      <div className="px-5 pb-5"><TableScroll label="Model version comparison"><table className="w-full table-fixed text-left text-sm"><thead><tr className="text-muted"><th scope="col" className="w-[33%] pb-2">Metric</th><th scope="col" className="pb-2 text-right">{version.name}</th><th scope="col" className="pb-2 text-right">{other.name}</th><th scope="col" className="pb-2 text-right">Δ (pp)</th></tr></thead><tbody>
         {metrics.map(([label], i) => { const delta = (result.values[i] - baseline.values[i]) * 100; return <tr key={label} className="border-t border-line"><th scope="row" className="py-3 font-medium">{label}</th><td className="text-right">{percent(result.values[i])}</td><td className="text-right">{percent(baseline.values[i])}</td><td className={`text-right font-semibold ${delta >= 0 ? 'text-gain' : 'text-risk'}`}>{delta >= 0 ? '+' : ''}{delta.toFixed(1)}</td></tr> })}
-      </tbody></table></div>
+      </tbody></table></TableScroll></div>
     </section>
     <section className={card}><CardHead title="Limitations" subtitle="What these numbers do not establish." /><ul className="list-disc space-y-2 px-9 pb-5 text-sm text-muted">
       <li>The periods and versions are examples. No training or historical test was performed, and these metrics do not evaluate the live demo predictor.</li>

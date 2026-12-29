@@ -25,23 +25,31 @@ function Method({ title, children }: { title: string; children: ReactNode }) {
 }
 type Series = { label: string; values: number[]; color: string; faint?: boolean; dashed?: boolean }
 function Lines({ series, labels, format, description, bands = [] }: { series: Series[]; labels: string[]; format: (n: number) => string; description: string; bands?: { lower: number[]; upper: number[]; opacity: number }[] }) {
+  const [observation, setObservation] = useState<number>()
   const values = [...series.flatMap(s => s.values), ...bands.flatMap(b => [...b.lower, ...b.upper])]
   const low = Math.min(...values), high = Math.max(...values)
   const delta = high - low || Math.max(Math.abs(high) * .1, .01)
   const min = low - delta * .08, max = high + delta * .08
   const count = series[0].values.length
+  const selected = Math.max(0, Math.min(observation ?? count - 1, count - 1))
+  const reading = `Point ${selected + 1} of ${count}: ${series.filter(s => !s.faint).map(s => `${s.label} ${format(s.values[selected])}`).join(' · ')}`
   const x = (i: number) => i / Math.max(1, count - 1) * 600
   const y = (n: number) => (max - n) / (max - min) * 176 + 4
-  return <div role="img" aria-label={description} className="px-4 pb-4 sm:px-5">
-    <div aria-hidden="true" className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 sm:gap-x-3">
+  return <div className="min-w-0 px-4 pb-4 sm:px-5">
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 sm:gap-x-3">
       <div className="flex h-46 flex-col justify-between py-0.5 text-right font-mono text-xs text-muted sm:h-56">{[max, (max + min) / 2, min].map((n, i) => <span key={i}>{format(n)}</span>)}</div>
-      <svg viewBox="0 0 600 184" preserveAspectRatio="none" className="h-46 w-full overflow-visible sm:h-56">
+      <svg viewBox="0 0 600 184" preserveAspectRatio="none" role="img" aria-label={description} className="h-46 w-full overflow-visible sm:h-56">
         {[4, 92, 180].map(n => <line key={n} x2="600" y1={n} y2={n} stroke="var(--chart-grid)" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />)}
         {bands.map(b => <polygon key={b.opacity} fill="var(--primary)" fillOpacity={b.opacity} points={[...b.upper.map((n,i) => `${x(i)},${y(n)}`), ...b.lower.map((n,i) => `${x(i)},${y(n)}`).reverse()].join(' ')} />)}
         {series.map(s => <polyline key={s.label} points={s.values.map((n, i) => `${x(i)},${y(n)}`).join(' ')} stroke={s.color} strokeWidth={s.faint ? 1 : 2.5} strokeOpacity={s.faint ? .42 : 1} strokeDasharray={s.dashed ? '5 4' : undefined} strokeLinecap="round" strokeLinejoin="round" fill="none" vectorEffect="non-scaling-stroke" />)}
+        <line x1={x(selected)} x2={x(selected)} y2="184" stroke="var(--muted)" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
       </svg>
       <div className="@container col-start-2 mt-1 flex justify-between gap-1 text-xs text-muted">{labels.map((label, i) => <span className={i > 0 && i < labels.length - 1 ? 'hidden @min-[210px]:block' : undefined} key={i}>{label}</span>)}</div>
     </div>
+    <label className="mt-3 grid min-h-11 gap-1 text-sm text-muted">Inspect chart values
+      <input type="range" min={0} max={Math.max(0, count - 1)} value={selected} aria-valuetext={reading} onChange={e => setObservation(+e.target.value)} className="w-full min-w-0 accent-primary" />
+      <output className="wrap-anywhere">{reading}</output>
+    </label>
   </div>
 }
 function Sparkline({ values, label }: { values: number[]; label: string }) {
@@ -121,18 +129,25 @@ export function PortfolioAnalysisView({ holdings, scenario, picker, dark }: { ho
 }
 
 function Histogram({ values, total }: { values: number[]; total: number }) {
+  const [observation, setObservation] = useState(0)
   const lo = values[0], hi = values.at(-1)!, span = hi - lo
   const bins = Array.from({ length: span ? 16 : 1 }, () => 0)
   values.forEach(n => { bins[span ? Math.min(15, Math.floor((n - lo) / span * 16)) : 0]++ })
   const peak = Math.max(...bins)
+  const selected = Math.min(observation, bins.length - 1)
+  const reading = `${money(lo + selected * span / bins.length)} to ${money(lo + (selected + 1) * span / bins.length)}: ${bins[selected]} paths`
   return <div className="px-5 pb-5">
     <div role="img" aria-label={`Ending values range from ${money(lo)} to ${money(hi)}. Bin counts from lowest to highest: ${bins.join(', ')}.`}>
       <div className="flex h-46 items-end gap-1 border-b border-line" aria-hidden="true">{bins.map((n, i) => {
         const mid = lo + (i + .5) * span / bins.length
-        return <div key={i} title={`${money(lo + i * span / bins.length)} to ${money(lo + (i + 1) * span / bins.length)}: ${n} paths`} className={`max-w-20 flex-1 rounded-t-sm ${mid < total ? 'bg-warn' : 'bg-primary'}`} style={{ height: `${n / peak * 100}%` }} />
+        return <div key={i} title={`${money(lo + i * span / bins.length)} to ${money(lo + (i + 1) * span / bins.length)}: ${n} paths`} className={`max-w-20 flex-1 rounded-t-sm ${mid < total ? 'bg-warn' : 'bg-primary'}`} style={{ height: `${n / peak * 100}%`, opacity: selected === i ? 1 : .65 }} />
       })}</div>
       <div className="mt-2 flex justify-between gap-2 font-mono text-xs text-muted" aria-hidden="true"><span>{compact(lo)}</span>{span > 0 && <><span>{compact((hi + lo) / 2)}</span><span>{compact(hi)}</span></>}</div>
     </div>
+    <label className="mt-3 grid min-h-11 gap-1 text-sm text-muted">Inspect ending value range
+      <input type="range" min={0} max={bins.length - 1} value={selected} aria-valuetext={reading} onChange={e => setObservation(+e.target.value)} className="w-full min-w-0 accent-primary" />
+      <output>{reading}</output>
+    </label>
     <p className="mt-3 text-sm text-muted">Bar height shows path count. Amber marks bins with a midpoint below the starting value.</p>
   </div>
 }

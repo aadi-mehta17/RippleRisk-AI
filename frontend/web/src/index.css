@@ -79,6 +79,11 @@
   button:not(:disabled), summary { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   :where(input, select, textarea) { accent-color: var(--primary); }
+  /* Keep wide data inside its panel instead of widening the phone viewport. */
+  .table-scroll > table { min-width: 32rem; }
+  .table-scroll { -webkit-overflow-scrolling: touch; }
+  body:has(dialog[open]) { overflow: hidden; }
+  input[type='range'] { min-height: 44px; touch-action: pan-y; }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2px solid currentColor;
@@ -96,4 +101,17 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* These phone overrides also apply to controls styled with utility classes. */
+@media (max-width: 639px) {
+  :where(input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea) { font-size: 16px; }
+  :where(main, section, article, figure, fieldset) { min-width: 0; }
+  :where(h1, h2, h3, p, dd, legend) { overflow-wrap: anywhere; }
+  .stock-results-table { min-width: 48rem; }
+  .stock-results-table :where(thead th:nth-child(2), tbody th) { width: 9rem; min-width: 9rem; max-width: 9rem; }
+  .stock-results-table tbody th button { width: 100%; }
+  dialog { scroll-padding-bottom: env(safe-area-inset-bottom, 0px); }
+  #assistant-panel form { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  #assistant-panel input { width: 0; }
 }

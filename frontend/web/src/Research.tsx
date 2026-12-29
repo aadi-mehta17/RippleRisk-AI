@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { control, primary, secondary, Metric, Badge } from "./dashboard-ui";
+import { control, primary, secondary, Metric, Badge, TableScroll } from "./dashboard-ui";
 import { Activity, ChartLine, Shield } from "lucide-react";
 import { panel, row, link, Line } from "./Markets";
 import { money, percent, useData, download, request, type Holdings, type Equity } from "./local";
@@ -140,7 +140,7 @@ function ChallengerEvaluation() {
   const {data, error}=useData<Challenger>('models/challenger');
   if (!data) return <section className={panel}><p>{error || 'Loading model comparison…'}</p></section>;
   const names: Record<string,string> = { constant:'Historical base rate', tracking:'Tracking volatility', regime:'Market regime', regime_relative:'Market regime + relative signals', regime_nonlinear:'Nonlinear relative signals', regime_recent:'Recent-outcome weighting' };
-  return <section className={panel}><h2 className="text-xl font-semibold">Market-regime model comparison</h2><p className="text-sm text-muted">2021–25 date-purged validation · Reviewed 2026 outcomes</p><div className="overflow-auto"><table className="w-full text-left text-sm"><thead><tr>{['Model','Validation Brier','2026 Brier','Average precision','Calibration error'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{Object.entries(data.test).map(([name,m])=><tr key={name} className="border-t border-line"><td className="p-3">{names[name] || name} {name===data.selected && <Badge>Validation winner</Badge>}</td><td>{data.validation[name].toFixed(5)}</td><td>{m.brier.toFixed(5)}</td><td>{percent(m.average_precision)}</td><td>{percent(m.calibration_error)}</td></tr>)}</tbody></table></div><h3 className="font-semibold">Probability calibration</h3><div className="grid gap-2">{data.test[data.selected].calibration.map(b=><div key={b.predicted} className="grid grid-cols-[6rem_1fr_5rem] items-center gap-2 text-sm"><span>{percent(b.predicted)} predicted</span><div className="h-3 rounded bg-depth"><div className="h-full rounded bg-primary" style={{width:`${100*b.observed}%`}} /></div><span>{percent(b.observed)} observed</span></div>)}</div><p className="text-sm text-muted">{data.interval.block_dates}-session 95% range for improvement versus tracking · {data.interval.percentile_95.map(n=>n.toFixed(5)).join(' to ')}. {data.status}</p>{data.checkpoint && <div className="rounded-lg bg-depth p-3 text-sm"><h3 className="font-semibold">Independent forward evaluation</h3><p>Frozen {data.checkpoint.as_of} · {Math.min(data.checkpoint.available_sessions,data.checkpoint.required_sessions)} / {data.checkpoint.required_sessions} required NSE sessions available.</p>{data.checkpoint.result ? <p>Outcome {data.checkpoint.result.outcome_date} · Tracking Brier {data.checkpoint.result.brier.toFixed(5)}{data.checkpoint.result.challenger ? ` · Challenger Brier ${data.checkpoint.result.challenger.brier.toFixed(5)}` : ""}</p> : <p className="text-muted">Automatic review awaits the verified adjusted price panel.</p>}</div>}</section>;
+  return <section className={panel}><h2 className="text-xl font-semibold">Market-regime model comparison</h2><p className="text-sm text-muted">2021–25 date-purged validation · Reviewed 2026 outcomes</p><div className="table-scroll overflow-auto" role="region" aria-label="Market regime comparison" tabIndex={0}><table className="w-full text-left text-sm"><thead><tr>{['Model','Validation Brier','2026 Brier','Average precision','Calibration error'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{Object.entries(data.test).map(([name,m])=><tr key={name} className="border-t border-line"><td className="p-3">{names[name] || name} {name===data.selected && <Badge>Validation winner</Badge>}</td><td>{data.validation[name].toFixed(5)}</td><td>{m.brier.toFixed(5)}</td><td>{percent(m.average_precision)}</td><td>{percent(m.calibration_error)}</td></tr>)}</tbody></table></div><h3 className="font-semibold">Probability calibration</h3><div className="grid gap-2">{data.test[data.selected].calibration.map(b=><div key={b.predicted} className="grid grid-cols-[6rem_1fr_5rem] items-center gap-2 text-sm"><span>{percent(b.predicted)} predicted</span><div className="h-3 rounded bg-depth"><div className="h-full rounded bg-primary" style={{width:`${100*b.observed}%`}} /></div><span>{percent(b.observed)} observed</span></div>)}</div><p className="text-sm text-muted">{data.interval.block_dates}-session 95% range for improvement versus tracking · {data.interval.percentile_95.map(n=>n.toFixed(5)).join(' to ')}. {data.status}</p>{data.checkpoint && <div className="rounded-lg bg-depth p-3 text-sm"><h3 className="font-semibold">Independent forward evaluation</h3><p>Frozen {data.checkpoint.as_of} · {Math.min(data.checkpoint.available_sessions,data.checkpoint.required_sessions)} / {data.checkpoint.required_sessions} required NSE sessions available.</p>{data.checkpoint.result ? <p>Outcome {data.checkpoint.result.outcome_date} · Tracking Brier {data.checkpoint.result.brier.toFixed(5)}{data.checkpoint.result.challenger ? ` · Challenger Brier ${data.checkpoint.result.challenger.brier.toFixed(5)}` : ""}</p> : <p className="text-muted">Automatic review awaits the verified adjusted price panel.</p>}</div>}</section>;
 }
 export function Research({
   stocks,
@@ -196,7 +196,7 @@ export function Research({
               {m.test_rows.toLocaleString()} observations across {m.dates} dates. Lower Brier scores
               mean less probability error. Higher average precision means better ranking.
             </p>
-            <div className="overflow-auto">
+            <TableScroll label="Historical model evaluation">
               <table className="w-full text-left">
                 <thead>
                   <tr>
@@ -220,7 +220,7 @@ export function Research({
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <p>
               The tracking model won 2021–25 validation. Overlapping windows and the selection of
               surviving companies limit confidence. The longer bootstrap interval includes zero.

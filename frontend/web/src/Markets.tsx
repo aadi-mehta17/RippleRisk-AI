@@ -46,9 +46,13 @@ export function Line({ points, label }: { points: Point[]; label: string }) {
       <svg
         onPointerMove={(e) => {
           const b = e.currentTarget.getBoundingClientRect();
-          set(Math.max(0, Math.round(((e.clientX - b.left) / b.width) * (vals.length - 1))));
+          if (e.pointerType !== 'touch') set(Math.max(0, Math.min(vals.length - 1, Math.round(((e.clientX - b.left) / b.width) * (vals.length - 1)))));
         }}
-        onPointerLeave={() => set(undefined)}
+        onPointerDown={(e) => {
+          const b = e.currentTarget.getBoundingClientRect();
+          set(Math.max(0, Math.min(vals.length - 1, Math.round(((e.clientX - b.left) / b.width) * (vals.length - 1)))));
+        }}
+        onPointerLeave={(e) => { if (e.pointerType !== 'touch') set(undefined); }}
         className="w-full h-48 text-primary"
         role="img"
         aria-label={label}
@@ -81,6 +85,7 @@ export function Line({ points, label }: { points: Point[]; label: string }) {
       <input
         className="w-full accent-primary"
         aria-label="Inspect a date"
+        aria-valuetext={`${points[i].day}: ${quoteMoney(vals[i])}`}
         type="range"
         min="0"
         max={vals.length - 1}

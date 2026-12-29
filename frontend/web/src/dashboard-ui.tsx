@@ -11,6 +11,13 @@ export const figure = 'font-sans tabular-nums tracking-[-.035em]'
 export const eyebrowStyle = 'text-sm leading-snug font-semibold tracking-[.08em] text-primary uppercase'
 export const pageTitle = 'text-[clamp(2rem,3.3vw,2.75rem)] leading-[1.1] font-semibold tracking-[-.05em] wrap-anywhere'
 
+export function TableScroll({ label, children }: { label: string; children: ReactNode }) {
+  return <div className="min-w-0 max-w-full">
+    <p className="px-4 pb-2 text-xs text-muted sm:hidden">Swipe sideways to see all columns.</p>
+    <div role="region" aria-label={label} tabIndex={0} className="table-scroll max-w-full overflow-auto overscroll-x-contain">{children}</div>
+  </div>
+}
+
 export function Badge({ children, tone = 'blue' }: { children: ReactNode; tone?: 'blue' | 'amber' | 'red' }) {
   return <span className={`inline-flex max-w-full items-center gap-1.5 rounded px-2 py-1 text-xs leading-snug font-semibold [&>svg]:shrink-0 ${tone === 'red' ? 'bg-risk-bg text-risk' : tone === 'amber' ? 'bg-warn-bg text-warn' : 'bg-selected text-primary'}`}>{children}</span>
 }

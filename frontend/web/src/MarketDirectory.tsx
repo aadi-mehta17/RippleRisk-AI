@@ -147,7 +147,7 @@ export function StockTable({ stocks, actions, query = '', label = 'Securities', 
       <p className="border-t border-line bg-depth px-4 py-2 text-sm text-muted xl:hidden">Scroll the table to see all selected columns.</p>
       <div className="relative">
       <div ref={scrollBox} onScroll={updateEdges} tabIndex={0} aria-label="Scrollable stock results" role="region" className="max-h-[min(560px,70dvh)] overflow-auto overscroll-x-contain border-y border-line">
-        <table className="w-full text-left text-sm">
+        <table className="stock-results-table w-full text-left text-sm">
           <thead className="sticky top-0 z-10 bg-depth text-muted"><tr>
             <th className="sticky left-0 z-10 w-11 bg-depth" scope="col"><span className="sr-only">Compare</span></th>
             <th className={`sticky left-11 z-10 bg-depth px-3 whitespace-nowrap ${edges.left ? 'shadow-[5px_0_8px_-5px_#0c243170]' : ''}`} scope="col" aria-sort={sort.key === 'Company' ? sort.asc ? 'ascending' : 'descending' : undefined}>{sortHead('Company')}</th>

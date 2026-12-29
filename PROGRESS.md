@@ -278,3 +278,10 @@ inspected. Structural and layout finalization passed. Deployment and actual
 future market outcomes remain excluded.
 
 The confirmed disruption research remains in `documentation/confirmed-disruption-study.md`. The extraction transfer tests and structured recall-field validation are in `documentation/new-filing-extraction.json` and `documentation/recall-field-validation.json`.
+
+Mobile dashboard: stock columns stay readable in swipeable panels with pinned
+company names; research and exposure tables have labelled scroll areas. Phone
+inputs, chart sliders and assistant controls fit narrow screens. Forecast and
+histogram values can be inspected without hover, and the price-chart selection
+is bounded to valid observations. See `documentation/mobile-dashboard.md` and
+the real Chrome regression results in `documentation/mobile-browser-check.json`.

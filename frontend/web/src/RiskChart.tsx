@@ -42,10 +42,10 @@ export default function RiskChart({ values, labels, kind, dark, description }: P
       const draw = () => chart?.react(div, [data], {
         margin: { l: kind === 'histogram' ? 42 : 62, r: 18, t: 14, b: kind === 'histogram' ? 52 : 32 }, autosize: true, showlegend: false, bargap: .22,
         paper_bgcolor: 'transparent', plot_bgcolor: 'transparent', font: { family: 'IBM Plex Sans, sans-serif', color: tokens.getPropertyValue('--chart-ink').trim(), size: 12 }, separators: '.,',
-        hovermode: kind === 'line' ? 'closest' : 'x',
+        hovermode: kind === 'line' ? 'closest' : 'x', dragmode: false,
         xaxis: { showgrid: false, showspikes: true, spikemode: 'across', spikethickness: 1, spikecolor: color, nticks: div.clientWidth < 420 ? 3 : 5, automargin: true, ...(kind === 'histogram' ? { ...rupees(div.clientWidth < 420 ? ticks.filter((_, i) => i % 2 === 0) : ticks), title: { text: 'Estimated loss (₹)' } } : {}) },
         yaxis: { gridcolor: tokens.getPropertyValue('--chart-grid').trim(), showspikes: kind === 'line', spikemode: 'across', spikethickness: 1, spikecolor: color, zeroline: false, automargin: true, ...(kind === 'histogram' ? { title: { text: 'Runs' } } : { ...rupees(ticks), range: [lo, hi * 1.06] }) },
-      }, { displayModeBar: false, responsive: false })
+      }, { displayModeBar: false, responsive: false, scrollZoom: false, doubleClick: false })
       let width = div.clientWidth
       observer = new ResizeObserver(() => {
         if (live && width !== div.clientWidth) { width = div.clientWidth; draw()?.catch(() => { if (live) setError(true) }) }
