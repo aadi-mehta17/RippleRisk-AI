@@ -2,6 +2,10 @@
 
 This tracks implementation separately from evidence of predictive usefulness.
 
+For current public-instance gaps, live-price requirements and external-service
+differences, read [outstanding-work.md](outstanding-work.md). That newer audit
+supersedes blanket completion claims and the earlier deployment exclusion below.
+
 | Original goal | Implementation / evidence | Remaining constraint |
 | --- | --- | --- |
 | Financial and exchange data | Directory, adjusted study panel, daily NSE/BSE archives, data quality checks | Provider coverage and provisional sector labels remain visible |
@@ -14,7 +18,7 @@ This tracks implementation separately from evidence of predictive usefulness.
 | Prospective testing | Discovery, timestamped forecasts, 20-session scoring, duplicate prevention | Real future events and sessions cannot be simulated as validation |
 | Dashboard | React portfolio, market views, graph, studies, coverage and prospective status | Large frontend bundle warning remains |
 | API and accounts | FastAPI, SQLite persistence, session isolation and integration suite | External provider flows need configured services |
-| Public delivery | Multi-stage Docker build, persistent volume instructions, configured public host | A public deployment has not been provisioned |
+| Public delivery | Docker build and a separately approved clean Cloudflare tunnel are available | Temporary link requires this laptop; permanent hosting and durable public storage remain deferred |
 | CI | Backend, frontend and fresh-container checks; local OCR and real desktop/mobile browser checks | Optional heavy models remain separate from minimal CI |
 
 The original Neo4j / PyTorch Geometric stack was a proposed architecture.

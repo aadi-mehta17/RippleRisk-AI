@@ -22,10 +22,10 @@ export const alertId = (alert: RiskAlert) => alert.id ?? `${alert.title}: ${aler
 export const reportFormats = ['PDF', 'CSV', 'Excel'] as const
 export type ReportFormat = typeof reportFormats[number]
 export const dataSources = [
-  ['Portfolio and pricing', 'Synthetic · Session holdings', 'Closing prices and price histories are generated for fictional NSE/BSE listings. Starting portfolios are samples. Any holdings you add or import are used only in this workspace session.', 'My Portfolio'],
-  ['Company relationships', 'Fictional evidence · 2024', 'The business links and supporting records are mock data. “Verified” means verified within the demo dataset, not confirmed by real public filings.', 'Network'],
-  ['Scenario estimates', 'Dependency model v0.1 · Monte Carlo v0.1', 'The propagation model estimates stress along business relationships. Monte Carlo varies the resulting loss with synthetic noise, not observed market returns.', 'Analytics'],
-  ['Model evaluation', 'Synthetic example', 'The evaluation tables use illustrative grouped predictions. They are not measured results for the AI Risk Predictor, which uses a deterministic formula.', 'Model Performance'],
+  ['Portfolio and pricing', 'Saved exchange data · Separate demo examples', 'Exchange portfolios use recorded NSE/BSE closes with source dates, not live prices. Optional broker snapshots require a configured provider and do not replace saved portfolio valuations. Fictional demo portfolios use synthetic prices. Use Save workspace to persist signed-in holdings.', 'My Portfolio'],
+  ['Company relationships', 'Source-linked disclosures · Illustrative demo graph', 'The exchange network contains selected relationships backed by filing links. It is not a complete supply chain. The separate demo graph uses fictional companies and assumed relationships; its verification labels refer only to that demo dataset.', 'Network'],
+  ['Scenario estimates', 'Historical research · Assumption-based simulations', 'Exchange analysis uses the saved historical research and recorded portfolio values. Demo propagation and Monte Carlo use explicit assumptions and synthetic outcomes. Estimated exposure is not a verified future loss or evidence of causation.', 'Analytics'],
+  ['Model evaluation', 'Retrospective experiments · Separate illustrative metrics', 'Model Performance includes historical supplier and directed-GNN experiments. The GNN has not beaten the historical-rate baseline. Example metrics for fictional model versions remain illustrative. Independent future outcomes and broad predictive accuracy are not established.', 'Model Performance'],
 ] as const
 const glossary = [
   ['Calibration', 'How closely predicted probabilities match observed frequencies. If a group receives 60% probabilities and 60% of that group experiences the event, that group is well calibrated.'],
@@ -90,6 +90,7 @@ function DeliverySettings({ profile, dirty }: { profile: boolean; dirty?: boolea
     <CardHead title="Email and recovery" subtitle={info.data.verified ? 'Email verified' : 'Verify your email to enable password recovery and email alerts'} />
     <div className="grid justify-items-start gap-3 px-5 pb-5 text-sm">
       {!info.data.mail_configured && <p>SMTP delivery is unavailable on this installation.</p>}
+      {profile && !info.data.google_configured && <p>Google sign-in is not configured on this installation. Use your email and password to sign in.</p>}
       {!info.data.verified && <button className={secondary} disabled={busy || !info.data.mail_configured} onClick={() => change()}>Send verification link</button>}
       {info.data.verified && <label className="flex items-center gap-2">
         <input type="checkbox" className="accent-primary" checked={enabled ?? info.data.email_alerts}

@@ -655,6 +655,7 @@ export default function App() {
       </div>
 
       {page === 'Dashboard' && exchangePortfolio && catalog && exchangeValue && <>
+        {providerStatus?.quotes === false && <p role="status" className="mb-4 rounded-lg border border-line bg-depth p-3 text-sm text-muted"><strong className="text-ink">Live market feed unavailable.</strong> This dashboard uses saved exchange closes through {catalog.coverage.end}. Portfolio values and charts do not update with live trades.</p>}
         {exchangeValue.missing.length > 0 && <p className="mb-4 rounded-lg bg-warn-bg p-3 text-warn">A complete valuation needs a saved close for every holding. See My Portfolio for missing prices.</p>}
         <div className="mb-4">{portfolioPicker}</div>
         {providerStatus?.quotes && <div className="mb-4"><ProviderQuotes /></div>}

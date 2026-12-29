@@ -1,0 +1,31 @@
+{
+  "method": "Real Chrome, synthetic accounts in a disposable checkout, no provider credentials",
+  "results": [
+    {
+      "width": 320,
+      "passed": true,
+      "checks": [
+        "no quote provider configured",
+        "dashboard saved-price warning",
+        "stock table warning",
+        "stock details warning",
+        "mixed real/demo source labels",
+        "public Google/SMTP unavailable states",
+        "no page errors or page overflow"
+      ]
+    },
+    {
+      "width": 1366,
+      "passed": true,
+      "checks": [
+        "no quote provider configured",
+        "dashboard saved-price warning",
+        "stock table warning",
+        "stock details warning",
+        "mixed real/demo source labels",
+        "public Google/SMTP unavailable states",
+        "no page errors or page overflow"
+      ]
+    }
+  ]
+}

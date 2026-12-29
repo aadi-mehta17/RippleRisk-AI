@@ -285,3 +285,13 @@ inputs, chart sliders and assistant controls fit narrow screens. Forecast and
 histogram values can be inspected without hover, and the price-chart selection
 is bounded to valid observations. See `documentation/mobile-dashboard.md` and
 the real Chrome regression results in `documentation/mobile-browser-check.json`.
+
+Price-feed and completion correction: the public copy has no live NSE/BSE feed.
+The owner requires true live quotes and rejected delayed substitutes. Free
+public redistribution rights have not been verified, so this remains blocked
+on a qualifying provider. The dashboard now makes unavailable feeds explicit;
+settings distinguish real research from the demo and show unconfigured Google
+sign-in. `documentation/outstanding-work.md` is the current detailed gap list,
+including saved-close valuations/alerts, isolated-copy maintenance, account
+persistence, external services, data coverage and research validation. It
+supersedes broad earlier claims that all implementation work was complete.

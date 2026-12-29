@@ -379,6 +379,7 @@ export function Details({
         {(venue === 'NSE' || venue === 'BSE') && <div className="grid gap-2 border-t border-line px-5 py-4 text-sm sm:grid-cols-2"><p>60-session annualized raw volatility <strong>{s.quotes[venue]?.raw_volatility60 == null ? 'Unavailable' : percent(s.quotes[venue]!.raw_volatility60!)}</strong></p><p>60-session raw maximum drawdown <strong>{s.quotes[venue]?.raw_drawdown60 == null ? 'Unavailable' : percent(s.quotes[venue]!.raw_drawdown60!)}</strong></p><p className="text-muted sm:col-span-2">Requires all 61 closing prices. Corporate actions can affect these descriptive measures.</p></div>}
       </section>
       {showProviderQuotes && (venue === "NSE" || venue === "BSE") && <ProviderQuotes key={venue} isin={s.id} venue={venue} />}
+      {showProviderQuotes === false && <section className={panel}><h2 className="text-xl font-semibold">Live quotes unavailable</h2><p>No quote provider is configured for this dashboard. The chart and portfolio valuation use saved closing prices, not live market prices.</p></section>}
       <CorporateActions isin={s.id} />
       <Filings isin={s.id} />
     </>

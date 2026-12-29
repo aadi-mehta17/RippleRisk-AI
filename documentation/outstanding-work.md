@@ -1,0 +1,67 @@
+# RippleRisk: outstanding work and deployment differences
+
+This is the current scope audit after the mobile update. A feature existing in
+source code is not the same as that feature being configured, working on the
+public copy, or validated on unseen data. Earlier blanket completion statements
+were too broad. Future status summaries must check each of those separately.
+
+## Price feed decision
+
+The owner requires **true live NSE/BSE quotes**, not a delayed or end-of-day
+substitute. No free source permitting public redistribution has been verified.
+No delayed widget was added, no broker credentials were copied, and no live
+connection is claimed. The public instance remains on saved exchange closes.
+
+Sources checked:
+
+- [Upstox API usage](https://upstox.com/developer/api-documentation/api-usage-policy/):
+  personal market-data access does not permit displaying its feed to website users.
+- [Twelve Data India coverage](https://twelvedata.com/exchanges?country=India):
+  the listed NSE/BSE offering is EOD and requires paid plans.
+- [Twelve Data usage plans](https://twelvedata.com/pricing): public display uses
+  business licensing rather than the personal free plan.
+- [TradingView widget data](https://www.tradingview.com/widget-docs/faq/data/)
+  and [widget markets](https://www.tradingview.com/widget-docs/markets/asia-pacific/):
+  no verified true-live NSE/BSE widget meeting the requirement.
+
+A qualifying provider must confirm cost, both exchanges, latency, redistribution
+rights, allowed domains, quotas and whether an account is required. Sign-in or
+provider permission may require the owner. The absence of a verified free option
+is not proof that no such agreement can ever be obtained.
+
+## Outstanding items
+
+| Item | Current behavior / gap | What remains and who can unblock it |
+| --- | --- | --- |
+| True live prices on shared dashboard | Private provider adapter exists; public provider is unconfigured | Obtain a confirmed free public-display feed. Owner may need provider sign-in or written permission. No quote has been enabled under this requirement. |
+| Live portfolio values, screening and alerts | Broker snapshots, when configured, are separate from saved prices. Portfolios, ranking, filters, sector moves and email threshold checks use saved closes | Connect an eligible feed to these calculations, retaining price timestamps and unavailable states; verify venue selection and stale data behavior. A quote card alone does not complete this. |
+| Stable hosting | Temporary Cloudflare tunnel depends on the laptop and its running processes | Cloud deployment with a stable address, capacity for the backend and AI, and a hosting account. Owner deferred this. |
+| Shared account persistence and backups | Restarting the sharing script creates a fresh clean copy and account database | Durable hosting storage, restore checks and an explicit migration policy for accounts created on the shared version. Original private accounts remain excluded. |
+| Public Google sign-in | Local flow exists and owner reports it tested; public configuration is excluded | Register the stable public callback and configure a public OAuth application. Owner account action is required. |
+| Public verification, recovery and email alerts | Local email delivery was reported received; clean public copy has no SMTP configuration | Configure a sender for the public instance and verify delivery there. Saved-close alerts are not real-time prediction alerts. |
+| Shared-copy maintenance | Repository cloud maintenance and local daily tasks exist. They do not automatically update the running isolated public checkout, its account DB or its local RAG/prospective state | Add a tested publication/update process for the deployed instance. Source refresh success must not be reported as shared-app refresh success. |
+| Market-data completeness | Recorded maintenance snapshot reports 164 provisional sectors and 79 equities without matched history; some corporate-action source requests fail | Continue primary-source verification and source retries. These are counts from `maintenance-status.json`, not a fresh provider audit. |
+| Broad financial features | Exchange records and selected supplier revenue shares exist; debt, cash reserves and alternative-customer coverage are not comprehensive | Build and validate a dated financial-feature dataset. Missing fundamentals must remain missing rather than being inferred from demo data. |
+| Full dependency coverage | Selected disclosed supplier links and traced paths exist, alongside a fictional demo graph | Broader lending, ownership, shared-holder, raw-material and geographic relationships with pre-event evidence and financial features. The original broad graph vision is incomplete. |
+| Original named technology stack | Current graph uses NetworkX/SQLite and native PyTorch; document retrieval uses hybrid lexical and dense search with relationship context | Neo4j, PyTorch Geometric and a dedicated GraphRAG framework were proposed, not installed as that exact stack. Functional substitutions must remain explicit; adding library names would not establish predictive quality. |
+| General document extraction | Structured recall-field tests and reviewed issuer passages work in the tested cases; multi-step relationships were also manually checked | More unseen issuers, formats and scanned real filings, labelled extraction checks and review of ambiguous links. Automatic candidate discovery does not establish verified supply relationships. |
+| RAG answer quality | Local embeddings, hybrid retrieval, citations and source-specific guards are implemented | Larger held-out retrieval and answer evaluations, unsupported-claim and abstention checks across varied filings. The 211-passage development corpus and six-case replay do not prove general accuracy. |
+| GNN usefulness | Trainable graph model and temporal comparison exist; reviewed GNN results trail the historical-rate comparator | More independent events and defensible out-of-time evaluation. Do not promote the GNN merely because it runs. |
+| Predictive accuracy and causal claims | Research target and historical comparisons exist; demo stresses have explicit assumptions | Independent evidence that relationship features improve prediction. Neither exposure tracing nor stock underperformance proves causal contagion. |
+| Prospective results | Discovery, timestamped freezing and 20-session evaluator are implemented | New eligible events and actual completed market sessions. Latest recorded frozen checkpoint has 3/20 sessions; do not fabricate outcomes. |
+| Device coverage | Chrome emulation at phone/tablet/desktop widths passed | Physical Android/iPhone and Safari checks; owner can help test these. |
+| Deployment documentation consistency | Report/deck describe the earlier research release; a temporary shared copy and mobile improvements were added later | Use this audit and `deploy/free-sharing.md` as the current delivery addendum. Update final presentation delivery claims when the permanent hosting and price-feed decisions are resolved. |
+
+## Fixes made during this audit
+
+- The exchange dashboard, stock results and stock details now explicitly explain
+  when no live provider is configured instead of silently hiding the feature.
+- Configured quote snapshots are described separately from saved-close
+  valuations, filters and sorting.
+- Settings data-source text now distinguishes real exchange research from the
+  fictional demo. It previously described all data as synthetic.
+- Profile settings explain when Google sign-in is unconfigured.
+
+These fixes improve visibility; they do not enable a live feed. This audit is
+based on repository code, saved verification artifacts and provider documents.
+It is not a claim that every service was newly exercised during this audit.

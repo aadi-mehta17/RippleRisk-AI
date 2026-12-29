@@ -6,6 +6,11 @@ Open the [React dashboard](http://127.0.0.1:5173/) or see [setup and data conven
 
 RippleRisk is a local research dashboard for Indian equities. Search for a company, check when it traded, inspect disclosed supplier relationships and compare hypothetical portfolios. A separate experiment tests whether historical returns help rank future underperformance.
 
+**Current limits:** the clean public sharing copy uses saved exchange closes,
+not live NSE/BSE prices. Private broker, Google and email credentials are not
+copied. [Outstanding work](documentation/outstanding-work.md) separates local
+implementation, public configuration and research-validation gaps.
+
 The private integrated application includes account-owned portfolios and watchlists, Google OAuth, password recovery and opt-in alerts, read-only Kotak Neo quotes, historical equity research, an on-device research assistant and a source-linked company network.
 
 ## Run locally
