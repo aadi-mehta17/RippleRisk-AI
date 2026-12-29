@@ -1,0 +1,9 @@
+{
+  "method": "Isolated indexer checkout, three official issuer PDFs; second run blocks all downloader network access",
+  "initial_build": "passed",
+  "offline_repeat": "passed",
+  "identical_index": true,
+  "passages": 211,
+  "cached_pdfs": 3,
+  "index_sha256": "c0479f588005b4f47bf6e1d999d39af3d3b0f1f42224b1c9f769272d3cbd6898"
+}

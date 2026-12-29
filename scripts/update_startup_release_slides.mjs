@@ -1,0 +1,72 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash,randomUUID} from 'node:crypto';
+const root=process.cwd();
+const runtime=process.env.RR_ARTIFACT_RUNTIME||'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt/dependencies';
+process.env.RUNTIME_NODE_MODULES=`${runtime}/node/node_modules`;
+process.env.RUNTIME_NODE=`${runtime}/node/bin/node.exe`;
+const skill='C:/Users/Shefa/.codex/plugins/cache/openai-primary-runtime/presentations/26.1221.11919/skills/presentations';
+const {FileBlob,PresentationFile}=await import(pathToFileURL(`${runtime}/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs`).href);
+const {makeSpeakerNotesParagraphs,finalizePresentation}=await import(pathToFileURL(`${skill}/container_tools/artifact_tool_utils.mjs`).href);
+const build='.local/startup-release';
+await fs.mkdir(`${build}/output`,{recursive:true});
+const source=`${build}/source.pptx`;
+try{await fs.access(source);}catch{await fs.copyFile('documentation/RippleRisk-final.pptx',source);}
+const p=await PresentationFile.importPptx(await FileBlob.load(source));
+if(p.slides.items.length===15){
+ const existing=await p.inspect({select:'$.slides[13,14]',include:['id','index','elements.text']});
+ if(!existing.records[0].elements.some(e=>e.text==='Newer recall forms exposed a parser gap')||!existing.records[1].elements.some(e=>e.text==='Public accounts persist through restarts'))throw Error('Unexpected existing appendix slides');
+ for(const slide of [...existing.records].reverse())p.delete(slide.id);
+}
+if(p.slides.items.length!==13)throw Error('Expected the thirteen-slide research release before the updated appendix');
+const before=await p.inspect({select:'$.slides[*]',include:['id','index','elements.id','elements.kind','elements.text']});
+const target='Deployment is excluded. Future independent outcomes and larger event samples remain necessary for model validation.';
+const matches=before.records.flatMap(s=>s.elements.filter(e=>e.kind==='textbox'&&e.text===target));
+const updated='Future independent outcomes and larger event samples remain necessary for model validation. The shared release uses a temporary tunnel.';
+if(matches.length===1)p.resolve(matches[0].id).text=updated;
+else if(!before.records.some(s=>s.elements.some(e=>e.text===updated)))throw Error('Expected the deployment qualification');
+const navy='#112E42',green='#006859';
+function box(slide,name,text,top,height,size=19,color=navy,bold=false){
+ const shape=slide.shapes.add({name,geometry:'textbox',position:{left:80,top,width:1120,height},fill:'none',line:{style:'solid',fill:'none',width:0}});
+ shape.text=text;shape.text.style={typeface:'Arial',fontSize:`${size}pt`,color,bold,verticalAlignment:'top'};
+}
+function tablePage(title,subtitle,rows,finding,sources){
+ const slide=p.slides.add({layoutId:p.slides.items[12].layout.id});
+ slide.background.fill='#FFFFFF';
+ box(slide,'Title',title,65,70,32,navy,true);
+ box(slide,'Subtitle',subtitle,155,85,19);
+ const table=slide.tables.add({rows:rows.length,columns:3,left:80,top:270,width:1120,height:260,values:rows,columnWidths:[560,280,280]});
+ for(let r=0;r<rows.length;r++)for(let c=0;c<3;c++){
+  const cell=table.getCell(r,c);cell.fill=r===0?navy:r%2?'#E5F1EF':'#F3F7F8';
+  cell.text.style={typeface:'Arial',fontSize:'17pt',bold:r===0,color:r===0?'#FFFFFF':navy,alignment:c===0?'left':'right'};
+ }
+ box(slide,'Finding',finding,565,90,18,green,true);
+ box(slide,'Source',sources.label,680,27,10);
+ slide.speakerNotes.text=makeSpeakerNotesParagraphs({cues:[sources.cue],sources:sources.links});
+ return table;
+}
+const initial=JSON.parse(await fs.readFile('documentation/2025-filings-baseline.json','utf8'));
+const revised=JSON.parse(await fs.readFile('documentation/2025-filings-regression.json','utf8'));
+const outcome=(r)=>r.field_passed?(r.expected===null?'Abstained':'Matched'):'Missed';
+tablePage('Newer recall forms exposed a parser gap',
+ 'The initial parser passed two of four additional 2025 reports. Supplier metadata caused both misses',
+ [['Official report','First run','After fix'],...revised.cases.map((r,i)=>[r.id+(r.expected===null?' (missing name)':''),outcome(initial.cases[i]),outcome(r)])],
+ 'All four now pass as regression cases. Two rasterized official pages also passed OCR and remain flagged for review.',
+ {label:'Source: NHTSA Part 573 reports, page 2, and RippleRisk transfer checks',cue:'The source labels preceded the first run. The corrected cases no longer constitute held-out validation. Structured answers received the reviewed page, so this does not measure retrieval accuracy.',links:revised.cases.map(r=>r.source+'#page=2')});
+tablePage('Public accounts persist through restarts',
+ 'Source updates retain public accounts. Original private accounts and credentials remain separate',
+ [['Feature','Cadence or result','State'],['Windows sign-in startup','Task result 0','Enabled'],['Saved-data synchronization','Every 15 minutes','Running'],['Browser snapshot checks','Every minute','Running'],['Public account backups','Two weekly copies','Verified']],
+ 'Keep the laptop online. Public Google login, email delivery and true-live quotes still need authorized provider setup.',
+ {label:'Source: RippleRisk public rollout and Windows task verification, 29 December 2026',cue:'The owner approved the ordinary-user startup task. The temporary URL can change after a tunnel restart. Browser refresh retains unsaved edits. No live price feed or permanent cloud hosting is claimed.',links:['deploy/free-sharing.md','documentation/shared-instance-release.json','documentation/shared-login-setup.md','documentation/live-feed-research.md']});
+for(const [index,slide]of p.slides.items.entries()){
+ const preview=await p.export({slide,format:'png',scale:1});
+ await fs.writeFile(`${build}/slide-${index+1}.png`,new Uint8Array(await preview.arrayBuffer()));
+}
+const tables=[2,3,5,6,7,9,10,13,14,15];
+await(await PresentationFile.exportPptx(p)).save(`${build}/candidate.pptx`);
+const finalPath=path.join(root,`${build}/output/RippleRisk-${randomUUID()}.pptx`);
+const result=await finalizePresentation({workspaceDir:root,candidatePath:path.join(root,`${build}/candidate.pptx`),finalPath,sourcePresentationPath:path.join(root,source),requestedSlideCount:15,pythonExecutable:`${runtime}/python/python.exe`,integrityValidatorPath:`${skill}/container_tools/inspect_presentation_package_integrity.py`,layoutValidatorPath:`${skill}/container_tools/inspect_presentation_layout_geometry.py`,layoutArgs:['--expected-slide-size-emu','12192000,6858000','--cover-role','preserve',...tables.flatMap(n=>['--require-native-table-slide',String(n)])],requiredNativeTableOwnerSlides:tables,fontPolicy:{basis:'reference',families:['Arial'],referencePath:path.join(root,source),referenceSha256:createHash('sha256').update(await fs.readFile(source)).digest('hex')},verifyArtifactToolImport:true,receiptPath:path.join(root,`${build}/final-validation.json`)});
+console.log(JSON.stringify(result));
+if(result.packageIntegrity.status!=='pass')throw Error('Presentation finalization failed');
+await fs.copyFile(finalPath,'documentation/RippleRisk-final.pptx');

@@ -1,5 +1,56 @@
 """Extract PDFs with explicit outcomes; scanned documents enter an OCR queue."""
 import io
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+
+
+def cached_pdf(url, target, *, refresh=False, opener=None, max_bytes=30_000_000):
+    """Cache complete public PDFs atomically; retry damaged prior downloads."""
+    from pypdf import PdfReader
+    target = Path(target)
+    parsed = urlsplit(url)
+    if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError('A public HTTPS document URL is required')
+
+    def usable(payload):
+        if not payload.startswith(b'%PDF') or len(payload) > max_bytes:
+            return False
+        try:
+            return bool(PdfReader(io.BytesIO(payload)).trailer.get('/Root'))
+        except Exception:
+            return False
+
+    if target.is_file() and not refresh:
+        previous = target.read_bytes()
+        if usable(previous):
+            return previous
+    try:
+        with (opener or urlopen)(Request(url, headers={'User-Agent':'RippleRisk public filing research'}), timeout=25) as response:
+            if urlsplit(response.geturl()).scheme != 'https':
+                raise ValueError('The document redirected away from HTTPS')
+            payload = response.read(max_bytes + 1)
+    except (ValueError, OSError):
+        raise
+    except Exception as error:
+        raise RuntimeError('The document download did not complete') from error
+    if not usable(payload):
+        raise ValueError('The source did not return a complete supported PDF')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    staged = None
+    try:
+        with NamedTemporaryFile(dir=target.parent, suffix='.part', delete=False) as file:
+            staged = Path(file.name)
+            file.write(payload)
+            file.flush()
+            os.fsync(file.fileno())
+        os.replace(staged, target)
+    finally:
+        if staged is not None:
+            staged.unlink(missing_ok=True)
+    return payload
 
 def extract_pdf(payload, *, ocr=False):
     from pypdf import PdfReader

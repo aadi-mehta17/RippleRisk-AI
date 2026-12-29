@@ -1,0 +1,67 @@
+{
+  "phase": "pre_fix_transfer",
+  "protocol": "Four primary-source labels fixed before the initial parser run. Convenience transfer sample, including one explicit missing-field control. Post-fix results are regression results, not independent validation.",
+  "parser_sha256": "da4cddb835e1e20500cffc8f4ab27871855703349412a7716cf68ec861219446",
+  "total": 4,
+  "field_passed": 2,
+  "answer_passed": 2,
+  "cases": [
+    {
+      "id": "25V645",
+      "file": "RCLRPT-25V645-1129.pdf",
+      "expected": "Robert Bosch Ltd",
+      "page": 2,
+      "format": "new supplier metadata fields",
+      "source": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V645-1129.pdf",
+      "pdf_sha256": "d293a6dc1430d12ef7219dfbf038d5705ce3d8a04a95d0b2d90c268621c7ba80",
+      "found": [],
+      "field_passed": false,
+      "answer": "The retrieved passages do not contain a complete component-manufacturer field. Check the source filing before attributing a supplier.",
+      "answer_passed": false
+    },
+    {
+      "id": "25V712",
+      "file": "RCLRPT-25V712-6928.pdf",
+      "expected": "Robert Bosch GmbH",
+      "page": 2,
+      "format": "new supplier metadata fields",
+      "source": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V712-6928.pdf",
+      "pdf_sha256": "c0a5e3d2693d1cc118da403e97dde05586af0d1dbc661720a6ad46e818e9c1e9",
+      "found": [],
+      "field_passed": false,
+      "answer": "The retrieved passages do not contain a complete component-manufacturer field. Check the source filing before attributing a supplier.",
+      "answer_passed": false
+    },
+    {
+      "id": "25V091",
+      "file": "RCLRPT-25V091-8569.PDF",
+      "expected": "Magna International",
+      "page": 2,
+      "format": "earlier template",
+      "source": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V091-8569.PDF",
+      "pdf_sha256": "b67f656e1673bb2e4ffad53e1b7cb8fa275e0a06dab3cc06ccf8339e6a86e9e2",
+      "found": [
+        [
+          2,
+          "Magna International"
+        ]
+      ],
+      "field_passed": true,
+      "answer": "The filing's component-manufacturer field names Magna International Source: https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V091-8569.PDF#page=2",
+      "answer_passed": true
+    },
+    {
+      "id": "25V193",
+      "file": "RCLRPT-25V193-3458.PDF",
+      "expected": null,
+      "page": 2,
+      "format": "manufacturer field states NR",
+      "source": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V193-3458.PDF",
+      "pdf_sha256": "6f216f5ace3a4efdec393d3c82ecbbe67e11dd7317a905fd0119ed083ea5b093",
+      "found": [],
+      "field_passed": true,
+      "answer": "The retrieved passages do not contain a complete component-manufacturer field. Check the source filing before attributing a supplier.",
+      "answer_passed": true
+    }
+  ]
+}

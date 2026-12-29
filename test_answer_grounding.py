@@ -18,3 +18,11 @@ class AnswerGroundingTests(unittest.TestCase):
         with patch('src.supplier_documents.search_pages',return_value=pages), patch('src.private_providers.requests.Session',side_effect=AssertionError('No invented figures')):
             answer=model_answer('unused',ModelQuery(question='Endurance transcript exact Chetak amount?',summary=''))
         self.assertIn('exact figures were unavailable',answer)
+
+    def test_missing_manufacturer_abstains_with_source_without_generator(self):
+        pages=[{'title':'Recall filing','url':'https://example.test/recall#page=2',
+                'text':'Component Manufacturer Tier of Supplier: Supplier Type: Other Name: NR Address: NR'}]
+        with patch('src.supplier_documents.search_pages',return_value=pages), patch('src.private_providers.requests.Session',side_effect=AssertionError('Missing fields must not reach the generator')):
+            answer=model_answer('unused',ModelQuery(question='What does the filing name in the component manufacturer field?',summary=''))
+        self.assertIn('do not contain a complete',answer)
+        self.assertIn(pages[0]['url'],answer)

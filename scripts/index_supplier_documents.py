@@ -7,7 +7,6 @@ import sqlite3
 import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from urllib.request import Request, urlopen
 
 try:
     from pypdf import PdfReader
@@ -16,7 +15,7 @@ except ModuleNotFoundError:  # Optional dependency for PDF refreshes.
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.filing_ingestion import extract_pdf
+from src.filing_ingestion import extract_pdf, cached_pdf
 DOCUMENTS = {
     "Fiem investor call, November 2020": "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf",
     "Lumax Industries investor presentation, May 2023": "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf",
@@ -36,9 +35,8 @@ def build():
         if PdfReader is None:
             raise RuntimeError("Install pypdf to create the initial PDF index")
         for title, url in DOCUMENTS.items():
-            request = Request(url, headers={"User-Agent":"RippleRisk research document reader"})
-            with urlopen(request, timeout=25) as response:
-                reader = PdfReader(io.BytesIO(response.read()))
+            cached = ROOT / '.local/filing-pdfs' / (hashlib.sha256(url.encode()).hexdigest()+'.pdf')
+            reader = PdfReader(io.BytesIO(cached_pdf(url, cached)))
             for page, sheet in enumerate(reader.pages, 1):
                 words = (sheet.extract_text() or "").split()
                 for start in range(0, len(words), 110):
@@ -72,11 +70,7 @@ def build():
                 cache.mkdir(parents=True, exist_ok=True)
                 cached = cache / (hashlib.sha256(str(source).encode()).hexdigest() + ".pdf")
                 try:
-                    if not cached.exists():
-                        request = Request(str(source), headers={"User-Agent": "RippleRisk filing indexer"})
-                        with urlopen(request, timeout=25) as response, cached.open("wb") as output:
-                            output.write(response.read())
-                    result = extract_pdf(cached.read_bytes(), ocr=True)
+                    result = extract_pdf(cached_pdf(str(source), cached), ocr=True)
                     review.append({"url": source, **{k:v for k,v in result.items() if k != "pages"}})
                     if not any(result["pages"]):
                         continue

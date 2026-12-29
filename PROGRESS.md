@@ -327,3 +327,38 @@ The owner subsequently explicitly authorized Windows sign-in startup. The
 interactive logon trigger. A manual task run returned result 0, reused the
 existing tunnel, and the public health check remained OK. No private accounts
 or provider settings were copied.
+
+## Approved startup, newer filing formats and persistent PDF cache
+
+The explicitly approved Windows sign-in task is enabled with ordinary-user
+interactive logon. A manual launch returned result 0; a later check confirmed
+it remained enabled and Ready. The dashboard and existing public tunnel were
+reused. Startup occurs after Windows sign-in, so this is not permanent hosting.
+
+Four additional official 2025 NHTSA reports had source labels fixed before the
+first parser run. Two newer metadata layouts failed initially. The bounded
+manufacturer-section parser now passes all four, including the missing-name
+control; the earlier six cases still pass. These are regression checks after
+the fix. Two rasterized official pages passed controlled OCR checks and remain
+flagged for review. Source-page-supplied structured answers do not measure
+retrieval or free-form generation. Original failures are preserved.
+
+PDF downloads now validate before atomic replacement, retry damaged caches and
+retain a complete old file after failed refresh. An isolated indexer reproduced
+211 passages from three cached PDFs with downloader network access blocked.
+All 132 backend tests passed. The existing 21 frontend tests and browser checks
+remain the latest frontend evidence; no frontend code changed in this pass.
+
+The four runtime/indexer changes were applied to the clean public instance.
+Only its server restarted; the same public link remained reachable, all existing
+public accounts and workspace revisions survived, and hybrid retrieval reported
+211 passages. Private account data and provider credentials were not copied.
+
+The report now has ten pages and the deck fifteen slides. Final artifacts were
+reopened and rendered, package/layout checks passed, original table values were
+preserved, and a disposable native table cell edit survived save/reopen. Native
+PowerPoint application behavior remains untested. See startup-delivery-check.json.
+Public Google authorization, a public email sender, permanent hosting and a
+verified free true-live NSE/BSE redistribution source still need external setup.
+Wider relationship/fundamental coverage and independent model/RAG validation
+remain research work, alongside future observations.

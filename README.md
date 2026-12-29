@@ -152,14 +152,18 @@ The automated local setup is `.venv\Scripts\python.exe -m scripts.setup_rag` aft
 
 ## Directed graph learning
 
-Latest deliverables: [final eight-page report](documentation/RippleRisk.pdf)
-and [final thirteen-slide presentation](documentation/RippleRisk-final.pptx).
+Latest deliverables: [final ten-page report](documentation/RippleRisk.pdf)
+and [final fifteen-slide presentation](documentation/RippleRisk-final.pptx).
 The earlier decks remain available as historical versions.
 
 Reproduce the additional regulatory-field transfer check with
 `.venv\Scripts\python.exe -m scripts.evaluate_fresh_filings`; it downloads five
 official PDFs on first run and caches them locally. The sample now includes six reports. Expected fields, source
 pages and grounded answers are in `documentation/fresh-filing-evaluation.json`.
+
+An additional [2025 format-transfer check](documentation/2025-filing-transfer.md)
+found and corrected a newer form-layout failure. Original failures are preserved;
+the post-fix cases are regression evidence, not general extraction accuracy.
 
 Install `requirements-graph-optional.txt`, then run
 `.venv\Scripts\python.exe -m scripts.train_directed_gnn` to reproduce the

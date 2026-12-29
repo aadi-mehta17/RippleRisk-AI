@@ -1,0 +1,27 @@
+{
+  "report": {
+    "file": "RippleRisk.pdf",
+    "pages": 10,
+    "sha256": "49826ab95ffabb33df1635072eda4ab3a8806f29be5f14bb2dc3a6168266f459",
+    "rendered_pages_reviewed": 10
+  },
+  "slides": {
+    "file": "RippleRisk-final.pptx",
+    "slides": 15,
+    "sha256": "465ea32d983ffb00684f3e28f2e97bc3b7b739f85e8ed17cb34227c8a2c154a7",
+    "native_tables": 10,
+    "original_table_values_preserved": true,
+    "package_integrity": "pass",
+    "layout_findings": 0,
+    "final_deck_reimport_and_render": "passed",
+    "disposable_cell_edit_save_reopen": "passed",
+    "current_deck_rebuild_in_isolated_copy": "passed",
+    "native_powerpoint_application": "not tested"
+  },
+  "validation_limits": [
+    "Rasterized official pages are controlled OCR checks, not natural scans",
+    "New filing cases became regression cases after the parser fix",
+    "Source-page-supplied answers do not evaluate passage retrieval",
+    "No new evidence that the GNN beats the historical-rate comparator"
+  ]
+}

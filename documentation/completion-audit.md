@@ -28,8 +28,11 @@ the report. Installing a named technology does not establish model validity.
 
 Current deliverables include source code, study tables, documentation PDFs,
 presentation files, demo/viva notes, reproducible RAG setup and deployment
-instructions. The final eight-page report and thirteen-slide deck now describe
-the release checks. `fresh-setup-check.json` records an independent Windows
+instructions. The final ten-page report and fifteen-slide deck now describe
+the release checks, newer filing regressions and approved Windows sign-in
+startup. `fresh-setup-check.json` records an independent Windows
 environment install and offline model retrieval. `gnn-error-analysis.json`
 records event, disruption-type and calibration results; the baseline remains
-better supported. Deployment and future market outcomes remain excluded.
+better supported. A clean temporary public tunnel is running. Permanent
+hosting, public provider authorization, wider evidence coverage and future
+market outcomes remain outstanding; see the current gap audit above.
