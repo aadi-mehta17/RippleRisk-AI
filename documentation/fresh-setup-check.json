@@ -1,0 +1,12 @@
+{
+  "method": "Separate git archive checkout and new Python 3.12 virtual environment on Windows; no old project index or saved model copied",
+  "requirements": ["requirements.txt", "requirements-rag-optional.txt"],
+  "pip_check": "No broken requirements found",
+  "issuer_document_download_and_index": "passed",
+  "passages": 211,
+  "independent_minilm_download_and_setup": "passed",
+  "offline_backend": "hybrid+embeddings",
+  "offline_expected_source": "Endurance Chetak question returned page 15",
+  "browser_server": "Disposable checkout with temporary accounts, port 5180",
+  "scope": "Reproducible install in an isolated Windows environment, not verification of every operating system"
+}

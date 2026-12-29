@@ -1,0 +1,158 @@
+{
+  "events": [
+    {
+      "event": "Hero pandemic closure",
+      "kind": "production",
+      "rows": 18,
+      "prevalence": 0.2222222222222222,
+      "historical_rate": 0.17592592592592593,
+      "no_edges": 0.24762308201355734,
+      "directed_gnn": 0.288918957254315,
+      "guarded_graph": 0.24762308201355734
+    },
+    {
+      "event": "Mahindra service action",
+      "kind": "recall",
+      "rows": 18,
+      "prevalence": 0.3888888888888889,
+      "historical_rate": 0.26099537037037035,
+      "no_edges": 0.2976867574244213,
+      "directed_gnn": 0.3005310488613074,
+      "guarded_graph": 0.2976867574244213
+    },
+    {
+      "event": "Maruti chip shortage",
+      "kind": "production",
+      "rows": 18,
+      "prevalence": 0.3333333333333333,
+      "historical_rate": 0.22916666666666666,
+      "no_edges": 0.23812550882202388,
+      "directed_gnn": 0.2351319450799599,
+      "guarded_graph": 0.23812550882202388
+    },
+    {
+      "event": "Maruti seat belt recall",
+      "kind": "recall",
+      "rows": 18,
+      "prevalence": 0.1111111111111111,
+      "historical_rate": 0.12654320987654322,
+      "no_edges": 0.17064070986749472,
+      "directed_gnn": 0.1716678293895676,
+      "guarded_graph": 0.1716678293895676
+    }
+  ],
+  "by_kind_brier": {
+    "production": {
+      "historical_rate": 0.2025462962962963,
+      "no_edges": 0.2428742954177906,
+      "directed_gnn": 0.2620254511671374,
+      "guarded_graph": 0.2428742954177906
+    },
+    "recall": {
+      "historical_rate": 0.19376929012345678,
+      "no_edges": 0.23416373364595802,
+      "directed_gnn": 0.2360994391254375,
+      "guarded_graph": 0.23467729340699442
+    }
+  },
+  "calibration": {
+    "historical_rate": [
+      {
+        "lower": 0.2,
+        "rows": 72,
+        "mean_prediction": 0.2604166666666667,
+        "observed_rate": 0.2638888888888889
+      }
+    ],
+    "no_edges": [
+      {
+        "lower": 0.0,
+        "rows": 17,
+        "mean_prediction": 0.11529681482352944,
+        "observed_rate": 0.35294117647058826
+      },
+      {
+        "lower": 0.2,
+        "rows": 27,
+        "mean_prediction": 0.2940017659259259,
+        "observed_rate": 0.2222222222222222
+      },
+      {
+        "lower": 0.4,
+        "rows": 23,
+        "mean_prediction": 0.48577605521739126,
+        "observed_rate": 0.2608695652173913
+      },
+      {
+        "lower": 0.6,
+        "rows": 5,
+        "mean_prediction": 0.66284727,
+        "observed_rate": 0.2
+      }
+    ],
+    "directed_gnn": [
+      {
+        "lower": 0.0,
+        "rows": 21,
+        "mean_prediction": 0.11943346433333335,
+        "observed_rate": 0.2857142857142857
+      },
+      {
+        "lower": 0.2,
+        "rows": 29,
+        "mean_prediction": 0.29648450862068976,
+        "observed_rate": 0.3103448275862069
+      },
+      {
+        "lower": 0.4,
+        "rows": 17,
+        "mean_prediction": 0.47221831588235297,
+        "observed_rate": 0.17647058823529413
+      },
+      {
+        "lower": 0.6,
+        "rows": 3,
+        "mean_prediction": 0.7371157033333334,
+        "observed_rate": 0.3333333333333333
+      },
+      {
+        "lower": 0.8,
+        "rows": 2,
+        "mean_prediction": 0.95004735,
+        "observed_rate": 0.0
+      }
+    ],
+    "guarded_graph": [
+      {
+        "lower": 0.0,
+        "rows": 18,
+        "mean_prediction": 0.11936631288888888,
+        "observed_rate": 0.3333333333333333
+      },
+      {
+        "lower": 0.2,
+        "rows": 26,
+        "mean_prediction": 0.2933029207692308,
+        "observed_rate": 0.23076923076923078
+      },
+      {
+        "lower": 0.4,
+        "rows": 23,
+        "mean_prediction": 0.49056296695652174,
+        "observed_rate": 0.2608695652173913
+      },
+      {
+        "lower": 0.6,
+        "rows": 5,
+        "mean_prediction": 0.66284727,
+        "observed_rate": 0.2
+      }
+    ]
+  },
+  "guard_minus_historical_brier": 0.04061800120251599,
+  "event_resampling_95": [
+    0.01800028649477401,
+    0.0629457138292363
+  ],
+  "interpretation": "Positive Brier difference favors the historical-rate comparator. Only four event clusters: interval is exploratory, not strong statistical evidence. No test-set tuning or model promotion."
+}

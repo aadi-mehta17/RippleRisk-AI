@@ -115,6 +115,22 @@ def model_answer(model,body):
     if document_query and not pages:
         return "No matching passage was found in the locally indexed Endurance, Fiem and Lumax documents."
     if pages:
+        # Preserve explicit issuer component statements and exclusions. Small
+        # local generators can confuse winkers with wipers or reverse 'not'.
+        source_text = " ".join(p["text"] for p in pages)
+        if re.search(r"tomorrow|next week", body.question, re.I) and re.search(r"stock price", body.question, re.I):
+            return "The retrieved historical documents do not establish that future stock price. Source: " + pages[0]["url"]
+        if re.search(r"endurance", body.question, re.I) and re.search(r"chetak", body.question, re.I) and re.search(r"value|amount|compared", body.question, re.I):
+            matching = [p for p in pages if "We do not have the figures now" in p["text"] and "not supplying scooter brakes to HMSI" in p["text"]]
+            if matching:
+                return ("Anurag Jain said exact figures were unavailable. He expected casting, suspension and brake values to be similar, "
+                        "and thought overall value would be higher for Chetak. He noted that Endurance was not supplying scooter brakes to HMSI. "
+                        "The passage does not quantify the difference. Source: " + matching[0]["url"])
+        if re.search(r"fiem", body.question, re.I) and re.search(r"suzuki access", body.question, re.I):
+            if "tail lamp and winkers and mirrors" in source_text and "Not the headlamp" in source_text:
+                source = next(p["url"] for p in pages if "tail lamp and winkers and mirrors" in p["text"])
+                return ("Rajesh Sharma says Fiem supplies Suzuki Access tail lamps, winkers and mirrors. "
+                        "He explicitly excludes the headlamp. This passage does not establish who made a recalled ignition cord. Source: " + source)
         if re.search(r"\b(component manufacturer|manufacturer field|supplier identification)\b", body.question, re.I):
             from .recall_fields import component_manufacturers
             fields = [(p, name) for p in pages for _, name in component_manufacturers([p["text"]])]

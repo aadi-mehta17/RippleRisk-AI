@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.request import Request, urlopen
@@ -14,6 +15,8 @@ except ModuleNotFoundError:  # Optional dependency for PDF refreshes.
     PdfReader = None
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.filing_ingestion import extract_pdf
 DOCUMENTS = {
     "Fiem investor call, November 2020": "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf",
     "Lumax Industries investor presentation, May 2023": "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf",
@@ -23,6 +26,7 @@ DOCUMENTS = {
 
 def build():
     passages = []
+    review = []
     target = ROOT / ".local" / "supplier-document-index.json"
     if PdfReader is None and target.exists():
         # Keep the known-good base index usable on runtime-only installations;
@@ -72,16 +76,19 @@ def build():
                         request = Request(str(source), headers={"User-Agent": "RippleRisk filing indexer"})
                         with urlopen(request, timeout=25) as response, cached.open("wb") as output:
                             output.write(response.read())
-                    reader = PdfReader(str(cached))
-                    for page, sheet in enumerate(reader.pages, 1):
-                        words = (sheet.extract_text() or "").split()
+                    result = extract_pdf(cached.read_bytes(), ocr=True)
+                    review.append({"url": source, **{k:v for k,v in result.items() if k != "pages"}})
+                    if not any(result["pages"]):
+                        continue
+                    for page, sheet in enumerate(result["pages"], 1):
+                        words = sheet.split()
                         for start in range(0, len(words), 110):
                             chunk = words[start:start + 145]
                             if len(chunk) >= 18:
                                 passages.append(dict(title=f"Exchange filing {issuer or 'unknown issuer'} ({published})",
                                     url=f"{source}#page={page}", text=" ".join(chunk)))
-                except (OSError, ValueError, RuntimeError):
-                    pass
+                except (OSError, ValueError, RuntimeError) as exc:
+                    review.append({"url": source, "status": "ingestion_failed", "review_required": True, "error_type": type(exc).__name__})
     unique = {}
     for passage in passages:
         passage["chunk_id"] = hashlib.sha256((passage["url"] + passage["text"]).encode()).hexdigest()
@@ -93,6 +100,7 @@ def build():
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent, delete=False) as out:
         json.dump(passages, out, ensure_ascii=False)
     os.replace(out.name, target)
+    (target.parent / "filing-ingestion-review.json").write_text(json.dumps(review, indent=2), encoding="utf-8")
     print(f"Indexed {len(passages)} passages across {len(DOCUMENTS)} documents.")
 
 

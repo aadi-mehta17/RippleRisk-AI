@@ -1,0 +1,31 @@
+{
+  "method": "Real headless Chrome via Playwright; temporary accounts in a disposable checkout on port 5180",
+  "results": [
+    {
+      "width": 1366,
+      "passed": true,
+      "checks": [
+        "authenticated temporary account",
+        "model page",
+        "prospective ledger",
+        "all four model labels",
+        "complete catalog and research loaded",
+        "no page errors",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "width": 390,
+      "passed": true,
+      "checks": [
+        "authenticated temporary account",
+        "model page",
+        "prospective ledger",
+        "all four model labels",
+        "complete catalog and research loaded",
+        "no page errors",
+        "no page-level horizontal overflow"
+      ]
+    }
+  ]
+}

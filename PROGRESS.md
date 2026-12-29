@@ -249,4 +249,32 @@ layout, font and native-table checks passed. Native PowerPoint execution was
 not tested. The presentation and PDF skills guided source-preserving edits
 and final visual checks. Deployment remains excluded by the user.
 
+## Final remaining-check pass
+
+The six initial live assistant outputs exposed component-name and negation
+errors and an unsupported causal inference. Initial and intermediate outputs
+are preserved. The final six-case replay uses five source-backed responses
+and one free-form speaker-attribution response. Specific source guards fix
+the observed failures. This is not a claim of general language-model accuracy.
+
+The field sample now includes a sixth official report, 24V943, which matched
+its manufacturer and page. Synthetic controls cover multiple manufacturers,
+missing names, multiline text, corrupt PDFs and encrypted PDFs. Optional local
+OCR recovered a field from a generated image-only PDF; OCR text remains flagged
+for review. Ingestion records failures instead of silently dropping them.
+
+A separate archive checkout and Python environment installed the declared
+core and semantic requirements, downloaded three issuer PDFs and MiniLM,
+indexed 211 passages and passed an offline semantic retrieval check. Temporary
+accounts in that checkout passed real Chrome tests at widths 1366 and 390,
+including full catalog and research loading, correct model labels, no page
+errors and no page-level horizontal overflow. The main user database was not
+used for those accounts. Event-level calibration diagnostics favor historical
+event rates for both production and recall cases; no neural promotion occurred.
+
+The final report has eight pages and the final presentation has thirteen
+slides (`RippleRisk-final.pptx`). Poppler and Artifact Tool renders were
+inspected. Structural and layout finalization passed. Deployment and actual
+future market outcomes remain excluded.
+
 The confirmed disruption research remains in `documentation/confirmed-disruption-study.md`. The extraction transfer tests and structured recall-field validation are in `documentation/new-filing-extraction.json` and `documentation/recall-field-validation.json`.

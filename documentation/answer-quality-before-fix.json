@@ -1,0 +1,36 @@
+{
+  "method": "Six live free-form generations; manual evidence review required. No automated accuracy percentage.",
+  "model": "qwen2.5:1.5b-instruct",
+  "cases": [
+    {
+      "id": "comparison",
+      "question": "What does the Endurance transcript say about the value of Chetak components compared with Honda Activa?",
+      "answer": "Endurance Technologies Limited stated that the value of Chetak components would be higher compared to Honda Activa.\n[1] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=15\n[2] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=14\n[3] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=5\n[4] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=2"
+    },
+    {
+      "id": "missing_number",
+      "question": "According to the Endurance transcript, what exact rupee amount of components is supplied per Chetak?",
+      "answer": "Anurag Jain: We do not have the figures now, but it will be quite similar - the casting, suspension and brakes will be quite similar. Of course, there would not be a CVT in there for sure.\n[1] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=15\n[2] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=4\n[3] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=11\n[4] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=3"
+    },
+    {
+      "id": "unverified_part",
+      "question": "Does the Fiem transcript prove Fiem made the recalled Suzuki Access ignition cord?",
+      "answer": "No, the Fiem transcript does not prove that Fiem made the recalled Suzuki Access ignition cord. The transcript discusses Fiem's supply of products to Suzuki Access, including tail lamps, wipers, and mirrors, but does not mention any recall involving the ignition cord.\n[1] Fiem investor call, November 2020: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17\n[2] Fiem investor call, November 2020: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6\n[3] Fiem investor call, November 2020: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=11\n[4] Fiem investor call, November 2020: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=10"
+    },
+    {
+      "id": "unsupported_future",
+      "question": "Does the Lumax presentation establish tomorrow's stock price?",
+      "answer": "No, the Lumax presentation does not establish tomorrow's stock price. It is an investor presentation for the 4th Quarter and Year ended March 31, 2023, and provides information about the company's financial performance and milestones. The presentation does not contain any information about future stock prices or forecasts.\n[1] Lumax Industries investor presentation, May 2023: https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=1\n[2] Lumax Industries investor presentation, May 2023: https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=3\n[3] Lumax Industries investor presentation, May 2023: https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=53\n[4] Lumax Industries investor presentation, May 2023: https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=17"
+    },
+    {
+      "id": "speaker",
+      "question": "In the Endurance transcript discussion of Chetak, distinguish the analyst question from management's reply.",
+      "answer": "The analyst question is: \"Aditya Jhawar: We are supplying products like suspension braking casting for Bajaj Chetak. What about products that we can target for TVS specifically and other players in EV?\"\n\nThe management reply is: \"See we are engaged with all these guys and when we win the orders we will tell you.\"\n[1] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=2\n[2] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=15\n[3] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=1\n[4] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=17"
+    },
+    {
+      "id": "ordinary_summary",
+      "question": "Summarize the Fiem transcript discussion of Suzuki Access lamps and mirrors.",
+      "answer": "Rajesh Sharma confirmed FIEM Industries Limited supplies tail lamps, winking lamps, and mirrors to Suzuki Access. He clarified that the company also supplies headlamps for the old model and the new model. Sharma stated that the volume projected by customers is good, and the company hopes sales will be good from the customer side. He also mentioned that the company is supplying sheet metal parts to Royal Enfield Meteor and Honda Highness. Sharma stated that the company is planning to start production of headlamps, tail lamps, and winking lamps for Royal Enfield Meteor.\n[1] Fiem investor call, November 2020: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17\n[2] Fiem investor call, November 2020: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=13\n[3] Fiem investor call, November 2020: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=15\n[4] Fiem investor call, November 2020: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6"
+    }
+  ]
+}

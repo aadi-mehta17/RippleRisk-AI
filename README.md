@@ -141,13 +141,13 @@ The automated local setup is `.venv\Scripts\python.exe -m scripts.setup_rag` aft
 
 ## Directed graph learning
 
-Latest deliverables: [updated seven-page report](documentation/RippleRisk.pdf)
-and [updated twelve-slide presentation](documentation/RippleRisk-updated.pptx).
+Latest deliverables: [final eight-page report](documentation/RippleRisk.pdf)
+and [final thirteen-slide presentation](documentation/RippleRisk-final.pptx).
 The earlier decks remain available as historical versions.
 
 Reproduce the additional regulatory-field transfer check with
 `.venv\Scripts\python.exe -m scripts.evaluate_fresh_filings`; it downloads five
-official PDFs on first run and caches them locally. Expected fields, source
+official PDFs on first run and caches them locally. The sample now includes six reports. Expected fields, source
 pages and grounded answers are in `documentation/fresh-filing-evaluation.json`.
 
 Install `requirements-graph-optional.txt`, then run
@@ -165,6 +165,23 @@ graph mixture chosen using an earlier validation event only. The guard reduced
 raw GNN Brier error from 0.24906 to 0.23878, but the historical-rate comparator
 remained better at 0.19816. This is a reviewed retrospective experiment and
 requires future independent confirmation.
+
+The remaining release checks are recorded in `documentation/browser-release-check.json`,
+`documentation/fresh-setup-check.json`, `documentation/answer-quality-review.json`
+and `documentation/gnn-error-analysis.json`. Initial and intermediate answer
+failures remain available for comparison; source-specific guards correct the
+observed errors without claiming general answer accuracy.
+
+For local OCR of scanned filings install `requirements-ocr-optional.txt`.
+The indexer then applies OCR to pages lacking text and records review statuses
+in `.local/filing-ingestion-review.json`. Encrypted, corrupt and failed OCR
+inputs remain explicit review items. Run `python -m scripts.check_ocr` to
+verify OCR on a generated image-only PDF. This fixture is not a real filing.
+
+`node scripts/check_release_browser.mjs` tests Chrome at desktop and mobile
+sizes against a disposable checkout served on port 5180. It creates temporary
+accounts in that checkout, not in the user's main database. The script needs
+the bundled Playwright runtime and local Chrome; normal application use does not.
 
 ### Supplier research results
 

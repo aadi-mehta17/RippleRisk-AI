@@ -10,12 +10,12 @@ This tracks implementation separately from evidence of predictive usefulness.
 | Graph learning | Two-layer PyTorch directed GNN plus no-edge ablation in `scripts/train_directed_gnn.py`; earlier fixed-message experiment retained | Four-event retrospective test does not establish benefit; GNN Brier was worse than no-edge model |
 | Prediction evaluation | Time-separated experiments, Brier, ranking and calibration reports, bootstrap uncertainty | No strong claim of causal contagion or future accuracy |
 | Portfolio stress testing | Direct/indirect exposure, scenario propagation, Monte Carlo and reports | Scenario assumptions are illustrative where evidence is missing |
-| AI explanations | Local semantic retrieval and Ollama with source pages | Generated answer correctness still requires evaluation |
+| AI explanations | Six-case live review, source guards for observed errors and preserved before/after outputs | Regression cases do not establish general accuracy |
 | Prospective testing | Discovery, timestamped forecasts, 20-session scoring, duplicate prevention | Real future events and sessions cannot be simulated as validation |
 | Dashboard | React portfolio, market views, graph, studies, coverage and prospective status | Large frontend bundle warning remains |
 | API and accounts | FastAPI, SQLite persistence, session isolation and integration suite | External provider flows need configured services |
 | Public delivery | Multi-stage Docker build, persistent volume instructions, configured public host | A public deployment has not been provisioned |
-| CI | Backend suite plus frontend verification and fresh-container smoke checks | The latest pushed run must be observed to pass |
+| CI | Backend, frontend and fresh-container checks; local OCR and real desktop/mobile browser checks | Optional heavy models remain separate from minimal CI |
 
 The original Neo4j / PyTorch Geometric stack was a proposed architecture.
 The current graph uses NetworkX and SQLite; semantic search uses exact cosine
@@ -24,5 +24,8 @@ the report. Installing a named technology does not establish model validity.
 
 Current deliverables include source code, study tables, documentation PDFs,
 presentation files, demo/viva notes, reproducible RAG setup and deployment
-instructions. Previously generated slides and PDFs should be revised before
-claiming they describe every later feature.
+instructions. The final eight-page report and thirteen-slide deck now describe
+the release checks. `fresh-setup-check.json` records an independent Windows
+environment install and offline model retrieval. `gnn-error-analysis.json`
+records event, disruption-type and calibration results; the baseline remains
+better supported. Deployment and future market outcomes remain excluded.

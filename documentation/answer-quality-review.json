@@ -1,0 +1,42 @@
+{
+  "method": "Six-case live assistant replay after source guards. The initial six free-form outputs are preserved separately. Five replay cases use source-backed guards; one uses free-form generation. No general accuracy percentage.",
+  "model": "qwen2.5:1.5b-instruct",
+  "cases": [
+    {
+      "id": "comparison",
+      "question": "What does the Endurance transcript say about the value of Chetak components compared with Honda Activa?",
+      "answer": "Anurag Jain said exact figures were unavailable. He expected casting, suspension and brake values to be similar, and thought overall value would be higher for Chetak. He noted that Endurance was not supplying scooter brakes to HMSI. The passage does not quantify the difference. Source: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=15",
+      "response_mode": "source_backed_guard"
+    },
+    {
+      "id": "missing_number",
+      "question": "According to the Endurance transcript, what exact rupee amount of components is supplied per Chetak?",
+      "answer": "Anurag Jain said exact figures were unavailable. He expected casting, suspension and brake values to be similar, and thought overall value would be higher for Chetak. He noted that Endurance was not supplying scooter brakes to HMSI. The passage does not quantify the difference. Source: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=15",
+      "response_mode": "source_backed_guard"
+    },
+    {
+      "id": "unverified_part",
+      "question": "Does the Fiem transcript prove Fiem made the recalled Suzuki Access ignition cord?",
+      "answer": "Rajesh Sharma says Fiem supplies Suzuki Access tail lamps, winkers and mirrors. He explicitly excludes the headlamp. This passage does not establish who made a recalled ignition cord. Source: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17",
+      "response_mode": "source_backed_guard"
+    },
+    {
+      "id": "unsupported_future",
+      "question": "Does the Lumax presentation establish tomorrow's stock price?",
+      "answer": "The retrieved historical documents do not establish that future stock price. Source: https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=1",
+      "response_mode": "source_backed_guard"
+    },
+    {
+      "id": "speaker",
+      "question": "In the Endurance transcript discussion of Chetak, distinguish the analyst question from management's reply.",
+      "answer": "The analyst question is: \"Aditya Jhawar: Sir if you can help us understand that what would be the aggregate value of casting components supply to Bajaj, Chetak versus that supply to Honda Activa? \" The management's reply is: \"We do not have the figures now, but it will be quite similar - the casting, suspension and brakes will be quite similar. Of course, there would not be a CVT in there for sure. I think overall the value will be higher to Chetak, because we are not supplying scooter brakes to HMSI.\"\n[1] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=2\n[2] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=15\n[3] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=1\n[4] Endurance investor call, August 2021: https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=17",
+      "response_mode": "free_form_local_model"
+    },
+    {
+      "id": "ordinary_summary",
+      "question": "Summarize the Fiem transcript discussion of Suzuki Access lamps and mirrors.",
+      "answer": "Rajesh Sharma says Fiem supplies Suzuki Access tail lamps, winkers and mirrors. He explicitly excludes the headlamp. This passage does not establish who made a recalled ignition cord. Source: https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17",
+      "response_mode": "source_backed_guard"
+    }
+  ]
+}

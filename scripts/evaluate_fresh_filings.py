@@ -18,6 +18,7 @@ CASES = [
     ("24V697", "2024/RCLRPT-24V697-1149.PDF", "Continental Automotive Technologies GmbH"),
     ("24E092", "2024/RCLRPT-24E092-3813.PDF", "Continental Automotive Systems, Inc."),
     ("24V739", "2024/RCLRPT-24V739-1481.PDF", "Continental Automotive Technologies GmbH"),
+    ("24V943", "2024/RCLRPT-24V943-9935.PDF", "Continental Automotive Systems, Inc."),
 ]
 
 def main():
@@ -40,7 +41,7 @@ def main():
                         "answer_correct": expected in answer and url in answer,
                         "exact": any(name.casefold().rstrip('.') == expected.casefold().rstrip('.') for _, name in found)})
         (cache / (key + ".json")).write_text(json.dumps(pages), encoding="utf-8")
-    report = {"protocol": "Parser frozen before these five filings; expected field labels recorded from primary sources before execution. Small convenience sample, not general accuracy.",
+    report = {"protocol": "Original five-form transfer sample plus one new follow-up filing (24V943). Expected names fixed from primary sources before each run. Small convenience sample, not general accuracy.",
               "parser_sha256": hashlib.sha256((ROOT/'src/recall_fields.py').read_bytes()).hexdigest(),
               "cases": results, "exact_matches": sum(x["exact"] for x in results), "total": len(results)}
     (ROOT / "documentation/fresh-filing-evaluation.json").write_text(json.dumps(report, indent=2))

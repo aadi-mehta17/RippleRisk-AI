@@ -1,0 +1,12 @@
+{
+  "fixture": "Generated image-only PDF, not an actual filing",
+  "status": "ocr_extracted",
+  "found": [
+    [
+      1,
+      "Example Parts Ltd"
+    ]
+  ],
+  "passed": true,
+  "review_required": true
+}

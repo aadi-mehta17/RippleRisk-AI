@@ -19,7 +19,7 @@ for(const s of before.records) for(const e of s.elements??[]) {
  'The directory covers 5,607 active equities':`The directory covers ${coverage.active.toLocaleString('en-US')} active equities`};
  if(replacements[e.text]) p.resolve(e.id).text=replacements[e.text];
  if(e.text.includes('Sector labels are provisional for')) p.resolve(e.id).text=`The dashboard matches NSE and BSE securities by ISIN. ${coverage.active-coverage.classified} active equities remain unclassified. Provisional labels remain visible.`;
- if(e.text.includes('25 December 2026')) p.resolve(e.id).text=e.text.replace('25 December 2026','28 December 2026');
+ if(e.text.includes('25 December 2026')) p.resolve(e.id).text=e.text.replace('25 December 2026','29 December 2026');
 }
 const ct=p.slides.items[1].tables.items[0];
 ct.cells.set(0,0,`Coverage through ${coverage.end}`);
@@ -48,7 +48,7 @@ page('Historical event rates had the lowest Brier error',`${g.rows} supplier obs
  'The guard reduces raw GNN error, but still trails the simple baseline. Neither neural variant drives portfolio forecasts.',
  'Source: RippleRisk directed GNN evaluation, 28 December 2026');
 const f=JSON.parse(await fs.readFile('documentation/fresh-filing-evaluation.json','utf8'));
-page('The parser matched five new regulatory filings','This check tests the component-manufacturer field. It does not measure complete relationship extraction.',
+page('The parser matched six regulatory filings','This check tests the component-manufacturer field. It does not measure complete relationship extraction.',
  [['NHTSA filing','Source page','Exact match'],...f.cases.map(c=>[c.id,String(c.found[0][0]),c.exact?'Yes':'No'])],
  'A separate control suite checks multiline fields, absent names and NR values. The small convenience sample limits generalization.',
  'Source: NHTSA Part 573 reports, fresh-filing-evaluation.json');
@@ -62,8 +62,12 @@ s=page('Prospective scoring waits for real market outcomes','The local ledger st
  'Source: RippleRisk prospective ledger, end-to-end tests and GitHub CI');
 box(s,'Pipeline','Discovery records a filing and event. The system freezes a forecast and scores it after 20 complete later sessions.',280,110,24);
 box(s,'Software verification','GitHub verifies backend tests, the frontend and a container with empty local storage. Synthetic prices test the complete event-to-score path.',415,115,24);
+s=page('Release checks exposed and fixed answer errors','Source guards preserve part names, negation, missing figures and the limits of historical documents',
+ [['Check','Scope','Outcome'],['Real browser','1366 / 390 px','Passed'],['Separate install','Python and RAG','Passed'],['Local OCR','Generated scan','Passed'],['Answer replay','Six cases','Reviewed']],
+ 'The replay uses five source-backed replies and one generated reply. These checks do not establish general answer accuracy.',
+ 'Source: RippleRisk browser, clean-setup, OCR and live-answer review records');
 await fs.mkdir('.local/release-review',{recursive:true});
 for(const [i,slide] of p.slides.items.entries()) {const b=await p.export({slide,format:'png',scale:1});await fs.writeFile(`.local/release-review/slide-${i+1}.png`,new Uint8Array(await b.arrayBuffer()));}
 await(await PresentationFile.exportPptx(p)).save('.local/release-review/candidate.pptx');
-const result=await finalizePresentation({workspaceDir:root,candidatePath:path.join(root,'.local/release-review/candidate.pptx'),finalPath:path.join(root,'documentation/RippleRisk-updated.pptx'),sourcePresentationPath:path.join(root,source),requestedSlideCount:12,pythonExecutable:`${runtime}/python/python.exe`,integrityValidatorPath:`${skill}/container_tools/inspect_presentation_package_integrity.py`,layoutValidatorPath:`${skill}/container_tools/inspect_presentation_layout_geometry.py`,layoutArgs:['--expected-slide-size-emu','12192000,6858000','--cover-role','preserve',...[2,3,5,6,7,9,10].flatMap(n=>['--require-native-table-slide',String(n)])],requiredNativeTableOwnerSlides:[2,3,5,6,7,9,10],fontPolicy:{basis:'reference',families:['Arial'],referencePath:path.join(root,source),referenceSha256:createHash('sha256').update(await fs.readFile(source)).digest('hex')},verifyArtifactToolImport:true,receiptPath:path.join(root,'.local/release-review/validation.json')});
+const result=await finalizePresentation({workspaceDir:root,candidatePath:path.join(root,'.local/release-review/candidate.pptx'),finalPath:path.join(root,'documentation/RippleRisk-final.pptx'),sourcePresentationPath:path.join(root,source),requestedSlideCount:13,pythonExecutable:`${runtime}/python/python.exe`,integrityValidatorPath:`${skill}/container_tools/inspect_presentation_package_integrity.py`,layoutValidatorPath:`${skill}/container_tools/inspect_presentation_layout_geometry.py`,layoutArgs:['--expected-slide-size-emu','12192000,6858000','--cover-role','preserve',...[2,3,5,6,7,9,10,13].flatMap(n=>['--require-native-table-slide',String(n)])],requiredNativeTableOwnerSlides:[2,3,5,6,7,9,10,13],fontPolicy:{basis:'reference',families:['Arial'],referencePath:path.join(root,source),referenceSha256:createHash('sha256').update(await fs.readFile(source)).digest('hex')},verifyArtifactToolImport:true,receiptPath:path.join(root,'.local/release-review/final-validation.json')});
 console.log(JSON.stringify(result));
