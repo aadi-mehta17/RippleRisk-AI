@@ -321,3 +321,9 @@ The optional Windows sign-in startup task is prepared but **not registered**:
 automatic approval review requires explicit consent for reopening a public
 tunnel at future sign-ins. Existing manual sharing and its refresh worker run
 without that task. Google/email public provider setup still needs the owner.
+
+The owner subsequently explicitly authorized Windows sign-in startup. The
+`RippleRisk Public Dashboard` task is now enabled with an ordinary-user
+interactive logon trigger. A manual task run returned result 0, reused the
+existing tunnel, and the public health check remained OK. No private accounts
+or provider settings were copied.

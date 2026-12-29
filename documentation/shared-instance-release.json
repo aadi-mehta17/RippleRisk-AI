@@ -21,7 +21,7 @@
   },
   "public_rag": {"available": true, "passages": 211, "backend": "hybrid+embeddings"},
   "public_login_providers": {"password": true, "google": false, "email_delivery": false},
-  "windows_logon_task": "not registered: explicit approval required by automatic review",
+  "windows_logon_task": {"registered": true, "enabled": true, "owner_approval": "explicit", "run_level": "Limited", "logon_type": "Interactive", "verification_result": 0, "existing_public_link_retained": true},
   "live_quote_feed": "not configured: no verified free public-redistribution source",
   "limits": ["Laptop must stay online", "Tunnel restart changes the link", "Cloud storage is not provisioned", "No claim of general RAG or predictive accuracy"]
 }
