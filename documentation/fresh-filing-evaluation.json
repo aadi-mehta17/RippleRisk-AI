@@ -1,0 +1,83 @@
+{
+  "protocol": "Parser frozen before these five filings; expected field labels recorded from primary sources before execution. Small convenience sample, not general accuracy.",
+  "parser_sha256": "da4cddb835e1e20500cffc8f4ab27871855703349412a7716cf68ec861219446",
+  "cases": [
+    {
+      "id": "23V855",
+      "source": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V855-3267.PDF",
+      "expected": "Robert Bosch LLC.",
+      "found": [
+        [
+          6,
+          "Robert Bosch LLC."
+        ]
+      ],
+      "answer_mode": "structured-field grounding, not free-form LLM evaluation",
+      "answer": "The filing's component-manufacturer field names Robert Bosch LLC. Source: https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V855-3267.PDF#page=6",
+      "answer_correct": true,
+      "exact": true
+    },
+    {
+      "id": "23V360",
+      "source": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V360-6160.PDF",
+      "expected": "Robert Bosch GmbH (Blaichach Plant)",
+      "found": [
+        [
+          3,
+          "Robert Bosch GmbH (Blaichach Plant)"
+        ]
+      ],
+      "answer_mode": "structured-field grounding, not free-form LLM evaluation",
+      "answer": "The filing's component-manufacturer field names Robert Bosch GmbH (Blaichach Plant) Source: https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V360-6160.PDF#page=3",
+      "answer_correct": true,
+      "exact": true
+    },
+    {
+      "id": "24V697",
+      "source": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V697-1149.PDF",
+      "expected": "Continental Automotive Technologies GmbH",
+      "found": [
+        [
+          9,
+          "Continental Automotive Technologies GmbH"
+        ]
+      ],
+      "answer_mode": "structured-field grounding, not free-form LLM evaluation",
+      "answer": "The filing's component-manufacturer field names Continental Automotive Technologies GmbH Source: https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V697-1149.PDF#page=9",
+      "answer_correct": true,
+      "exact": true
+    },
+    {
+      "id": "24E092",
+      "source": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24E092-3813.PDF",
+      "expected": "Continental Automotive Systems, Inc.",
+      "found": [
+        [
+          2,
+          "Continental Automotive Systems, Inc."
+        ]
+      ],
+      "answer_mode": "structured-field grounding, not free-form LLM evaluation",
+      "answer": "The filing's component-manufacturer field names Continental Automotive Systems, Inc. Source: https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24E092-3813.PDF#page=2",
+      "answer_correct": true,
+      "exact": true
+    },
+    {
+      "id": "24V739",
+      "source": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V739-1481.PDF",
+      "expected": "Continental Automotive Technologies GmbH",
+      "found": [
+        [
+          7,
+          "Continental Automotive Technologies GmbH"
+        ]
+      ],
+      "answer_mode": "structured-field grounding, not free-form LLM evaluation",
+      "answer": "The filing's component-manufacturer field names Continental Automotive Technologies GmbH Source: https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V739-1481.PDF#page=7",
+      "answer_correct": true,
+      "exact": true
+    }
+  ],
+  "exact_matches": 5,
+  "total": 5
+}

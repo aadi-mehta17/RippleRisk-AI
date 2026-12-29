@@ -141,6 +141,15 @@ The automated local setup is `.venv\Scripts\python.exe -m scripts.setup_rag` aft
 
 ## Directed graph learning
 
+Latest deliverables: [updated seven-page report](documentation/RippleRisk.pdf)
+and [updated twelve-slide presentation](documentation/RippleRisk-updated.pptx).
+The earlier decks remain available as historical versions.
+
+Reproduce the additional regulatory-field transfer check with
+`.venv\Scripts\python.exe -m scripts.evaluate_fresh_filings`; it downloads five
+official PDFs on first run and caches them locally. Expected fields, source
+pages and grounded answers are in `documentation/fresh-filing-evaluation.json`.
+
 Install `requirements-graph-optional.txt`, then run
 `.venv\Scripts\python.exe -m scripts.train_directed_gnn` to reproduce the
 two-layer directed GNN experiment. It uses a matched no-edge model, three fixed
@@ -150,6 +159,12 @@ event. Results and limitations appear in Model Performance and
 worse Brier error on the small historical sample and is not the production
 predictor. [Completion audit](documentation/completion-audit.md) maps the
 original proposal to implemented features and remaining research constraints.
+
+The revised experiment also reports a historical-rate comparator and a guarded
+graph mixture chosen using an earlier validation event only. The guard reduced
+raw GNN Brier error from 0.24906 to 0.23878, but the historical-rate comparator
+remained better at 0.19816. This is a reviewed retrospective experiment and
+requires future independent confirmation.
 
 ### Supplier research results
 

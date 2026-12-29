@@ -226,4 +226,27 @@ versus 0.23852 without edges. It is shown as an experiment, with no predictor
 promotion. The container now builds frontend assets itself and excludes local
 credentials and model files. Public deployment is still unprovisioned.
 
+## Filing transfer, model guard and final deliverables
+
+Five additional NHTSA Part 573 reports (23V855, 23V360, 24V697, 24E092,
+24V739) matched their labeled component-manufacturer fields with page
+provenance. The assistant's structured-field branch returned the correct name
+and source in each case. Missing-field controls now reject NR, N/A, unknown
+and not-reported names. These constrained checks do not measure free-form
+language-model answer accuracy.
+
+The graph experiment now includes an earlier-event validation guard and the
+historical-rate comparator. The guard selects a mixing weight using no test
+outcomes and reduces reviewed GNN Brier error from 0.24906 to 0.23878.
+The historical-rate comparator remains better at 0.19816. The dashboard shows
+all four specifications, and no neural model has been promoted.
+
+The seven-page `documentation/RippleRisk.pdf` and twelve-slide
+`documentation/RippleRisk-updated.pptx` include the revised results and
+limitations. Every PDF page was inspected using Poppler renders. The deck was
+reimported and all slides inspected with Artifact Tool renders; structural,
+layout, font and native-table checks passed. Native PowerPoint execution was
+not tested. The presentation and PDF skills guided source-preserving edits
+and final visual checks. Deployment remains excluded by the user.
+
 The confirmed disruption research remains in `documentation/confirmed-disruption-study.md`. The extraction transfer tests and structured recall-field validation are in `documentation/new-filing-extraction.json` and `documentation/recall-field-validation.json`.

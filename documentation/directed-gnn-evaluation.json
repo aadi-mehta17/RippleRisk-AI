@@ -4,6 +4,10 @@
   "rows": 72,
   "events": 4,
   "metrics": {
+    "historical_rate": {
+      "brier": 0.19815779320987653,
+      "average_precision": 0.22002923976608188
+    },
     "no_edges": {
       "brier": 0.23851902782917023,
       "average_precision": 0.28967138248151114
@@ -11,6 +15,45 @@
     "directed_gnn": {
       "brier": 0.2490624338388443,
       "average_precision": 0.26836439257617895
+    },
+    "guarded_graph": {
+      "brier": 0.2387758046388626,
+      "average_precision": 0.29137335886267257
     }
-  }
+  },
+  "guard_protocol": "Graph weight selected from 0, .25, .5, 1 using only the latest earlier completed event; inner fit must have at least two events. Otherwise use zero graph weight. This revised protocol uses previously reviewed data and needs future validation.",
+  "event_metrics": [
+    {
+      "event": "Hero pandemic closure",
+      "rows": 18,
+      "graph_weight": 0.0,
+      "no_edges": 0.24762307107448578,
+      "directed_gnn": 0.28891897201538086,
+      "guarded_graph": 0.24762307107448578
+    },
+    {
+      "event": "Mahindra service action",
+      "rows": 18,
+      "graph_weight": 0.0,
+      "no_edges": 0.29768672585487366,
+      "directed_gnn": 0.3005310297012329,
+      "guarded_graph": 0.29768672585487366
+    },
+    {
+      "event": "Maruti chip shortage",
+      "rows": 18,
+      "graph_weight": 0.0,
+      "no_edges": 0.2381254881620407,
+      "directed_gnn": 0.23513194918632507,
+      "guarded_graph": 0.2381254881620407
+    },
+    {
+      "event": "Maruti seat belt recall",
+      "rows": 18,
+      "graph_weight": 1.0,
+      "no_edges": 0.1706407219171524,
+      "directed_gnn": 0.17166782915592194,
+      "guarded_graph": 0.17166782915592194
+    }
+  ]
 }
