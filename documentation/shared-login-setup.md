@@ -1,47 +1,108 @@
-# Shared login: what works and what needs the owner
+# Exact owner steps for public Google login and email
 
-Email/password login is implemented and public accounts are retained across
-server and tunnel restarts. Use the account created on the public dashboard;
-the original private local accounts are intentionally separate. The URL may
-change when the free tunnel restarts, but the account database stays the same.
+Password login and saved public accounts already work. The original private
+installation's providers do not configure the clean public copy. Authorize the
+public settings below. Keep secrets out of chat and GitHub.
 
-Backups live in that public instance's ignored `.local/backups/` directory.
-Source updates do not overwrite its `.local` state. A disposable account test
-verified persistence across app restart; Chrome verified login, save/reload and
-refresh with unsaved changes. No real Google consent or SMTP delivery is claimed
-for the public instance before the owner configures those services.
+Open PowerShell in `C:\Users\Shefa\Desktop\AI-ML Project` for these commands.
 
-## Google sign-in
+## 1. Print the current address and callback
 
-1. Sign into Google Cloud Console using the account that will own the public app.
-2. Configure the OAuth consent screen and a Web application client. Add test
-   users if the app is in testing. Follow Google's current domain requirements.
-3. Run this from the project directory; it prints the current exact callback:
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Show-RippleRiskShareSetup.ps1
+```
 
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Configure-RippleRiskShare.ps1 -Provider Google
-   ```
+Copy the printed Google redirect URI exactly. It is the current HTTPS dashboard
+address followed by `/api/auth/google/callback`. Restarting the tunnel can change
+it. This status command reads no credentials.
 
-4. Register the printed redirect URI, ending in `/api/auth/google/callback`,
-   and enter the dedicated public client settings into the hidden prompts.
-5. Apply with `Share-RippleRisk.ps1 -RestartServer`. That retains the active
-   tunnel and the public accounts. Test the real consent/login in the browser.
+## 2. Create the public Google client
 
-When the temporary tunnel changes, Google configuration for the previous origin
-is not reused. Register the new callback and rerun the setup, or first use a
-stable hosting address. The application cannot create a Google project or grant
-the owner's consent on its own. Don't paste secrets into chat or GitHub.
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and create or
+   select a project dedicated to RippleRisk's shared dashboard.
+2. Open **Google Auth Platform > Branding**. Enter `RippleRisk AI`, your support
+   email and developer contact email.
+3. Under **Audience**, use the external/testing setup for a demo shared with
+   other Google accounts. Add your own address and each intended tester under
+   **Test users**. Personal-mode applications only work for their owner.
+4. Under **Data Access**, configure only `openid` and `email`. This application
+   does not need Gmail inbox access for login.
+5. Under **Clients**, create a **Web application** OAuth client. Add the exact
+   printed callback under **Authorized redirect URIs**. A JavaScript origin
+   does not replace the server callback.
+6. Save the client ID and secret securely. If Google requests domain verification
+   or rejects the temporary host, resolve that owner/domain setup before claiming
+   success. Only a real consent/login test proves it works.
 
-## Public email verification and recovery
+See Google's [Auth Platform setup](https://support.google.com/cloud/answer/15544987?hl=en)
+and [web-server client instructions](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred).
 
-Run the same command with `-Provider Email` and supply a public sender you
-authorize, its TLS SMTP hostname/port and any required app credential. Apply
-with `-RestartServer`, request verification in Profile and confirm receipt.
-Recovery requires a verified address. The worker sends only opted-in saved-close
-watchlist alerts; this is not a real-time alert service.
+## 3. Enter and apply public Google settings locally
 
-Both providers use `.local/share-provider-settings.clixml`, encrypted for the
-current Windows user. The private `.local/provider-settings.clixml` is never
-read by the public sharing scripts. Broker settings are not accepted there.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Configure-RippleRiskShare.ps1 -Provider Google
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Share-RippleRisk.ps1 -RestartServer
+```
 
-Reference: [Google web-server OAuth requirements](https://developers.google.com/identity/protocols/oauth2/web-server).
+Enter the dedicated public client ID and secret in the hidden prompts. Windows
+user encryption protects `.local/share-provider-settings.clixml`. The server
+restart retains the current tunnel and public accounts.
+
+Sign into your public account with its password, save edits, then open
+**Settings > Profile > Connect Google account**. Select the Google account with
+the same email. Confirm connected status, sign out, and test **Continue with Google**.
+This links the existing public account; the private account/portfolio is not copied.
+
+When the tunnel address changes, register the new callback and rerun public
+Google configuration. A stable host avoids repeated changes.
+
+## 4. Authorize a free public email sender
+
+For a Gmail sender you control, enable **2-Step Verification**, then create an
+app password named `RippleRisk public dashboard` at
+[Google App Passwords](https://myaccount.google.com/apppasswords).
+A dedicated sender can keep it separate from your personal mailbox.
+Google explains the [2-Step Verification requirement and account restrictions](https://support.google.com/mail/answer/185833?hl=en).
+If App Passwords is unavailable, resolve the account restriction or use an
+authorized SMTP provider supporting implicit TLS.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Configure-RippleRiskShare.ps1 -Provider Email
+```
+
+Enter these values at the hidden prompts for Gmail:
+
+| Prompt | Value |
+| --- | --- |
+| Public SMTP hostname | `smtp.gmail.com` |
+| Direct TLS port | `465` |
+| Verified public sender address | Your full sender Gmail address |
+| SMTP username | The same full Gmail address |
+| SMTP app password | The app password, without display spaces |
+
+Use the app password, not the ordinary Google password. This adapter uses direct
+TLS, not port 587/STARTTLS. Google's [SMTP reference](https://developers.google.com/workspace/gmail/imap/imap-smtp)
+lists port 465 for implicit TLS. Gmail's account limits apply; this is a demo
+sender rather than a bulk delivery service.
+
+Apply the settings:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Share-RippleRisk.ps1 -RestartServer
+```
+
+In the public dashboard, open **Settings > Profile > Send verification link**.
+Open the received message and follow its link; check Spam if needed. Links expire
+in 30 minutes. Confirm that Profile shows a verified address. Then test **Forgot
+password** from a signed-out/private browser session. Optional email alerts use
+saved closes, not live prices.
+
+## What to tell me afterward
+
+Tell me which real checks passed: Google connection/login, verification message
+received, verification completed, and reset message received. For a failed step,
+share only the visible error text with secrets, codes and tokens removed.
+Provider flags prove configuration presence, not consent or inbox delivery.
+
+Public settings never import `.local/provider-settings.clixml`. Public accounts
+and backups stay separate and survive server restarts.

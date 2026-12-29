@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ahimsa",
+    "issuer": "Ahimsa Industries",
+    "aliases": [
+      "Ahimsa"
+    ],
+    "title": "Ahimsa Industries FY2024-25 annual report",
+    "period": "FY2024-25",
+    "url": "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf",
+    "pdf_sha256": "743d1ecb417699821645e92addf2bf8199a8ade4096f4ceae06bbdb73aed7b91",
+    "reviewed_business_page": 31
+  },
+  {
+    "id": "vera",
+    "issuer": "Vera Synthetic",
+    "aliases": [
+      "Vera Synthetic",
+      "Vera"
+    ],
+    "title": "Vera Synthetic FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf",
+    "pdf_sha256": "9be7f22b01629a24ae7fa9a4dd06aac727b3991fbd1a6686d266ebe5ff82534a",
+    "reviewed_business_page": 61
+  },
+  {
+    "id": "salasar",
+    "issuer": "Salasar Exteriors and Contour",
+    "aliases": [
+      "Salasar Exteriors and Contour",
+      "Salasar"
+    ],
+    "title": "Salasar Exteriors and Contour FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf",
+    "pdf_sha256": "37b130753d0c3205ada7a5c718463fb8b44494d1c396b91a85eb87aef708e4bc",
+    "reviewed_business_page": 75
+  },
+  {
+    "id": "santosh",
+    "issuer": "Santosh Fine Fab",
+    "aliases": [
+      "Santosh Fine Fab",
+      "Santosh"
+    ],
+    "title": "Santosh Fine Fab FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf",
+    "pdf_sha256": "132702afb4ddfbb92f1fe71ff233fdf4c06fe491da264e1b778466e04e39cd6e",
+    "reviewed_business_page": 52
+  }
+]

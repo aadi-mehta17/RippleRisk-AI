@@ -3,6 +3,13 @@ import json
 import pandas as pd
 from .sources import out
 
+def rights_entitlements(frame):
+    """Recognize exchange rights symbols, including repeat-issue -RE1/-RE2."""
+    suffix = r"-RE[0-9]*(?:$| / )"
+    return (frame.NSE.str.contains(suffix, regex=True) |
+            (frame.BSE_group.str.contains(r"(?:^| / )R(?:$| / )", regex=True) &
+             frame.BSE_ID.str.contains(suffix, regex=True)))
+
 def build(out=out, destination=None):
     chunks=[]
     for f,board in [("nse.csv","Main"),("sme.csv","SME")]:
@@ -31,6 +38,7 @@ def build(out=out, destination=None):
     sectors=pd.read_csv(out/"total.csv").set_index("ISIN Code").Industry
     catalogue["Sector"]=catalogue.ISIN.map(sectors).fillna("Unclassified")
     catalogue["Type"]=catalogue.ISIN.str[:3].map({"INE":"Company security","INF":"Fund unit"}).fillna("Other / check identifier")
+    catalogue.loc[rights_entitlements(catalogue),"Type"]="Rights entitlement"
     catalogue["Active"]=catalogue.NSE_status.str.contains("Trading list")|catalogue.BSE_status.str.contains("Active")
     assert catalogue.Records.sum()==len(combined)
     print(len(combined),len(catalogue),catalogue.groupby(["Active","Type"]).size(),catalogue.Sector.ne("Unclassified").sum())

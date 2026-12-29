@@ -1,0 +1,14 @@
+{
+  "method": "Single targeted follow-up after adding a generic stop-after-abstention guard; not another full twenty-case accuracy estimate",
+  "question": "Santosh Fine Fab annual report: what exact percentage of its sales goes to Apple?",
+  "answer": "The retrieved passages do not contain specific information about the percentage of sales that Santosh Fine Fab receives from Apple.\n[1] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=67\n[2] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=21\n[3] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52\n[4] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=49",
+  "retriever": {
+    "available": true,
+    "passages": 1366,
+    "backend": "hybrid+embeddings"
+  },
+  "answer_router_sha256": "0a84bfae18c440ca7e6c6562098d7d7275e09525a488c8145a1cab9a7c6d5af0",
+  "no_unrelated_promoter_background": true,
+  "source_citation_present": true,
+  "manual_review_required": true
+}

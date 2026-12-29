@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-29",
-  "exchange_snapshot": "2026-12-28",
+  "exchange_snapshot": "2026-12-29",
   "archive_start": "2024-12-26",
   "venue_end": {
     "BSE": "2026-12-28",
@@ -10,30 +10,30 @@
     "BSE": 497,
     "NSE": 497
   },
-  "active_equities": 5744,
+  "active_equities": 5743,
   "provisional_sectors": 164,
   "missing_historical_equities": 79,
   "invalid_prices": 0,
   "duplicate_quote_keys": 0,
   "broker_coverage": {
     "NSE": {
-      "checked": 3253,
-      "quotes": 3250,
+      "checked": 3267,
+      "quotes": 3262,
       "unmapped": 0,
-      "no_price": 3,
+      "no_price": 5,
       "failed": 0,
-      "latest_quote_date": "2026-12-24",
-      "latest_date_quotes": 3250,
+      "latest_quote_date": "2026-12-28",
+      "latest_date_quotes": 3262,
       "undated_quotes": 0
     },
     "BSE": {
-      "checked": 4888,
-      "quotes": 4853,
+      "checked": 4892,
+      "quotes": 4856,
       "unmapped": 3,
-      "no_price": 32,
+      "no_price": 33,
       "failed": 0,
-      "latest_quote_date": "2026-12-24",
-      "latest_date_quotes": 4853,
+      "latest_quote_date": "2026-12-28",
+      "latest_date_quotes": 4856,
       "undated_quotes": 0
     }
   },
@@ -52,19 +52,19 @@
   },
   "calendar_checks": {
     "NSE": {
-      "checked_on": "2026-12-25",
+      "checked_on": "2026-12-28",
       "recent": "unavailable",
       "historical": "waiting"
     },
     "BSE": {
-      "checked_on": "2026-12-25",
-      "recent": "HTTP 403; source unavailable",
+      "checked_on": "2026-12-28",
+      "recent": "unavailable",
       "historical": "waiting"
     }
   },
   "sector_review_check": {
-    "last_attempt": "2026-12-25",
-    "identifiers_attempted": 1
+    "last_attempt": "2026-12-28",
+    "identifiers_attempted": 2
   },
   "frozen_model": {
     "as_of": "2026-12-22",

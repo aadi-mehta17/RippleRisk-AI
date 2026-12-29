@@ -1,4 +1,4 @@
-"""Index public Lumax and Endurance investor-call PDFs for local source lookup."""
+"""Index reviewed public issuer PDFs and discovered filing excerpts locally."""
 import io
 import hashlib
 import json
@@ -26,6 +26,10 @@ DOCUMENTS = {
 def build():
     passages = []
     review = []
+    registry = ROOT / 'data/issuer_document_sources.json'
+    additional = json.loads(registry.read_text(encoding='utf-8')) if registry.is_file() else []
+    documents = {**DOCUMENTS, **{row['title']: row['url'] for row in additional}}
+    metadata = {row['title']: row for row in additional}
     target = ROOT / ".local" / "supplier-document-index.json"
     if PdfReader is None and target.exists():
         # Keep the known-good base index usable on runtime-only installations;
@@ -34,16 +38,23 @@ def build():
     else:
         if PdfReader is None:
             raise RuntimeError("Install pypdf to create the initial PDF index")
-        for title, url in DOCUMENTS.items():
+        for title, url in documents.items():
             cached = ROOT / '.local/filing-pdfs' / (hashlib.sha256(url.encode()).hexdigest()+'.pdf')
-            reader = PdfReader(io.BytesIO(cached_pdf(url, cached)))
+            payload = cached_pdf(url, cached)
+            source = metadata.get(title)
+            if source and hashlib.sha256(payload).hexdigest() != source['pdf_sha256']:
+                raise ValueError('Reviewed PDF changed; review the source registry before indexing')
+            reader = PdfReader(io.BytesIO(payload))
             for page, sheet in enumerate(reader.pages, 1):
                 words = (sheet.extract_text() or "").split()
                 for start in range(0, len(words), 110):
                     chunk = words[start:start + 145]
                     if len(chunk) >= 18:
-                        passages.append(dict(title=title, url=f"{url}#page={page}", text=" ".join(chunk)))
-    if not set(DOCUMENTS).issubset({p["title"] for p in passages}):
+                        passage = dict(title=title, url=f"{url}#page={page}", text=" ".join(chunk))
+                        if source:
+                            passage.update(issuer=source['issuer'], issuer_aliases=source['aliases'])
+                        passages.append(passage)
+    if not set(documents).issubset({p["title"] for p in passages}):
         raise ValueError("All documents must contain searchable text")
     # Feed reviewed exchange discoveries into the same local retrieval index.
     # The excerpt is deliberately treated as evidence, not as an authoritative
@@ -95,7 +106,7 @@ def build():
         json.dump(passages, out, ensure_ascii=False)
     os.replace(out.name, target)
     (target.parent / "filing-ingestion-review.json").write_text(json.dumps(review, indent=2), encoding="utf-8")
-    print(f"Indexed {len(passages)} passages across {len(DOCUMENTS)} documents.")
+    print(f"Indexed {len(passages)} passages across {len(documents)} reviewed documents.")
 
 
 if __name__ == "__main__":

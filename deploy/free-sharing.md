@@ -24,6 +24,16 @@ update public code without overwriting its `.local` state. `-RestartServer`
 restarts only the application and retains the current tunnel URL. Process
 identity is checked before any stop; stale process IDs are not trusted.
 
+If a live tunnel process loses its registration, startup detects the
+`Tunnel not found` error and creates a replacement link. Use `-RestartTunnel`
+for an explicit tunnel/server restart. Log paths and partial startup state are
+retained atomically for scheduled retries; an initially empty log is handled.
+An existing route is checked before reuse. A registered tunnel may still wait
+for DNS propagation, so a printed URL alone does not prove public availability.
+Run `scripts/Show-RippleRiskShareSetup.ps1` for the current address, callback
+and credential-free provider status. The latest recovery retained accounts and
+later passed a real public HTTP health check.
+
 The instance checks the expected public GitHub repository every 15 minutes.
 Only committed `data/` and `models/` files are synchronized. Incoming market
 files are validated; failed imports restore previous files. The SQL market

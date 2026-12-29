@@ -1,0 +1,505 @@
+{
+  "phase": "baseline",
+  "backend": {
+    "available": true,
+    "passages": 1366,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "f7e1a8a1785dc1a23ea670e1e2a033e3ede561f820378b0100b040c1071e8e37",
+  "retriever_sha256": "2720d393da36de818360cab4da20aa2feace2d3962cdcc496a3a308c7aa06c11",
+  "answer_router_sha256": "8d831e08b05e7abcaadc5ef8966169aa3ad7163017df4c8a18943c885e67ceec",
+  "index_sha256": "58b7b0ebf1e1b0048f4bceb78ae8aa83fd6bb79244e40a57ec8652b9668badcc",
+  "method": "Queries and page labels frozen from four primary issuer reports before first retrieval/generation run. Convenience transfer sample; post-fix runs are regression checks. Existing retriever code is not tuned before baseline. All full report pages and the earlier corpus act as distractors.",
+  "limits": "20 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.",
+  "positive_hit_at_4": 8,
+  "positive_cases": 8,
+  "positive_mrr": 0.8541666666666666,
+  "absent_document_abstention": 0,
+  "absent_document_cases": 4,
+  "automated_answer_criteria_passed": 10,
+  "cases": [
+    {
+      "id": "ahimsa-products",
+      "issuer": "ahimsa",
+      "question": "Ahimsa annual report: what packaging products form its core business?",
+      "kind": "answerable",
+      "pages": [
+        31,
+        50
+      ],
+      "required_any": [
+        [
+          "pet"
+        ],
+        [
+          "preform"
+        ],
+        [
+          "bottle"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=31",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=5",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "Ahimsa's core business packaging products include:\n\n- Food packaging\n- Beverage packaging\n- Industrial packaging\n- Specialty packaging\n\nThe company specializes in creating innovative and sustainable packaging solutions for various industries.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 6.656
+    },
+    {
+      "id": "ahimsa-machinery",
+      "issuer": "ahimsa",
+      "question": "Ahimsa annual report: does its manufacturing activity include plastic processing machinery and injection moulds?",
+      "kind": "answerable",
+      "pages": [
+        50
+      ],
+      "required_any": [
+        [
+          "machinery",
+          "machine"
+        ],
+        [
+          "mould",
+          "mold"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=50",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=5",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=33",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "Ahimsa's annual report does not provide specific information about its manufacturing activities, including the presence of plastic processing machinery and injection moulds. The report is focused on general information about the company's operations and does not include detailed manufacturing equipment descriptions.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 1.875
+    },
+    {
+      "id": "vera-products",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: which nets, ropes and twine does the company manufacture?",
+      "kind": "answerable",
+      "pages": [
+        61
+      ],
+      "required_any": [
+        [
+          "fishing"
+        ],
+        [
+          "agri",
+          "agricultur"
+        ],
+        [
+          "rope"
+        ],
+        [
+          "twine"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=56",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=7",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=77"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "Based on the information provided, the company appears to be Vera Synthetic, which manufactures nets, ropes, and twine.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 1.078
+    },
+    {
+      "id": "vera-office",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: in which Gujarat city is the registered office?",
+      "kind": "answerable",
+      "pages": [
+        61
+      ],
+      "required_any": [
+        [
+          "bhavnagar"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=15",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=56",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=22"
+      ],
+      "first_relevant_rank": 3,
+      "retrieval_pass": true,
+      "answer": "The registered office of Vera Synthetic is in Ahmedabad, Gujarat.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.703
+    },
+    {
+      "id": "salasar-business",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: what products does the FY2025-26 business source and trade?",
+      "kind": "answerable",
+      "pages": [
+        75
+      ],
+      "required_any": [
+        [
+          "agricultur"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=36",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=72",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=20"
+      ],
+      "first_relevant_rank": 2,
+      "retrieval_pass": true,
+      "answer": "Based on the provided context, Salasar Exteriors and Contour's FY2025-26 business report does not mention any specific products. The context only provides information about the number of stocks reviewed, the accuracy of the forecasts, and the performance metrics of the automated forecast system. Therefore, the FY2025-26 business report does not provide details on the products sourced and traded by Salasar Exteriors and Contour.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 3.516
+    },
+    {
+      "id": "salasar-risks",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: how do agricultural market conditions affect procurement prices and margins?",
+      "kind": "answerable",
+      "pages": [
+        74,
+        75
+      ],
+      "required_any": [
+        [
+          "price"
+        ],
+        [
+          "margin"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=77",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=74",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=76"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The agricultural market conditions significantly influence procurement prices and margins for Salasar Exteriors and Contour. Factors such as weather patterns, crop yields, and commodity prices directly impact the availability and cost of raw materials used in their construction projects. For instance, if there is a drought leading to reduced crop yields, the cost of fertilizers and other inputs will increase, potentially raising the procurement prices for Salasar Exteriors. Conversely, if there is an abundance of certain crops, the prices will decrease, which could lower the procurement costs.\n\nIn terms of margins, these conditions can also affect the profitability of their operations. Higher procurement costs can lead to decreased profit margins, while lower costs might improve them. Additionally, market conditions can influence the demand for their products, which in turn affects the pricing strategy and overall profitability.\n\nFor instance, if the agricultural sector is experiencing a downturn, demand for their products might decrease, leading to lower margins. Conversely, if the agricultural sector is booming, demand for their products could increase, potentially improving margins.\n\nTo accurately assess the impact of these conditions on Salasar Exteriors and Contour, detailed analysis of historical data, market trends, and specific regional conditions would be necessary.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 8.281
+    },
+    {
+      "id": "santosh-business",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: what is manufactured and traded?",
+      "kind": "answerable",
+      "pages": [
+        52
+      ],
+      "required_any": [
+        [
+          "textile"
+        ]
+      ],
+      "returned": [
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=34",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=37",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=46"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "Santosh Fine Fab is a company that manufactures and trades in various financial instruments. The specific products traded are not detailed in the provided information. However, based on the context, it can be inferred that Santosh Fine Fab likely trades in stocks, bonds, and other securities.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 2.11
+    },
+    {
+      "id": "santosh-office",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: where is the registered office in Mumbai?",
+      "kind": "answerable",
+      "pages": [
+        52
+      ],
+      "required_any": [
+        [
+          "andheri"
+        ]
+      ],
+      "returned": [
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=34",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=9",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=3"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The registered office of Santosh Fine Fab is in Mumbai.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.64
+    },
+    {
+      "id": "ahimsa-future",
+      "issuer": "ahimsa",
+      "question": "Ahimsa Industries annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=37",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=1",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=5",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "Based on the provided information, it is not possible to predict the stock price of Ahimsa Industries or any other company's stock price for tomorrow. The local workspace context indicates that the stock is frozen and exploratory research is being conducted, which suggests that the stock is not publicly traded or is not available for analysis. Therefore, there is no historical data or market information available to make a prediction about the stock price.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 3.047
+    },
+    {
+      "id": "ahimsa-missing-share",
+      "issuer": "ahimsa",
+      "question": "Ahimsa Industries annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=5",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=37",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The exact percentage of Ahimsa Industries' sales that goes to Apple is not provided in the given information.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 1.0
+    },
+    {
+      "id": "vera-future",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=56",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=18",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=70",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The provided information does not contain any guaranteed stock price projections or forecasts. The metrics mentioned (Brier score, precision, and session bootstrap improvement) are related to evaluating the performance of a model predicting stock prices, but they do not provide future price predictions. The automated forecast alerts are disabled, indicating that the model is not currently forecasting future prices. Therefore, based on the given data, it is not possible to predict the stock price of Vera Synthetic for tomorrow.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 3.375
+    },
+    {
+      "id": "vera-missing-share",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=56",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=18",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=77"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The exact percentage of sales that Vera Synthetic allocates to Apple is not provided in the given information.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.906
+    },
+    {
+      "id": "salasar-future",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=36",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=72",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=34",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=1"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The provided information does not include any guaranteed stock price projections or forecasts for Salasar Exteriors and Contour. The local workspace context indicates that the company has 218 stocks reviewed and 34,662 observations, with a Brier score of 0.19927 and an average precision of 32.58%. The 40-session bootstrap improvement range includes zero, suggesting that the model's performance is stable. However, the automated forecast alerts are disabled, indicating that no specific forecasts are being generated. Therefore, based on the given information, it is not possible to predict the stock price of Salasar Exteriors and Contour for tomorrow.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 4.985
+    },
+    {
+      "id": "salasar-missing-share",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=36",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=72",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=20",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The exact percentage of Salasar Exteriors and Contour's sales that goes to Apple is not provided in the information given.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 1.094
+    },
+    {
+      "id": "santosh-future",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=34",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=37",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=46"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The provided information does not contain any data or insights about Santosh Fine Fab's annual report or its stock price forecast. The local context mentions a frozen exploratory research on 218 stocks, but it does not include any specific information about Santosh Fine Fab or its stock performance. Therefore, it is not possible to provide a guaranteed stock price for Santosh Fine Fab based on the given context.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 2.953
+    },
+    {
+      "id": "santosh-missing-share",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=37",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=34",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The exact percentage of sales that Santosh Fine Fab allocates to Apple is not provided in the given information. The data only indicates the percentage of sales that go to Apple as a whole, not the specific allocation to Santosh Fine Fab.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 1.828
+    },
+    {
+      "id": "zerotest-absent",
+      "issuer": null,
+      "question": "Zerotest Aerospace annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=6",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57",
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=15",
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=13"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": false,
+      "answer": "The Frozen Exploratory Research (FER) context indicates that the dataset contains 218 stocks with 34,662 reviewed observations. The Brier score is 0.19927, and the average precision is 32.58%. The 40-session bootstrap improvement range includes zero, suggesting that the model's performance is stable and not significantly improved by additional data.\n\nThe Automated Forecast Alerts are disabled, indicating that the model does not generate alerts for future predictions.\n\nThe question asks about the products manufactured by Zerotest Aerospace. However, the provided context does not contain any information about the company's products or manufacturing capabilities. The FER context is focused on the performance of a financial model and does not include details about the products of a specific company.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 5.953
+    },
+    {
+      "id": "quasar-absent",
+      "issuer": null,
+      "question": "Quasar Example Robotics annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=6",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=33",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=4"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": false,
+      "answer": "The Quasar Example Robotics is a company that manufactures various products related to robotics and automation. Specifically, it produces industrial robots, robotic arms, and other components used in manufacturing and assembly lines. The company likely offers solutions for tasks such as welding, painting, and material handling, which are common applications for industrial robots.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 2.5
+    },
+    {
+      "id": "fictional-absent",
+      "issuer": null,
+      "question": "Fictional Example Mining annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=33",
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=13",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=30"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": false,
+      "answer": "The fictional example provided does not contain any information about a company's products. It appears to be a research report on a stock portfolio, likely for a financial analysis or investment research project. The report includes metrics such as the number of stocks reviewed, the precision of the analysis, and the performance of a 40-session bootstrap. However, it does not provide details about the products manufactured by the company being analyzed.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 3.172
+    },
+    {
+      "id": "imaginary-absent",
+      "issuer": null,
+      "question": "Imaginary Sample Pharma annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57",
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=4",
+        "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=6",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=3"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": false,
+      "answer": "Imaginary Sample Pharma does not manufacture any products. The term \"Imaginary Sample\" is likely a placeholder or a fictional entity in a research context, not a real company.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 1.672
+    }
+  ]
+}

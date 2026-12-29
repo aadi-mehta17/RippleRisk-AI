@@ -1,0 +1,51 @@
+{
+  "backend_suite": {
+    "tests": 139,
+    "result": "OK"
+  },
+  "post_guard_focused_tests": 7,
+  "public_local_health": {
+    "status": "ok",
+    "snapshot": "2026-12-29",
+    "revision": "20c5eb09e19b686e953e",
+    "reload_required": false
+  },
+  "public_rag": {
+    "available": true,
+    "passages": 1366,
+    "backend": "hybrid+embeddings"
+  },
+  "public_active_equities": 5743,
+  "public_providers": {
+    "email": false,
+    "google": false,
+    "password": true,
+    "shared": true
+  },
+  "public_route": {
+    "http_status": 200,
+    "verified_public_health": true
+  },
+  "account_preservation": "All pre-existing public account IDs and saved workspace revisions retained",
+  "private_credentials_copied": false,
+  "model_transfer": {
+    "observations": 114,
+    "events": 6,
+    "active_model_changed": false
+  },
+  "rag_full_run": {
+    "cases": 20,
+    "positive_retrieval": 8,
+    "positive_cases": 8,
+    "absent_report_abstention": 4,
+    "absent_report_cases": 4,
+    "narrow_answer_criteria_passed": 18,
+    "targeted_guard_followup": "passed; separate single-query check"
+  },
+  "windows_task_recheck": {
+    "enabled": true,
+    "state": "Ready",
+    "result": 0,
+    "existing_link_reused": true
+  }
+}

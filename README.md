@@ -152,8 +152,12 @@ The automated local setup is `.venv\Scripts\python.exe -m scripts.setup_rag` aft
 
 ## Directed graph learning
 
-Latest deliverables: [final ten-page report](documentation/RippleRisk.pdf)
-and [final fifteen-slide presentation](documentation/RippleRisk-final.pptx).
+Latest deliverables: [final twelve-page report](documentation/RippleRisk.pdf)
+and [final seventeen-slide presentation](documentation/RippleRisk-final.pptx).
+The [coverage/model/RAG validation addendum](documentation/coverage-model-rag-validation.md)
+records four additional issuer reviews, the 114-observation GNN transfer and
+twenty actual retrieval/generation checks, including the remaining answer failures.
+For public Google login and email, follow the [exact owner setup steps](documentation/shared-login-setup.md).
 The earlier decks remain available as historical versions.
 
 Reproduce the additional regulatory-field transfer check with

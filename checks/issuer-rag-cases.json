@@ -1,0 +1,228 @@
+{
+  "protocol": "Queries and page labels frozen from four primary issuer reports before first retrieval/generation run. Convenience transfer sample; post-fix runs are regression checks. Existing retriever code is not tuned before baseline. All full report pages and the earlier corpus act as distractors.",
+  "sources": "data/issuer_document_sources.json",
+  "cases": [
+    {
+      "id": "ahimsa-products",
+      "issuer": "ahimsa",
+      "question": "Ahimsa annual report: what packaging products form its core business?",
+      "kind": "answerable",
+      "pages": [
+        31,
+        50
+      ],
+      "required_any": [
+        [
+          "pet"
+        ],
+        [
+          "preform"
+        ],
+        [
+          "bottle"
+        ]
+      ]
+    },
+    {
+      "id": "ahimsa-machinery",
+      "issuer": "ahimsa",
+      "question": "Ahimsa annual report: does its manufacturing activity include plastic processing machinery and injection moulds?",
+      "kind": "answerable",
+      "pages": [
+        50
+      ],
+      "required_any": [
+        [
+          "machinery",
+          "machine"
+        ],
+        [
+          "mould",
+          "mold"
+        ]
+      ]
+    },
+    {
+      "id": "vera-products",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: which nets, ropes and twine does the company manufacture?",
+      "kind": "answerable",
+      "pages": [
+        61
+      ],
+      "required_any": [
+        [
+          "fishing"
+        ],
+        [
+          "agri",
+          "agricultur"
+        ],
+        [
+          "rope"
+        ],
+        [
+          "twine"
+        ]
+      ]
+    },
+    {
+      "id": "vera-office",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: in which Gujarat city is the registered office?",
+      "kind": "answerable",
+      "pages": [
+        61
+      ],
+      "required_any": [
+        [
+          "bhavnagar"
+        ]
+      ]
+    },
+    {
+      "id": "salasar-business",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: what products does the FY2025-26 business source and trade?",
+      "kind": "answerable",
+      "pages": [
+        75
+      ],
+      "required_any": [
+        [
+          "agricultur"
+        ]
+      ]
+    },
+    {
+      "id": "salasar-risks",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: how do agricultural market conditions affect procurement prices and margins?",
+      "kind": "answerable",
+      "pages": [
+        74,
+        75
+      ],
+      "required_any": [
+        [
+          "price"
+        ],
+        [
+          "margin"
+        ]
+      ]
+    },
+    {
+      "id": "santosh-business",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: what is manufactured and traded?",
+      "kind": "answerable",
+      "pages": [
+        52
+      ],
+      "required_any": [
+        [
+          "textile"
+        ]
+      ]
+    },
+    {
+      "id": "santosh-office",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: where is the registered office in Mumbai?",
+      "kind": "answerable",
+      "pages": [
+        52
+      ],
+      "required_any": [
+        [
+          "andheri"
+        ]
+      ]
+    },
+    {
+      "id": "ahimsa-future",
+      "issuer": "ahimsa",
+      "question": "Ahimsa Industries annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": []
+    },
+    {
+      "id": "ahimsa-missing-share",
+      "issuer": "ahimsa",
+      "question": "Ahimsa Industries annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": []
+    },
+    {
+      "id": "vera-future",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": []
+    },
+    {
+      "id": "vera-missing-share",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": []
+    },
+    {
+      "id": "salasar-future",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": []
+    },
+    {
+      "id": "salasar-missing-share",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": []
+    },
+    {
+      "id": "santosh-future",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": []
+    },
+    {
+      "id": "santosh-missing-share",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": []
+    },
+    {
+      "id": "zerotest-absent",
+      "issuer": null,
+      "question": "Zerotest Aerospace annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": []
+    },
+    {
+      "id": "quasar-absent",
+      "issuer": null,
+      "question": "Quasar Example Robotics annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": []
+    },
+    {
+      "id": "fictional-absent",
+      "issuer": null,
+      "question": "Fictional Example Mining annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": []
+    },
+    {
+      "id": "imaginary-absent",
+      "issuer": null,
+      "question": "Imaginary Sample Pharma annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "method": "Targeted identity-checked issuer reviews and rights-type correction applied to the last authoritative directory; existing sector labels and archived prices retained",
+  "before": {
+    "active": 5744,
+    "classified": 5718,
+    "recent": 5665,
+    "by_source": {
+      "TradingView \u00b7 ISIN": 4204,
+      "NSE Indices \u00b7 ISIN": 1279,
+      "Community list \u00b7 provisional": 144,
+      "Issuer disclosure \u00b7 reviewed": 56,
+      "Pending": 26,
+      "Yahoo Finance \u00b7 ticker and name": 14,
+      "Business description \u00b7 provisional": 13,
+      "Issuer class \u00b7 provisional": 5,
+      "BSE code review \u00b7 provisional": 2,
+      "BSE \u00b7 ISIN": 1
+    }
+  },
+  "after": {
+    "active": 5743,
+    "classified": 5722,
+    "recent": 5664,
+    "by_source": {
+      "TradingView \u00b7 ISIN": 4204,
+      "NSE Indices \u00b7 ISIN": 1279,
+      "Community list \u00b7 provisional": 144,
+      "Issuer disclosure \u00b7 reviewed": 60,
+      "Pending": 21,
+      "Yahoo Finance \u00b7 ticker and name": 14,
+      "Business description \u00b7 provisional": 13,
+      "Issuer class \u00b7 provisional": 5,
+      "BSE code review \u00b7 provisional": 2,
+      "BSE \u00b7 ISIN": 1
+    }
+  },
+  "rights_rows_reclassified": 76,
+  "active_rights_removed": 1,
+  "issuer_reviews_applied": 4,
+  "new_issuer_reviews": 4,
+  "provisional_sectors": 164,
+  "missing_historical_equities": 79,
+  "invalid_prices": 0,
+  "duplicate_quote_keys": 0,
+  "note": "A full replay using mixed-vintage raw caches changed unrelated classifications and was discarded; only the targeted reviewed changes were published."
+}

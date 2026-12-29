@@ -37,3 +37,35 @@ OCR; extraction does not establish a verified supplier relationship by itself.
 
 Local model files, cached filings, generated vectors, and private provider
 settings are excluded from Git. Another laptop must run the setup steps.
+
+## Additional issuer transfer validation
+
+The reviewed registry `data/issuer_document_sources.json` adds four complete
+annual reports, bringing the current seven-document corpus to 1,366 passages.
+PDF fingerprints pin the reviewed inputs. New registry PDFs are cached and
+validated before publication. The sharing script accepts their exact reviewed
+source URLs without importing private account data or provider settings.
+
+The frozen twenty-case protocol is in `checks/issuer-rag-cases.json`. It includes
+eight source-page questions, four future-price questions, four missing customer
+share questions and four absent-report controls. Run:
+
+```powershell
+.venv\Scripts\python.exe scripts/evaluate_issuer_rag.py --phase regression --backend hybrid --generator qwen2.5:1.5b-instruct
+.venv\Scripts\python.exe scripts/evaluate_issuer_rag.py --phase regression --backend lexical
+```
+
+The baseline is preserved and refuses overwrite. It exposed an annual-report
+dispatch failure and cross-issuer retrieval. The revised route uses documents,
+filters issuer/fiscal scope before top-k, and rejects unsupported report names
+in the explicit leading-issuer annual-report form. This is not a universal
+entity recognizer. Pure lexical retrieval found six of eight labelled pages;
+hybrid retrieval found eight. The final full local-generation run passed 18/20
+narrow answer criteria and still produced two incomplete product summaries.
+Manual review found unrelated repetitive background after one abstention; a
+generic stop-after-abstention guard and a separate targeted follow-up address it.
+
+These reports are convenience transfer cases that became regression cases after
+fixes. Answer criteria, appended citations and small-sample success do not prove
+general factual accuracy. Stochastic answer variation remains a limitation.
+See `coverage-model-rag-validation.md` and the preserved raw evaluation files.

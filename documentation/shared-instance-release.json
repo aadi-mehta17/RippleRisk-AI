@@ -1,8 +1,9 @@
 {
   "scope": "Persistent clean public instance and automatic saved-data refresh; not permanent cloud hosting or live NSE/BSE quotes",
   "backend_tests": {
-    "passed": 132,
-    "result": "OK"
+    "passed": 139,
+    "result": "OK",
+    "latest_focused_guard_tests": 7
   },
   "frontend_tests": {
     "passed": 21,
@@ -22,7 +23,8 @@
   "public_account_preservation": "all pre-existing accounts and workspace revisions retained",
   "public_health": {
     "status": "ok",
-    "snapshot": "2026-12-28",
+    "snapshot": "2026-12-29",
+    "revision": "20c5eb09e19b686e953e",
     "reload_required": false
   },
   "first_public_maintenance_cycle": {
@@ -35,7 +37,7 @@
   },
   "public_rag": {
     "available": true,
-    "passages": 211,
+    "passages": 1366,
     "backend": "hybrid+embeddings"
   },
   "public_login_providers": {
@@ -62,8 +64,17 @@
   "filing_parser_cache_rollout": {
     "runtime_files_match": true,
     "public_accounts_and_workspace_revisions_retained": true,
-    "index_rebuild": "211 passages across 3 public documents",
+    "index_rebuild": "1366 passages across 7 reviewed public documents",
     "public_health": "ok",
     "public_rag": "hybrid+embeddings"
+  },
+  "local_rag": {
+    "available": true,
+    "passages": 1366,
+    "backend": "hybrid+embeddings"
+  },
+  "current_public_route": {
+    "http_status": 200,
+    "verified_public_health": true
   }
 }

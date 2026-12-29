@@ -1,10 +1,18 @@
-param([switch]$Stop, [switch]$RestartServer, [switch]$Update)
+param([switch]$Stop, [switch]$RestartServer, [switch]$RestartTunnel, [switch]$Update)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $local = Join-Path $root '.local'
 $statePath = Join-Path $local 'share-state.json'
 $client = Join-Path $local 'cloudflared/cloudflared.exe'
 $state = if (Test-Path -LiteralPath $statePath) { Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json } else { $null }
+$tunnelLog = if ($state) { $state.log } else { $null }
+
+function Save-ShareState([string]$Origin, $TunnelProcessId, $ServerProcessId, [string]$LogPath) {
+    $stagedState = "$statePath.$PID.tmp"
+    @{url=$Origin;tunnel_pid=$TunnelProcessId;server_pid=$ServerProcessId;log=$LogPath;temporary=$true;clean_root=$cleanRoot;private_credentials_copied=$false;accounts_persist=$true} |
+        ConvertTo-Json | Set-Content -LiteralPath $stagedState
+    Move-Item -LiteralPath $stagedState -Destination $statePath -Force
+}
 
 function Get-ShareProcess($ProcessId, [string]$Kind) {
     if (!$ProcessId) { return $null }
@@ -22,7 +30,29 @@ if ($Stop) {
     Write-Output 'Sharing stopped. Public accounts and portfolios are retained; the private local dashboard was not stopped.'
     return
 }
-if (!$RestartServer -and !$Update -and $tunnel -and $server) { Write-Output $state.url; return }
+if ($tunnel -and !$tunnelLog) {
+    # Older server-only restarts lost the log path; recover only our GUID logs.
+    $previousLog = Get-ChildItem -LiteralPath $local -Filter 'share-tunnel-*.log' |
+        Where-Object { $_.Name -match '^share-tunnel-[a-f0-9]{32}\.log$' } |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if ($previousLog) { $tunnelLog = $previousLog.FullName }
+}
+if ($tunnel -and $tunnelLog -and (Test-Path -LiteralPath $tunnelLog)) {
+    $recentLog = (Get-Content -LiteralPath $tunnelLog -Tail 25) -join "`n"
+    if ($recentLog.LastIndexOf('Tunnel not found') -gt $recentLog.LastIndexOf('Registered tunnel connection')) {
+        Write-Warning 'The temporary tunnel registration expired. Starting a new public link; public accounts are retained.'
+        $RestartTunnel = $true
+    }
+}
+if ($RestartTunnel -and $tunnel) { Stop-Process -Id $tunnel.ProcessId; $tunnel = $null }
+if (!$RestartServer -and !$RestartTunnel -and !$Update -and $tunnel -and $server) {
+    try {
+        $health = Invoke-RestMethod -Uri "$($state.url)/api/health" -TimeoutSec 15
+        if ($health.status -ne 'ok') { throw 'Unhealthy public route' }
+    } catch { throw 'The public route could not be verified. Retry when online, or use -RestartTunnel to create a new temporary link.' }
+    Write-Output $state.url
+    return
+}
 if (!(Test-Path -LiteralPath $client)) { throw 'Install the verified official cloudflared client into .local/cloudflared first.' }
 if ($server) { Stop-Process -Id $server.ProcessId; Start-Sleep -Seconds 1 }
 if (Get-NetTCPConnection -LocalPort 5190 -State Listen -ErrorAction SilentlyContinue) { throw 'Port 5190 is in use by an unexpected process.' }
@@ -58,7 +88,12 @@ if ($newCopy) {
     $index = Join-Path $local 'supplier-document-index.json'
     if (Test-Path -LiteralPath $index) {
         $pages = @(Get-Content -LiteralPath $index -Raw | ConvertFrom-Json)
-        $publicIndex = @($pages | Where-Object { $_.url -match '^https://(www\.)?(fiemindustries\.com|lumaxworld\.in|endurancegroup\.com)/' }) | ConvertTo-Json -Depth 8
+        $registry = Join-Path $root 'data/issuer_document_sources.json'
+        $approvedSources = if (Test-Path -LiteralPath $registry) { @((Get-Content -LiteralPath $registry -Raw | ConvertFrom-Json).url) } else { @() }
+        $publicIndex = @($pages | Where-Object {
+            $_.url -match '^https://(www\.)?(fiemindustries\.com|lumaxworld\.in|endurancegroup\.com)/' -or
+            $approvedSources -contains ($_.url -replace '#.*$', '')
+        }) | ConvertTo-Json -Depth 8
         [IO.File]::WriteAllText((Join-Path $cleanLocal 'supplier-document-index.json'), $publicIndex, [Text.UTF8Encoding]::new($false))
     }
     $model = Join-Path $local 'models/all-MiniLM-L6-v2'
@@ -75,14 +110,21 @@ if (!$tunnel) {
     $tunnel = Start-Process -FilePath $client -ArgumentList 'tunnel','--url','http://127.0.0.1:5190','--protocol','http2','--no-autoupdate' -WorkingDirectory $cleanRoot -WindowStyle Hidden -RedirectStandardError $tunnelLog -RedirectStandardOutput $tunnelOut -PassThru
     for ($attempt = 0; $attempt -lt 45; $attempt++) {
         if (Test-Path -LiteralPath $tunnelLog) {
-            $match = [regex]::Match([string](Get-Content -LiteralPath $tunnelLog -Raw), 'https://[a-z0-9-]+\.trycloudflare\.com')
-            if ($match.Success) { $url = $match.Value; break }
+            $logContents = Get-Content -LiteralPath $tunnelLog -Raw
+            if ($logContents) {
+                $match = [regex]::Match($logContents, 'https://[a-z0-9-]+\.trycloudflare\.com')
+                if ($match.Success) { $url = $match.Value; break }
+            }
         }
         if ($tunnel.HasExited) { throw "Tunnel failed. Inspect $tunnelLog." }
         Start-Sleep -Seconds 1
     }
     if (!$url) { Stop-Process -Id $tunnel.Id; throw "No sharing URL received. Inspect $tunnelLog." }
-} else { $tunnelLog = $state.log }
+}
+$tunnelId = if ($tunnel.PSObject.Properties.Name -contains 'ProcessId') { $tunnel.ProcessId } else { $tunnel.Id }
+# Persist the valid tunnel before optional configuration/server startup so a
+# scheduled retry can reuse it instead of leaving an unrecorded background process.
+Save-ShareState $url $tunnelId $null $tunnelLog
 
 # Only separately configured public credentials are eligible; private settings are never read.
 foreach ($setting in @(Get-ChildItem Env: | Where-Object Name -like 'RR_*')) { [Environment]::SetEnvironmentVariable($setting.Name, $null, 'Process') }
@@ -116,7 +158,6 @@ for ($attempt=0; $attempt -lt 90; $attempt++) {
     Start-Sleep -Seconds 1
 }
 if (!$listener) { throw 'Public server did not become ready; public data was retained.' }
-$tunnelId = if ($tunnel.PSObject.Properties.Name -contains 'ProcessId') { $tunnel.ProcessId } else { $tunnel.Id }
-@{url=$url;tunnel_pid=$tunnelId;server_pid=$listener.OwningProcess;log=$tunnelLog;temporary=$true;clean_root=$cleanRoot;private_credentials_copied=$false;accounts_persist=$true} | ConvertTo-Json | Set-Content -LiteralPath $statePath
+Save-ShareState $url $tunnelId $listener.OwningProcess $tunnelLog
 Write-Output $url
 Write-Output 'Public accounts are retained across restarts. Keep this laptop online. The URL changes when the tunnel restarts.'

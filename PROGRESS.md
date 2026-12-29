@@ -362,3 +362,57 @@ Public Google authorization, a public email sender, permanent hosting and a
 verified free true-live NSE/BSE redistribution source still need external setup.
 Wider relationship/fundamental coverage and independent model/RAG validation
 remain research work, alongside future observations.
+
+## Broader data coverage, actual RAG validation and model transfer
+
+Four primary annual reports supplied dated issuer business reviews. Eligible
+active equities are now 5,743 after correcting CAMLIN-RE1 to a rights
+entitlement. Seventy-six numbered rights instrument rows were corrected; four
+issuer sector reviews raised classified equities to 5,722 and reduced unknown
+sectors to 21. Existing verified labels were retained. A mixed-vintage raw
+reference replay changed unrelated assignments and was discarded.
+
+The raw-history audit scanned all 994 saved archives (497 sessions per venue).
+The 79 missing-history equities had no exact-ISIN observation in that window;
+no omitted positive-volume trade was found and no prices were filled. Provisional
+sectors remain 164. The official BSE retry added none and stopped on HTTP 403.
+
+The fixed directed GNN transferred to 114 supplier observations at six previously
+reviewed disruption dates. Training labels ended before each test event, with
+train-only scaling and three fixed seeds. The eight prior sample outcomes
+matched. Event-weighted Brier was 0.20272 for historical rate and 0.23939 for
+GNN; the baseline won production and recalls separately. Cluster uncertainty
+and leave-one-event-out comparisons are recorded. No active/frozen forecast
+model was promoted or changed.
+
+Twenty RAG questions and source-page labels were frozen before the first live
+retrieval/generation run. Four full annual reports expanded the corpus to
+1,366 passages across seven documents. The baseline exposed annual-report
+routing bypass and cross-issuer retrieval. Corrected routing, issuer/fiscal
+scope, evidence wording and abstention guards now have regression tests.
+Hybrid retrieval found eight of eight labelled pages; lexical found six. Four
+absent-report controls now abstain, versus zero initially. The final full local
+model run passed 18/20 narrow criteria, with two incomplete product summaries.
+Manual review also caught unrelated repetition after an abstention; the last
+generic guard passed seven focused tests and a separate actual-model follow-up.
+This does not upgrade the frozen full run to 20/20 or prove general accuracy.
+
+The full backend suite passed 139 tests. The original five retrieval smoke
+questions still passed. The updated 12-page report and 17-slide deck preserve
+the earlier findings and add the new comparisons, including failure limits.
+Native tables, source metrics, reopened rendering and disposable cell editing
+were checked; native PowerPoint application behavior was not tested.
+
+A still-running Quick Tunnel lost its registration. The sharing script now
+handles that failure, retains log paths, tolerates empty logs and records partial
+startup state atomically for retries. A replacement encountered DNS propagation
+delay, then public HTTP health returned 200. The updated isolated instance has
+5,743 eligible equities and hybrid retrieval over 1,366 passages. All pre-existing
+public accounts/workspace revisions survived; no private providers were copied.
+A manual scheduled-task recheck remained enabled/Ready with result 0.
+
+Exact Google OAuth and Gmail SMTP owner steps are in shared-login-setup.md.
+Show-RippleRiskShareSetup.ps1 prints the current callback and provider flags
+without reading secrets. Real public Google consent and email delivery remain
+owner-authorized steps. Broader financial/relationship coverage, independent
+held-out validation and actual future outcomes remain outstanding.

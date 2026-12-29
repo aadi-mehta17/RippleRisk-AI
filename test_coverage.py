@@ -67,3 +67,25 @@ class CoverageTests(unittest.TestCase):
         self.assertIsNone(verified_record(payload,"INE0KA601012","123456",evidence))
         self.assertIsNone(verified_record(payload,"INE000000000","543453",evidence))
         self.assertIsNone(verified_record(dict(payload,Sector="-"),"INE0KA601012","543453",evidence))
+
+    def test_numbered_rights_are_excluded_without_matching_ordinary_symbols(self):
+        from src.directory import rights_entitlements
+        frame=pd.DataFrame({"NSE":["CAMLIN-RE1","TEST-RE2","ALPHA-REITS","", "", "OLD / TEST-RE3", "TEST-REAL"],
+                            "BSE_ID":["", "", "", "RIGHTS-RE1", "PLAIN-RE1", "", ""],
+                            "BSE_group":["", "", "", "R", "A", "", ""]})
+        self.assertEqual(rights_entitlements(frame).tolist(),[True,True,False,True,False,True,False])
+
+    def test_issuer_review_preserves_existing_verified_sector_and_checks_identity(self):
+        from src.coverage import apply_issuer_reviews
+        with TemporaryDirectory() as folder:
+            path=Path(folder)/"review.csv"
+            path.write_text("ISIN,Company,Sector,Industry,Evidence,Period\n"
+                "A,Alpha Limited,Textiles,Fabrics,https://issuer.test/a,FY2025\n"
+                "B,Wrong Company,Textiles,Fabrics,https://issuer.test/b,FY2025\n"
+                "C,Gamma Ltd,Textiles,Fabrics,https://issuer.test/c,FY2025\n")
+            frame=pd.DataFrame({"ISIN":["A","B","C"],"Company":["Alpha Ltd","Beta Ltd","Gamma Ltd"],
+                "Sector":["Unclassified","Unclassified","Healthcare"],"Industry":["","","Verified"],
+                "SectorSource":["Pending","Pending","NSE Indices · ISIN"],"Evidence":["","","https://exchange.test/c"]})
+            self.assertEqual(apply_issuer_reviews(frame,path),1)
+            self.assertEqual(frame.Sector.tolist(),["Textiles","Unclassified","Healthcare"])
+            self.assertEqual(frame.Evidence.iloc[2],"https://exchange.test/c")

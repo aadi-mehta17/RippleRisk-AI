@@ -14,10 +14,12 @@ await fs.mkdir(`${build}/output`,{recursive:true});
 const source=`${build}/source.pptx`;
 try{await fs.access(source);}catch{await fs.copyFile('documentation/RippleRisk-final.pptx',source);}
 const p=await PresentationFile.importPptx(await FileBlob.load(source));
-if(p.slides.items.length===15){
- const existing=await p.inspect({select:'$.slides[13,14]',include:['id','index','elements.text']});
- if(!existing.records[0].elements.some(e=>e.text==='Newer recall forms exposed a parser gap')||!existing.records[1].elements.some(e=>e.text==='Public accounts persist through restarts'))throw Error('Unexpected existing appendix slides');
- for(const slide of [...existing.records].reverse())p.delete(slide.id);
+if([15,17].includes(p.slides.items.length)){
+ const existing=await p.inspect({select:'$.slides[*]',include:['id','index','elements.text']});
+ const appendix=existing.records.filter(s=>s.index>=13);
+ const expected=['Newer recall forms exposed a parser gap','Public accounts persist through restarts','New issuer questions exposed a routing failure','The wider supplier panel still favors the baseline'];
+ if(appendix.some((s,i)=>!s.elements.some(e=>e.text===expected[i])))throw Error('Unexpected existing appendix slides');
+ for(const slide of [...appendix].reverse())p.delete(slide.id);
 }
 if(p.slides.items.length!==13)throw Error('Expected the thirteen-slide research release before the updated appendix');
 const before=await p.inspect({select:'$.slides[*]',include:['id','index','elements.id','elements.kind','elements.text']});
@@ -57,16 +59,31 @@ tablePage('Newer recall forms exposed a parser gap',
 tablePage('Public accounts persist through restarts',
  'Source updates retain public accounts. Original private accounts and credentials remain separate',
  [['Feature','Cadence or result','State'],['Windows sign-in startup','Task result 0','Enabled'],['Saved-data synchronization','Every 15 minutes','Running'],['Browser snapshot checks','Every minute','Running'],['Public account backups','Two weekly copies','Verified']],
- 'Keep the laptop online. Public Google login, email delivery and true-live quotes still need authorized provider setup.',
+ 'The temporary tunnel recovered after expiration. Google login, email delivery and true-live quotes still need owner setup.',
  {label:'Source: RippleRisk public rollout and Windows task verification, 29 December 2026',cue:'The owner approved the ordinary-user startup task. The temporary URL can change after a tunnel restart. Browser refresh retains unsaved edits. No live price feed or permanent cloud hosting is claimed.',links:['deploy/free-sharing.md','documentation/shared-instance-release.json','documentation/shared-login-setup.md','documentation/live-feed-research.md']});
+const rag=JSON.parse(await fs.readFile('documentation/issuer-rag-regression-hybrid.json','utf8'));
+tablePage('New issuer questions exposed a routing failure',
+ 'Twenty frozen questions used four new annual reports and the actual local retriever and generator',
+ [['Check','Original','Revised'],['Labelled page in top four','8/8',`${rag.positive_hit_at_4}/8`],['Absent report rejected','0/4',`${rag.absent_document_abstention}/4`],['Narrow answer criteria','10/20',`${rag.automated_answer_criteria_passed}/20`]],
+ 'Annual-report routing and issuer filtering are fixed. Two answers omitted facts; a separate guard stops repetitive abstention text.',
+ {label:'Source: issuer-rag evaluation files and frozen twenty-case protocol',cue:'The final full run passed 18 narrow criteria, but manual review found an additional repetitive abstention. A later generic guard passed a separate live-model follow-up. These are regression cases after fixes, not general accuracy evidence. Lexical retrieval found six of eight pages; hybrid found eight. Citations do not prove entailment.',links:['documentation/coverage-model-rag-validation.md','documentation/issuer-rag-baseline-hybrid.json','documentation/issuer-rag-regression-hybrid.json','documentation/issuer-rag-abstention-followup.json']});
+const transfer=JSON.parse(await fs.readFile('documentation/gnn-transfer-evaluation.json','utf8'));
+const labels=[['historical_rate','Training historical rate'],['price_logit','Price/kind logistic'],['link_logit','Customer-link logistic'],['no_edges','No-edge neural model'],['directed_gnn','Directed GNN']];
+tablePage('The wider supplier panel still favors the baseline',
+ '114 observations at six previously reviewed disruption dates; event-weighted Brier error, lower is better',
+ [['Model','Production cuts','Recalls'],...labels.map(([key,label])=>[label,transfer.by_kind_event_weighted_brier.production[key].toFixed(5),transfer.by_kind_event_weighted_brier.recall[key].toFixed(5)])],
+ 'The historical rate wins both groups. No model was promoted; six retrospective clusters do not establish future accuracy.',
+ {label:'Source: fixed GNN transfer protocol, predictions and event-cluster evaluation',cue:'All nineteen eligible suppliers were evaluated at each date. Training labels ended before the event; scaling used training only. The eight earlier reviewed supplier outcomes matched. Customer links may be ascertained retrospectively and do not establish every recalled component maker. The exploratory paired GNN interval includes zero.',links:['documentation/gnn-transfer-evaluation.json','documentation/gnn-transfer-predictions.csv','checks/gnn-transfer-protocol.json']});
 for(const [index,slide]of p.slides.items.entries()){
  const preview=await p.export({slide,format:'png',scale:1});
  await fs.writeFile(`${build}/slide-${index+1}.png`,new Uint8Array(await preview.arrayBuffer()));
 }
-const tables=[2,3,5,6,7,9,10,13,14,15];
+const tables=[2,3,5,6,7,9,10,13,14,15,16,17];
 await(await PresentationFile.exportPptx(p)).save(`${build}/candidate.pptx`);
 const finalPath=path.join(root,`${build}/output/RippleRisk-${randomUUID()}.pptx`);
-const result=await finalizePresentation({workspaceDir:root,candidatePath:path.join(root,`${build}/candidate.pptx`),finalPath,sourcePresentationPath:path.join(root,source),requestedSlideCount:15,pythonExecutable:`${runtime}/python/python.exe`,integrityValidatorPath:`${skill}/container_tools/inspect_presentation_package_integrity.py`,layoutValidatorPath:`${skill}/container_tools/inspect_presentation_layout_geometry.py`,layoutArgs:['--expected-slide-size-emu','12192000,6858000','--cover-role','preserve',...tables.flatMap(n=>['--require-native-table-slide',String(n)])],requiredNativeTableOwnerSlides:tables,fontPolicy:{basis:'reference',families:['Arial'],referencePath:path.join(root,source),referenceSha256:createHash('sha256').update(await fs.readFile(source)).digest('hex')},verifyArtifactToolImport:true,receiptPath:path.join(root,`${build}/final-validation.json`)});
+const receiptPath=path.join(root,`${build}/validation-${randomUUID()}.json`);
+const result=await finalizePresentation({workspaceDir:root,candidatePath:path.join(root,`${build}/candidate.pptx`),finalPath,sourcePresentationPath:path.join(root,source),requestedSlideCount:17,pythonExecutable:`${runtime}/python/python.exe`,integrityValidatorPath:`${skill}/container_tools/inspect_presentation_package_integrity.py`,layoutValidatorPath:`${skill}/container_tools/inspect_presentation_layout_geometry.py`,layoutArgs:['--expected-slide-size-emu','12192000,6858000','--cover-role','preserve',...tables.flatMap(n=>['--require-native-table-slide',String(n)])],requiredNativeTableOwnerSlides:tables,fontPolicy:{basis:'reference',families:['Arial'],referencePath:path.join(root,source),referenceSha256:createHash('sha256').update(await fs.readFile(source)).digest('hex')},verifyArtifactToolImport:true,receiptPath});
 console.log(JSON.stringify(result));
 if(result.packageIntegrity.status!=='pass')throw Error('Presentation finalization failed');
+await fs.copyFile(receiptPath,`${build}/final-validation.json`);
 await fs.copyFile(finalPath,'documentation/RippleRisk-final.pptx');

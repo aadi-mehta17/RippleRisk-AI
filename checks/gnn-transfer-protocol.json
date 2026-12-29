@@ -1,0 +1,11 @@
+{
+  "protocol": "Fixed expanding-window transfer over all eligible suppliers at the six previously reviewed product-study events; no test-driven tuning",
+  "training": "Only customer-share panel labels ending strictly before each test event; fit scaling on that training subset",
+  "architecture": "Existing two-layer native PyTorch directed model and identical no-edge ablation",
+  "seeds": [7, 19, 31],
+  "epochs": 150,
+  "label": "Supplier underperforms NIFTY_AUTO by more than five percentage points over the next twenty available sessions",
+  "comparators": ["training historical rate", "price and disruption-kind logistic", "price plus recorded customer-link logistic", "no-edge neural model"],
+  "aggregation": "Equal event weights; production and recall separately; event-cluster resampling and leave-one-event-out differences",
+  "decision": "Diagnostic transfer only; active/frozen model and prospective predictions remain unchanged"
+}

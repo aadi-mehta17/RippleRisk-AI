@@ -5,6 +5,21 @@ from pathlib import Path
 import pandas as pd
 from .daily import DAILY, DATA
 from .profiles import fallback, normalize
+from .directory import rights_entitlements
+
+def apply_issuer_reviews(directory, reviews):
+    """Promote only unresolved/provisional labels with exact issuer identity."""
+    records = pd.read_csv(reviews, dtype=str, keep_default_na=False).set_index("ISIN", verify_integrity=True)
+    changed = 0
+    eligible = directory.Sector.eq("Unclassified") | directory.SectorSource.str.contains("provisional")
+    for index, row in directory[eligible & directory.ISIN.isin(records.index)].iterrows():
+        evidence = records.loc[row.ISIN]
+        if (normalize(evidence.Company) == normalize(row.Company) and evidence.Sector and
+                evidence.Evidence.startswith("https://") and evidence.Period):
+            directory.loc[index, ["Sector", "Industry", "SectorSource", "Evidence"]] = [
+                evidence.Sector, evidence.Industry, "Issuer disclosure · reviewed", evidence.Evidence]
+            changed += 1
+    return changed
 
 
 def classify(d, raw):
@@ -57,7 +72,7 @@ def classify(d, raw):
     if bse_path.exists():
         for i,r in d[d.SectorSource.eq("BSE · ISIN")].iterrows():
             d.at[i,"Evidence"]=bse.loc[(r.ISIN,r.BSE),"Evidence"]
-    rights=(d.BSE_group.eq("R") & d.BSE_ID.str.endswith("-RE")) | d.NSE.str.endswith("-RE")
+    rights=rights_entitlements(d)
     d.loc[rights,"Type"]="Rights entitlement"
     # Alternate IN9 equity classes are distinct securities. Never combine prices.
     alternate=d.ISIN.str.startswith("IN9") & d.Type.str.startswith("Other")

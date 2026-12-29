@@ -28,7 +28,7 @@ the report. Installing a named technology does not establish model validity.
 
 Current deliverables include source code, study tables, documentation PDFs,
 presentation files, demo/viva notes, reproducible RAG setup and deployment
-instructions. The final ten-page report and fifteen-slide deck now describe
+instructions. The final twelve-page report and seventeen-slide deck now describe
 the release checks, newer filing regressions and approved Windows sign-in
 startup. `fresh-setup-check.json` records an independent Windows
 environment install and offline model retrieval. `gnn-error-analysis.json`
@@ -36,3 +36,11 @@ records event, disruption-type and calibration results; the baseline remains
 better supported. A clean temporary public tunnel is running. Permanent
 hosting, public provider authorization, wider evidence coverage and future
 market outcomes remain outstanding; see the current gap audit above.
+
+The latest [validation addendum](coverage-model-rag-validation.md) records four
+dated issuer sector reviews, the numbered-rights correction, 994 raw archive
+checks, a 114-observation/six-event GNN transfer and twenty actual RAG questions.
+The historical-rate model still wins; two generated answers remain incomplete.
+These changes do not establish general predictive or RAG accuracy. The updated
+clean public instance passed health and account-retention checks after a tunnel
+expiration/DNS recovery. Google/email setup still requires owner authorization.

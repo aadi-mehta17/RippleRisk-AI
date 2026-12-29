@@ -1,7 +1,7 @@
 {
   "retriever": {
     "available": true,
-    "passages": 211,
+    "passages": 1366,
     "backend": "hybrid+embeddings"
   },
   "evaluation_type": "development smoke questions; not held-out validation",
@@ -16,7 +16,7 @@
         "https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=5"
       ],
       "hit_at_4": true,
-      "top_score": 0.3925
+      "top_score": 0.38267
     },
     {
       "question": "Fiem transcript on Suzuki Access tail lamp winkers mirrors",
@@ -27,7 +27,7 @@
         "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6"
       ],
       "hit_at_4": true,
-      "top_score": 0.39161
+      "top_score": 0.3803
     },
     {
       "question": "Lumax investor presentation customer concentration",
@@ -39,7 +39,7 @@
         "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=19"
       ],
       "hit_at_4": true,
-      "top_score": 0.19754
+      "top_score": 0.1824
     },
     {
       "question": "Endurance document: what hardware is delivered for Bajaj's electric scooter Chetak?",
@@ -51,7 +51,7 @@
         "https://www.endurancegroup.com/wp-content/uploads/2022/11/12-08-2021-Conference-Call-Transcript-Q1-FY-2022.pdf#page=10"
       ],
       "hit_at_4": true,
-      "top_score": 0.2979
+      "top_score": 0.28856
     },
     {
       "question": "Fiem filing: which lights and rear-view equipment are fitted to the Suzuki Access?",
@@ -60,10 +60,10 @@
         "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=17",
         "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=6",
         "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=10",
-        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=5"
+        "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf#page=11"
       ],
       "hit_at_4": true,
-      "top_score": 0.30721
+      "top_score": 0.29901
     }
   ],
   "hit_rate_at_4": 1.0
