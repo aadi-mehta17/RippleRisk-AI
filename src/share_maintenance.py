@@ -50,9 +50,11 @@ def read_status(root=ROOT):
 
 def git(source, *args):
     # Provider settings are unnecessary for public Git reads.
-    env = {k: v for k, v in os.environ.items() if not k.startswith("RR_")}
+    env = {k: v for k, v in os.environ.items() if not k.startswith("RR_")
+           and k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "RIPPLERISK_API_TOKEN"}}
+    env.update(GIT_TERMINAL_PROMPT="0", GCM_INTERACTIVE="Never")
     return subprocess.run(["git", "-C", str(source), *args], env=env,
-                          check=True, capture_output=True, timeout=90).stdout
+                          cwd=source, check=True, capture_output=True, timeout=90).stdout
 
 
 def allowed(name):

@@ -1,0 +1,27 @@
+{
+  "scope": "Persistent clean public instance and automatic saved-data refresh; not permanent cloud hosting or live NSE/BSE quotes",
+  "backend_tests": {"passed": 126, "result": "OK"},
+  "frontend_tests": {"passed": 21, "typescript": "passed", "production_build": "passed"},
+  "browser_checks": {
+    "isolated_account_widths": [390, 1366],
+    "automatic_catalog_revision_refresh": "passed with a simulated newer health revision",
+    "unsaved_workspace_retention": "passed",
+    "returning_password_login": "passed",
+    "public_mobile_login_page": "passed without creating a public test account"
+  },
+  "public_account_preservation": "all pre-existing accounts and workspace revisions retained",
+  "public_health": {"status": "ok", "snapshot": "2026-12-28", "reload_required": false},
+  "first_public_maintenance_cycle": {
+    "market": "ok",
+    "prospective": "ok",
+    "rag": "ok",
+    "backups_checked": 2,
+    "changed_files": 0,
+    "note": "The already-current snapshot was checked; this is not evidence of newly available market sessions"
+  },
+  "public_rag": {"available": true, "passages": 211, "backend": "hybrid+embeddings"},
+  "public_login_providers": {"password": true, "google": false, "email_delivery": false},
+  "windows_logon_task": "not registered: explicit approval required by automatic review",
+  "live_quote_feed": "not configured: no verified free public-redistribution source",
+  "limits": ["Laptop must stay online", "Tunnel restart changes the link", "Cloud storage is not provisioned", "No claim of general RAG or predictive accuracy"]
+}

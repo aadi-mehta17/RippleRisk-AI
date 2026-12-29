@@ -304,8 +304,20 @@ retains account tables during market rebuilds, and maintains public ledgers,
 filing retrieval and configured opt-in saved-close alerts. Failed steps report
 their state without exposing credentials. Rolling backups and a disposable
 restore were checked. Open browser tabs compare revisions every minute and
-retain unsaved edits when refreshing data. Nine focused backend tests and real
+retain unsaved edits when refreshing data. Ten focused backend tests and real
 Chrome checks at 390/1366 pixels passed. Dedicated public Google/SMTP setup and
 an ordinary-user Windows logon starter are supplied; real public OAuth consent
 and sender authorization still need the owner. Free true-live redistribution
 research is recorded in `documentation/live-feed-research.md`.
+
+The public rollout retained all pre-existing accounts and workspace revisions.
+Its first refresh completed market, prospective-ledger and RAG steps, verified
+two public database backups, and exposed the updated login guidance. The public
+retriever reports 211 passages with hybrid embeddings. All 126 backend tests,
+21 frontend tests, TypeScript/build, and shared-refresh browser checks passed.
+A full-suite Git subprocess interaction was fixed by isolating inherited Git
+environment settings and using explicit subprocess working directories.
+The optional Windows sign-in startup task is prepared but **not registered**:
+automatic approval review requires explicit consent for reopening a public
+tunnel at future sign-ins. Existing manual sharing and its refresh worker run
+without that task. Google/email public provider setup still needs the owner.

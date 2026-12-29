@@ -1,6 +1,7 @@
 from contextlib import closing
 import io
 import json
+import os
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -17,7 +18,12 @@ from src import share_maintenance as share
 
 
 def git(root, *args):
-    return subprocess.run(['git', '-C', str(root), *args], check=True, capture_output=True).stdout
+    env={k:v for k,v in os.environ.items() if not k.startswith('RR_') and k not in {'GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','RIPPLERISK_API_TOKEN'}}
+    env.update(GIT_TERMINAL_PROMPT='0',GCM_INTERACTIVE='Never')
+    result=subprocess.run(['git', '-C', str(root), *args], cwd=root, env=env, capture_output=True, timeout=60)
+    if result.returncode:
+        raise RuntimeError(result.stderr.decode(errors='replace'))
+    return result.stdout
 
 
 class SharedMaintenanceTests(TestCase):
@@ -106,6 +112,12 @@ class SharedMaintenanceTests(TestCase):
                 source.backup(dest)
                 self.assertEqual(dest.execute('PRAGMA quick_check').fetchone()[0],'ok')
                 self.assertEqual(dest.execute('SELECT email FROM accounts').fetchone()[0],'public@example.test')
+
+    def test_git_reads_ignore_unrelated_repository_environment(self):
+        with TemporaryDirectory() as folder:
+            source,_=self.fixture(folder)
+            with patch.dict(os.environ,{'GIT_DIR':'missing-repository','GIT_WORK_TREE':'missing-tree','GIT_INDEX_FILE':'missing-index','RR_SMTP_PASSWORD':'not-for-git'}):
+                self.assertEqual(share.git(source,'rev-parse','--show-toplevel').decode().strip().replace('\\','/'),str(source).replace('\\','/'))
 
     def test_refresh_failure_is_reported_without_exposing_exception_or_credentials(self):
         with TemporaryDirectory() as folder:

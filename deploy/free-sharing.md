@@ -44,6 +44,9 @@ a disposable backup copy, not by replacing the running user database.
 `scripts/Register-RippleRiskShare.ps1` installs an ordinary-user Windows logon
 task that starts sharing after Windows sign-in. It does not make the laptop
 an always-on cloud host. Run the sharing script to print the new current link.
+This optional task has **not** been enabled: automatic approval review requires
+explicit owner approval because each future sign-in would reopen a public
+tunnel. Manual startup and the running instance's data refresh are unaffected.
 
 For Google, use `scripts/Configure-RippleRiskShare.ps1 -Provider Google`.
 It prints the exact current redirect URI and stores only newly supplied public
