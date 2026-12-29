@@ -1,22 +1,22 @@
 {
   "NSE": {
-    "checked": 3267,
-    "quotes": 3262,
-    "unmapped": 0,
+    "checked": 3266,
+    "quotes": 3250,
+    "unmapped": 11,
     "no_price": 5,
     "failed": 0,
-    "latest_quote_date": "2026-12-28",
-    "latest_date_quotes": 3262,
+    "latest_quote_date": "2026-12-29",
+    "latest_date_quotes": 3250,
     "undated_quotes": 0
   },
   "BSE": {
-    "checked": 4892,
-    "quotes": 4856,
-    "unmapped": 3,
-    "no_price": 33,
+    "checked": 4891,
+    "quotes": 4855,
+    "unmapped": 4,
+    "no_price": 32,
     "failed": 0,
-    "latest_quote_date": "2026-12-28",
-    "latest_date_quotes": 4856,
+    "latest_quote_date": "2026-12-29",
+    "latest_date_quotes": 4855,
     "undated_quotes": 0
   }
 }
