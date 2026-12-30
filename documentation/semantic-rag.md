@@ -80,3 +80,5 @@ index. Two naturally scanned pages exposed spacing and numeric-punctuation
 errors; the strict original 0/2 result and review flags remain. Financial pilot
 values are visually source-reviewed, not automatically imported OCR numbers.
 See `dec29-price-rag-followup.md` for the complete follow-up and limitations.
+
+The later OCR upgrade uses a pinned English recognizer plus a restricted numeric-only crop retry, retaining original readings and review flags. Both known scan regressions now pass, after preserving the earlier 0/2 result; the first English run on three additional labelled pages passed 3/3. Unreviewed OCR is quarantined from automatic RAG indexing, including partial OCR from failed runs. See `ocr-coverage-model-followup.md` for the scope and limits.

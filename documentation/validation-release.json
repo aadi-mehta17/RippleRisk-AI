@@ -48,5 +48,6 @@
     "result": 0,
     "existing_link_reused": true
   },
-  "latest_followup": "dec29-followup-release.json"
+  "latest_followup": "ocr-coverage-model-followup.md",
+  "public_auth_validation": "public-auth-validation.json"
 }

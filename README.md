@@ -214,3 +214,5 @@ The graph experiment uses one directed customer-to-supplier step, four hidden un
 For local extraction evaluation, run scripts/evaluate_supplier_extraction.py with the configured Ollama model, then scripts/extract_supplier_statements.py and scripts/compare_supplier_extraction.py. The five development cases use two vehicles and contain two positives. Exact management statements recovered both positives. The LLM with source-quote verification missed both. A separate blind set is needed before unattended graph updates.
 
 Endurance management linked Chetak volumes to its Bajaj business in February 2024. An analyst listed individual Chetak parts in August 2021. The product study records the vehicle-level relationship only.
+
+The next [OCR, coverage and supplier-transfer follow-up](documentation/ocr-coverage-model-followup.md) records the pinned English recognizer, conservative numeric retry, unreviewed-scan quarantine, 65 reviewed sectors and the fixed supplier-holdout experiment.

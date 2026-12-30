@@ -79,6 +79,19 @@ if ($newCopy -or $Update) {
 }
 $cleanLocal = Join-Path $cleanRoot '.local'
 New-Item -ItemType Directory -Path $cleanLocal -Force | Out-Null
+if ($newCopy -or $Update) {
+    # Public model weights only; never copy a general .local directory.
+    $englishOcr = Join-Path $local 'models/en_PP-OCRv3_rec_infer.onnx'
+    if (Test-Path -LiteralPath $englishOcr) {
+        $expectedOcrHash = 'ef7abd8bd3629ae57ea2c28b425c1bd258a871b93fd2fe7c433946ade9b5d9ea'
+        if ((Get-FileHash -LiteralPath $englishOcr -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expectedOcrHash) {
+            throw 'The optional public English OCR model failed checksum verification.'
+        }
+        $publicModels = Join-Path $cleanLocal 'models'
+        New-Item -ItemType Directory -Path $publicModels -Force | Out-Null
+        Copy-Item -LiteralPath $englishOcr -Destination $publicModels -Force
+    }
+}
 $marker = Join-Path $cleanLocal 'public-instance.json'
 if (!(Test-Path -LiteralPath $marker)) {
     # Adopt only the earlier approved public instance, never the private database.

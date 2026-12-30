@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-30T06:58:59.344987+00:00",
+  "public_origin": "https://screensavers-precipitation-forget-epinions.trycloudflare.com",
+  "google_configured": true,
+  "password_login_configured": true,
+  "email_configured": true,
+  "google_scopes": [
+    "openid",
+    "email"
+  ],
+  "live_existing_account_google_link": "passed after owner password sign-in and explicit linking confirmation",
+  "live_google_only_returning_login": "passed after sign-out without entering a RippleRisk password",
+  "google_first_new_user": "isolated integration test passed with a mocked verified Google identity; not a live second-account test",
+  "credential_storage": "Dedicated public settings encrypted for the Windows user; no private provider settings imported",
+  "smtp_test_message": "accepted by Gmail SMTP and found by exact unique subject/reference in the real Gmail Inbox",
+  "recovery_endpoint_http": 200,
+  "recovery_message": "found in the real Gmail Inbox with the current public origin",
+  "password_reset_executed": false,
+  "account_email_verified": "Google verified identity; separate email-token confirmation covered by isolated integration tests",
+  "public_accounts_and_workspace_revisions_preserved": true,
+  "limits": [
+    "SMTP acceptance alone was not treated as inbox delivery",
+    "No public app password, client secret, reset token or personal sender address is included in this record",
+    "A changed temporary tunnel origin requires updating the Google callback and reapplying its origin binding"
+  ]
+}

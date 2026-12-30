@@ -1,5 +1,7 @@
 # Exact owner steps for public Google login and email
 
+The current shared instance has passed live Google linking/Google-only login and real Gmail Inbox delivery of both a test message and a password-recovery message. See `public-auth-validation.json`. These instructions remain the reconfiguration guide when the tunnel or sender changes.
+
 Password login and saved public accounts already work. The original private
 installation's providers do not configure the clean public copy. Authorize the
 public settings below. Keep secrets out of chat and GitHub.
@@ -27,7 +29,7 @@ it. This status command reads no credentials.
    email and developer contact email.
 3. Under **Audience**, use the external/testing setup for a demo shared with
    other Google accounts. Add your own address and each intended tester under
-   **Test users**. Personal-mode applications only work for their owner.
+   **Test users**. Personal-mode applications only work for their owner. For the current basic `openid email` sign-in request, Google documents an exception to the Testing user-list and seven-day-expiry restrictions; adding broader scopes removes that exception. See [Manage App Audience](https://support.google.com/cloud/answer/15549945?hl=en).
 4. Under **Data Access**, configure only `openid` and `email`. This application
    does not need Gmail inbox access for login.
 5. Under **Clients**, create a **Web application** OAuth client. Add the exact
@@ -109,3 +111,5 @@ Provider flags prove configuration presence, not consent or inbox delivery.
 
 Public settings never import `.local/provider-settings.clixml`. Public accounts
 and backups stay separate and survive server restarts.
+
+New Google users can enter directly without password signup. A pre-existing password account requires a one-time authenticated Google link to preserve its identity and workspace; subsequent Google-only logins work. The live returning-user path and isolated new-Google-user path were both checked.

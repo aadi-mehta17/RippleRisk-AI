@@ -1,7 +1,7 @@
 {
   "scope": "Persistent clean public instance and automatic saved-data refresh; not permanent cloud hosting or live NSE/BSE quotes",
   "backend_tests": {
-    "passed": 157,
+    "passed": 167,
     "result": "OK"
   },
   "frontend_tests": {
@@ -76,5 +76,14 @@
     "http_status": 200,
     "verified_public_health": true
   },
-  "latest_followup": "dec29-followup-release.json"
+  "latest_followup": "ocr-coverage-model-followup.md",
+  "public_auth_validation": "public-auth-validation.json",
+  "current_provider_status": {
+    "google": true,
+    "email": true,
+    "password": true,
+    "live_google_login_verified": true,
+    "actual_inbox_delivery_verified": true,
+    "actual_recovery_inbox_delivery_verified": true
+  }
 }

@@ -1,0 +1,167 @@
+{
+  "protocol": "Literal lower-case phrases with whitespace normalized and commas ignored; no post-hoc correction of text or labels. Known two-page score remains historical. Three transfer pages visually labelled before first OCR.",
+  "recognizer_sha256": "ef7abd8bd3629ae57ea2c28b425c1bd258a871b93fd2fe7c433946ade9b5d9ea",
+  "historical_baseline": "documentation/natural-scan-baseline.json (0/2, preserved)",
+  "cases": [
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=44",
+      "page": 44,
+      "cohort": "known regression",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "balance sheet": true,
+        "hundreds": true,
+        "42,488.30": false
+      },
+      "passed": false,
+      "ambiguous_numeric_tokens": [
+        "1.703.41",
+        "1.999.35",
+        "3.912.66",
+        "31.03.2025",
+        "31.03.2026",
+        "42.488.30",
+        "43.410.23"
+      ]
+    },
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=51",
+      "page": 51,
+      "cohort": "known regression",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "did not have any borrowings": true,
+        "no borrowing costs": true
+      },
+      "passed": true,
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=45",
+      "page": 45,
+      "cohort": "first OCR after visual labels",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "profit and loss": false,
+        "hundreds": true,
+        "9,729.97": true
+      },
+      "passed": false,
+      "ambiguous_numeric_tokens": [
+        "21.05.2026",
+        "31.03.2025"
+      ]
+    },
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=45",
+      "page": 45,
+      "cohort": "first OCR after visual labels",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "profit and loss": true,
+        "hundreds": true,
+        "9,729.97": true
+      },
+      "passed": true,
+      "ambiguous_numeric_tokens": [
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    },
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=50",
+      "page": 50,
+      "cohort": "first OCR after visual labels",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "deferred tax": true,
+        "straight-line basis": false,
+        "30 years": true,
+        "3 years": false
+      },
+      "passed": false,
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=50",
+      "page": 50,
+      "cohort": "first OCR after visual labels",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "deferred tax": true,
+        "straight-line basis": true,
+        "30 years": true,
+        "3 years": true
+      },
+      "passed": true,
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "sihora",
+      "source": "https://sihoragroup.com/wp-content/uploads/2026/09/Sihora-Annual-Report_2025-26.pdf#page=1",
+      "page": 1,
+      "cohort": "first OCR after visual labels",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "annual report": true,
+        "woven elastic": true,
+        "zipper": true,
+        "garment accessories": true
+      },
+      "passed": true,
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "sihora",
+      "source": "https://sihoragroup.com/wp-content/uploads/2026/09/Sihora-Annual-Report_2025-26.pdf#page=1",
+      "page": 1,
+      "cohort": "first OCR after visual labels",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "annual report": true,
+        "woven elastic": true,
+        "zipper": true,
+        "garment accessories": true
+      },
+      "passed": true,
+      "ambiguous_numeric_tokens": []
+    }
+  ],
+  "summary": {
+    "first OCR after visual labels / bundled": {
+      "passed": 1,
+      "total": 3
+    },
+    "first OCR after visual labels / english": {
+      "passed": 3,
+      "total": 3
+    },
+    "known regression / english": {
+      "passed": 1,
+      "total": 2
+    }
+  },
+  "limits": "Small convenience sample. Development pages are regressions; transfer includes two further pages from that report and one new issuer cover. Recognition does not verify numbers, signs, columns or units. No OCR output enters financial features automatically."
+}

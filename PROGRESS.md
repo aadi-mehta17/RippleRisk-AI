@@ -462,3 +462,49 @@ was not tested. See dec29-price-rag-followup.md and dec29-followup-release.json.
 Google OAuth, actual public SMTP delivery, permitted true-live data and stable
 hosting still require provider/owner setup; broader independent validation and
 future observed sessions remain outstanding.
+
+
+## OCR, coverage and supplier holdout; public providers verified 30 December
+
+The pinned English recognizer passed three newly labelled original scan pages
+on its first run (3/3 versus 1/3 bundled). A generic numeric-only crop retry then
+repaired the remaining cash punctuation regression without changing digits,
+sign or decimal places; original readings/confidences remain recorded. Both
+known scans now pass, while the historical 0/2 baseline remains unchanged.
+Unreviewed OCR is quarantined from automatic RAG indexing; mixed PDFs keep
+native pages searchable and failed OCR cannot admit partial scans. Five small
+convenience pages do not establish general OCR/table accuracy.
+
+Two further issuer annual-report business reviews (Sihora and Infra) raise
+reviewed labels to 65 and reduce unknown sectors to 16. The exact-ISIN audit
+still finds 78 missing histories across 996 archives; no prices were imputed.
+Three visually verified Sihora cash/assets/equity records with explicit lakh
+units expand the financial pilot to seven records across two issuers. Review
+timestamps exclude them from earlier backtests; active/frozen models are unchanged.
+TMT DNS and Carnation HTTP 406 failures did not trigger label promotions.
+
+The fixed supplier-holdout logistic check excludes every test issuer from all
+earlier completed-label training rows: 114 observations, nineteen suppliers,
+six reviewed events. Historical rate remains best for production and recalls:
+overall Brier 0.20040 versus 0.21603 price/kind and 0.21601 with recorded links.
+This is not new-event/prospective evidence and does not retrain the GNN.
+All 167 backend tests and the generated-scan manufacturer check passed.
+
+Following the owner's explicit priority order, public OAuth/email setup was
+completed before the document/GitHub/dashboard release. A separate public Google
+client was created; the owner rotated its secret and disabled the superseded
+one. The rotated configuration is saved only in Windows-user-encrypted public
+settings. Real authenticated account linking and Google-only returning login
+passed. New-Google-user direct entry passed the isolated account-provider test.
+Password-first registration is not required for a new Google identity.
+
+The owner created a separate Gmail app password and entered it into a hidden
+local prompt. The initial Windows PowerShell module-load failure was corrected
+by launching the bundled PowerShell 7 host after a dummy encrypted round-trip
+preflight. No private provider settings were reused. A unique SMTP test and an
+actual recovery message both reached the owner's real Gmail Inbox. No reset
+link was opened and no password was changed. Public Google/email/password flags
+are all true; existing public accounts and workspace revisions survived restarts.
+The 12-page report and 17-slide deck are updated with scoped results and limits.
+Remaining owner/service needs are a permitted true-live public feed, deferred
+stable hosting and physical device checks; future observed sessions must elapse.

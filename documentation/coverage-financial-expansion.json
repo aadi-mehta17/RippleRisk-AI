@@ -1,0 +1,38 @@
+{
+  "reviewed_at": "2026-12-29T15:25:11.644550+00:00",
+  "sector_reviews_added": 2,
+  "unclassified_before": 18,
+  "unclassified_after": 16,
+  "issuer_reviewed": 65,
+  "financial_issuers": 2,
+  "financial_records": 7,
+  "new_financial_source_page": 37,
+  "new_financial_unit": "INR_lakhs",
+  "new_financial_values_inr": {
+    "cash_and_cash_equivalents": "505000.00",
+    "total_assets": "194721000.00",
+    "total_equity": "160441000.00"
+  },
+  "earlier_backtests_exclude_current_reviews": true,
+  "source_sha256": {
+    "sihora": "fda783acb0522b86bfa06c40b0886c33704f19ab5a0834e65bcb1b204bd594fd",
+    "infra": "bce3b139b6436f6f8eef8c931f584c4435de962a1763a3445a92d01df734bc78"
+  },
+  "sources": [
+    "https://sihoragroup.com/wp-content/uploads/2026/09/Sihora-Annual-Report_2025-26.pdf#page=4",
+    "https://www.infra.co.in/pdf/Final_Annual%20Report%20Final%20FY%2025-26.pdf#page=65"
+  ],
+  "limits": "Reviewed issuer identity and business descriptions; not official exchange sector codes. Seven manually reviewed financial records across only two issuers, no automatic OCR import or active-model retraining. Missing historical trade observations remain absent.",
+  "unpromoted_followups": [
+    {
+      "issuer": "TMT India Ltd",
+      "url": "https://www.tmtindia.in/agm.html",
+      "outcome": "DNS resolution failure; label unchanged"
+    },
+    {
+      "issuer": "Carnation Industries Ltd",
+      "url": "https://www.carnation.org.in/",
+      "outcome": "HTTP 406; label unchanged"
+    }
+  ]
+}

@@ -49,3 +49,7 @@ The historical-rate model still wins; two generated answers remain incomplete.
 These changes do not establish general predictive or RAG accuracy. The updated
 clean public instance passed health and account-retention checks after a tunnel
 expiration/DNS recovery. Google/email setup still requires owner authorization.
+
+The later OCR/coverage follow-up records 65 reviewed issuer labels, 16 remaining unknown sectors, seven financial records across two issuers, conservative OCR retry and unreviewed-scan quarantine. Supplier-holdout logistic validation still favors the historical rate. These scoped improvements do not establish broad OCR or future predictive accuracy.
+
+The current public instance also passed dedicated Google account linking and Google-only login, plus real Inbox receipt for a unique SMTP test and a recovery email. No password was changed. See public-auth-validation.json; temporary-domain callback changes still require reconfiguration.

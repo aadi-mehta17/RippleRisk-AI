@@ -1,0 +1,43 @@
+{
+  "backend_tests": 167,
+  "backend_result": "OK",
+  "frontend_source_changed": false,
+  "frontend_previous_tests": 21,
+  "ocr_original_baseline": {
+    "passed": 0,
+    "total": 2,
+    "preserved": true
+  },
+  "first_english_transfer": {
+    "passed": 3,
+    "total": 3,
+    "bundled_passed": 1
+  },
+  "final_known_regressions": {
+    "passed": 2,
+    "total": 2
+  },
+  "unreviewed_ocr_auto_indexed": false,
+  "production_rag_passages": 1366,
+  "issuer_reviewed_sectors": 65,
+  "unclassified_equities": 16,
+  "provisional_sectors": 164,
+  "missing_history_equities": 78,
+  "financial_records": 7,
+  "financial_issuers": 2,
+  "supplier_holdout_observations": 114,
+  "supplier_holdout_events": 6,
+  "active_or_frozen_model_changed": false,
+  "public_google_login_verified": true,
+  "public_smtp_inbox_delivery_verified": true,
+  "public_recovery_inbox_delivery_verified": true,
+  "source_failures_not_bypassed": [
+    "TMT DNS resolution",
+    "Carnation HTTP 406"
+  ],
+  "limits": [
+    "Five convenience OCR pages do not establish general recognition or table accuracy",
+    "Supplier holdout reuses reviewed event dates; historical rate still wins both disruption kinds",
+    "A permitted true-live feed, wider independent evidence and actual later sessions remain outstanding"
+  ]
+}

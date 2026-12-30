@@ -6,6 +6,18 @@ from tempfile import TemporaryDirectory
 from unittest.mock import Mock
 @unittest.skipUnless(importlib.util.find_spec('pypdf'), 'Optional PDF extraction dependency unavailable')
 class FilingIngestionTests(unittest.TestCase):
+    def test_mixed_native_and_ocr_pages_keep_only_native_text_searchable(self):
+        from src.filing_ingestion import searchable_pages
+        result = {'status':'ocr_extracted', 'pages':['Native disclosure','Unreviewed OCR amount'],
+                  'ocr':{'pages':[{'page':2}]}}
+        self.assertEqual(searchable_pages(result), [(1,'Native disclosure')])
+        self.assertEqual(searchable_pages({'status':'ocr_extracted','pages':['Legacy OCR without provenance']}), [])
+
+    def test_failed_extraction_cannot_admit_partial_ocr_to_search(self):
+        from src.filing_ingestion import searchable_pages
+        self.assertEqual(searchable_pages({'status':'ocr_failed','pages':['Partial scan result']}), [])
+        self.assertEqual(searchable_pages({'status':'partial_text','pages':['Native page','']}), [(1,'Native page')])
+
     def payload(self):
         from pypdf import PdfWriter
         writer=PdfWriter();writer.add_blank_page(width=100,height=100)

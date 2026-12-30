@@ -1,0 +1,73 @@
+"""Original image-only pages, frozen labels and separately reported OCR cohorts."""
+from pathlib import Path
+import argparse
+import hashlib
+import io
+import json
+import sys
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.filing_ingestion import cached_pdf, extract_pdf
+from src.ocr_models import verified_model, SHA256
+
+
+def evaluate(download=False):
+    from pypdf import PdfReader, PdfWriter
+    manifest = json.loads((ROOT/'checks/natural-scan-transfer.json').read_text())
+    if not verified_model():
+        raise ValueError('Run scripts/setup_ocr.py before comparing recognizers')
+    results = []
+    cache = ROOT/'.local/new-issuer-review'
+    for case in manifest['cases']:
+        path = cache/(case['issuer']+'.pdf')
+        if download:
+            cached_pdf(case['url'], path)
+        payload = path.read_bytes()
+        if hashlib.sha256(payload).hexdigest() != case['sha256']:
+            raise ValueError('Source PDF changed; freeze new labels rather than overwrite this check')
+        writer = PdfWriter()
+        writer.add_page(PdfReader(io.BytesIO(payload)).pages[case['page']-1])
+        buffer = io.BytesIO();writer.write(buffer)
+        page = buffer.getvalue()
+        native = extract_pdf(page)
+        if native['status'] != 'ocr_required':
+            raise ValueError('Expected an original image-only page')
+        backends = ['english'] if case['cohort']=='known regression' else ['bundled', 'english']
+        for backend in backends:
+            if backend == 'bundled':
+                with patch('src.ocr_models.verified_model', return_value=None):
+                    extracted = extract_pdf(page, ocr=True)
+            else:
+                extracted = extract_pdf(page, ocr=True)
+            text = ' '.join(' '.join(extracted['pages']).lower().split()).replace(',', '')
+            labels = {label: label.lower().replace(',', '') in text for label in case['expected']}
+            audit = extracted.get('ocr', {})
+            results.append({'issuer': case['issuer'], 'source': case['url']+f"#page={case['page']}",
+                            'page': case['page'], 'cohort': case['cohort'], 'backend': backend,
+                            'status': extracted['status'], 'review_required': extracted['review_required'],
+                            'label_checks': labels, 'passed': all(labels.values()),
+                            'numeric_retries': [retry for p in audit.get('pages', []) for retry in p.get('numeric_retries', [])],
+                            'ambiguous_numeric_tokens': [token for p in audit.get('pages', [])
+                                                         for token in p['ambiguous_numeric_tokens']]})
+            (cache/f"{case['issuer']}-{case['page']}-{backend}-audit.json").write_text(json.dumps(extracted))
+    report = {'protocol': manifest['label_policy'], 'recognizer_sha256': SHA256,
+              'stage': 'Regression after generic numeric-only crop retry; first English transfer run preserved separately',
+              'first_english_run': 'documentation/natural-scan-english-first-pass.json',
+              'historical_baseline': 'documentation/natural-scan-baseline.json (0/2, preserved)',
+              'cases': results, 'summary': {},
+              'limits': 'Small convenience sample. Development pages are regressions; transfer includes two further pages from that report and one new issuer cover. Recognition does not verify numbers, signs, columns or units. No OCR output enters financial features automatically.'}
+    for cohort in sorted({case['cohort'] for case in results}):
+        for backend in ['bundled', 'english']:
+            rows = [case for case in results if case['cohort']==cohort and case['backend']==backend]
+            if rows:
+                report['summary'][cohort+' / '+backend] = {'passed': sum(r['passed'] for r in rows), 'total': len(rows)}
+    (ROOT/'documentation/natural-scan-transfer.json').write_text(json.dumps(report, indent=2)+'\n')
+    print(json.dumps(report['summary'], indent=2), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--download', action='store_true')
+    evaluate(parser.parse_args().download)

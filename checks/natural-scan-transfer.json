@@ -1,0 +1,66 @@
+{
+  "label_policy": "Literal lower-case phrases with whitespace normalized and commas ignored; no post-hoc correction of text or labels. Known two-page score remains historical. Three transfer pages visually labelled before first OCR.",
+  "cases": [
+    {
+      "issuer": "woodsvilla",
+      "page": 44,
+      "expected": [
+        "balance sheet",
+        "hundreds",
+        "42,488.30"
+      ],
+      "cohort": "known regression",
+      "url": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf",
+      "sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3"
+    },
+    {
+      "issuer": "woodsvilla",
+      "page": 51,
+      "expected": [
+        "did not have any borrowings",
+        "no borrowing costs"
+      ],
+      "cohort": "known regression",
+      "url": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf",
+      "sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3"
+    },
+    {
+      "issuer": "woodsvilla",
+      "page": 45,
+      "expected": [
+        "profit and loss",
+        "hundreds",
+        "9,729.97"
+      ],
+      "cohort": "first OCR after visual labels",
+      "url": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf",
+      "sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3"
+    },
+    {
+      "issuer": "woodsvilla",
+      "page": 50,
+      "expected": [
+        "deferred tax",
+        "straight-line basis",
+        "30 years",
+        "3 years"
+      ],
+      "cohort": "first OCR after visual labels",
+      "url": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf",
+      "sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3"
+    },
+    {
+      "issuer": "sihora",
+      "page": 1,
+      "expected": [
+        "annual report",
+        "woven elastic",
+        "zipper",
+        "garment accessories"
+      ],
+      "cohort": "first OCR after visual labels",
+      "url": "https://sihoragroup.com/wp-content/uploads/2026/09/Sihora-Annual-Report_2025-26.pdf",
+      "sha256": "fda783acb0522b86bfa06c40b0886c33704f19ab5a0834e65bcb1b204bd594fd"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ except ModuleNotFoundError:  # Optional dependency for PDF refreshes.
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.filing_ingestion import extract_pdf, cached_pdf
+from src.filing_ingestion import extract_pdf, cached_pdf, searchable_pages
 DOCUMENTS = {
     "Fiem investor call, November 2020": "https://www.fiemindustries.com/uploads/template-docs/f5cc1aff-46b5-4eab-9c68-f097ec0403b9.pdf",
     "Lumax Industries investor presentation, May 2023": "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf",
@@ -85,7 +85,9 @@ def build():
                     review.append({"url": source, **{k:v for k,v in result.items() if k != "pages"}})
                     if not any(result["pages"]):
                         continue
-                    for page, sheet in enumerate(result["pages"], 1):
+                    # OCR candidates remain in the review ledger, not in RAG
+                    # answers before their source page has been reviewed.
+                    for page, sheet in searchable_pages(result):
                         words = sheet.split()
                         for start in range(0, len(words), 110):
                             chunk = words[start:start + 145]

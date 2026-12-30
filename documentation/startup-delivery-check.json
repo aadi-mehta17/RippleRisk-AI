@@ -2,13 +2,13 @@
   "report": {
     "file": "RippleRisk.pdf",
     "pages": 12,
-    "sha256": "5dbcc821aa2e060f6d089621fd9931395cf2be5f129dbc2927597102d85651e2",
+    "sha256": "9eea45bbe18fd1da05e9b962eb7fb1346f46181bc8b8a8584ab4e3a5e0c51279",
     "rendered_pages_reviewed": 12
   },
   "slides": {
     "file": "RippleRisk-final.pptx",
     "slides": 17,
-    "sha256": "1daaec13c702d0a7c1e22c5918f72d88bc30b34729a30129eb65113099bac2f6",
+    "sha256": "26028cfa8ee8edc4b989ef0c74b6b65ec56d42e3634e58f34570f4d413e00cb6",
     "native_tables": 12,
     "original_table_values_preserved": true,
     "new_table_values_match_evaluation_files": true,
@@ -19,9 +19,8 @@
     "native_powerpoint_application": "not tested"
   },
   "validation_limits": [
-    "The repaired twenty-case RAG run and ten fresh-issuer criteria are narrow convenience checks, not general factual accuracy",
-    "Two natural image-only pages failed strict OCR labels and remain review-only",
-    "Six previously reviewed disruption clusters are retrospective, not prospective evidence",
+    "Small reviewed RAG and OCR cases do not establish general factual or table accuracy; OCR still requires review",
+    "Supplier-holdout and GNN comparisons reuse retrospective dates; future predictive validity remains unproven",
     "Native PowerPoint application behavior was not tested"
   ]
 }

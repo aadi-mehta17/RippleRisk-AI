@@ -7,6 +7,18 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 
+def searchable_pages(result):
+    """Keep native text searchable; quarantine unreviewed OCR and failed runs."""
+    status = result.get('status')
+    if status not in {'text_extracted', 'partial_text', 'ocr_extracted'}:
+        return []
+    if status == 'ocr_extracted' and not result.get('ocr', {}).get('pages'):
+        return []  # No page provenance means no automatic admission.
+    scanned = {row['page'] for row in result.get('ocr', {}).get('pages', [])}
+    return [(page, text) for page, text in enumerate(result.get('pages', []), 1)
+            if text.strip() and page not in scanned]
+
+
 def cached_pdf(url, target, *, refresh=False, opener=None, max_bytes=30_000_000):
     """Cache complete public PDFs atomically; retry damaged prior downloads."""
     from pypdf import PdfReader
@@ -66,19 +78,38 @@ def extract_pdf(payload, *, ocr=False):
             import numpy as np
             import pypdfium2 as pdfium
             from rapidocr_onnxruntime import RapidOCR
-            engine = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1)
+            from .ocr_models import verified_model
+            from .ocr_quality import recognized_page, retry_numeric_lines
+            model = verified_model()
+            options = {'rec_model_path': str(model)} if model else {}
+            engine = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1, **options)
+            audit = {'recognizer': 'pinned_english_v3' if model else 'bundled_multilingual',
+                     'language_scope': 'English/Latin' if model else 'bundled default',
+                     'render_scale': 2, 'pages': []}
             document = pdfium.PdfDocument(payload)
-            for i, text in enumerate(pages):
-                if not text:
-                    bitmap = document[i].render(scale=2)
-                    result, _ = engine(np.asarray(bitmap.to_pil()))
-                    pages[i] = ' '.join(item[1] for item in (result or []) if item[2] >= .7)
-                    bitmap.close()
-            document.close()
+            try:
+                for i, text in enumerate(pages):
+                    if not text:
+                        page = document[i]
+                        bitmap = page.render(scale=2)
+                        try:
+                            image = np.asarray(bitmap.to_pil())
+                            result, _ = engine(image)
+                            result, retries = retry_numeric_lines(image, engine, result) if model else (result, [])
+                            pages[i], quality = recognized_page(result)
+                            quality['numeric_retries'] = retries
+                            audit['pages'].append({'page': i+1, **quality})
+                        finally:
+                            bitmap.close()
+                            page.close()
+            finally:
+                document.close()
         except (ImportError, OSError, RuntimeError, ValueError) as exc:
             return {"status": "ocr_failed", "pages": pages, "review_required": True, "error_type": type(exc).__name__}
         if all(pages):
-            return {"status": "ocr_extracted", "pages": pages, "review_required": True}
+            return {"status": "ocr_extracted", "pages": pages, "review_required": True, "ocr": audit}
+        return {"status": "partial_text" if any(pages) else "ocr_required", "pages": pages,
+                "review_required": True, "blank_pages": [i+1 for i,p in enumerate(pages) if not p], "ocr": audit}
     if not any(pages):
         return {"status": "ocr_required", "pages": pages, "review_required": True}
     blank = [i+1 for i,p in enumerate(pages) if not p]

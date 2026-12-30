@@ -1,0 +1,11 @@
+{
+  "design": "Leave each test supplier out of all strictly earlier completed-label training rows; evaluate fixed price/kind and recorded-link logistic specifications at six already reviewed event dates",
+  "base_predictions": "documentation/gnn-transfer-predictions.csv",
+  "training": "documentation/customer-share-predictions.csv",
+  "fixed_parameters": {
+    "C": 1,
+    "max_iter": 1000
+  },
+  "scope": "114 observations; observed outcomes and dates unchanged; no tuning, no graph retraining, no model promotion",
+  "limits": "An issuer transfer diagnostic on previously reviewed dates, not unseen event or prospective validation. Link ascertainment may be retrospective."
+}

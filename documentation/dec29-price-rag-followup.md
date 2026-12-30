@@ -122,3 +122,5 @@ Source/market updates, login fixtures and research protocols are recorded in
 their JSON files. Future market outcomes, broader held-out issuer/event coverage,
 natural OCR reliability, public provider authorization and genuine free live-feed
 redistribution permission remain distinct outstanding constraints.
+
+The later [OCR and coverage follow-up](ocr-coverage-model-followup.md) repairs the two known scan regressions, expands reviewed sectors to 65 and the financial pilot to two issuers, and records a separate supplier-holdout test. The failures above are preserved historical results.
