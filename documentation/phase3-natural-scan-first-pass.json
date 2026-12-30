@@ -1,0 +1,94 @@
+{
+  "protocol": "Visual labels frozen before OCR on this new issuer. Literal lower-case phrases with whitespace normalized; commas ignored. Original image-only cover and contents pages, not rasterized native text. No automatic admission to retrieval or financial features.",
+  "recognizer_sha256": "ef7abd8bd3629ae57ea2c28b425c1bd258a871b93fd2fe7c433946ade9b5d9ea",
+  "stage": "Frozen additional-issuer first pass; no test-driven OCR changes",
+  "protocol_sha256": "2e37b7447bb00fbfe7b8882aa211234ac5ca3fdd7ec35c3338d38746c7a42155",
+  "first_english_run": "documentation/natural-scan-english-first-pass.json",
+  "historical_baseline": "documentation/natural-scan-baseline.json (0/2, preserved)",
+  "cases": [
+    {
+      "issuer": "bhavik",
+      "source": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=1",
+      "page": 1,
+      "cohort": "new issuer first pass",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "bhavik enterprises": false,
+        "annual": true,
+        "report": true,
+        "2025-26": true
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "bhavik",
+      "source": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=1",
+      "page": 1,
+      "cohort": "new issuer first pass",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "bhavik enterprises": true,
+        "annual": true,
+        "report": true,
+        "2025-26": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "bhavik",
+      "source": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=2",
+      "page": 2,
+      "cohort": "new issuer first pass",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "contents of the report": false,
+        "product portfolio": false,
+        "financial statements": false,
+        "independent auditor": false
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "bhavik",
+      "source": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=2",
+      "page": 2,
+      "cohort": "new issuer first pass",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "contents of the report": false,
+        "product portfolio": true,
+        "financial statements": true,
+        "independent auditor": true
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "ambiguous_numeric_tokens": []
+    }
+  ],
+  "summary": {
+    "new issuer first pass / bundled": {
+      "passed": 0,
+      "total": 2
+    },
+    "new issuer first pass / english": {
+      "passed": 1,
+      "total": 2
+    }
+  },
+  "limits": "Two naturally scanned pages from one new issuer; frozen literal-phrase criteria. Neither recognizer establishes numbers, signs, columns or units. English output joined OFTHE and misread page 09 as 60. No OCR text enters RAG or financial features automatically.",
+  "metadata_note": "Scope description corrected after first pass; original cases, outputs, criteria and scores unchanged."
+}

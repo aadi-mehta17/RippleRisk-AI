@@ -1,0 +1,184 @@
+{
+  "protocol": {
+    "method": "Additional manufacturer transfer diagnostic frozen before generating outcomes. Select the first two 2024 Toyota recall notices and first two 2025 Toyota recall notices chronologically from the primary announcement page. Four non-overlapping 20-session windows in the saved 2019-2025 panel. Exclude November 2025 because its window overlaps October. Do not count the January dispatch suspension as production, the February resumption as a separate shock, or the March Glanza/Maruti campaign twice.",
+    "source": "https://www.toyotabharat.com/announcements/",
+    "source_reviewed_on": "2026-12-30",
+    "events": [
+      {
+        "date": "2024-02-21",
+        "name": "Toyota Land Cruiser transmission recall",
+        "kind": "recall",
+        "component": "Automatic Transmission ECU software",
+        "reported_units": 269
+      },
+      {
+        "date": "2024-03-22",
+        "name": "Toyota Glanza fuel pump recall",
+        "kind": "recall",
+        "component": "fuel pump motor; continuation of July 2020 campaign",
+        "reported_units": 2305
+      },
+      {
+        "date": "2025-07-16",
+        "name": "Toyota Vellfire Camry combination meter recall",
+        "kind": "recall",
+        "component": "combination meter",
+        "reported_units": 1911
+      },
+      {
+        "date": "2025-10-30",
+        "name": "Toyota parking assist recall",
+        "kind": "recall",
+        "component": "Parking Assist ECU software",
+        "reported_units": 4863
+      }
+    ],
+    "training": "Existing customer-share-predictions.csv: only rows whose 20-session outcomes end before each test. No new cases enter training. Fixed StandardScaler + LogisticRegression(C=1,max_iter=1000), prior relative return, volatility, production-kind indicator. Compare historical training outcome rate. No tuning on these events.",
+    "supplier_panel": "Existing 18 extended_prices suppliers plus FIEMIND, subject to 21 complete prior observations. These are sector suppliers, not confirmed suppliers of affected Toyota components. Unknown relationships are not coded as negative evidence; relationship features are excluded.",
+    "alignment": "Primary dates lack announcement timestamps. Report original date and a fixed one-observed-session delay separately. Features precede each effective date; outcome is supplier minus NIFTY_AUTO return below -5 percentage points by the twentieth benchmark session.",
+    "limits": "Retrospective convenience selection with previously acquired prices, not prospective validation. One manufacturer, recall-only; no production or customer-share improvement conclusion. Adjusted historical series and cross-supplier dependence limit inference. Four clusters provide only exploratory resampling. Active/frozen models remain unchanged."
+  },
+  "alignments": {
+    "0": {
+      "rows": 76,
+      "events": 4,
+      "baseline": "historical_rate",
+      "event_weighted_brier": {
+        "historical_rate": 0.27988304093567257,
+        "price_logit": 0.31794806401878767
+      },
+      "by_kind_event_weighted_brier": {
+        "recall": {
+          "historical_rate": 0.27988304093567257,
+          "price_logit": 0.31794806401878767
+        }
+      },
+      "event_scores": [
+        {
+          "event": "Toyota Glanza fuel pump recall",
+          "kind": "recall",
+          "historical_rate": 0.16935672514619884,
+          "price_logit": 0.1830103162671068
+        },
+        {
+          "event": "Toyota Land Cruiser transmission recall",
+          "kind": "recall",
+          "historical_rate": 0.31672514619883047,
+          "price_logit": 0.3766579571398333
+        },
+        {
+          "event": "Toyota Vellfire Camry combination meter recall",
+          "kind": "recall",
+          "historical_rate": 0.3658479532163743,
+          "price_logit": 0.41686172865774673
+        },
+        {
+          "event": "Toyota parking assist recall",
+          "kind": "recall",
+          "historical_rate": 0.26760233918128656,
+          "price_logit": 0.2952622540104639
+        }
+      ],
+      "paired_comparisons": {
+        "price_logit": {
+          "brier_minus_baseline": 0.038065023083115136,
+          "event_resampling_95": [
+            0.020656752975042644,
+            0.05547329319118763
+          ],
+          "leave_one_event_out_delta": {
+            "Toyota Glanza fuel pump recall": 0.04620216707051753,
+            "Toyota Land Cruiser transmission recall": 0.030775760463819236,
+            "Toyota Vellfire Camry combination meter recall": 0.03374877229702938,
+            "Toyota parking assist recall": 0.0415333925010944
+          }
+        }
+      },
+      "resampling": "exact 4^4 event resamples with replacement",
+      "interpretation": "Positive Brier difference favors the baseline. Small, previously reviewed event clusters make these intervals exploratory. No causal claim or model promotion.",
+      "windows": {
+        "2024-02-21": "2024-03-20",
+        "2024-03-22": "2024-04-24",
+        "2025-07-16": "2025-08-12",
+        "2025-10-30": "2025-11-27"
+      }
+    },
+    "1": {
+      "rows": 76,
+      "events": 4,
+      "baseline": "historical_rate",
+      "event_weighted_brier": {
+        "historical_rate": 0.2860233918128655,
+        "price_logit": 0.3290914463129284
+      },
+      "by_kind_event_weighted_brier": {
+        "recall": {
+          "historical_rate": 0.28602339181286557,
+          "price_logit": 0.32909144631292836
+        }
+      },
+      "event_scores": [
+        {
+          "event": "Toyota Glanza fuel pump recall",
+          "kind": "recall",
+          "historical_rate": 0.16935672514619884,
+          "price_logit": 0.18114484539589953
+        },
+        {
+          "event": "Toyota Land Cruiser transmission recall",
+          "kind": "recall",
+          "historical_rate": 0.3412865497076024,
+          "price_logit": 0.42146163513674983
+        },
+        {
+          "event": "Toyota Vellfire Camry combination meter recall",
+          "kind": "recall",
+          "historical_rate": 0.3412865497076024,
+          "price_logit": 0.3824146150350529
+        },
+        {
+          "event": "Toyota parking assist recall",
+          "kind": "recall",
+          "historical_rate": 0.2921637426900585,
+          "price_logit": 0.33134468968401126
+        }
+      ],
+      "paired_comparisons": {
+        "price_logit": {
+          "brier_minus_baseline": 0.04306805450006284,
+          "event_resampling_95": [
+            0.019123106519138143,
+            0.06992655082034875
+          ],
+          "leave_one_event_out_delta": {
+            "Toyota Glanza fuel pump recall": 0.053494699250183554,
+            "Toyota Land Cruiser transmission recall": 0.03069904419036798,
+            "Toyota Vellfire Camry combination meter recall": 0.043714717557600286,
+            "Toyota parking assist recall": 0.04436375700209954
+          }
+        }
+      },
+      "resampling": "exact 4^4 event resamples with replacement",
+      "interpretation": "Positive Brier difference favors the baseline. Small, previously reviewed event clusters make these intervals exploratory. No causal claim or model promotion.",
+      "windows": {
+        "2024-02-22": "2024-03-21",
+        "2024-03-26": "2024-04-25",
+        "2025-07-17": "2025-08-13",
+        "2025-10-31": "2025-11-28"
+      }
+    }
+  },
+  "active_model_changed": false,
+  "inputs_sha256": {
+    "checks/toyota-recall-protocol.json": "a910cff454c6e44234be507cb5e3e0ba2859e20139ffcad1d2f7da70697b8665",
+    "documentation/customer-share-predictions.csv": "c1e1ed2c1fc5e6fb00438c468cf6cae8e7ee33f2c76f3d3667f9bb48fca322b5",
+    "data/study_prices.csv": "2e092f8e8f5830f68040351fdaeec9e6008e732e974d0bc79a1f4ce918290bf9",
+    "data/extended_prices.csv": "4da2b503847570a6d7d463a0805c4c223ab443cf48b375d35ae8275dcc2c9544",
+    "data/expanded.csv": "c9dcacba0afa672fde062395e91dfcd51cb55163d8925b41f856e321d5ec4224"
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  }
+}

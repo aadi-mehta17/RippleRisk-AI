@@ -1,0 +1,15 @@
+{
+  "method":"Additional manufacturer transfer diagnostic frozen before generating outcomes. Select the first two 2024 Toyota recall notices and first two 2025 Toyota recall notices chronologically from the primary announcement page. Four non-overlapping 20-session windows in the saved 2019-2025 panel. Exclude November 2025 because its window overlaps October. Do not count the January dispatch suspension as production, the February resumption as a separate shock, or the March Glanza/Maruti campaign twice.",
+  "source":"https://www.toyotabharat.com/announcements/",
+  "source_reviewed_on":"2026-12-30",
+  "events":[
+    {"date":"2024-02-21","name":"Toyota Land Cruiser transmission recall","kind":"recall","component":"Automatic Transmission ECU software","reported_units":269},
+    {"date":"2024-03-22","name":"Toyota Glanza fuel pump recall","kind":"recall","component":"fuel pump motor; continuation of July 2020 campaign","reported_units":2305},
+    {"date":"2025-07-16","name":"Toyota Vellfire Camry combination meter recall","kind":"recall","component":"combination meter","reported_units":1911},
+    {"date":"2025-10-30","name":"Toyota parking assist recall","kind":"recall","component":"Parking Assist ECU software","reported_units":4863}
+  ],
+  "training":"Existing customer-share-predictions.csv: only rows whose 20-session outcomes end before each test. No new cases enter training. Fixed StandardScaler + LogisticRegression(C=1,max_iter=1000), prior relative return, volatility, production-kind indicator. Compare historical training outcome rate. No tuning on these events.",
+  "supplier_panel":"Existing 18 extended_prices suppliers plus FIEMIND, subject to 21 complete prior observations. These are sector suppliers, not confirmed suppliers of affected Toyota components. Unknown relationships are not coded as negative evidence; relationship features are excluded.",
+  "alignment":"Primary dates lack announcement timestamps. Report original date and a fixed one-observed-session delay separately. Features precede each effective date; outcome is supplier minus NIFTY_AUTO return below -5 percentage points by the twentieth benchmark session.",
+  "limits":"Retrospective convenience selection with previously acquired prices, not prospective validation. One manufacturer, recall-only; no production or customer-share improvement conclusion. Adjusted historical series and cross-supplier dependence limit inference. Four clusters provide only exploratory resampling. Active/frozen models remain unchanged."
+}

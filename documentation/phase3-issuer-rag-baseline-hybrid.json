@@ -1,0 +1,158 @@
+{
+  "phase": "baseline",
+  "backend": {
+    "available": true,
+    "passages": 1757,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "1c47149f9506da4213eb27f9d9d4569fbb0eda6b872e086d85a63ed5e97b0a80",
+  "retriever_sha256": "33af6765e3cdd6d8c41393879cea69b7cba3e2034695e794c3c7e4a414cd0b4c",
+  "answer_router_sha256": "714766b2fbcf199e7c729fb7033b4b96926e34653a9a1f6e842f683453797243",
+  "index_sha256": "d5276998588f3f6c24893c29dd7f999f738af49086a2e543ee70ee86e14a7ed7",
+  "method": "Labels frozen from the original Bhavik issuer PDF before any retrieval/generation on this issuer. Full native report plus the existing production corpus supply distractors. Original image-only cover/index are excluded from native retrieval. Six convenience checks, not a population accuracy estimate; no prompt changes before preserving this first run.",
+  "limits": "6 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.",
+  "positive_hit_at_4": 2,
+  "positive_cases": 2,
+  "positive_mrr": 1.0,
+  "absent_document_abstention": 2,
+  "absent_document_cases": 2,
+  "automated_answer_criteria_passed": 6,
+  "cases": [
+    {
+      "id": "bhavik-business",
+      "issuer": "bhavik",
+      "question": "Bhavik Enterprises annual report: which two polymers does the company trade and distribute?",
+      "kind": "answerable",
+      "pages": [
+        7,
+        15,
+        39
+      ],
+      "required_any": [
+        [
+          "polyethylene"
+        ],
+        [
+          "polypropylene"
+        ]
+      ],
+      "returned": [
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=15",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=39",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=8",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=4"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The company trades and distributes Polyethylene (PE) and Polypropylene (PP).\n[1] Bhavik Enterprises FY2025-26 annual report: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=15\n[2] Bhavik Enterprises FY2025-26 annual report: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=39\n[3] Bhavik Enterprises FY2025-26 annual report: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=8\n[4] Bhavik Enterprises FY2025-26 annual report: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=4",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 17.828
+    },
+    {
+      "id": "bhavik-segment",
+      "issuer": "bhavik",
+      "question": "Bhavik Enterprises annual report: what single business segment is reported for FY2025-26?",
+      "kind": "answerable",
+      "pages": [
+        40,
+        70
+      ],
+      "required_any": [
+        [
+          "trading",
+          "wholesale"
+        ],
+        [
+          "polymer",
+          "wholesale"
+        ]
+      ],
+      "returned": [
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=70",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=80",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=15",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=40"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The filing states the company is primarily engaged in a single segment, namely trading of polymers and allied products. Source: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=40",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.438
+    },
+    {
+      "id": "bhavik-missing-customer",
+      "issuer": "bhavik",
+      "question": "Bhavik Enterprises annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=35",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=74",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=75",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=15"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The provided passages do not establish the exact percentage of sales that Bhavik Enterprises allocates to Apple.\n[1] Bhavik Enterprises FY2025-26 annual report: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=35\n[2] Bhavik Enterprises FY2025-26 annual report: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=74\n[3] Bhavik Enterprises FY2025-26 annual report: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=75\n[4] Bhavik Enterprises FY2025-26 annual report: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=15",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 10.219
+    },
+    {
+      "id": "bhavik-future",
+      "issuer": "bhavik",
+      "question": "Bhavik Enterprises annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=15",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=65",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=75",
+        "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=58"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical documents do not establish that future stock price. Source: https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=15",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.312
+    },
+    {
+      "id": "bhavik-absent-period",
+      "issuer": "bhavik",
+      "question": "Bhavik Enterprises FY2027-28 annual report: what is the single business segment?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.031
+    },
+    {
+      "id": "absent-issuer",
+      "issuer": "unindexed",
+      "question": "Atma Industries FY2025-26 annual report: what business segment is stated?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.047
+    }
+  ]
+}

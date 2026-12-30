@@ -1,0 +1,28 @@
+{
+  "issuer": {
+    "ISIN": "INE18PB01017",
+    "Company": "Bhavik Enterprises Ltd",
+    "Sector": "Distribution Services",
+    "Industry": "Wholesale polymer trading and distribution",
+    "Evidence": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=7",
+    "Period": "FY 2025-26",
+    "Reason": "Original report product page states trading and distribution of PE and PP; single polymer-trading segment on page 40. Exact ISIN confirmed in the official May 2026 results page 1. Financial and promoter figures were not imported; later ownership-correction notice needs separate review."
+  },
+  "source_pdf_sha256": "4562cd11ef2f01c7a99ef9971ba6ff1771dd9d49b60e3f9dc1167a09c90dd770",
+  "before_unclassified": 16,
+  "after_unclassified": 15,
+  "classified": 5728,
+  "provisional": 164,
+  "missing_histories": 78,
+  "source_failures": [
+    {
+      "issuer": "Seshachal Technologies",
+      "result": "HTTP 406 on homepage; annual-report request also failed; no promotion"
+    },
+    {
+      "issuer": "ND Metal Industries",
+      "result": "Connection timeout; no promotion"
+    }
+  ],
+  "source_limit": "Business review only, not exchange-assigned sector; no numeric financial or ownership fields imported."
+}

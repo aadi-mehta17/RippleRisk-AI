@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import sys
 from unittest.mock import patch
 
@@ -13,13 +14,20 @@ from src.filing_ingestion import cached_pdf, extract_pdf
 from src.ocr_models import verified_model, SHA256
 
 
-def evaluate(download=False):
+def evaluate(download=False, manifest_path=None, cache_directory=None, result_prefix='natural-scan-transfer'):
     from pypdf import PdfReader, PdfWriter
-    manifest = json.loads((ROOT/'checks/natural-scan-transfer.json').read_text())
+    if not re.fullmatch(r'[a-z0-9-]+', result_prefix):
+        raise ValueError('Invalid result prefix')
+    manifest_path = manifest_path or ROOT/'checks/natural-scan-transfer.json'
+    target = ROOT/'documentation'/f'{result_prefix}.json'
+    if result_prefix != 'natural-scan-transfer' and target.exists():
+        raise FileExistsError('Frozen first-pass result cannot be overwritten')
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     if not verified_model():
         raise ValueError('Run scripts/setup_ocr.py before comparing recognizers')
     results = []
-    cache = ROOT/'.local/new-issuer-review'
+    cache = cache_directory or ROOT/'.local/new-issuer-review'
+    cache.mkdir(parents=True, exist_ok=True)
     for case in manifest['cases']:
         path = cache/(case['issuer']+'.pdf')
         if download:
@@ -53,21 +61,26 @@ def evaluate(download=False):
                                                          for token in p['ambiguous_numeric_tokens']]})
             (cache/f"{case['issuer']}-{case['page']}-{backend}-audit.json").write_text(json.dumps(extracted))
     report = {'protocol': manifest['label_policy'], 'recognizer_sha256': SHA256,
-              'stage': 'Regression after generic numeric-only crop retry; first English transfer run preserved separately',
+              'stage': 'Regression after generic numeric-only crop retry' if result_prefix == 'natural-scan-transfer' else 'Frozen additional-issuer first pass; no test-driven OCR changes',
+              'protocol_sha256': hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
               'first_english_run': 'documentation/natural-scan-english-first-pass.json',
               'historical_baseline': 'documentation/natural-scan-baseline.json (0/2, preserved)',
               'cases': results, 'summary': {},
-              'limits': 'Small convenience sample. Development pages are regressions; transfer includes two further pages from that report and one new issuer cover. Recognition does not verify numbers, signs, columns or units. No OCR output enters financial features automatically.'}
+              'limits': 'Small convenience sample with cohorts declared in the frozen manifest. Recognition does not verify numbers, signs, columns or units. Literal phrase checks also expose spacing errors. No OCR output enters financial features automatically.'}
     for cohort in sorted({case['cohort'] for case in results}):
         for backend in ['bundled', 'english']:
             rows = [case for case in results if case['cohort']==cohort and case['backend']==backend]
             if rows:
                 report['summary'][cohort+' / '+backend] = {'passed': sum(r['passed'] for r in rows), 'total': len(rows)}
-    (ROOT/'documentation/natural-scan-transfer.json').write_text(json.dumps(report, indent=2)+'\n')
+    target.write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report['summary'], indent=2), flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--download', action='store_true')
-    evaluate(parser.parse_args().download)
+    parser.add_argument('--manifest', type=Path)
+    parser.add_argument('--cache-directory', type=Path)
+    parser.add_argument('--result-prefix', default='natural-scan-transfer')
+    args = parser.parse_args()
+    evaluate(args.download, args.manifest, args.cache_directory, args.result_prefix)

@@ -215,4 +215,6 @@ For local extraction evaluation, run scripts/evaluate_supplier_extraction.py wit
 
 Endurance management linked Chetak volumes to its Bajaj business in February 2024. An analyst listed individual Chetak parts in August 2021. The product study records the vehicle-level relationship only.
 
-The next [OCR, coverage and supplier-transfer follow-up](documentation/ocr-coverage-model-followup.md) records the pinned English recognizer, conservative numeric retry, unreviewed-scan quarantine, 65 reviewed sectors and the fixed supplier-holdout experiment.
+The next [OCR, coverage and supplier-transfer follow-up](documentation/ocr-coverage-model-followup.md) records the pinned English recognizer, conservative numeric retry, unreviewed-scan quarantine, 66 reviewed sectors and the fixed supplier-holdout experiment.
+
+The [additional issuer/manufacturer validation](documentation/phase3-validation.md) records one more sector review, two new natural scans, six first-pass RAG questions and four additional Toyota recall dates. The historical-rate comparator remains better; OCR failures remain explicit.

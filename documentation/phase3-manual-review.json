@@ -1,0 +1,32 @@
+{
+  "manual_review": "Reviewed six first-pass answers against native business pages 7,15,39,40; business facts supported. Customer-share absence answer is appropriately limited to provided passages. Future-price and absent issuer/period answers abstain. No factual correction or prompt change applied.",
+  "production_index": {
+    "reviewed_documents": 8,
+    "passages": 1757,
+    "bhavik_native_passages": 391,
+    "bhavik_ocr_pages_indexed": 0
+  },
+  "ocr_review": {
+    "original_pages": [
+      1,
+      2
+    ],
+    "english_frozen_phrase_checks": "1/2",
+    "bundled_frozen_phrase_checks": "0/2",
+    "unresolved": [
+      "CONTENTS OFTHE REPORT is joined; frozen phrase requires OF THE",
+      "Original contents page shows social activity page 09; English OCR outputs 60"
+    ],
+    "action": "Retain OCR review requirement; neither OCR page is admitted to production RAG or financial features. No number/spacing inferred or substituted."
+  },
+  "directory_change_audit": {
+    "Sector": 1,
+    "Industry": 1,
+    "SectorSource": 1,
+    "Evidence": 1,
+    "Snapshot": 7359
+  },
+  "directory_limit": "Snapshot metadata advances to review date on all rows; identities, prices and all non-target classification fields retained. Saved-close end remains December 29.",
+  "owner_help_required_for_this_batch": false,
+  "source": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf"
+}

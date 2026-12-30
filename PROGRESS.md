@@ -520,3 +520,11 @@ The Windows sign-in task also cold-started the public server with Google/email
 settings and retained the same tunnel, all accounts and workspace revisions.
 
 The final post-fix full backend suite passed 169 tests. Provider setup now fails before secret entry if encryption/storage modules cannot load, and its guide uses the current PowerShell host.
+
+## Third-part issuer and manufacturer expansion — 30 December 2026
+
+- Verified Bhavik wholesale polymer activity from its official annual report and exact ISIN from official results. Current classifications: 5,728/5,743, 66 issuer reviews, 15 unknown, 164 provisional; 78 histories still unmatched across 996 archives. Two inaccessible issuer sites remain unresolved.
+- Froze new-issuer OCR labels before recognition: English 1/2, bundled 0/2. Preserved joined-spacing and page-number failures; neither scanned page entered retrieval or financial features. Added reusable first-pass overwrite protection and regression tests.
+- Six fresh Bhavik RAG criteria passed with manual factuality/abstention review. Added 391 native passages: eight production documents, 1,757 passages. Known-case rerun is recorded separately.
+- Froze four additional Toyota recall dates before evaluating outcomes. 76 observations per timing alignment; historical rate beats fixed price/kind logistic at both original and one-session-delayed anchors. Unknown component links excluded; no deployed/frozen model change.
+- Report, slides, full-suite verification and public account-preserving release are updated with scoped results; delivery evidence is in documentation/phase3-release-check.json.

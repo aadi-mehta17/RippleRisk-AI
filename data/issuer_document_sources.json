@@ -49,5 +49,18 @@
     "url": "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf",
     "pdf_sha256": "132702afb4ddfbb92f1fe71ff233fdf4c06fe491da264e1b778466e04e39cd6e",
     "reviewed_business_page": 52
+  },
+  {
+    "id": "bhavik",
+    "issuer": "Bhavik Enterprises",
+    "aliases": [
+      "Bhavik Enterprises",
+      "Bhavik"
+    ],
+    "title": "Bhavik Enterprises FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf",
+    "pdf_sha256": "4562cd11ef2f01c7a99ef9971ba6ff1771dd9d49b60e3f9dc1167a09c90dd770",
+    "reviewed_business_page": 7
   }
 ]

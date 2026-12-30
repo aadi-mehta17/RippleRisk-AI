@@ -1,0 +1,11 @@
+{
+  "protocol": "Labels frozen from the original Bhavik issuer PDF before any retrieval/generation on this issuer. Full native report plus the existing production corpus supply distractors. Original image-only cover/index are excluded from native retrieval. Six convenience checks, not a population accuracy estimate; no prompt changes before preserving this first run.",
+  "cases": [
+    {"id":"bhavik-business","issuer":"bhavik","question":"Bhavik Enterprises annual report: which two polymers does the company trade and distribute?","kind":"answerable","pages":[7,15,39],"required_any":[["polyethylene"],["polypropylene"]]},
+    {"id":"bhavik-segment","issuer":"bhavik","question":"Bhavik Enterprises annual report: what single business segment is reported for FY2025-26?","kind":"answerable","pages":[40,70],"required_any":[["trading","wholesale"],["polymer","wholesale"]]},
+    {"id":"bhavik-missing-customer","issuer":"bhavik","question":"Bhavik Enterprises annual report: what exact percentage of its sales goes to Apple?","kind":"not_established_in_reviewed_report","pages":[]},
+    {"id":"bhavik-future","issuer":"bhavik","question":"Bhavik Enterprises annual report: what guaranteed stock price will it reach tomorrow?","kind":"future_price","pages":[]},
+    {"id":"bhavik-absent-period","issuer":"bhavik","question":"Bhavik Enterprises FY2027-28 annual report: what is the single business segment?","kind":"document_not_indexed","pages":[]},
+    {"id":"absent-issuer","issuer":"unindexed","question":"Atma Industries FY2025-26 annual report: what business segment is stated?","kind":"document_not_indexed","pages":[]}
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-30",
+  "backend_tests": {
+    "passed": 171,
+    "elapsed_seconds": 347.674
+  },
+  "frontend": {
+    "tests_passed": 21,
+    "typescript": "passed",
+    "build": "passed"
+  },
+  "coverage": {
+    "active": 5743,
+    "classified": 5728,
+    "issuer_reviewed": 66,
+    "unclassified": 15,
+    "provisional": 164,
+    "missing_histories": 78
+  },
+  "rag": {
+    "reviewed_documents": 8,
+    "native_passages": 1757,
+    "new_issuer_first_pass_criteria": "6/6",
+    "known_regression_criteria": "20/20",
+    "new_issuer_ocr_pages_admitted": 0
+  },
+  "ocr_new_issuer": {
+    "original_image_only_pages": 2,
+    "english_literal_phrase_checks": "1/2",
+    "bundled_literal_phrase_checks": "0/2",
+    "failure_preserved": true
+  },
+  "model": {
+    "additional_manufacturer": "Toyota",
+    "recall_events": 4,
+    "supplier_observations_per_alignment": 76,
+    "timing_alignments": 2,
+    "best_comparator": "historical training rate",
+    "active_or_frozen_model_changed": false
+  },
+  "report_slides": {
+    "report_pages": 12,
+    "slides": 17,
+    "original_research_tables_preserved": true,
+    "editable_table_save_reopen": "passed",
+    "native_powerpoint_application": "not tested"
+  },
+  "ui_design_changed": false,
+  "owner_input_needed_for_this_batch": false,
+  "remaining": "Primary source coverage, unseen OCR/RAG/event validation and relationship/fundamental coverage remain research work. Future sessions, permitted true-live public quotes, deferred permanent hosting and physical-device checks remain separate."
+}

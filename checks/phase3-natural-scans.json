@@ -1,0 +1,7 @@
+{
+  "label_policy":"Visual labels frozen before OCR on this new issuer. Literal lower-case phrases with whitespace normalized; commas ignored. Original image-only cover and contents pages, not rasterized native text. No automatic admission to retrieval or financial features.",
+  "cases":[
+    {"issuer":"bhavik","page":1,"expected":["bhavik enterprises","annual","report","2025-26"],"cohort":"new issuer first pass","url":"https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf","sha256":"4562cd11ef2f01c7a99ef9971ba6ff1771dd9d49b60e3f9dc1167a09c90dd770"},
+    {"issuer":"bhavik","page":2,"expected":["contents of the report","product portfolio","financial statements","independent auditor"],"cohort":"new issuer first pass","url":"https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf","sha256":"4562cd11ef2f01c7a99ef9971ba6ff1771dd9d49b60e3f9dc1167a09c90dd770"}
+  ]
+}
