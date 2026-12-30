@@ -104,7 +104,7 @@ def sync_public_files(source, root=ROOT, *, fetch=True, initialize_db=None):
     except (OSError, ValueError):
         previous = {}
     if previous.get("fingerprint") == fingerprint:
-        return {"commit": commit, "changed_files": 0}
+        return {"commit": commit, "changed_files": 0, "source_snapshot_changed": False}
     payload = git(source, "archive", "--format=zip", ref, "data", "models")
     # This directory is created and deleted only inside the isolated instance.
     with TemporaryDirectory(prefix="share-stage-", dir=root / ".local") as folder:
@@ -161,7 +161,7 @@ def sync_public_files(source, root=ROOT, *, fetch=True, initialize_db=None):
                     target.unlink(missing_ok=True)
             raise
     write_json(manifest_path, {"fingerprint": fingerprint, "commit": commit})
-    return {"commit": commit, "changed_files": len(changed)}
+    return {"commit": commit, "changed_files": len(changed), "source_snapshot_changed": True}
 
 
 def backup_public(root=ROOT):
@@ -189,7 +189,8 @@ def run_cycle(source, root=ROOT):
 def _run_cycle(source, root=ROOT):
     state = read_status(root)
     previous_steps = state.get("steps", {}).copy()
-    state.update(status="running", checked_at=now(), steps={}, saved_prices_changed=False, price_refresh_status="not_checked")
+    state.update(status="running", checked_at=now(), steps={}, saved_prices_changed=False,
+                 source_snapshot_changed=False, price_refresh_status="not_checked")
     write_json(root / ".local" / STATUS, state)
     try:
         state["backups_checked"] = backup_public(root)
@@ -217,7 +218,7 @@ def _run_cycle(source, root=ROOT):
     if mail_config() is not None:
         jobs.append(("email_alerts", ["-m", "src.email_alerts", "--send"]))
     for name, args in jobs:
-        if name != "saved_prices" and not state['saved_prices_changed'] and state.get("changed_files") == 0 and state.get("last_success") and previous_steps.get(name) == "ok":
+        if name != "saved_prices" and not state['saved_prices_changed'] and not state['source_snapshot_changed'] and state.get("changed_files") == 0 and state.get("last_success") and previous_steps.get(name) == "ok":
             state["steps"][name] = "ok"
             continue
         try:

@@ -54,13 +54,28 @@ class SharedMaintenanceTests(TestCase):
             source,target=self.fixture(folder)
             result=share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
             self.assertGreater(result['changed_files'],0)
+            self.assertTrue(result['source_snapshot_changed'])
             self.assertFalse((target/'.local/private-secret').exists())
             with closing(sqlite3.connect(target/'.local/ripple.sqlite3')) as db:
                 self.assertEqual(db.execute('SELECT email FROM accounts').fetchall(),[('public@example.test',)])
             (source/'data/coverage.json').write_text('{"active":999}')  # Uncommitted edits are excluded.
             second=share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
             self.assertEqual(second['changed_files'],0)
+            self.assertFalse(second['source_snapshot_changed'])
             self.assertEqual(json.loads((target/'data/coverage.json').read_text())['active'],1)
+
+    def test_new_committed_snapshot_is_detected_when_release_already_copied_files(self):
+        with TemporaryDirectory() as folder:
+            source,target=self.fixture(folder)
+            share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
+            (source/'models/model.json').write_text('{"test":2}')
+            git(source,'add','.');git(source,'commit','-m','New snapshot')
+            (target/'models/model.json').write_text('{"test":2}')
+            result=share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
+            self.assertEqual(result['changed_files'],0)
+            self.assertTrue(result['source_snapshot_changed'])
+            repeated=share.sync_public_files(source,target,fetch=False,initialize_db=Mock())
+            self.assertFalse(repeated['source_snapshot_changed'])
 
     def test_failed_database_refresh_rolls_back_files_and_keeps_accounts(self):
         with TemporaryDirectory() as folder:
@@ -158,7 +173,7 @@ class SharedMaintenanceTests(TestCase):
     def test_unchanged_git_does_not_skip_price_source_check(self):
         with TemporaryDirectory()as folder:
             source,target=self.fixture(folder)
-            share.write_json(target/'.local'/share.STATUS,{'last_success':'earlier','price_dates':{'NSE':'2026-01-01','BSE':'2026-01-01'},'steps':{'saved_prices':'ok','prospective':'ok','rag':'ok'}})
+            share.write_json(target/'.local'/share.STATUS,{'last_success':'earlier','source_snapshot_changed':True,'price_dates':{'NSE':'2026-01-01','BSE':'2026-01-01'},'steps':{'saved_prices':'ok','prospective':'ok','rag':'ok'}})
             def job(args,**kwargs):
                 share.write_json(target/'.local/saved-price-refresh.json',{'venue_end':{'NSE':'2026-01-01','BSE':'2026-01-01'},'status':'waiting_for_source','changed':False})
                 return Mock(returncode=0)
@@ -168,6 +183,26 @@ class SharedMaintenanceTests(TestCase):
             self.assertIn('src.saved_price_refresh',run.call_args.args[0])
             self.assertEqual(report['status'],'partial')
             self.assertEqual(report['price_refresh_status'],'waiting_for_source')
+
+    def test_new_snapshot_already_copied_by_release_still_runs_dependent_jobs(self):
+        with TemporaryDirectory()as folder:
+            source,target=self.fixture(folder)
+            share.write_json(target/'.local'/share.STATUS,{'last_success':'earlier',
+                'price_dates':{'NSE':'2026-01-01','BSE':'2026-01-01'},
+                'steps':{'saved_prices':'ok','prospective':'ok','rag':'ok'}})
+            def job(args,**kwargs):
+                if 'src.saved_price_refresh'in args:
+                    share.write_json(target/'.local/saved-price-refresh.json',{
+                        'venue_end':{'NSE':'2026-01-01','BSE':'2026-01-01'},'status':'current','changed':False})
+                return Mock(returncode=0)
+            with patch.object(share,'sync_public_files',return_value={
+                    'changed_files':0,'source_snapshot_changed':True}),patch.object(
+                    share.subprocess,'run',side_effect=job)as run:
+                report=share.run_cycle(source,target)
+            calls=[call.args[0]for call in run.call_args_list]
+            self.assertTrue(any('src.prospective_suppliers'in call for call in calls))
+            self.assertTrue(any('scripts/index_supplier_documents.py'in call for call in calls))
+            self.assertEqual(report['status'],'ok')
 
     def test_git_outage_does_not_block_independent_exchange_refresh(self):
         with TemporaryDirectory()as folder:

@@ -9,12 +9,12 @@ The approved login update always shows **Forgot password?**. If public email
 delivery is unavailable, opening recovery explains that limitation; the visible
 link does not itself enable SMTP. Setup diagnostics stay off the sign-in form.
 
-Open PowerShell in `C:\Users\Shefa\Desktop\AI-ML Project` for these commands.
+Open PowerShell in `C:\Users\Shefa\Desktop\AI-ML Project` for these commands. Run the scripts directly in that window. This avoids launching a different PowerShell major version with incompatible inherited module paths. The configuration script imports encryption/storage modules before asking for any secret, so a module problem fails before entry.
 
 ## 1. Print the current address and callback
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Show-RippleRiskShareSetup.ps1
+& .\scripts\Show-RippleRiskShareSetup.ps1
 ```
 
 Copy the printed Google redirect URI exactly. It is the current HTTPS dashboard
@@ -45,8 +45,8 @@ and [web-server client instructions](https://developers.google.com/identity/prot
 ## 3. Enter and apply public Google settings locally
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Configure-RippleRiskShare.ps1 -Provider Google
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Share-RippleRisk.ps1 -RestartServer
+& .\scripts\Configure-RippleRiskShare.ps1 -Provider Google
+& .\scripts\Share-RippleRisk.ps1 -RestartServer
 ```
 
 Enter the dedicated public client ID and secret in the hidden prompts. Windows
@@ -72,7 +72,7 @@ If App Passwords is unavailable, resolve the account restriction or use an
 authorized SMTP provider supporting implicit TLS.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Configure-RippleRiskShare.ps1 -Provider Email
+& .\scripts\Configure-RippleRiskShare.ps1 -Provider Email
 ```
 
 Enter these values at the hidden prompts for Gmail:
@@ -93,7 +93,7 @@ sender rather than a bulk delivery service.
 Apply the settings:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Share-RippleRisk.ps1 -RestartServer
+& .\scripts\Share-RippleRisk.ps1 -RestartServer
 ```
 
 In the public dashboard, open **Settings > Profile > Send verification link**.

@@ -116,3 +116,9 @@ must elapse before prospective scoring; they cannot be fabricated.
 ## Verification and delivery
 
 All 167 backend tests passed, including OCR retry/evidence retention and mixed native/OCR quarantine. The generated-scan manufacturer regression passed. Production reindexing retained 1,366 passages across seven documents. Frontend design/source is unchanged in this batch; its previous 21-test build remains the same and CI rechecks it on release. TMT source discovery failed DNS resolution and Carnation returned HTTP 406; neither label was promoted. The updated twelve-page report and seventeen-slide deck preserve earlier tables and record the new scoped findings. The real public Google/email checks on 30 December are independent of the prior private-provider checks.
+
+## Release-copy maintenance regression
+
+Final rollout verification reproduced a skip bug: a release could already copy new filing/model files, causing the next sync to report zero changed files and skip dependent discovery/indexing jobs. A separate committed-snapshot flag now triggers those jobs once even when file contents already match, and resets on an unchanged snapshot. Two focused regressions cover actual Git/file synchronization and the dependent-job dispatch; normal unchanged-snapshot skipping remains tested. A public follow-up pass checked the current announcement cache: zero eligible new disclosures/disruptions, 46 baseline observations, zero forecasts and zero completed results. No synthetic outcomes or retrospective forecasts were inserted.
+
+The final post-fix backend run passed all 169 tests. Provider setup now imports encryption/storage modules before prompting, and the guide invokes scripts in the current PowerShell host to avoid the earlier cross-version module failure.

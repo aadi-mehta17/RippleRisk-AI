@@ -1,5 +1,7 @@
 param([Parameter(Mandatory)][ValidateSet('Google','Email')][string]$Provider)
 $ErrorActionPreference = 'Stop'
+Import-Module Microsoft.PowerShell.Security -ErrorAction Stop
+Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $root = Split-Path -Parent $PSScriptRoot
 $path = Join-Path $root '.local/share-provider-settings.clixml'
 $state = Get-Content -LiteralPath (Join-Path $root '.local/share-state.json') -Raw | ConvertFrom-Json

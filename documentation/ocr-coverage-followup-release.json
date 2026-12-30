@@ -1,5 +1,5 @@
 {
-  "backend_tests": 167,
+  "backend_tests": 169,
   "backend_result": "OK",
   "frontend_source_changed": false,
   "frontend_previous_tests": 21,
@@ -39,5 +39,13 @@
     "Five convenience OCR pages do not establish general recognition or table accuracy",
     "Supplier holdout reuses reviewed event dates; historical rate still wins both disruption kinds",
     "A permitted true-live feed, wider independent evidence and actual later sessions remain outstanding"
-  ]
+  ],
+  "release_copy_snapshot_regressions": 2,
+  "public_discovery_followup": {
+    "baseline_observations": 46,
+    "eligible_candidates": 0,
+    "forecasts": 0,
+    "results": 0,
+    "reviewed_rag_passages": 1366
+  }
 }

@@ -1,7 +1,7 @@
 {
   "scope": "Persistent clean public instance and automatic saved-data refresh; not permanent cloud hosting or live NSE/BSE quotes",
   "backend_tests": {
-    "passed": 167,
+    "passed": 169,
     "result": "OK"
   },
   "frontend_tests": {
@@ -85,5 +85,6 @@
     "live_google_login_verified": true,
     "actual_inbox_delivery_verified": true,
     "actual_recovery_inbox_delivery_verified": true
-  }
+  },
+  "release_copy_followup": "Snapshot changes trigger discovery/RAG/opt-in alert jobs even when release files already match"
 }

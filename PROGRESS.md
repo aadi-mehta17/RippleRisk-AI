@@ -508,3 +508,15 @@ are all true; existing public accounts and workspace revisions survived restarts
 The 12-page report and 17-slide deck are updated with scoped results and limits.
 Remaining owner/service needs are a permitted true-live public feed, deferred
 stable hosting and physical device checks; future observed sessions must elapse.
+
+
+Final rollout validation found and reproduced a maintenance skip after release
+files were copied ahead of sync. Snapshot changes are now distinct from file
+copy counts, and trigger dependent discovery/RAG/opt-in alert jobs once. An
+unchanged snapshot clears the flag. Real Git-copy and dispatch regressions cover
+the failure. A public announcement follow-up found no eligible new candidates:
+46 baseline observations, zero forecasts/results. No future labels were fabricated.
+The Windows sign-in task also cold-started the public server with Google/email
+settings and retained the same tunnel, all accounts and workspace revisions.
+
+The final post-fix full backend suite passed 169 tests. Provider setup now fails before secret entry if encryption/storage modules cannot load, and its guide uses the current PowerShell host.

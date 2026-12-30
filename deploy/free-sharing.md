@@ -83,3 +83,5 @@ awake, online and running the tunnel. Another laptop needs only a browser.
 Visitors create a new password login. No original credentials are transferred.
 
 Reference: https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/
+
+A release can copy a new committed data/model snapshot before the background sync compares files. The worker now records `source_snapshot_changed` independently of `changed_files`, so discovery, RAG and opted-in alerts still run for that newly observed snapshot even when the files already match. Unchanged snapshots reset that flag and retain the normal skip behavior.
