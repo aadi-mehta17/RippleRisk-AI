@@ -74,6 +74,11 @@ It prints the exact current redirect URI and stores only newly supplied public
 client settings using Windows-user encryption in a separate ignored file.
 A changed tunnel origin disables unmatched Google settings until the registered
 redirect is updated. `-Provider Email` configures a separately authorized sender.
+After updating the existing client's callback in Google Console, use
+`scripts/Configure-RippleRiskShare.ps1 -Provider Google -UseExistingGoogleClient`
+to update only the local origin while retaining that public client's encrypted
+credentials. This does not create a client or change the Google Console itself;
+it refuses to proceed if a public client has not already been configured.
 Apply either with `Share-RippleRisk.ps1 -RestartServer`. The private provider
 settings file is never imported by these scripts. Provider account sign-in,
 OAuth app creation and authorization of a public sender need the owner.

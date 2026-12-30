@@ -16,15 +16,15 @@
     "BSE \u00b7 ISIN": 1
   },
   "start": "2024-12-26",
-  "end": "2026-12-29",
+  "end": "2026-12-30",
   "sessions": {
-    "BSE": 498,
-    "NSE": 498
+    "BSE": 499,
+    "NSE": 499
   },
   "venue_end": {
-    "BSE": "2026-12-29",
-    "NSE": "2026-12-29"
+    "BSE": "2026-12-30",
+    "NSE": "2026-12-30"
   },
-  "latest_session": 4968,
-  "older_than_30_days": 111
+  "latest_session": 4945,
+  "older_than_30_days": 110
 }

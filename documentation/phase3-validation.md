@@ -11,7 +11,7 @@ The report's single segment agrees on page 40. Its exact ISIN was checked in
 the official May 2026 results, not guessed from its name. One reviewed mapping
 reduces unresolved active-equity sectors from 16 to **15**, with **66** issuer
 reviews in the current directory. **164 provisional labels and 78 missing
-histories remain**. The repeated 996-archive exact-ISIN audit found no omitted
+histories remain**. The repeated 998-archive exact-ISIN audit found no omitted
 positive-volume observation among those 78. This does not prove they never
 traded outside the saved window.
 
@@ -20,7 +20,7 @@ reported later ownership correction needs its own primary-source review.
 Seshachal's site returned HTTP 406 and ND Metal's timed out; neither company
 was classified from an aggregator or a name heuristic. The sector-only
 publication retains every price/identity field; its review-date snapshot column
-advances to December 30 while both saved-close dates remain December 29.
+advances to December 30. A subsequent official-close refresh independently downloaded the December 30 NSE and BSE archives: 499 sessions per venue, 998 files. Both current saved-close dates are December 30; the report and public copy now use that refresh. These are end-of-day prices, not live quotes.
 
 ## OCR and RAG
 
@@ -86,3 +86,5 @@ deferred and the laptop must remain online. Actual future trading sessions
 must elapse before prospective outcomes can be scored. Public Google/email
 configuration and real Inbox checks were already completed; no repeat setup
 or password is needed for this work.
+
+During rollout the temporary Cloudflare registration expired. The replacement address was registered on the existing Google client; only its local encrypted origin binding changed. Returning Google-only sign-in passed on the new address without a RippleRisk password. The origin-only helper retains dedicated public credentials and rejects missing-client/email misuse. The earlier real Inbox tests remain valid historical checks; no new email was sent during tunnel recovery.

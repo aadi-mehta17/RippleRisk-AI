@@ -47,5 +47,52 @@
   },
   "ui_design_changed": false,
   "owner_input_needed_for_this_batch": false,
-  "remaining": "Primary source coverage, unseen OCR/RAG/event validation and relationship/fundamental coverage remain research work. Future sessions, permitted true-live public quotes, deferred permanent hosting and physical-device checks remain separate."
+  "remaining": "Primary source coverage, unseen OCR/RAG/event validation and relationship/fundamental coverage remain research work. Future sessions, permitted true-live public quotes, deferred permanent hosting and physical-device checks remain separate.",
+  "saved_prices": {
+    "source": "official exchange end-of-day archives; not live",
+    "venue_end": {
+      "NSE": "2026-12-30",
+      "BSE": "2026-12-30"
+    },
+    "raw_archives": 998,
+    "sessions_per_venue": 499
+  },
+  "origin_only_helper_guards": {
+    "email_option_rejected": true,
+    "missing_public_client_rejected_without_prompt": true
+  },
+  "github_initial_expansion_checks": {
+    "commit": "2e1ebce745a42052e68dfc20215a06cf9404d335",
+    "run": 52783240441,
+    "backend": "success",
+    "frontend": "success",
+    "container": "success"
+  },
+  "recovered_origin": "https://eve-statistics-prototype-bills.trycloudflare.com",
+  "google_only_login_after_origin_recovery": "passed in real browser",
+  "verified_public_expansion": {
+    "source_commit": "2e1ebce745a42052e68dfc20215a06cf9404d335",
+    "origin": "https://eve-statistics-prototype-bills.trycloudflare.com",
+    "providers": {
+      "google": true,
+      "email": true,
+      "password": true
+    },
+    "rag_backend": "hybrid+embeddings",
+    "rag_passages": 1757,
+    "maintenance_steps": {
+      "market": "ok",
+      "saved_prices": "ok",
+      "prospective": "ok",
+      "rag": "ok",
+      "email_alerts": "ok"
+    },
+    "accounts_and_saved_workspace_revisions_preserved": true,
+    "google_callback_saved_in_console": true,
+    "real_google_only_returning_login": "passed",
+    "saved_close_dates": {
+      "NSE": "2026-12-30",
+      "BSE": "2026-12-30"
+    }
+  }
 }

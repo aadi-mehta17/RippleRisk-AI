@@ -22,5 +22,17 @@
     "SMTP acceptance alone was not treated as inbox delivery",
     "No public app password, client secret, reset token or personal sender address is included in this record",
     "A changed temporary tunnel origin requires updating the Google callback and reapplying its origin binding"
-  ]
+  ],
+  "origin_recovery": {
+    "checked_on": "2026-12-30",
+    "public_origin": "https://eve-statistics-prototype-bills.trycloudflare.com",
+    "reason": "previous temporary Cloudflare registration expired",
+    "existing_google_callback_updated_and_reopened_in_console": true,
+    "dedicated_encrypted_origin_binding_updated": true,
+    "existing_client_credentials_retained": true,
+    "google_only_returning_login": "passed in real browser; dashboard and sign-out control observed",
+    "email_sender_configured": true,
+    "new_email_sent_for_this_recovery": false,
+    "inbox_receipt_scope": "Original unique SMTP/recovery messages were verified earlier on the original origin; no new Inbox test claimed."
+  }
 }

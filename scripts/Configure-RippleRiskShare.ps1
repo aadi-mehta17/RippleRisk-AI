@@ -1,5 +1,9 @@
-param([Parameter(Mandatory)][ValidateSet('Google','Email')][string]$Provider)
+param([Parameter(Mandatory)][ValidateSet('Google','Email')][string]$Provider,
+      [switch]$UseExistingGoogleClient)
 $ErrorActionPreference = 'Stop'
+if ($UseExistingGoogleClient -and $Provider -ne 'Google') {
+    throw 'UseExistingGoogleClient is available only for Google origin updates.'
+}
 Import-Module Microsoft.PowerShell.Security -ErrorAction Stop
 Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $root = Split-Path -Parent $PSScriptRoot
@@ -15,8 +19,17 @@ function Read-PublicSetting([string]$Name, [string]$Prompt, [switch]$Optional) {
 if ($Provider -eq 'Google') {
     Write-Output "Create a dedicated Google OAuth Web client for the shared dashboard. Register this exact redirect URI: $($state.url)/api/auth/google/callback"
     Write-Output 'If the temporary tunnel URL changes, update the registered redirect and run this command again. A stable host avoids that step.'
-    Read-PublicSetting RR_GOOGLE_CLIENT_ID 'Public Google client ID'
-    Read-PublicSetting RR_GOOGLE_CLIENT_SECRET 'Public Google client secret'
+    if ($UseExistingGoogleClient) {
+        foreach ($key in @('RR_GOOGLE_CLIENT_ID', 'RR_GOOGLE_CLIENT_SECRET')) {
+            if (!$settings.ContainsKey($key) -or !$settings[$key].Length) {
+                throw 'Configure a dedicated public Google client before updating only its origin.'
+            }
+        }
+        Write-Output 'Retaining the existing encrypted public client. Its Google Console redirect must already match the address above.'
+    } else {
+        Read-PublicSetting RR_GOOGLE_CLIENT_ID 'Public Google client ID'
+        Read-PublicSetting RR_GOOGLE_CLIENT_SECRET 'Public Google client secret'
+    }
     $settings.RR_SHARED_GOOGLE_ORIGIN = ConvertTo-SecureString -String $state.url -AsPlainText -Force
 } else {
     Write-Output 'Use a sender you authorize for the public dashboard, separate from private project settings.'
