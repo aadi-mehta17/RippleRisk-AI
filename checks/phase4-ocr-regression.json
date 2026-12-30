@@ -1,0 +1,92 @@
+{
+  "label_policy": "Seven previously reviewed original scanned pages. Literal labels unchanged; every page is a post-fix regression, not held-out evidence. Numeric source review is evaluated separately from recognizer outputs.",
+  "cases": [
+    {
+      "issuer": "woodsvilla",
+      "page": 44,
+      "expected": [
+        "balance sheet",
+        "hundreds",
+        "42,488.30"
+      ],
+      "cohort": "known regression",
+      "url": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf",
+      "sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3"
+    },
+    {
+      "issuer": "woodsvilla",
+      "page": 51,
+      "expected": [
+        "did not have any borrowings",
+        "no borrowing costs"
+      ],
+      "cohort": "known regression",
+      "url": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf",
+      "sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3"
+    },
+    {
+      "issuer": "woodsvilla",
+      "page": 45,
+      "expected": [
+        "profit and loss",
+        "hundreds",
+        "9,729.97"
+      ],
+      "cohort": "known regression",
+      "url": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf",
+      "sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3"
+    },
+    {
+      "issuer": "woodsvilla",
+      "page": 50,
+      "expected": [
+        "deferred tax",
+        "straight-line basis",
+        "30 years",
+        "3 years"
+      ],
+      "cohort": "known regression",
+      "url": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf",
+      "sha256": "cc58976ed10ace934690e4c6ec6e283831f06fae4d14eadc32571e419c2c48f3"
+    },
+    {
+      "issuer": "sihora",
+      "page": 1,
+      "expected": [
+        "annual report",
+        "woven elastic",
+        "zipper",
+        "garment accessories"
+      ],
+      "cohort": "known regression",
+      "url": "https://sihoragroup.com/wp-content/uploads/2026/09/Sihora-Annual-Report_2025-26.pdf",
+      "sha256": "fda783acb0522b86bfa06c40b0886c33704f19ab5a0834e65bcb1b204bd594fd"
+    },
+    {
+      "issuer": "bhavik",
+      "page": 1,
+      "expected": [
+        "bhavik enterprises",
+        "annual",
+        "report",
+        "2025-26"
+      ],
+      "cohort": "known regression",
+      "url": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf",
+      "sha256": "4562cd11ef2f01c7a99ef9971ba6ff1771dd9d49b60e3f9dc1167a09c90dd770"
+    },
+    {
+      "issuer": "bhavik",
+      "page": 2,
+      "expected": [
+        "contents of the report",
+        "product portfolio",
+        "financial statements",
+        "independent auditor"
+      ],
+      "cohort": "known regression",
+      "url": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf",
+      "sha256": "4562cd11ef2f01c7a99ef9971ba6ff1771dd9d49b60e3f9dc1167a09c90dd770"
+    }
+  ]
+}

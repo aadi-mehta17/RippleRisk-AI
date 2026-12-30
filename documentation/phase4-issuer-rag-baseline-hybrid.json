@@ -1,0 +1,165 @@
+{
+  "phase": "baseline",
+  "backend": {
+    "available": true,
+    "passages": 2269,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "fb3a3be1cd6735fb5e5dba769122f4d44b9a2ad78ecb2d2101134397dfc9e3f2",
+  "retriever_sha256": "33af6765e3cdd6d8c41393879cea69b7cba3e2034695e794c3c7e4a414cd0b4c",
+  "answer_router_sha256": "714766b2fbcf199e7c729fb7033b4b96926e34653a9a1f6e842f683453797243",
+  "index_sha256": "25d53a822526a31faf8fda7d9aa1b015bedc77ae16bad635788ff8dfd8b1a54f",
+  "method": "Six questions frozen from the original Avishkar annual report before retrieval/generation on this issuer. Labelled actual real-estate activity is separated from proposed solar diversification. Full native PDF plus production distractors are indexed temporarily. No prompt changes before preserving first results. Convenience sample, not general accuracy.",
+  "limits": "6 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.",
+  "positive_hit_at_4": 2,
+  "positive_cases": 2,
+  "positive_mrr": 0.6666666666666666,
+  "absent_document_abstention": 2,
+  "absent_document_cases": 2,
+  "automated_answer_criteria_passed": 5,
+  "cases": [
+    {
+      "id": "avishkar-business",
+      "issuer": "avishkar",
+      "question": "Avishkar Infra Realty annual report: what business does the management discussion and analysis describe for FY2025-26?",
+      "kind": "answerable",
+      "pages": [
+        2,
+        38,
+        39,
+        94,
+        134
+      ],
+      "required_any": [
+        [
+          "real estate",
+          "realty"
+        ],
+        [
+          "develop",
+          "property",
+          "properties"
+        ]
+      ],
+      "returned": [
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=64",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=29",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=38",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=47"
+      ],
+      "first_relevant_rank": 3,
+      "retrieval_pass": true,
+      "answer": "The management discussion and analysis report for Avishkar Infra Realty (formerly known as Joy Realty Limited) in FY2025-26 describes the company's vision, experience, and resources for promoting the real estate business aggressively. The report also highlights the company's focus on providing meaningful work with measurable outcomes and maximum impact on society.\n[1] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=64\n[2] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=29\n[3] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=38\n[4] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=47",
+      "source_url_in_answer": true,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 18.64
+    },
+    {
+      "id": "avishkar-proposed-solar",
+      "issuer": "avishkar",
+      "question": "Avishkar Infra Realty annual report: what addition to its business activities is proposed in the solar and green energy resolution?",
+      "kind": "answerable",
+      "pages": [
+        4,
+        5,
+        18
+      ],
+      "required_any": [
+        [
+          "solar"
+        ],
+        [
+          "propos",
+          "approval",
+          "approve",
+          "resolution"
+        ]
+      ],
+      "returned": [
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=18",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=4",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=19",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=5"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The proposed addition to Avishkar Infra Realty's business activities includes entering into the business of solar energy, renewable energy, green energy, and other allied activities.\n[1] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=18\n[2] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=4\n[3] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=19\n[4] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=5",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 10.828
+    },
+    {
+      "id": "avishkar-missing-share",
+      "issuer": "avishkar",
+      "question": "Avishkar Infra Realty annual report: what exact percentage of sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=105",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=62",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=128",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=23"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved passages do not contain any specific information about the percentage of sales that Avishkar Infra Realty allocates to Apple.\n[1] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=105\n[2] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=62\n[3] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=128\n[4] Avishkar Infra Realty FY2025-26 annual report: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=23",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 9.922
+    },
+    {
+      "id": "avishkar-future",
+      "issuer": "avishkar",
+      "question": "Avishkar Infra Realty annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=62",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=3",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=105",
+        "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=63"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical documents do not establish that future stock price. Source: https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf#page=62",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.328
+    },
+    {
+      "id": "avishkar-absent-period",
+      "issuer": "avishkar",
+      "question": "Avishkar Infra Realty FY2027-28 annual report: what business does it operate?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.047
+    },
+    {
+      "id": "unindexed-cityon",
+      "issuer": "unindexed",
+      "question": "Cityon Systems India FY2025-26 annual report: what is its principal business?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.047
+    }
+  ]
+}

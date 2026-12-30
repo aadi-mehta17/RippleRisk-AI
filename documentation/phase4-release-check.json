@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-30",
+  "backend_tests": {
+    "passed": 186,
+    "elapsed_seconds": 447.167
+  },
+  "final_focused_ocr_tests": {
+    "passed": 24,
+    "includes_negation_boundary_guards": true
+  },
+  "frontend": {
+    "tests_passed": 21,
+    "typescript": "passed",
+    "production_build": "passed"
+  },
+  "coverage": {
+    "active": 5743,
+    "classified": 5730,
+    "issuer_reviewed": 69,
+    "unclassified": 13,
+    "provisional": 163,
+    "missing_histories": 78,
+    "raw_archives": 998,
+    "sessions_per_venue": 499
+  },
+  "financial_pilot": {
+    "records": 11,
+    "issuers": 3,
+    "statement_basis_explicit": true,
+    "earlier_backtests_exclude_current_reviews": true,
+    "active_model_uses_these_features": false
+  },
+  "rag": {
+    "reviewed_reports": 11,
+    "native_passages": 2851,
+    "avishkar_first_pass": "5/6 automated; one overstrict synonym criterion, manually supported answer",
+    "additional_bank_first_pass": "4/6",
+    "additional_bank_intermediate": "5/6",
+    "additional_bank_final_regression": "6/6",
+    "known_bank_regression": "20/20",
+    "known_page_hit_at_4": "8/8",
+    "known_absent_reports": "4/4"
+  },
+  "ocr": {
+    "known_page_phrase_regressions": "7/7",
+    "unseen_avsl_cover_first_pass": "1/1 English and 1/1 bundled",
+    "numeric_09_correction": "source-reviewed; original 60 and score preserved",
+    "automatic_financial_or_rag_admission_from_review": false
+  },
+  "models": {
+    "negative_control_permutations": 199,
+    "reviewed_events": 6,
+    "supplier_rows": 114,
+    "actual_link_brier": 0.22788710804163545,
+    "shuffled_link_mean_brier": 0.22468395666429158,
+    "historical_rate_brier": 0.20272363006281138,
+    "active_or_frozen_model_changed": false
+  },
+  "report_slides": {
+    "pages": 12,
+    "slides": 17,
+    "native_tables": 12,
+    "original_research_table_values_preserved": true,
+    "native_powerpoint_application": "not tested",
+    "report_sha256": "ff16e4ea40b9e510bce7874b757fcae66f24d6ba64b97ef820dc9972c73ccaef",
+    "slides_sha256": "1695adafe3f150c4640a1ad0be43afd2c80f66967c0ba338b26a4b6b260a63d3",
+    "package_integrity": "pass",
+    "layout_findings": 0,
+    "native_edit_save_reopen": "passed"
+  },
+  "dashboard_ui_design_changed": false,
+  "owner_input_required_for_this_batch": false,
+  "limits": "Finite continued validation, not completion of broad coverage or general OCR/RAG/predictive accuracy. 13 unresolved sectors, 163 provisional labels and 78 unmatched histories remain; more independent evidence and actual future outcomes are needed.",
+  "code_sha256": {
+    "src/ocr_quality.py": "69fb4e4fb8b29affc08e1ee9655475884e5e5fd80a7cb8e96637789b007ff796",
+    "src/ocr_review.py": "9363807679193a05073d516fa37f31a2479d296c36026a5d3bac7cd96dd36a5a",
+    "src/financial_features.py": "0e1a292281f855d4c148d8c574a97613669af6421a5eead8b37a642962bcf8c6",
+    "src/supplier_documents.py": "d2a243e39448f9490bfb9f778ba7b5a13f06e5c940222842ef73c5676d22ae6a",
+    "src/document_facts.py": "2b0b69192428b4af75e8e4c7b528bbf6536d61d6dcb278f39439427ab0870d14",
+    "src/private_providers.py": "bde52ece1d5f4bbec20dd529078a6fdf6c4ee01658a550e8fc0d463bec2c78c4"
+  }
+}

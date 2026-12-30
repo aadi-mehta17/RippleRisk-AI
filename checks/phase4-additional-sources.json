@@ -1,0 +1,30 @@
+[
+  {
+    "id": "avsl",
+    "issuer": "AVSL Industries",
+    "aliases": [
+      "AVSL Industries",
+      "AVSL"
+    ],
+    "title": "AVSL Industries FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf",
+    "pdf_sha256": "55e872352c4090d0c40b51e1fe6ffa3a2d9243e80d1b8d280588ecc184784f04",
+    "reviewed_business_page": 88
+  },
+  {
+    "id": "cityon",
+    "issuer": "Cityon Systems India",
+    "aliases": [
+      "Cityon Systems India",
+      "Cityon Systems (India)",
+      "Cityon Systems",
+      "Cityon"
+    ],
+    "title": "Cityon Systems India FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf",
+    "pdf_sha256": "3c30351926994b0aae7a5df3f1b652cbb865e10af4a6a45dd0d4895cac9a6544",
+    "reviewed_business_page": 56
+  }
+]

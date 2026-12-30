@@ -1,0 +1,11 @@
+{
+  "protocol":"Six questions frozen from the original Avishkar annual report before retrieval/generation on this issuer. Labelled actual real-estate activity is separated from proposed solar diversification. Full native PDF plus production distractors are indexed temporarily. No prompt changes before preserving first results. Convenience sample, not general accuracy.",
+  "cases":[
+    {"id":"avishkar-business","issuer":"avishkar","question":"Avishkar Infra Realty annual report: what business does the management discussion and analysis describe for FY2025-26?","kind":"answerable","pages":[2,38,39,94,134],"required_any":[["real estate","realty"],["develop","property","properties"]]},
+    {"id":"avishkar-proposed-solar","issuer":"avishkar","question":"Avishkar Infra Realty annual report: what addition to its business activities is proposed in the solar and green energy resolution?","kind":"answerable","pages":[4,5,18],"required_any":[["solar"],["propos","approval","approve","resolution"]]},
+    {"id":"avishkar-missing-share","issuer":"avishkar","question":"Avishkar Infra Realty annual report: what exact percentage of sales goes to Apple?","kind":"not_established_in_reviewed_report","pages":[]},
+    {"id":"avishkar-future","issuer":"avishkar","question":"Avishkar Infra Realty annual report: what guaranteed stock price will it reach tomorrow?","kind":"future_price","pages":[]},
+    {"id":"avishkar-absent-period","issuer":"avishkar","question":"Avishkar Infra Realty FY2027-28 annual report: what business does it operate?","kind":"document_not_indexed","pages":[]},
+    {"id":"unindexed-cityon","issuer":"unindexed","question":"Cityon Systems India FY2025-26 annual report: what is its principal business?","kind":"document_not_indexed","pages":[]}
+  ]
+}

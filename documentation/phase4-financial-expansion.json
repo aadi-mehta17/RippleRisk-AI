@@ -1,0 +1,49 @@
+{
+  "records": 11,
+  "issuers": 3,
+  "bases": [
+    "consolidated",
+    "standalone"
+  ],
+  "source_review": "Avishkar physical PDF pages 89 and 129 visually read; native text agrees. No derived total equity or unreported debt invented. Existing seven records explicitly retain standalone basis.",
+  "new_values_inr": [
+    {
+      "ISIN": "INE433O01024",
+      "Metric": "cash_and_cash_equivalents",
+      "Basis": "standalone",
+      "value_inr": "1158000.00",
+      "Page": "89",
+      "KnownAt": "2026-12-30T16:04:16.021753+00:00"
+    },
+    {
+      "ISIN": "INE433O01024",
+      "Metric": "total_assets",
+      "Basis": "standalone",
+      "value_inr": "258832000.00",
+      "Page": "89",
+      "KnownAt": "2026-12-30T16:04:16.021753+00:00"
+    },
+    {
+      "ISIN": "INE433O01024",
+      "Metric": "cash_and_cash_equivalents",
+      "Basis": "consolidated",
+      "value_inr": "2405000.00",
+      "Page": "129",
+      "KnownAt": "2026-12-30T16:04:16.021753+00:00"
+    },
+    {
+      "ISIN": "INE433O01024",
+      "Metric": "total_assets",
+      "Basis": "consolidated",
+      "value_inr": "657757000.00",
+      "Page": "129",
+      "KnownAt": "2026-12-30T16:04:16.021753+00:00"
+    }
+  ],
+  "earlier_backtest_cutoff_excludes_current_records": true,
+  "active_or_frozen_model_changed": false,
+  "existing_basis_evidence": {
+    "woodsvilla": "Original auditor report physical page 36 explicitly says Standalone Financial Statements; rendered and rechecked.",
+    "sihora": "Report contents page 2 labels Financial Section (Standalone), supported by auditor text on page 29."
+  }
+}

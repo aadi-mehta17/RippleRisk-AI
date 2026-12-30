@@ -1,0 +1,8 @@
+{
+  "method":"Negative control frozen before computing permutation scores. Refit the existing fixed customer-link logistic on completed original training labels at each of six reviewed transfer dates; require reproduction of saved link_logit predictions before using its controls. Shuffle linked indicators only within each test event, preserving the number of recorded links and every price feature/outcome. Training and active/frozen models do not change.",
+  "permutations":199,
+  "seed":20261230,
+  "metric":"Supplier-mean Brier per event, then equal event mean. Report production and recalls separately. Lower is better. Rank diagnostic = (1 + null scores <= actual score) / (permutations + 1). These draws are not extra events or a formal causal significance test.",
+  "fixed_model":"StandardScaler + LogisticRegression(C=1,max_iter=1000), relative_return, volatility, production-kind and linked. Original training data only; no outcome cutoff or feature tuning.",
+  "limits":"Six already reviewed retrospective dates, nineteen suppliers per date and ascertained customer links. Within-event exchangeability is a diagnostic assumption, not established. Component links and revenue shares are not being validated here. A better result than shuffled links would not establish improvement over historical rate or prospective accuracy. No model promotion."
+}

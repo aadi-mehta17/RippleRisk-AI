@@ -218,3 +218,5 @@ Endurance management linked Chetak volumes to its Bajaj business in February 202
 The next [OCR, coverage and supplier-transfer follow-up](documentation/ocr-coverage-model-followup.md) records the pinned English recognizer, conservative numeric retry, unreviewed-scan quarantine, 66 reviewed sectors and the fixed supplier-holdout experiment.
 
 The [additional issuer/manufacturer validation](documentation/phase3-validation.md) records one more sector review, two new natural scans, six first-pass RAG questions and four additional Toyota recall dates. The historical-rate comparator remains better; OCR failures remain explicit.
+
+The [next validation continuation](documentation/phase4-validation.md) records three more issuer reviews, audited OCR repairs, mandatory financial-statement basis, two corrected Cityon RAG failures and a frozen link-shuffle negative control. Production has 2,851 native passages across eleven reports. The historical comparator remains better.

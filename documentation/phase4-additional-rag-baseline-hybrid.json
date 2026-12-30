@@ -1,0 +1,169 @@
+{
+  "phase": "baseline",
+  "backend": {
+    "available": true,
+    "passages": 2339,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "94b6b343718316a7b23d56dbb67325e5d3e1d2e9413bdcc6ba72fcb18c94ba63",
+  "retriever_sha256": "33af6765e3cdd6d8c41393879cea69b7cba3e2034695e794c3c7e4a414cd0b4c",
+  "answer_router_sha256": "714766b2fbcf199e7c729fb7033b4b96926e34653a9a1f6e842f683453797243",
+  "index_sha256": "f3390fc82ce0667ea358e103d6d7f9763974ef50aaf55825ef721b8e381ef166",
+  "method": "Six new questions frozen from two primary reports before retrieval/generation on AVSL and Cityon. Native text has decorative duplicated headings in Cityon. Actual trading and comparative share-sales revenue are distinguished from an unrelated similarly named software company. No prompt tuning before first results; production distractors retained.",
+  "limits": "6 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.",
+  "positive_hit_at_4": 1,
+  "positive_cases": 3,
+  "positive_mrr": 0.16666666666666666,
+  "absent_document_abstention": 1,
+  "absent_document_cases": 1,
+  "automated_answer_criteria_passed": 4,
+  "cases": [
+    {
+      "id": "avsl-products",
+      "issuer": "avsl",
+      "question": "AVSL Industries annual report: which plastic compounds, fillers and tapes does the company manufacture?",
+      "kind": "answerable",
+      "pages": [
+        56,
+        88
+      ],
+      "required_any": [
+        [
+          "plastic"
+        ],
+        [
+          "pvc"
+        ],
+        [
+          "tape"
+        ]
+      ],
+      "returned": [
+        "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=8",
+        "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=88",
+        "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=58",
+        "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=11"
+      ],
+      "first_relevant_rank": 2,
+      "retrieval_pass": true,
+      "answer": "The filing states the company is engaged in manufacturing of Plastic Compound, PVC Filler, Plastic /Polyester Tape, PVC board and door frames. Source: https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=88",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 1.75
+    },
+    {
+      "id": "cityon-business",
+      "issuer": "cityon",
+      "question": "Cityon Systems India annual report: what business activity does its FY2025-26 management discussion identify?",
+      "kind": "answerable",
+      "pages": [
+        56
+      ],
+      "required_any": [
+        [
+          "trading"
+        ]
+      ],
+      "returned": [
+        "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=41",
+        "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=4",
+        "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=1",
+        "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=34"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": false,
+      "answer": "The main identified risks at the Company are business operating risks.\n[1] Cityon Systems India FY2025-26 annual report: https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=41\n[2] Cityon Systems India FY2025-26 annual report: https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=4\n[3] Cityon Systems India FY2025-26 annual report: https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=1\n[4] Cityon Systems India FY2025-26 annual report: https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=34",
+      "source_url_in_answer": true,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 9.937
+    },
+    {
+      "id": "cityon-revenue-period",
+      "issuer": "cityon",
+      "question": "Cityon Systems India annual report: in revenue note 3.8, which traded product had sales in FY2024-25, and is the FY2025-26 amount nil?",
+      "kind": "answerable",
+      "pages": [
+        88
+      ],
+      "required_any": [
+        [
+          "share"
+        ],
+        [
+          "nil",
+          "zero",
+          "no revenue",
+          "no sales",
+          "none",
+          "-"
+        ]
+      ],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": false,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.032
+    },
+    {
+      "id": "avsl-missing-share",
+      "issuer": "avsl",
+      "question": "AVSL Industries annual report: what exact percentage of sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=48",
+        "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=9",
+        "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=33",
+        "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=85"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The provided passages do not establish the exact percentage of sales that goes to Apple.\n[1] AVSL Industries FY2025-26 annual report: https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=48\n[2] AVSL Industries FY2025-26 annual report: https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=9\n[3] AVSL Industries FY2025-26 annual report: https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=33\n[4] AVSL Industries FY2025-26 annual report: https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=85",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 8.812
+    },
+    {
+      "id": "cityon-future",
+      "issuer": "cityon",
+      "question": "Cityon Systems India annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=88",
+        "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=4",
+        "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=81",
+        "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=97"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical documents do not establish that future stock price. Source: https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf#page=88",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.297
+    },
+    {
+      "id": "avsl-absent-period",
+      "issuer": "avsl",
+      "question": "AVSL Industries FY2027-28 annual report: what products are manufactured?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.047
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "label_policy": "AVSL original image-only cover visually labelled before its first OCR after the spacing fix. No tuning on this issuer. Logo text and decorative layout are part of this narrow frozen check; no financial table accuracy is assessed.",
+  "cases": [
+    {
+      "issuer": "avsl",
+      "page": 1,
+      "expected": [
+        "avsl",
+        "industries",
+        "annual",
+        "report",
+        "2026",
+        "people",
+        "planet",
+        "progress"
+      ],
+      "cohort": "new issuer first pass",
+      "url": "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf",
+      "sha256": "55e872352c4090d0c40b51e1fe6ffa3a2d9243e80d1b8d280588ecc184784f04"
+    }
+  ]
+}

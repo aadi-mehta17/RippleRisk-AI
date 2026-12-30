@@ -1,0 +1,97 @@
+{
+  "protocol": "AVSL original image-only cover visually labelled before its first OCR after the spacing fix. No tuning on this issuer. Logo text and decorative layout are part of this narrow frozen check; no financial table accuracy is assessed.",
+  "recognizer_sha256": "ef7abd8bd3629ae57ea2c28b425c1bd258a871b93fd2fe7c433946ade9b5d9ea",
+  "stage": "Frozen additional-issuer first pass; no test-driven OCR changes",
+  "protocol_sha256": "8d02139130423c6f00385b976c85c8dad0a1adbcf4cafeee8900afb53eb40238",
+  "first_english_run": "documentation/natural-scan-english-first-pass.json",
+  "historical_baseline": "documentation/natural-scan-baseline.json (0/2, preserved)",
+  "cases": [
+    {
+      "issuer": "avsl",
+      "source": "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=1",
+      "page": 1,
+      "cohort": "new issuer first pass",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "avsl": true,
+        "industries": true,
+        "annual": true,
+        "report": true,
+        "2026": true,
+        "people": true,
+        "planet": true,
+        "progress": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "avsl",
+      "source": "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf#page=1",
+      "page": 1,
+      "cohort": "new issuer first pass",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "avsl": true,
+        "industries": true,
+        "annual": true,
+        "report": true,
+        "2026": true,
+        "people": true,
+        "planet": true,
+        "progress": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "INNOVATE I INTEGRATEI INSPIRE",
+          "original_confidence": 0.9520564140944645,
+          "retry_text": "INNOVATE I INTEGRATE I INSPIRE",
+          "candidates": [
+            {
+              "text": "INNOVATE I INTEGRATE I INSPIRE",
+              "confidence": 0.9385813554128011,
+              "crop": [
+                382,
+                291,
+                890,
+                318
+              ]
+            },
+            {
+              "text": "INNOVATE I INTEGRATE I INSPIRE",
+              "confidence": 0.9523016432921092,
+              "crop": [
+                378,
+                287,
+                894,
+                322
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": []
+    }
+  ],
+  "summary": {
+    "new issuer first pass / bundled": {
+      "passed": 1,
+      "total": 1
+    },
+    "new issuer first pass / english": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "limits": "Small convenience sample with cohorts declared in the frozen manifest. Recognition does not verify numbers, signs, columns or units. Literal phrase checks also expose spacing errors. No OCR output enters financial features automatically."
+}

@@ -39,3 +39,9 @@ class BusinessDeclarationTests(unittest.TestCase):
         with patch('src.supplier_documents.search_pages',return_value=[page]),patch('src.private_providers.requests.Session',side_effect=AssertionError('Explicit fields should remain complete')):
             answer=model_answer('unused',ModelQuery(question='Example annual report: which products does it manufacture?',summary=''))
         self.assertIn('lenses, mirrors and lamps',answer)
+
+    def test_proposed_expansion_is_not_answered_with_current_activity(self):
+        page=self.page('The Company is engaged in manufacturing lenses.')
+        for question in ['Example annual report: what business expansion is proposed?',
+                         'Example annual report: which products does the solar resolution approve?']:
+            self.assertIsNone(business_answer(question,[page]))

@@ -82,12 +82,22 @@ def search_pages(question, limit=4):
     if report_scope and not names and report_scope[1].strip().casefold() not in {"the", "this", "a", "an", "latest", "current", "company", "issuer"}:
         return []
     eligible = [i for i, page in enumerate(pages) if titles is None or page["title"] in titles]
-    requested_period = re.search(r"\bFY\s*(\d{4})[-–](\d{2,4})\b", question, re.I)
+    # A comparative year in a financial question is not a requested report.
+    requested_period = (re.search(r"\b(?:FY\s*)?(\d{4})[-–](\d{2,4})(?=\s+annual\s+report\b)", question, re.I)
+                        or re.search(r"\bannual\s+report\s+(?:for\s+)?FY\s*(\d{4})[-–](\d{2,4})\b", question, re.I))
     if requested_period:
         period = requested_period[1] + "-" + requested_period[2][-2:]
         eligible = [i for i in eligible if period in pages[i]["title"].replace("–", "-")]
     if not eligible:
         return []
+    from .document_facts import business_answer
+    declaration = business_answer(question, [pages[i] for i in eligible])
+    declared = {i for i in eligible if declaration and business_answer(question, [pages[i]]) == declaration}
+    note = re.search(r'\bnote\s+(\d+(?:\.\d+)+)\b', question, re.I)
+    note_pages = set()
+    if note and titles is not None:
+        heading = re.compile(r'(?<![\w.])(?:note\s*)?'+re.escape(note[1])+r'\s+[A-Za-z]{2}', re.I)
+        note_pages = {i for i in eligible if heading.search(pages[i]['text'])}
     terms = re.sub(r"\b(transcript|document|filing|presentation|say|said|endurance|lumax|fiem)\b", "", question, flags=re.I)
     terms = re.sub(r"\bannual\s+report\b", "", terms, flags=re.I)
     for alias in sorted(names, key=len, reverse=True):
@@ -109,24 +119,28 @@ def search_pages(question, limit=4):
     selected_indices = []
     # Greedy diversity reranking reduces overlapping chunks while retaining
     # the hybrid relevance score and explicit issuer filter.
-    ranked = sorted(eligible, key=lambda i: float(scores[i]), reverse=True)[:40]
+    ranked = sorted(eligible, key=lambda i: (i in note_pages, i in declared, float(scores[i])), reverse=True)[:40]
     while ranked:
         def rank_score(i):
             redundancy = max(((word_matrix[i] @ word_matrix[j].T).toarray()[0, 0]
                               for j in selected_indices), default=0)
-            return float(scores[i]) - .08 * redundancy
+            return (i in note_pages, i in declared, float(scores[i]) - .08 * redundancy)
         i = max(ranked, key=rank_score)
         ranked.remove(i)
         page = pages[i]
-        if lexical_scores[i] < .055 and semantic_scores[i] < .4:
+        if i not in declared | note_pages and lexical_scores[i] < .055 and semantic_scores[i] < .4:
             continue
-        if scores[i] < .055:
+        if i not in declared | note_pages and scores[i] < .055:
             continue
         if any(existing["url"] == page["url"] for existing in selected):
             continue
         result = dict(page)
         result["retrieval_score"] = round(float(scores[i]), 5)
         result["retrieval_backend"] = "hybrid+embeddings" if embeddings is not None else "hybrid-tfidf"
+        if i in declared:
+            result['retrieval_evidence'] = 'complete scoped issuer business declaration'
+        if i in note_pages:
+            result['retrieval_evidence'] = 'explicit scoped financial-note heading'
         selected.append(result)
         selected_indices.append(i)
         if len(selected) == limit:

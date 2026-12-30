@@ -1,0 +1,1195 @@
+draw,event,kind,brier
+0,Royal Enfield shutdown,production,0.22693893266188003
+1,Royal Enfield shutdown,production,0.22694662120732106
+2,Royal Enfield shutdown,production,0.16756860530909048
+3,Royal Enfield shutdown,production,0.17287150271437413
+4,Royal Enfield shutdown,production,0.228033491376377
+5,Royal Enfield shutdown,production,0.22732403339376797
+6,Royal Enfield shutdown,production,0.2273290707971556
+7,Royal Enfield shutdown,production,0.22610239212324734
+8,Royal Enfield shutdown,production,0.16756128003137327
+9,Royal Enfield shutdown,production,0.2280300874097254
+10,Royal Enfield shutdown,production,0.17462453234223746
+11,Royal Enfield shutdown,production,0.22628474632730314
+12,Royal Enfield shutdown,production,0.1712889023077633
+13,Royal Enfield shutdown,production,0.228033491376377
+14,Royal Enfield shutdown,production,0.2244162005453548
+15,Royal Enfield shutdown,production,0.22198536585637454
+16,Royal Enfield shutdown,production,0.16756128003137327
+17,Royal Enfield shutdown,production,0.22745445934116765
+18,Royal Enfield shutdown,production,0.22775183057982892
+19,Royal Enfield shutdown,production,0.227842695802282
+20,Royal Enfield shutdown,production,0.1675778138808174
+21,Royal Enfield shutdown,production,0.22198536585637454
+22,Royal Enfield shutdown,production,0.22739974194959559
+23,Royal Enfield shutdown,production,0.22610239212324734
+24,Royal Enfield shutdown,production,0.22519359157945773
+25,Royal Enfield shutdown,production,0.17422356993229446
+26,Royal Enfield shutdown,production,0.22539254440237771
+27,Royal Enfield shutdown,production,0.16686255129313302
+28,Royal Enfield shutdown,production,0.22557261073210388
+29,Royal Enfield shutdown,production,0.22764953949405212
+30,Royal Enfield shutdown,production,0.22763681354522344
+31,Royal Enfield shutdown,production,0.22556864230840842
+32,Royal Enfield shutdown,production,0.2280165058339832
+33,Royal Enfield shutdown,production,0.2270137933628108
+34,Royal Enfield shutdown,production,0.22764021751187496
+35,Royal Enfield shutdown,production,0.22469588962266726
+36,Royal Enfield shutdown,production,0.22469588962266726
+37,Royal Enfield shutdown,production,0.16738121370164705
+38,Royal Enfield shutdown,production,0.1721616549935045
+39,Royal Enfield shutdown,production,0.22763452567089387
+40,Royal Enfield shutdown,production,0.228033491376377
+41,Royal Enfield shutdown,production,0.22512591573796426
+42,Royal Enfield shutdown,production,0.22803151965714144
+43,Royal Enfield shutdown,production,0.22802845397298932
+44,Royal Enfield shutdown,production,0.22519359157945773
+45,Royal Enfield shutdown,production,0.22802779953539587
+46,Royal Enfield shutdown,production,0.22431390945957794
+47,Royal Enfield shutdown,production,0.22198536585637454
+48,Royal Enfield shutdown,production,0.22558914458154802
+49,Royal Enfield shutdown,production,0.22361099117284686
+50,Royal Enfield shutdown,production,0.22801879370831277
+51,Royal Enfield shutdown,production,0.2256617261448905
+52,Royal Enfield shutdown,production,0.2277391046310003
+53,Royal Enfield shutdown,production,0.22556864230840842
+54,Royal Enfield shutdown,production,0.22803151965714144
+55,Royal Enfield shutdown,production,0.2250223245666825
+56,Royal Enfield shutdown,production,0.2277391046310003
+57,Royal Enfield shutdown,production,0.22803303968342728
+58,Royal Enfield shutdown,production,0.16756697187235436
+59,Royal Enfield shutdown,production,0.22487388199386366
+60,Royal Enfield shutdown,production,0.22784040792795243
+61,Royal Enfield shutdown,production,0.22558914458154802
+62,Royal Enfield shutdown,production,0.2256617261448905
+63,Royal Enfield shutdown,production,0.22631087507607975
+64,Royal Enfield shutdown,production,0.2267010132113553
+65,Royal Enfield shutdown,production,0.2273274373604195
+66,Royal Enfield shutdown,production,0.22802276213200826
+67,Royal Enfield shutdown,production,0.2246072533294502
+68,Royal Enfield shutdown,production,0.22532099589084867
+69,Royal Enfield shutdown,production,0.22664794988315487
+70,Royal Enfield shutdown,production,0.22741627579903967
+71,Royal Enfield shutdown,production,0.22448374385858808
+72,Royal Enfield shutdown,production,0.22694814123360696
+73,Royal Enfield shutdown,production,0.22733675934259664
+74,Royal Enfield shutdown,production,0.2274147557727538
+75,Royal Enfield shutdown,production,0.2269372992251439
+76,Royal Enfield shutdown,production,0.22741627579903967
+77,Royal Enfield shutdown,production,0.22733827936888248
+78,Royal Enfield shutdown,production,0.2280428133585541
+79,Royal Enfield shutdown,production,0.2280428133585541
+80,Royal Enfield shutdown,production,0.2244162005453548
+81,Royal Enfield shutdown,production,0.2269357969326536
+82,Royal Enfield shutdown,production,0.16755731160767778
+83,Royal Enfield shutdown,production,0.22470554988734381
+84,Royal Enfield shutdown,production,0.2247021459206923
+85,Royal Enfield shutdown,production,0.22558762455526218
+86,Royal Enfield shutdown,production,0.16756356790570287
+87,Royal Enfield shutdown,production,0.22784609976893352
+88,Royal Enfield shutdown,production,0.22732174551943835
+89,Royal Enfield shutdown,production,0.22631087507607975
+90,Royal Enfield shutdown,production,0.22512591573796426
+91,Royal Enfield shutdown,production,0.2275567504269445
+92,Royal Enfield shutdown,production,0.22740202982392516
+93,Royal Enfield shutdown,production,0.2273274373604195
+94,Royal Enfield shutdown,production,0.2275567504269445
+95,Royal Enfield shutdown,production,0.22763055724719838
+96,Royal Enfield shutdown,production,0.22448374385858808
+97,Royal Enfield shutdown,production,0.2273290707971556
+98,Royal Enfield shutdown,production,0.22421711519417462
+99,Royal Enfield shutdown,production,0.2235679662629854
+100,Royal Enfield shutdown,production,0.16484678784138507
+101,Royal Enfield shutdown,production,0.22693160738416282
+102,Royal Enfield shutdown,production,0.22735086816988592
+103,Royal Enfield shutdown,production,0.22693160738416282
+104,Royal Enfield shutdown,production,0.22741627579903967
+105,Royal Enfield shutdown,production,0.16756860530909048
+106,Royal Enfield shutdown,production,0.22775335060611482
+107,Royal Enfield shutdown,production,0.22784609976893352
+108,Royal Enfield shutdown,production,0.22733827936888248
+109,Royal Enfield shutdown,production,0.2256617261448905
+110,Royal Enfield shutdown,production,0.2256617261448905
+111,Royal Enfield shutdown,production,0.228041179921818
+112,Royal Enfield shutdown,production,0.2275567504269445
+113,Royal Enfield shutdown,production,0.22530598206769045
+114,Royal Enfield shutdown,production,0.16727762253036535
+115,Royal Enfield shutdown,production,0.22531330734540767
+116,Royal Enfield shutdown,production,0.2245197917166365
+117,Royal Enfield shutdown,production,0.22532251591713456
+118,Royal Enfield shutdown,production,0.22740202982392516
+119,Royal Enfield shutdown,production,0.2274147557727538
+120,Royal Enfield shutdown,production,0.16756356790570287
+121,Royal Enfield shutdown,production,0.1746152103600603
+122,Royal Enfield shutdown,production,0.2269357969326536
+123,Royal Enfield shutdown,production,0.16727762253036535
+124,Royal Enfield shutdown,production,0.22784609976893352
+125,Royal Enfield shutdown,production,0.22805202193028098
+126,Royal Enfield shutdown,production,0.22714167918971215
+127,Royal Enfield shutdown,production,0.22803151965714144
+128,Royal Enfield shutdown,production,0.22804269994810386
+129,Royal Enfield shutdown,production,0.22361099117284686
+130,Royal Enfield shutdown,production,0.227651059520338
+131,Royal Enfield shutdown,production,0.22469588962266726
+132,Royal Enfield shutdown,production,0.22628815029395466
+133,Royal Enfield shutdown,production,0.22471487186952097
+134,Royal Enfield shutdown,production,0.22599880095196564
+135,Royal Enfield shutdown,production,0.16686255129313302
+136,Royal Enfield shutdown,production,0.2269372992251439
+137,Royal Enfield shutdown,production,0.2235679662629854
+138,Royal Enfield shutdown,production,0.22711608444858766
+139,Royal Enfield shutdown,production,0.22763452567089387
+140,Royal Enfield shutdown,production,0.22519359157945773
+141,Royal Enfield shutdown,production,0.2262897837306908
+142,Royal Enfield shutdown,production,0.1735206516455634
+143,Royal Enfield shutdown,production,0.22471487186952097
+144,Royal Enfield shutdown,production,0.22785694177739657
+145,Royal Enfield shutdown,production,0.22556864230840842
+146,Royal Enfield shutdown,production,0.22802383111170044
+147,Royal Enfield shutdown,production,0.17391078978083896
+148,Royal Enfield shutdown,production,0.2269372992251439
+149,Royal Enfield shutdown,production,0.2250223245666825
+150,Royal Enfield shutdown,production,0.22629899230241768
+151,Royal Enfield shutdown,production,0.16755731160767778
+152,Royal Enfield shutdown,production,0.228041179921818
+153,Royal Enfield shutdown,production,0.22470554988734381
+154,Royal Enfield shutdown,production,0.22627849002927805
+155,Royal Enfield shutdown,production,0.16756860530909048
+156,Royal Enfield shutdown,production,0.22694814123360696
+157,Royal Enfield shutdown,production,0.2270137933628108
+158,Royal Enfield shutdown,production,0.22532099589084867
+159,Royal Enfield shutdown,production,0.22400112930812244
+160,Royal Enfield shutdown,production,0.1712889023077633
+161,Royal Enfield shutdown,production,0.2280300874097254
+162,Royal Enfield shutdown,production,0.22198536585637454
+163,Royal Enfield shutdown,production,0.22531167390867157
+164,Royal Enfield shutdown,production,0.22628474632730314
+165,Royal Enfield shutdown,production,0.22739577352590012
+166,Royal Enfield shutdown,production,0.2277391046310003
+167,Royal Enfield shutdown,production,0.22530598206769045
+168,Royal Enfield shutdown,production,0.22628474632730314
+169,Royal Enfield shutdown,production,0.22714167918971215
+170,Royal Enfield shutdown,production,0.22739577352590012
+171,Royal Enfield shutdown,production,0.16727762253036535
+172,Royal Enfield shutdown,production,0.17287150271437413
+173,Royal Enfield shutdown,production,0.16756356790570287
+174,Royal Enfield shutdown,production,0.16756697187235436
+175,Royal Enfield shutdown,production,0.22803777595516644
+176,Royal Enfield shutdown,production,0.17460555009538375
+177,Royal Enfield shutdown,production,0.227651059520338
+178,Royal Enfield shutdown,production,0.2267515410544366
+179,Royal Enfield shutdown,production,0.1746118063934088
+180,Royal Enfield shutdown,production,0.22519359157945773
+181,Royal Enfield shutdown,production,0.17189502632909104
+182,Royal Enfield shutdown,production,0.22804269994810386
+183,Royal Enfield shutdown,production,0.22801879370831277
+184,Royal Enfield shutdown,production,0.22469588962266726
+185,Royal Enfield shutdown,production,0.22558762455526218
+186,Royal Enfield shutdown,production,0.22623287864592254
+187,Royal Enfield shutdown,production,0.22733827936888248
+188,Royal Enfield shutdown,production,0.17460951851907924
+189,Royal Enfield shutdown,production,0.22802383111170044
+190,Royal Enfield shutdown,production,0.2274147557727538
+191,Royal Enfield shutdown,production,0.22721967561986936
+192,Royal Enfield shutdown,production,0.22664794988315487
+193,Royal Enfield shutdown,production,0.22628245845297354
+194,Royal Enfield shutdown,production,0.2245197917166365
+195,Royal Enfield shutdown,production,0.1735206516455634
+196,Royal Enfield shutdown,production,0.2244162005453548
+197,Royal Enfield shutdown,production,0.2274147557727538
+198,Royal Enfield shutdown,production,0.22802616609865972
+0,Yamaha brake recall,recall,0.40888995084856367
+1,Yamaha brake recall,recall,0.4029412390493922
+2,Yamaha brake recall,recall,0.40888995084856367
+3,Yamaha brake recall,recall,0.40369464074077527
+4,Yamaha brake recall,recall,0.40881185045725116
+5,Yamaha brake recall,recall,0.4044588028386576
+6,Yamaha brake recall,recall,0.4044588028386576
+7,Yamaha brake recall,recall,0.40334110756696484
+8,Yamaha brake recall,recall,0.40881185045725116
+9,Yamaha brake recall,recall,0.40369464074077527
+10,Yamaha brake recall,recall,0.4100676092038193
+11,Yamaha brake recall,recall,0.40320652649238475
+12,Yamaha brake recall,recall,0.40888995084856367
+13,Yamaha brake recall,recall,0.4026860956967207
+14,Yamaha brake recall,recall,0.4029412390493922
+15,Yamaha brake recall,recall,0.4044588028386576
+16,Yamaha brake recall,recall,0.40424387830502284
+17,Yamaha brake recall,recall,0.4044588028386576
+18,Yamaha brake recall,recall,0.40369464074077527
+19,Yamaha brake recall,recall,0.40424387830502284
+20,Yamaha brake recall,recall,0.40452664733655225
+21,Yamaha brake recall,recall,0.40369464074077527
+22,Yamaha brake recall,recall,0.40452664733655225
+23,Yamaha brake recall,recall,0.40320652649238475
+24,Yamaha brake recall,recall,0.40452664733655225
+25,Yamaha brake recall,recall,0.40925698236538066
+26,Yamaha brake recall,recall,0.4037191331361012
+27,Yamaha brake recall,recall,0.4037191331361012
+28,Yamaha brake recall,recall,0.40369464074077527
+29,Yamaha brake recall,recall,0.4033039553223227
+30,Yamaha brake recall,recall,0.4033039553223227
+31,Yamaha brake recall,recall,0.41155418776728964
+32,Yamaha brake recall,recall,0.4026860956967207
+33,Yamaha brake recall,recall,0.40881185045725116
+34,Yamaha brake recall,recall,0.4028746302553815
+35,Yamaha brake recall,recall,0.4044588028386576
+36,Yamaha brake recall,recall,0.4088910295875352
+37,Yamaha brake recall,recall,0.40452664733655225
+38,Yamaha brake recall,recall,0.40452664733655225
+39,Yamaha brake recall,recall,0.40925698236538066
+40,Yamaha brake recall,recall,0.4026860956967207
+41,Yamaha brake recall,recall,0.40369464074077527
+42,Yamaha brake recall,recall,0.40320652649238475
+43,Yamaha brake recall,recall,0.40369464074077527
+44,Yamaha brake recall,recall,0.4088685174722559
+45,Yamaha brake recall,recall,0.40888995084856367
+46,Yamaha brake recall,recall,0.4100676092038193
+47,Yamaha brake recall,recall,0.40888995084856367
+48,Yamaha brake recall,recall,0.4088685174722559
+49,Yamaha brake recall,recall,0.41155418776728964
+50,Yamaha brake recall,recall,0.41155418776728964
+51,Yamaha brake recall,recall,0.4044588028386576
+52,Yamaha brake recall,recall,0.40452664733655225
+53,Yamaha brake recall,recall,0.40925698236538066
+54,Yamaha brake recall,recall,0.40424387830502284
+55,Yamaha brake recall,recall,0.4088910295875352
+56,Yamaha brake recall,recall,0.40369464074077527
+57,Yamaha brake recall,recall,0.4026860956967207
+58,Yamaha brake recall,recall,0.4029412390493922
+59,Yamaha brake recall,recall,0.4037191331361012
+60,Yamaha brake recall,recall,0.40334110756696484
+61,Yamaha brake recall,recall,0.40334110756696484
+62,Yamaha brake recall,recall,0.4088910295875352
+63,Yamaha brake recall,recall,0.4088910295875352
+64,Yamaha brake recall,recall,0.41155418776728964
+65,Yamaha brake recall,recall,0.40334110756696484
+66,Yamaha brake recall,recall,0.40452664733655225
+67,Yamaha brake recall,recall,0.4044588028386576
+68,Yamaha brake recall,recall,0.4033039553223227
+69,Yamaha brake recall,recall,0.40925698236538066
+70,Yamaha brake recall,recall,0.40369464074077527
+71,Yamaha brake recall,recall,0.4100676092038193
+72,Yamaha brake recall,recall,0.40888995084856367
+73,Yamaha brake recall,recall,0.40424387830502284
+74,Yamaha brake recall,recall,0.4088101586152738
+75,Yamaha brake recall,recall,0.4029412390493922
+76,Yamaha brake recall,recall,0.4029412390493922
+77,Yamaha brake recall,recall,0.40320652649238475
+78,Yamaha brake recall,recall,0.40888995084856367
+79,Yamaha brake recall,recall,0.4037191331361012
+80,Yamaha brake recall,recall,0.40334110756696484
+81,Yamaha brake recall,recall,0.4033039553223227
+82,Yamaha brake recall,recall,0.40424387830502284
+83,Yamaha brake recall,recall,0.40452664733655225
+84,Yamaha brake recall,recall,0.40888995084856367
+85,Yamaha brake recall,recall,0.4026860956967207
+86,Yamaha brake recall,recall,0.4028746302553815
+87,Yamaha brake recall,recall,0.40334110756696484
+88,Yamaha brake recall,recall,0.40925698236538066
+89,Yamaha brake recall,recall,0.4088685174722559
+90,Yamaha brake recall,recall,0.40424387830502284
+91,Yamaha brake recall,recall,0.40452664733655225
+92,Yamaha brake recall,recall,0.4037191331361012
+93,Yamaha brake recall,recall,0.40334110756696484
+94,Yamaha brake recall,recall,0.40888995084856367
+95,Yamaha brake recall,recall,0.40369464074077527
+96,Yamaha brake recall,recall,0.4028746302553815
+97,Yamaha brake recall,recall,0.40881185045725116
+98,Yamaha brake recall,recall,0.4100676092038193
+99,Yamaha brake recall,recall,0.4037191331361012
+100,Yamaha brake recall,recall,0.40888995084856367
+101,Yamaha brake recall,recall,0.40881185045725116
+102,Yamaha brake recall,recall,0.4100676092038193
+103,Yamaha brake recall,recall,0.4026860956967207
+104,Yamaha brake recall,recall,0.4029412390493922
+105,Yamaha brake recall,recall,0.4088685174722559
+106,Yamaha brake recall,recall,0.40369464074077527
+107,Yamaha brake recall,recall,0.4029412390493922
+108,Yamaha brake recall,recall,0.4088685174722559
+109,Yamaha brake recall,recall,0.4033039553223227
+110,Yamaha brake recall,recall,0.4029412390493922
+111,Yamaha brake recall,recall,0.40424387830502284
+112,Yamaha brake recall,recall,0.4028746302553815
+113,Yamaha brake recall,recall,0.4044588028386576
+114,Yamaha brake recall,recall,0.40888995084856367
+115,Yamaha brake recall,recall,0.4026860956967207
+116,Yamaha brake recall,recall,0.40424387830502284
+117,Yamaha brake recall,recall,0.4026860956967207
+118,Yamaha brake recall,recall,0.4044588028386576
+119,Yamaha brake recall,recall,0.4029412390493922
+120,Yamaha brake recall,recall,0.40452664733655225
+121,Yamaha brake recall,recall,0.40881185045725116
+122,Yamaha brake recall,recall,0.40888995084856367
+123,Yamaha brake recall,recall,0.40320652649238475
+124,Yamaha brake recall,recall,0.4088685174722559
+125,Yamaha brake recall,recall,0.40334110756696484
+126,Yamaha brake recall,recall,0.4028746302553815
+127,Yamaha brake recall,recall,0.4088101586152738
+128,Yamaha brake recall,recall,0.40925698236538066
+129,Yamaha brake recall,recall,0.4044588028386576
+130,Yamaha brake recall,recall,0.40369464074077527
+131,Yamaha brake recall,recall,0.4026860956967207
+132,Yamaha brake recall,recall,0.4028746302553815
+133,Yamaha brake recall,recall,0.40452664733655225
+134,Yamaha brake recall,recall,0.40888995084856367
+135,Yamaha brake recall,recall,0.4028746302553815
+136,Yamaha brake recall,recall,0.40925698236538066
+137,Yamaha brake recall,recall,0.40881185045725116
+138,Yamaha brake recall,recall,0.4037191331361012
+139,Yamaha brake recall,recall,0.40369464074077527
+140,Yamaha brake recall,recall,0.40320652649238475
+141,Yamaha brake recall,recall,0.40888995084856367
+142,Yamaha brake recall,recall,0.4028746302553815
+143,Yamaha brake recall,recall,0.40334110756696484
+144,Yamaha brake recall,recall,0.4026860956967207
+145,Yamaha brake recall,recall,0.4037191331361012
+146,Yamaha brake recall,recall,0.4026860956967207
+147,Yamaha brake recall,recall,0.4026860956967207
+148,Yamaha brake recall,recall,0.4026860956967207
+149,Yamaha brake recall,recall,0.40888995084856367
+150,Yamaha brake recall,recall,0.40881185045725116
+151,Yamaha brake recall,recall,0.40369464074077527
+152,Yamaha brake recall,recall,0.40925698236538066
+153,Yamaha brake recall,recall,0.40881185045725116
+154,Yamaha brake recall,recall,0.40369464074077527
+155,Yamaha brake recall,recall,0.4029412390493922
+156,Yamaha brake recall,recall,0.4037191331361012
+157,Yamaha brake recall,recall,0.40452664733655225
+158,Yamaha brake recall,recall,0.4088101586152738
+159,Yamaha brake recall,recall,0.40320652649238475
+160,Yamaha brake recall,recall,0.4088910295875352
+161,Yamaha brake recall,recall,0.40369464074077527
+162,Yamaha brake recall,recall,0.40925698236538066
+163,Yamaha brake recall,recall,0.40424387830502284
+164,Yamaha brake recall,recall,0.4088685174722559
+165,Yamaha brake recall,recall,0.4028746302553815
+166,Yamaha brake recall,recall,0.4033039553223227
+167,Yamaha brake recall,recall,0.4088910295875352
+168,Yamaha brake recall,recall,0.4028746302553815
+169,Yamaha brake recall,recall,0.41155418776728964
+170,Yamaha brake recall,recall,0.4088685174722559
+171,Yamaha brake recall,recall,0.40925698236538066
+172,Yamaha brake recall,recall,0.4088101586152738
+173,Yamaha brake recall,recall,0.40424387830502284
+174,Yamaha brake recall,recall,0.4029412390493922
+175,Yamaha brake recall,recall,0.4100676092038193
+176,Yamaha brake recall,recall,0.40320652649238475
+177,Yamaha brake recall,recall,0.40881185045725116
+178,Yamaha brake recall,recall,0.40925698236538066
+179,Yamaha brake recall,recall,0.4100676092038193
+180,Yamaha brake recall,recall,0.40424387830502284
+181,Yamaha brake recall,recall,0.4044588028386576
+182,Yamaha brake recall,recall,0.4029412390493922
+183,Yamaha brake recall,recall,0.4088101586152738
+184,Yamaha brake recall,recall,0.41155418776728964
+185,Yamaha brake recall,recall,0.4028746302553815
+186,Yamaha brake recall,recall,0.4028746302553815
+187,Yamaha brake recall,recall,0.4033039553223227
+188,Yamaha brake recall,recall,0.40888995084856367
+189,Yamaha brake recall,recall,0.40888995084856367
+190,Yamaha brake recall,recall,0.4029412390493922
+191,Yamaha brake recall,recall,0.40334110756696484
+192,Yamaha brake recall,recall,0.4044588028386576
+193,Yamaha brake recall,recall,0.4088101586152738
+194,Yamaha brake recall,recall,0.4088685174722559
+195,Yamaha brake recall,recall,0.40888995084856367
+196,Yamaha brake recall,recall,0.4037191331361012
+197,Yamaha brake recall,recall,0.40320652649238475
+198,Yamaha brake recall,recall,0.4029412390493922
+0,Suzuki Access recall,recall,0.22385507975339822
+1,Suzuki Access recall,recall,0.22467640970584332
+2,Suzuki Access recall,recall,0.23050954449257838
+3,Suzuki Access recall,recall,0.23083969704161314
+4,Suzuki Access recall,recall,0.22392410612172087
+5,Suzuki Access recall,recall,0.23145494881267573
+6,Suzuki Access recall,recall,0.23145494881267573
+7,Suzuki Access recall,recall,0.2301158460863549
+8,Suzuki Access recall,recall,0.2301158460863549
+9,Suzuki Access recall,recall,0.22991376920491954
+10,Suzuki Access recall,recall,0.23092829433110995
+11,Suzuki Access recall,recall,0.22977106660917804
+12,Suzuki Access recall,recall,0.22991376920491954
+13,Suzuki Access recall,recall,0.23145494881267573
+14,Suzuki Access recall,recall,0.22467640970584332
+15,Suzuki Access recall,recall,0.22365595104636937
+16,Suzuki Access recall,recall,0.22365595104636937
+17,Suzuki Access recall,recall,0.22467640970584332
+18,Suzuki Access recall,recall,0.22977106660917804
+19,Suzuki Access recall,recall,0.22991376920491954
+20,Suzuki Access recall,recall,0.2304955230391137
+21,Suzuki Access recall,recall,0.22369980931078934
+22,Suzuki Access recall,recall,0.22392410612172087
+23,Suzuki Access recall,recall,0.23110082521824524
+24,Suzuki Access recall,recall,0.23110082521824524
+25,Suzuki Access recall,recall,0.22369980931078934
+26,Suzuki Access recall,recall,0.23083969704161314
+27,Suzuki Access recall,recall,0.22417681007316861
+28,Suzuki Access recall,recall,0.22417681007316861
+29,Suzuki Access recall,recall,0.22467640970584332
+30,Suzuki Access recall,recall,0.23145494881267573
+31,Suzuki Access recall,recall,0.23092829433110995
+32,Suzuki Access recall,recall,0.22991376920491954
+33,Suzuki Access recall,recall,0.23167774489297469
+34,Suzuki Access recall,recall,0.23145494881267573
+35,Suzuki Access recall,recall,0.22369980931078934
+36,Suzuki Access recall,recall,0.22385507975339822
+37,Suzuki Access recall,recall,0.22369980931078934
+38,Suzuki Access recall,recall,0.2304955230391137
+39,Suzuki Access recall,recall,0.22392410612172087
+40,Suzuki Access recall,recall,0.23092829433110995
+41,Suzuki Access recall,recall,0.22467640970584332
+42,Suzuki Access recall,recall,0.23145494881267573
+43,Suzuki Access recall,recall,0.2301158460863549
+44,Suzuki Access recall,recall,0.23083969704161314
+45,Suzuki Access recall,recall,0.23145494881267573
+46,Suzuki Access recall,recall,0.2304955230391137
+47,Suzuki Access recall,recall,0.22467640970584332
+48,Suzuki Access recall,recall,0.22467640970584332
+49,Suzuki Access recall,recall,0.23083969704161314
+50,Suzuki Access recall,recall,0.23050954449257838
+51,Suzuki Access recall,recall,0.22392410612172087
+52,Suzuki Access recall,recall,0.22467640970584332
+53,Suzuki Access recall,recall,0.23083969704161314
+54,Suzuki Access recall,recall,0.22392410612172087
+55,Suzuki Access recall,recall,0.22977106660917804
+56,Suzuki Access recall,recall,0.22991376920491954
+57,Suzuki Access recall,recall,0.22369980931078934
+58,Suzuki Access recall,recall,0.23050954449257838
+59,Suzuki Access recall,recall,0.23029261472933812
+60,Suzuki Access recall,recall,0.23145494881267573
+61,Suzuki Access recall,recall,0.23029261472933812
+62,Suzuki Access recall,recall,0.22977106660917804
+63,Suzuki Access recall,recall,0.23050954449257838
+64,Suzuki Access recall,recall,0.2304955230391137
+65,Suzuki Access recall,recall,0.23050954449257838
+66,Suzuki Access recall,recall,0.22365595104636937
+67,Suzuki Access recall,recall,0.22417681007316861
+68,Suzuki Access recall,recall,0.22977106660917804
+69,Suzuki Access recall,recall,0.22417681007316861
+70,Suzuki Access recall,recall,0.22369980931078934
+71,Suzuki Access recall,recall,0.2304955230391137
+72,Suzuki Access recall,recall,0.22392410612172087
+73,Suzuki Access recall,recall,0.23029261472933812
+74,Suzuki Access recall,recall,0.22991376920491954
+75,Suzuki Access recall,recall,0.23145494881267573
+76,Suzuki Access recall,recall,0.23080375576972811
+77,Suzuki Access recall,recall,0.2301158460863549
+78,Suzuki Access recall,recall,0.22392410612172087
+79,Suzuki Access recall,recall,0.23029261472933812
+80,Suzuki Access recall,recall,0.22991376920491954
+81,Suzuki Access recall,recall,0.22417681007316861
+82,Suzuki Access recall,recall,0.23110082521824524
+83,Suzuki Access recall,recall,0.23029261472933812
+84,Suzuki Access recall,recall,0.22365595104636937
+85,Suzuki Access recall,recall,0.22417681007316861
+86,Suzuki Access recall,recall,0.22417681007316861
+87,Suzuki Access recall,recall,0.22417681007316861
+88,Suzuki Access recall,recall,0.22369980931078934
+89,Suzuki Access recall,recall,0.23029261472933812
+90,Suzuki Access recall,recall,0.22417681007316861
+91,Suzuki Access recall,recall,0.23029261472933812
+92,Suzuki Access recall,recall,0.23080375576972811
+93,Suzuki Access recall,recall,0.22467640970584332
+94,Suzuki Access recall,recall,0.23029261472933812
+95,Suzuki Access recall,recall,0.22369980931078934
+96,Suzuki Access recall,recall,0.22365595104636937
+97,Suzuki Access recall,recall,0.2304955230391137
+98,Suzuki Access recall,recall,0.23145494881267573
+99,Suzuki Access recall,recall,0.22417681007316861
+100,Suzuki Access recall,recall,0.22977106660917804
+101,Suzuki Access recall,recall,0.22417681007316861
+102,Suzuki Access recall,recall,0.2301158460863549
+103,Suzuki Access recall,recall,0.23080375576972811
+104,Suzuki Access recall,recall,0.22385507975339822
+105,Suzuki Access recall,recall,0.23167774489297469
+106,Suzuki Access recall,recall,0.23050954449257838
+107,Suzuki Access recall,recall,0.23092829433110995
+108,Suzuki Access recall,recall,0.22369980931078934
+109,Suzuki Access recall,recall,0.23167774489297469
+110,Suzuki Access recall,recall,0.22365595104636937
+111,Suzuki Access recall,recall,0.22991376920491954
+112,Suzuki Access recall,recall,0.22467640970584332
+113,Suzuki Access recall,recall,0.2301158460863549
+114,Suzuki Access recall,recall,0.22977106660917804
+115,Suzuki Access recall,recall,0.2301158460863549
+116,Suzuki Access recall,recall,0.2304955230391137
+117,Suzuki Access recall,recall,0.23108169832285566
+118,Suzuki Access recall,recall,0.23029261472933812
+119,Suzuki Access recall,recall,0.23083969704161314
+120,Suzuki Access recall,recall,0.22417681007316861
+121,Suzuki Access recall,recall,0.22467640970584332
+122,Suzuki Access recall,recall,0.23080375576972811
+123,Suzuki Access recall,recall,0.22977106660917804
+124,Suzuki Access recall,recall,0.22365595104636937
+125,Suzuki Access recall,recall,0.2304955230391137
+126,Suzuki Access recall,recall,0.22385507975339822
+127,Suzuki Access recall,recall,0.22991376920491954
+128,Suzuki Access recall,recall,0.23110082521824524
+129,Suzuki Access recall,recall,0.2301158460863549
+130,Suzuki Access recall,recall,0.2304955230391137
+131,Suzuki Access recall,recall,0.22977106660917804
+132,Suzuki Access recall,recall,0.22417681007316861
+133,Suzuki Access recall,recall,0.22467640970584332
+134,Suzuki Access recall,recall,0.22991376920491954
+135,Suzuki Access recall,recall,0.23092829433110995
+136,Suzuki Access recall,recall,0.22369980931078934
+137,Suzuki Access recall,recall,0.22417681007316861
+138,Suzuki Access recall,recall,0.23080375576972811
+139,Suzuki Access recall,recall,0.22365595104636937
+140,Suzuki Access recall,recall,0.22365595104636937
+141,Suzuki Access recall,recall,0.23029261472933812
+142,Suzuki Access recall,recall,0.23092829433110995
+143,Suzuki Access recall,recall,0.23080375576972811
+144,Suzuki Access recall,recall,0.22392410612172087
+145,Suzuki Access recall,recall,0.23029261472933812
+146,Suzuki Access recall,recall,0.23108169832285566
+147,Suzuki Access recall,recall,0.23167774489297469
+148,Suzuki Access recall,recall,0.22392410612172087
+149,Suzuki Access recall,recall,0.22365595104636937
+150,Suzuki Access recall,recall,0.22369980931078934
+151,Suzuki Access recall,recall,0.23167774489297469
+152,Suzuki Access recall,recall,0.22417681007316861
+153,Suzuki Access recall,recall,0.22385507975339822
+154,Suzuki Access recall,recall,0.2301158460863549
+155,Suzuki Access recall,recall,0.22417681007316861
+156,Suzuki Access recall,recall,0.23092829433110995
+157,Suzuki Access recall,recall,0.23029261472933812
+158,Suzuki Access recall,recall,0.22369980931078934
+159,Suzuki Access recall,recall,0.23167774489297469
+160,Suzuki Access recall,recall,0.22467640970584332
+161,Suzuki Access recall,recall,0.22467640970584332
+162,Suzuki Access recall,recall,0.23092829433110995
+163,Suzuki Access recall,recall,0.22977106660917804
+164,Suzuki Access recall,recall,0.22467640970584332
+165,Suzuki Access recall,recall,0.23083969704161314
+166,Suzuki Access recall,recall,0.2301158460863549
+167,Suzuki Access recall,recall,0.23083969704161314
+168,Suzuki Access recall,recall,0.23108169832285566
+169,Suzuki Access recall,recall,0.23029261472933812
+170,Suzuki Access recall,recall,0.22369980931078934
+171,Suzuki Access recall,recall,0.23145494881267573
+172,Suzuki Access recall,recall,0.22991376920491954
+173,Suzuki Access recall,recall,0.23092829433110995
+174,Suzuki Access recall,recall,0.23108169832285566
+175,Suzuki Access recall,recall,0.23092829433110995
+176,Suzuki Access recall,recall,0.23110082521824524
+177,Suzuki Access recall,recall,0.22417681007316861
+178,Suzuki Access recall,recall,0.22467640970584332
+179,Suzuki Access recall,recall,0.23080375576972811
+180,Suzuki Access recall,recall,0.22991376920491954
+181,Suzuki Access recall,recall,0.22977106660917804
+182,Suzuki Access recall,recall,0.22385507975339822
+183,Suzuki Access recall,recall,0.23110082521824524
+184,Suzuki Access recall,recall,0.22991376920491954
+185,Suzuki Access recall,recall,0.22392410612172087
+186,Suzuki Access recall,recall,0.22369980931078934
+187,Suzuki Access recall,recall,0.23080375576972811
+188,Suzuki Access recall,recall,0.23080375576972811
+189,Suzuki Access recall,recall,0.23092829433110995
+190,Suzuki Access recall,recall,0.23080375576972811
+191,Suzuki Access recall,recall,0.22977106660917804
+192,Suzuki Access recall,recall,0.23029261472933812
+193,Suzuki Access recall,recall,0.23029261472933812
+194,Suzuki Access recall,recall,0.22977106660917804
+195,Suzuki Access recall,recall,0.23145494881267573
+196,Suzuki Access recall,recall,0.23029261472933812
+197,Suzuki Access recall,recall,0.23092829433110995
+198,Suzuki Access recall,recall,0.23145494881267573
+0,Royal Enfield reflector recall,recall,0.06328900950249741
+1,Royal Enfield reflector recall,recall,0.06831349218257687
+2,Royal Enfield reflector recall,recall,0.06174022343678698
+3,Royal Enfield reflector recall,recall,0.06993398757318045
+4,Royal Enfield reflector recall,recall,0.06819582169542715
+5,Royal Enfield reflector recall,recall,0.0690491131411638
+6,Royal Enfield reflector recall,recall,0.06829052511718416
+7,Royal Enfield reflector recall,recall,0.06864497305359997
+8,Royal Enfield reflector recall,recall,0.06812539044629472
+9,Royal Enfield reflector recall,recall,0.07028989603806277
+10,Royal Enfield reflector recall,recall,0.06858481124946592
+11,Royal Enfield reflector recall,recall,0.06871719121545979
+12,Royal Enfield reflector recall,recall,0.06803398979219599
+13,Royal Enfield reflector recall,recall,0.06787859464624123
+14,Royal Enfield reflector recall,recall,0.06866751610200499
+15,Royal Enfield reflector recall,recall,0.06973509084772817
+16,Royal Enfield reflector recall,recall,0.07087012185069491
+17,Royal Enfield reflector recall,recall,0.06985499850172712
+18,Royal Enfield reflector recall,recall,0.06898244276186957
+19,Royal Enfield reflector recall,recall,0.06864497305359997
+20,Royal Enfield reflector recall,recall,0.06882009904380566
+21,Royal Enfield reflector recall,recall,0.0690491131411638
+22,Royal Enfield reflector recall,recall,0.06864497305359997
+23,Royal Enfield reflector recall,recall,0.06908081451337922
+24,Royal Enfield reflector recall,recall,0.06787859464624123
+25,Royal Enfield reflector recall,recall,0.06783734657076868
+26,Royal Enfield reflector recall,recall,0.06945910811159144
+27,Royal Enfield reflector recall,recall,0.07028989603806277
+28,Royal Enfield reflector recall,recall,0.06847087288057767
+29,Royal Enfield reflector recall,recall,0.06863764388579546
+30,Royal Enfield reflector recall,recall,0.06810956921458937
+31,Royal Enfield reflector recall,recall,0.06921635200722889
+32,Royal Enfield reflector recall,recall,0.06820274634945983
+33,Royal Enfield reflector recall,recall,0.06221546547166352
+34,Royal Enfield reflector recall,recall,0.06888594777272361
+35,Royal Enfield reflector recall,recall,0.06904496477043169
+36,Royal Enfield reflector recall,recall,0.06839761309011541
+37,Royal Enfield reflector recall,recall,0.06802706513816333
+38,Royal Enfield reflector recall,recall,0.06804630848435511
+39,Royal Enfield reflector recall,recall,0.06888594777272361
+40,Royal Enfield reflector recall,recall,0.06906840293073382
+41,Royal Enfield reflector recall,recall,0.06811297886364931
+42,Royal Enfield reflector recall,recall,0.06786290732740868
+43,Royal Enfield reflector recall,recall,0.06810264456055669
+44,Royal Enfield reflector recall,recall,0.06835383668111777
+45,Royal Enfield reflector recall,recall,0.06887285512499196
+46,Royal Enfield reflector recall,recall,0.06907526673081361
+47,Royal Enfield reflector recall,recall,0.06818705903062727
+48,Royal Enfield reflector recall,recall,0.06897372654044795
+49,Royal Enfield reflector recall,recall,0.06921635200722889
+50,Royal Enfield reflector recall,recall,0.06910241363834062
+51,Royal Enfield reflector recall,recall,0.07053265214242532
+52,Royal Enfield reflector recall,recall,0.0690491131411638
+53,Royal Enfield reflector recall,recall,0.0679603947588691
+54,Royal Enfield reflector recall,recall,0.06865182878317244
+55,Royal Enfield reflector recall,recall,0.06829414700355854
+56,Royal Enfield reflector recall,recall,0.06795163209406922
+57,Royal Enfield reflector recall,recall,0.06846888732853164
+58,Royal Enfield reflector recall,recall,0.06862427163468889
+59,Royal Enfield reflector recall,recall,0.06858481124946592
+60,Royal Enfield reflector recall,recall,0.06856179606950503
+61,Royal Enfield reflector recall,recall,0.06787859464624123
+62,Royal Enfield reflector recall,recall,0.06828360046315148
+63,Royal Enfield reflector recall,recall,0.06847087288057767
+64,Royal Enfield reflector recall,recall,0.06894842333790747
+65,Royal Enfield reflector recall,recall,0.06863764388579546
+66,Royal Enfield reflector recall,recall,0.06831349218257687
+67,Royal Enfield reflector recall,recall,0.06903620210563181
+68,Royal Enfield reflector recall,recall,0.06811297886364931
+69,Royal Enfield reflector recall,recall,0.06878145447089323
+70,Royal Enfield reflector recall,recall,0.06994639915582583
+71,Royal Enfield reflector recall,recall,0.06221546547166352
+72,Royal Enfield reflector recall,recall,0.06801830247336345
+73,Royal Enfield reflector recall,recall,0.0696583552802998
+74,Royal Enfield reflector recall,recall,0.06979657781986104
+75,Royal Enfield reflector recall,recall,0.06876576715206069
+76,Royal Enfield reflector recall,recall,0.061636757350230095
+77,Royal Enfield reflector recall,recall,0.06865182878317244
+78,Royal Enfield reflector recall,recall,0.06897372654044795
+79,Royal Enfield reflector recall,recall,0.06896817875788235
+80,Royal Enfield reflector recall,recall,0.06829928778198402
+81,Royal Enfield reflector recall,recall,0.06993398757318045
+82,Royal Enfield reflector recall,recall,0.06181921250824029
+83,Royal Enfield reflector recall,recall,0.0689838660767149
+84,Royal Enfield reflector recall,recall,0.06897694142268222
+85,Royal Enfield reflector recall,recall,0.06871299640134944
+86,Royal Enfield reflector recall,recall,0.0679603947588691
+87,Royal Enfield reflector recall,recall,0.06882009904380566
+88,Royal Enfield reflector recall,recall,0.06140133041367205
+89,Royal Enfield reflector recall,recall,0.06973509084772817
+90,Royal Enfield reflector recall,recall,0.06787166999220855
+91,Royal Enfield reflector recall,recall,0.06805872006700049
+92,Royal Enfield reflector recall,recall,0.06898248920524783
+93,Royal Enfield reflector recall,recall,0.06796731941290177
+94,Royal Enfield reflector recall,recall,0.06897372654044795
+95,Royal Enfield reflector recall,recall,0.06328900950249741
+96,Royal Enfield reflector recall,recall,0.06795163209406922
+97,Royal Enfield reflector recall,recall,0.06958277585790644
+98,Royal Enfield reflector recall,recall,0.06946465589415705
+99,Royal Enfield reflector recall,recall,0.06871719121545979
+100,Royal Enfield reflector recall,recall,0.06932133578498449
+101,Royal Enfield reflector recall,recall,0.06871719121545979
+102,Royal Enfield reflector recall,recall,0.06942431139561615
+103,Royal Enfield reflector recall,recall,0.06930564846615195
+104,Royal Enfield reflector recall,recall,0.06846888732853164
+105,Royal Enfield reflector recall,recall,0.06850923182707254
+106,Royal Enfield reflector recall,recall,0.06942431139561615
+107,Royal Enfield reflector recall,recall,0.06823989831222953
+108,Royal Enfield reflector recall,recall,0.06760637200242053
+109,Royal Enfield reflector recall,recall,0.06828173542091313
+110,Royal Enfield reflector recall,recall,0.07053819992499093
+111,Royal Enfield reflector recall,recall,0.06796999530033994
+112,Royal Enfield reflector recall,recall,0.06172453611795442
+113,Royal Enfield reflector recall,recall,0.06968263945097276
+114,Royal Enfield reflector recall,recall,0.06935071752526878
+115,Royal Enfield reflector recall,recall,0.07033024053660367
+116,Royal Enfield reflector recall,recall,0.06768195142481391
+117,Royal Enfield reflector recall,recall,0.06811297886364931
+118,Royal Enfield reflector recall,recall,0.06921786969842762
+119,Royal Enfield reflector recall,recall,0.06131260564701151
+120,Royal Enfield reflector recall,recall,0.0694127364390832
+121,Royal Enfield reflector recall,recall,0.06217512097312262
+122,Royal Enfield reflector recall,recall,0.06906840293073382
+123,Royal Enfield reflector recall,recall,0.06838192577128287
+124,Royal Enfield reflector recall,recall,0.06878722285528757
+125,Royal Enfield reflector recall,recall,0.06840221694923743
+126,Royal Enfield reflector recall,recall,0.0617332987827543
+127,Royal Enfield reflector recall,recall,0.06850923182707254
+128,Royal Enfield reflector recall,recall,0.06328900950249741
+129,Royal Enfield reflector recall,recall,0.06872542265351979
+130,Royal Enfield reflector recall,recall,0.06802706513816333
+131,Royal Enfield reflector recall,recall,0.06934516974270317
+132,Royal Enfield reflector recall,recall,0.06896817875788235
+133,Royal Enfield reflector recall,recall,0.06913087849591767
+134,Royal Enfield reflector recall,recall,0.06887285512499196
+135,Royal Enfield reflector recall,recall,0.0700045372082483
+136,Royal Enfield reflector recall,recall,0.06210152710277526
+137,Royal Enfield reflector recall,recall,0.06839761309011541
+138,Royal Enfield reflector recall,recall,0.06847087288057767
+139,Royal Enfield reflector recall,recall,0.06829052511718416
+140,Royal Enfield reflector recall,recall,0.06809388189575682
+141,Royal Enfield reflector recall,recall,0.062423424860050765
+142,Royal Enfield reflector recall,recall,0.06894842333790747
+143,Royal Enfield reflector recall,recall,0.0695161054786122
+144,Royal Enfield reflector recall,recall,0.06818705903062727
+145,Royal Enfield reflector recall,recall,0.06777067619147444
+146,Royal Enfield reflector recall,recall,0.06906840293073382
+147,Royal Enfield reflector recall,recall,0.06912469256355716
+148,Royal Enfield reflector recall,recall,0.06221546547166352
+149,Royal Enfield reflector recall,recall,0.0690491131411638
+150,Royal Enfield reflector recall,recall,0.06174022343678698
+151,Royal Enfield reflector recall,recall,0.06871719121545979
+152,Royal Enfield reflector recall,recall,0.06777512855968436
+153,Royal Enfield reflector recall,recall,0.06783734657076868
+154,Royal Enfield reflector recall,recall,0.062423424860050765
+155,Royal Enfield reflector recall,recall,0.06904496477043169
+156,Royal Enfield reflector recall,recall,0.06876576715206069
+157,Royal Enfield reflector recall,recall,0.0687465051734583
+158,Royal Enfield reflector recall,recall,0.06819582169542715
+159,Royal Enfield reflector recall,recall,0.06818705903062727
+160,Royal Enfield reflector recall,recall,0.06876576715206069
+161,Royal Enfield reflector recall,recall,0.06930564846615195
+162,Royal Enfield reflector recall,recall,0.06878722285528757
+163,Royal Enfield reflector recall,recall,0.06328900950249741
+164,Royal Enfield reflector recall,recall,0.06907526673081361
+165,Royal Enfield reflector recall,recall,0.06828360046315148
+166,Royal Enfield reflector recall,recall,0.07060067549017479
+167,Royal Enfield reflector recall,recall,0.06904496477043169
+168,Royal Enfield reflector recall,recall,0.06795163209406922
+169,Royal Enfield reflector recall,recall,0.06940032485643782
+170,Royal Enfield reflector recall,recall,0.06810264456055669
+171,Royal Enfield reflector recall,recall,0.06818855828604269
+172,Royal Enfield reflector recall,recall,0.06847087288057767
+173,Royal Enfield reflector recall,recall,0.06804630848435511
+174,Royal Enfield reflector recall,recall,0.06984807384769444
+175,Royal Enfield reflector recall,recall,0.06993398757318045
+176,Royal Enfield reflector recall,recall,0.06846888732853164
+177,Royal Enfield reflector recall,recall,0.06942431139561615
+178,Royal Enfield reflector recall,recall,0.0679603947588691
+179,Royal Enfield reflector recall,recall,0.0694867869608
+180,Royal Enfield reflector recall,recall,0.06856405001544812
+181,Royal Enfield reflector recall,recall,0.06913087849591767
+182,Royal Enfield reflector recall,recall,0.06908081451337922
+183,Royal Enfield reflector recall,recall,0.07053265214242532
+184,Royal Enfield reflector recall,recall,0.06904496477043169
+185,Royal Enfield reflector recall,recall,0.06823989831222953
+186,Royal Enfield reflector recall,recall,0.06888039999015802
+187,Royal Enfield reflector recall,recall,0.06889371799520902
+188,Royal Enfield reflector recall,recall,0.06866751610200499
+189,Royal Enfield reflector recall,recall,0.0689838660767149
+190,Royal Enfield reflector recall,recall,0.0680061031280325
+191,Royal Enfield reflector recall,recall,0.0694127364390832
+192,Royal Enfield reflector recall,recall,0.06871719121545979
+193,Royal Enfield reflector recall,recall,0.06984807384769444
+194,Royal Enfield reflector recall,recall,0.06876576715206069
+195,Royal Enfield reflector recall,recall,0.068544466750925
+196,Royal Enfield reflector recall,recall,0.06940032485643782
+197,Royal Enfield reflector recall,recall,0.06968263945097276
+198,Royal Enfield reflector recall,recall,0.06241787707748517
+0,Hero supply pause,production,0.18514678485214156
+1,Hero supply pause,production,0.1920012539881278
+2,Hero supply pause,production,0.19319519158397147
+3,Hero supply pause,production,0.19352461643089305
+4,Hero supply pause,production,0.19401505173336595
+5,Hero supply pause,production,0.19446005181992232
+6,Hero supply pause,production,0.19250060656173673
+7,Hero supply pause,production,0.18514678485214156
+8,Hero supply pause,production,0.18523432661350583
+9,Hero supply pause,production,0.18515371680236828
+10,Hero supply pause,production,0.1852606736935866
+11,Hero supply pause,production,0.18515371680236828
+12,Hero supply pause,production,0.18515371680236828
+13,Hero supply pause,production,0.18515371680236828
+14,Hero supply pause,production,0.18514678485214156
+15,Hero supply pause,production,0.1920012539881278
+16,Hero supply pause,production,0.19251504967989438
+17,Hero supply pause,production,0.19252667725029668
+18,Hero supply pause,production,0.19389709316071127
+19,Hero supply pause,production,0.18523432661350583
+20,Hero supply pause,production,0.19446005181992232
+21,Hero supply pause,production,0.18525198910110371
+22,Hero supply pause,production,0.1920012539881278
+23,Hero supply pause,production,0.19446005181992232
+24,Hero supply pause,production,0.19446005181992232
+25,Hero supply pause,production,0.19319519158397147
+26,Hero supply pause,production,0.19362861495010084
+27,Hero supply pause,production,0.19389044059431318
+28,Hero supply pause,production,0.18514678485214156
+29,Hero supply pause,production,0.1852606736935866
+30,Hero supply pause,production,0.19401505173336595
+31,Hero supply pause,production,0.19352461643089305
+32,Hero supply pause,production,0.19401505173336595
+33,Hero supply pause,production,0.19252667725029668
+34,Hero supply pause,production,0.19446005181992232
+35,Hero supply pause,production,0.19226700902909982
+36,Hero supply pause,production,0.19319519158397147
+37,Hero supply pause,production,0.1852606736935866
+38,Hero supply pause,production,0.19446005181992232
+39,Hero supply pause,production,0.18525198910110371
+40,Hero supply pause,production,0.19389709316071127
+41,Hero supply pause,production,0.18523432661350583
+42,Hero supply pause,production,0.1920012539881278
+43,Hero supply pause,production,0.19267632520429834
+44,Hero supply pause,production,0.19226700902909982
+45,Hero supply pause,production,0.19446005181992232
+46,Hero supply pause,production,0.18525198910110371
+47,Hero supply pause,production,0.18515371680236828
+48,Hero supply pause,production,0.1920012539881278
+49,Hero supply pause,production,0.19389709316071127
+50,Hero supply pause,production,0.19251504967989438
+51,Hero supply pause,production,0.18523432661350583
+52,Hero supply pause,production,0.1920012539881278
+53,Hero supply pause,production,0.19362861495010084
+54,Hero supply pause,production,0.18514678485214156
+55,Hero supply pause,production,0.18514678485214156
+56,Hero supply pause,production,0.19226700902909982
+57,Hero supply pause,production,0.19362861495010084
+58,Hero supply pause,production,0.19446005181992232
+59,Hero supply pause,production,0.19389709316071127
+60,Hero supply pause,production,0.19352461643089305
+61,Hero supply pause,production,0.19362861495010084
+62,Hero supply pause,production,0.18523432661350583
+63,Hero supply pause,production,0.19251504967989438
+64,Hero supply pause,production,0.19251504967989438
+65,Hero supply pause,production,0.19250060656173673
+66,Hero supply pause,production,0.1852606736935866
+67,Hero supply pause,production,0.1852606736935866
+68,Hero supply pause,production,0.1920012539881278
+69,Hero supply pause,production,0.1920012539881278
+70,Hero supply pause,production,0.19250060656173673
+71,Hero supply pause,production,0.18515371680236828
+72,Hero supply pause,production,0.19446005181992232
+73,Hero supply pause,production,0.19319519158397147
+74,Hero supply pause,production,0.18514678485214156
+75,Hero supply pause,production,0.18514678485214156
+76,Hero supply pause,production,0.19389709316071127
+77,Hero supply pause,production,0.193191432705629
+78,Hero supply pause,production,0.19401505173336595
+79,Hero supply pause,production,0.19250060656173673
+80,Hero supply pause,production,0.19362861495010084
+81,Hero supply pause,production,0.19319519158397147
+82,Hero supply pause,production,0.193191432705629
+83,Hero supply pause,production,0.19252667725029668
+84,Hero supply pause,production,0.19362861495010084
+85,Hero supply pause,production,0.19252667725029668
+86,Hero supply pause,production,0.19389709316071127
+87,Hero supply pause,production,0.19446005181992232
+88,Hero supply pause,production,0.19352461643089305
+89,Hero supply pause,production,0.18525198910110371
+90,Hero supply pause,production,0.19252667725029668
+91,Hero supply pause,production,0.19251504967989438
+92,Hero supply pause,production,0.19362861495010084
+93,Hero supply pause,production,0.18514678485214156
+94,Hero supply pause,production,0.19389044059431318
+95,Hero supply pause,production,0.19251504967989438
+96,Hero supply pause,production,0.19389709316071127
+97,Hero supply pause,production,0.19352461643089305
+98,Hero supply pause,production,0.19401505173336595
+99,Hero supply pause,production,0.18514678485214156
+100,Hero supply pause,production,0.18523432661350583
+101,Hero supply pause,production,0.18515371680236828
+102,Hero supply pause,production,0.19362861495010084
+103,Hero supply pause,production,0.18523432661350583
+104,Hero supply pause,production,0.18523432661350583
+105,Hero supply pause,production,0.1920012539881278
+106,Hero supply pause,production,0.18515371680236828
+107,Hero supply pause,production,0.19362861495010084
+108,Hero supply pause,production,0.193191432705629
+109,Hero supply pause,production,0.19251504967989438
+110,Hero supply pause,production,0.18515371680236828
+111,Hero supply pause,production,0.19446005181992232
+112,Hero supply pause,production,0.19250060656173673
+113,Hero supply pause,production,0.19389044059431318
+114,Hero supply pause,production,0.1920012539881278
+115,Hero supply pause,production,0.18523432661350583
+116,Hero supply pause,production,0.19319519158397147
+117,Hero supply pause,production,0.18514678485214156
+118,Hero supply pause,production,0.19319519158397147
+119,Hero supply pause,production,0.19250060656173673
+120,Hero supply pause,production,0.19319519158397147
+121,Hero supply pause,production,0.19319519158397147
+122,Hero supply pause,production,0.18515371680236828
+123,Hero supply pause,production,0.19319519158397147
+124,Hero supply pause,production,0.19226700902909982
+125,Hero supply pause,production,0.19446005181992232
+126,Hero supply pause,production,0.19267632520429834
+127,Hero supply pause,production,0.1920012539881278
+128,Hero supply pause,production,0.19226700902909982
+129,Hero supply pause,production,0.1920012539881278
+130,Hero supply pause,production,0.1852606736935866
+131,Hero supply pause,production,0.1852606736935866
+132,Hero supply pause,production,0.1852606736935866
+133,Hero supply pause,production,0.19362861495010084
+134,Hero supply pause,production,0.19389044059431318
+135,Hero supply pause,production,0.193191432705629
+136,Hero supply pause,production,0.18515371680236828
+137,Hero supply pause,production,0.18515371680236828
+138,Hero supply pause,production,0.19267632520429834
+139,Hero supply pause,production,0.19389044059431318
+140,Hero supply pause,production,0.18515371680236828
+141,Hero supply pause,production,0.19251504967989438
+142,Hero supply pause,production,0.19252667725029668
+143,Hero supply pause,production,0.19362861495010084
+144,Hero supply pause,production,0.19226700902909982
+145,Hero supply pause,production,0.19252667725029668
+146,Hero supply pause,production,0.19446005181992232
+147,Hero supply pause,production,0.1852606736935866
+148,Hero supply pause,production,0.1852606736935866
+149,Hero supply pause,production,0.19352461643089305
+150,Hero supply pause,production,0.18514678485214156
+151,Hero supply pause,production,0.19251504967989438
+152,Hero supply pause,production,0.19319519158397147
+153,Hero supply pause,production,0.1920012539881278
+154,Hero supply pause,production,0.19362861495010084
+155,Hero supply pause,production,0.19389709316071127
+156,Hero supply pause,production,0.19226700902909982
+157,Hero supply pause,production,0.19389709316071127
+158,Hero supply pause,production,0.1852606736935866
+159,Hero supply pause,production,0.19267632520429834
+160,Hero supply pause,production,0.19401505173336595
+161,Hero supply pause,production,0.19389044059431318
+162,Hero supply pause,production,0.19251504967989438
+163,Hero supply pause,production,0.19362861495010084
+164,Hero supply pause,production,0.19267632520429834
+165,Hero supply pause,production,0.19250060656173673
+166,Hero supply pause,production,0.19250060656173673
+167,Hero supply pause,production,0.19226700902909982
+168,Hero supply pause,production,0.19226700902909982
+169,Hero supply pause,production,0.19251504967989438
+170,Hero supply pause,production,0.193191432705629
+171,Hero supply pause,production,0.1852606736935866
+172,Hero supply pause,production,0.1852606736935866
+173,Hero supply pause,production,0.18523432661350583
+174,Hero supply pause,production,0.1852606736935866
+175,Hero supply pause,production,0.19319519158397147
+176,Hero supply pause,production,0.19251504967989438
+177,Hero supply pause,production,0.18514678485214156
+178,Hero supply pause,production,0.19267632520429834
+179,Hero supply pause,production,0.18523432661350583
+180,Hero supply pause,production,0.193191432705629
+181,Hero supply pause,production,0.18525198910110371
+182,Hero supply pause,production,0.19252667725029668
+183,Hero supply pause,production,0.18515371680236828
+184,Hero supply pause,production,0.1852606736935866
+185,Hero supply pause,production,0.19250060656173673
+186,Hero supply pause,production,0.19446005181992232
+187,Hero supply pause,production,0.19267632520429834
+188,Hero supply pause,production,0.19362861495010084
+189,Hero supply pause,production,0.19352461643089305
+190,Hero supply pause,production,0.19389044059431318
+191,Hero supply pause,production,0.19267632520429834
+192,Hero supply pause,production,0.18514678485214156
+193,Hero supply pause,production,0.18523432661350583
+194,Hero supply pause,production,0.19389044059431318
+195,Hero supply pause,production,0.19226700902909982
+196,Hero supply pause,production,0.19251504967989438
+197,Hero supply pause,production,0.19446005181992232
+198,Hero supply pause,production,0.19446005181992232
+0,Bajaj magnet shortage update,production,0.23420680730979174
+1,Bajaj magnet shortage update,production,0.24223101556128698
+2,Bajaj magnet shortage update,production,0.24242724199940358
+3,Bajaj magnet shortage update,production,0.23420680730979174
+4,Bajaj magnet shortage update,production,0.2416851469899269
+5,Bajaj magnet shortage update,production,0.24267184018533128
+6,Bajaj magnet shortage update,production,0.24242724199940358
+7,Bajaj magnet shortage update,production,0.23422238235087955
+8,Bajaj magnet shortage update,production,0.24075154176780325
+9,Bajaj magnet shortage update,production,0.2416851469899269
+10,Bajaj magnet shortage update,production,0.2341910578268563
+11,Bajaj magnet shortage update,production,0.24220282767704732
+12,Bajaj magnet shortage update,production,0.23424895871742069
+13,Bajaj magnet shortage update,production,0.23417743921177334
+14,Bajaj magnet shortage update,production,0.24223101556128698
+15,Bajaj magnet shortage update,production,0.23417739074583788
+16,Bajaj magnet shortage update,production,0.23422238235087955
+17,Bajaj magnet shortage update,production,0.24137194925250158
+18,Bajaj magnet shortage update,production,0.2341910578268563
+19,Bajaj magnet shortage update,production,0.24137194925250158
+20,Bajaj magnet shortage update,production,0.23420680730979174
+21,Bajaj magnet shortage update,production,0.24304451268649685
+22,Bajaj magnet shortage update,production,0.23417743921177334
+23,Bajaj magnet shortage update,production,0.24206379113341756
+24,Bajaj magnet shortage update,production,0.24220282767704732
+25,Bajaj magnet shortage update,production,0.23418058908250258
+26,Bajaj magnet shortage update,production,0.23418058908250258
+27,Bajaj magnet shortage update,production,0.23418058908250258
+28,Bajaj magnet shortage update,production,0.23418058908250258
+29,Bajaj magnet shortage update,production,0.24207702630596248
+30,Bajaj magnet shortage update,production,0.24220282767704732
+31,Bajaj magnet shortage update,production,0.24206379113341756
+32,Bajaj magnet shortage update,production,0.24223101556128698
+33,Bajaj magnet shortage update,production,0.24304451268649685
+34,Bajaj magnet shortage update,production,0.23422238235087955
+35,Bajaj magnet shortage update,production,0.24206379113341756
+36,Bajaj magnet shortage update,production,0.23420680730979174
+37,Bajaj magnet shortage update,production,0.24267184018533128
+38,Bajaj magnet shortage update,production,0.24075154176780325
+39,Bajaj magnet shortage update,production,0.23424895871742069
+40,Bajaj magnet shortage update,production,0.24206379113341756
+41,Bajaj magnet shortage update,production,0.23420680730979174
+42,Bajaj magnet shortage update,production,0.23418058908250258
+43,Bajaj magnet shortage update,production,0.24220282767704732
+44,Bajaj magnet shortage update,production,0.2341910578268563
+45,Bajaj magnet shortage update,production,0.23417743921177334
+46,Bajaj magnet shortage update,production,0.23420680730979174
+47,Bajaj magnet shortage update,production,0.24267184018533128
+48,Bajaj magnet shortage update,production,0.24207702630596248
+49,Bajaj magnet shortage update,production,0.23420680730979174
+50,Bajaj magnet shortage update,production,0.24229049158576413
+51,Bajaj magnet shortage update,production,0.2416851469899269
+52,Bajaj magnet shortage update,production,0.24229049158576413
+53,Bajaj magnet shortage update,production,0.24137194925250158
+54,Bajaj magnet shortage update,production,0.23417743921177334
+55,Bajaj magnet shortage update,production,0.23418058908250258
+56,Bajaj magnet shortage update,production,0.24242724199940358
+57,Bajaj magnet shortage update,production,0.23424895871742069
+58,Bajaj magnet shortage update,production,0.24233372097787065
+59,Bajaj magnet shortage update,production,0.24220282767704732
+60,Bajaj magnet shortage update,production,0.24075154176780325
+61,Bajaj magnet shortage update,production,0.24137194925250158
+62,Bajaj magnet shortage update,production,0.23420680730979174
+63,Bajaj magnet shortage update,production,0.23417743921177334
+64,Bajaj magnet shortage update,production,0.23417743921177334
+65,Bajaj magnet shortage update,production,0.2341910578268563
+66,Bajaj magnet shortage update,production,0.24242724199940358
+67,Bajaj magnet shortage update,production,0.2341910578268563
+68,Bajaj magnet shortage update,production,0.23422238235087955
+69,Bajaj magnet shortage update,production,0.23418058908250258
+70,Bajaj magnet shortage update,production,0.23424895871742069
+71,Bajaj magnet shortage update,production,0.24242724199940358
+72,Bajaj magnet shortage update,production,0.23422238235087955
+73,Bajaj magnet shortage update,production,0.24206379113341756
+74,Bajaj magnet shortage update,production,0.24206379113341756
+75,Bajaj magnet shortage update,production,0.23424895871742069
+76,Bajaj magnet shortage update,production,0.23420680730979174
+77,Bajaj magnet shortage update,production,0.2341910578268563
+78,Bajaj magnet shortage update,production,0.24220282767704732
+79,Bajaj magnet shortage update,production,0.24223101556128698
+80,Bajaj magnet shortage update,production,0.24206379113341756
+81,Bajaj magnet shortage update,production,0.24207702630596248
+82,Bajaj magnet shortage update,production,0.23417739074583788
+83,Bajaj magnet shortage update,production,0.23422238235087955
+84,Bajaj magnet shortage update,production,0.23417739074583788
+85,Bajaj magnet shortage update,production,0.23417743921177334
+86,Bajaj magnet shortage update,production,0.23417739074583788
+87,Bajaj magnet shortage update,production,0.24223101556128698
+88,Bajaj magnet shortage update,production,0.23417743921177334
+89,Bajaj magnet shortage update,production,0.23417739074583788
+90,Bajaj magnet shortage update,production,0.24267184018533128
+91,Bajaj magnet shortage update,production,0.24267184018533128
+92,Bajaj magnet shortage update,production,0.24242724199940358
+93,Bajaj magnet shortage update,production,0.24242724199940358
+94,Bajaj magnet shortage update,production,0.23424895871742069
+95,Bajaj magnet shortage update,production,0.23420680730979174
+96,Bajaj magnet shortage update,production,0.24206379113341756
+97,Bajaj magnet shortage update,production,0.23420680730979174
+98,Bajaj magnet shortage update,production,0.24223101556128698
+99,Bajaj magnet shortage update,production,0.24223101556128698
+100,Bajaj magnet shortage update,production,0.24229049158576413
+101,Bajaj magnet shortage update,production,0.24075154176780325
+102,Bajaj magnet shortage update,production,0.24075154176780325
+103,Bajaj magnet shortage update,production,0.24220282767704732
+104,Bajaj magnet shortage update,production,0.24137194925250158
+105,Bajaj magnet shortage update,production,0.24223101556128698
+106,Bajaj magnet shortage update,production,0.24207702630596248
+107,Bajaj magnet shortage update,production,0.23424895871742069
+108,Bajaj magnet shortage update,production,0.24075154176780325
+109,Bajaj magnet shortage update,production,0.24229049158576413
+110,Bajaj magnet shortage update,production,0.24220282767704732
+111,Bajaj magnet shortage update,production,0.23424895871742069
+112,Bajaj magnet shortage update,production,0.24137194925250158
+113,Bajaj magnet shortage update,production,0.24137194925250158
+114,Bajaj magnet shortage update,production,0.23422238235087955
+115,Bajaj magnet shortage update,production,0.24075154176780325
+116,Bajaj magnet shortage update,production,0.24137194925250158
+117,Bajaj magnet shortage update,production,0.24267184018533128
+118,Bajaj magnet shortage update,production,0.24229049158576413
+119,Bajaj magnet shortage update,production,0.24223101556128698
+120,Bajaj magnet shortage update,production,0.24220282767704732
+121,Bajaj magnet shortage update,production,0.24207702630596248
+122,Bajaj magnet shortage update,production,0.2341910578268563
+123,Bajaj magnet shortage update,production,0.24075154176780325
+124,Bajaj magnet shortage update,production,0.24233372097787065
+125,Bajaj magnet shortage update,production,0.24137194925250158
+126,Bajaj magnet shortage update,production,0.24229049158576413
+127,Bajaj magnet shortage update,production,0.24233372097787065
+128,Bajaj magnet shortage update,production,0.23422238235087955
+129,Bajaj magnet shortage update,production,0.24206379113341756
+130,Bajaj magnet shortage update,production,0.24220282767704732
+131,Bajaj magnet shortage update,production,0.23424895871742069
+132,Bajaj magnet shortage update,production,0.23417743921177334
+133,Bajaj magnet shortage update,production,0.2416851469899269
+134,Bajaj magnet shortage update,production,0.24242724199940358
+135,Bajaj magnet shortage update,production,0.23418058908250258
+136,Bajaj magnet shortage update,production,0.24304451268649685
+137,Bajaj magnet shortage update,production,0.24233372097787065
+138,Bajaj magnet shortage update,production,0.24242724199940358
+139,Bajaj magnet shortage update,production,0.24137194925250158
+140,Bajaj magnet shortage update,production,0.23420680730979174
+141,Bajaj magnet shortage update,production,0.24242724199940358
+142,Bajaj magnet shortage update,production,0.24206379113341756
+143,Bajaj magnet shortage update,production,0.23420680730979174
+144,Bajaj magnet shortage update,production,0.24233372097787065
+145,Bajaj magnet shortage update,production,0.23417739074583788
+146,Bajaj magnet shortage update,production,0.24267184018533128
+147,Bajaj magnet shortage update,production,0.23417739074583788
+148,Bajaj magnet shortage update,production,0.24304451268649685
+149,Bajaj magnet shortage update,production,0.2341910578268563
+150,Bajaj magnet shortage update,production,0.24220282767704732
+151,Bajaj magnet shortage update,production,0.23417739074583788
+152,Bajaj magnet shortage update,production,0.24075154176780325
+153,Bajaj magnet shortage update,production,0.2416851469899269
+154,Bajaj magnet shortage update,production,0.23418058908250258
+155,Bajaj magnet shortage update,production,0.24233372097787065
+156,Bajaj magnet shortage update,production,0.23420680730979174
+157,Bajaj magnet shortage update,production,0.24137194925250158
+158,Bajaj magnet shortage update,production,0.23424895871742069
+159,Bajaj magnet shortage update,production,0.23424895871742069
+160,Bajaj magnet shortage update,production,0.23422238235087955
+161,Bajaj magnet shortage update,production,0.24137194925250158
+162,Bajaj magnet shortage update,production,0.24220282767704732
+163,Bajaj magnet shortage update,production,0.24223101556128698
+164,Bajaj magnet shortage update,production,0.24220282767704732
+165,Bajaj magnet shortage update,production,0.23417739074583788
+166,Bajaj magnet shortage update,production,0.24233372097787065
+167,Bajaj magnet shortage update,production,0.24223101556128698
+168,Bajaj magnet shortage update,production,0.24229049158576413
+169,Bajaj magnet shortage update,production,0.24223101556128698
+170,Bajaj magnet shortage update,production,0.23417739074583788
+171,Bajaj magnet shortage update,production,0.23422238235087955
+172,Bajaj magnet shortage update,production,0.24220282767704732
+173,Bajaj magnet shortage update,production,0.23420680730979174
+174,Bajaj magnet shortage update,production,0.23417743921177334
+175,Bajaj magnet shortage update,production,0.24233372097787065
+176,Bajaj magnet shortage update,production,0.23417743921177334
+177,Bajaj magnet shortage update,production,0.24229049158576413
+178,Bajaj magnet shortage update,production,0.24304451268649685
+179,Bajaj magnet shortage update,production,0.23424895871742069
+180,Bajaj magnet shortage update,production,0.23422238235087955
+181,Bajaj magnet shortage update,production,0.2341910578268563
+182,Bajaj magnet shortage update,production,0.24220282767704732
+183,Bajaj magnet shortage update,production,0.2416851469899269
+184,Bajaj magnet shortage update,production,0.24206379113341756
+185,Bajaj magnet shortage update,production,0.24233372097787065
+186,Bajaj magnet shortage update,production,0.24207702630596248
+187,Bajaj magnet shortage update,production,0.24220282767704732
+188,Bajaj magnet shortage update,production,0.24304451268649685
+189,Bajaj magnet shortage update,production,0.24233372097787065
+190,Bajaj magnet shortage update,production,0.24137194925250158
+191,Bajaj magnet shortage update,production,0.24206379113341756
+192,Bajaj magnet shortage update,production,0.23418058908250258
+193,Bajaj magnet shortage update,production,0.23424895871742069
+194,Bajaj magnet shortage update,production,0.23420680730979174
+195,Bajaj magnet shortage update,production,0.24207702630596248
+196,Bajaj magnet shortage update,production,0.24220282767704732
+197,Bajaj magnet shortage update,production,0.23422238235087955
+198,Bajaj magnet shortage update,production,0.24075154176780325

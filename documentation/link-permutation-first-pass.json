@@ -1,0 +1,138 @@
+{
+  "protocol": {
+    "method": "Negative control frozen before computing permutation scores. Refit the existing fixed customer-link logistic on completed original training labels at each of six reviewed transfer dates; require reproduction of saved link_logit predictions before using its controls. Shuffle linked indicators only within each test event, preserving the number of recorded links and every price feature/outcome. Training and active/frozen models do not change.",
+    "permutations": 199,
+    "seed": 20261230,
+    "metric": "Supplier-mean Brier per event, then equal event mean. Report production and recalls separately. Lower is better. Rank diagnostic = (1 + null scores <= actual score) / (permutations + 1). These draws are not extra events or a formal causal significance test.",
+    "fixed_model": "StandardScaler + LogisticRegression(C=1,max_iter=1000), relative_return, volatility, production-kind and linked. Original training data only; no outcome cutoff or feature tuning.",
+    "limits": "Six already reviewed retrospective dates, nineteen suppliers per date and ascertained customer links. Within-event exchangeability is a diagnostic assumption, not established. Component links and revenue shares are not being validated here. A better result than shuffled links would not establish improvement over historical rate or prospective accuracy. No model promotion."
+  },
+  "summary": {
+    "all": {
+      "events": 6,
+      "actual_link_brier": 0.22788710804163545,
+      "historical_rate_brier": 0.20272363006281138,
+      "shuffled_link_mean_brier": 0.22468395666429158,
+      "shuffled_link_95_range": [
+        0.2155032887759259,
+        0.22858534842805805
+      ],
+      "lower_tail_rank_diagnostic": 0.935
+    },
+    "production": {
+      "events": 3,
+      "actual_link_brier": 0.22110131569747613,
+      "historical_rate_brier": 0.18696772796188002,
+      "shuffled_link_mean_brier": 0.21537485539488022,
+      "shuffled_link_95_range": [
+        0.19743997646715825,
+        0.22133589717514293
+      ],
+      "lower_tail_rank_diagnostic": 0.94
+    },
+    "recall": {
+      "events": 3,
+      "actual_link_brier": 0.2346729003857948,
+      "historical_rate_brier": 0.2184795321637427,
+      "shuffled_link_mean_brier": 0.23399305793370304,
+      "shuffled_link_95_range": [
+        0.23145093671519712,
+        0.23699591997411168
+      ],
+      "lower_tail_rank_diagnostic": 0.765
+    }
+  },
+  "events": [
+    {
+      "event": "Royal Enfield shutdown",
+      "kind": "production",
+      "actual_link_brier": 0.22803548808083687,
+      "historical_rate_brier": 0.12394411955815467,
+      "recorded_links": 2,
+      "supplier_rows": 19
+    },
+    {
+      "event": "Yamaha brake recall",
+      "kind": "recall",
+      "actual_link_brier": 0.4037191331361012,
+      "historical_rate_brier": 0.3412865497076024,
+      "recorded_links": 1,
+      "supplier_rows": 19
+    },
+    {
+      "event": "Suzuki Access recall",
+      "kind": "recall",
+      "actual_link_brier": 0.23108169832285566,
+      "historical_rate_brier": 0.21847953216374266,
+      "recorded_links": 1,
+      "supplier_rows": 19
+    },
+    {
+      "event": "Royal Enfield reflector recall",
+      "kind": "recall",
+      "actual_link_brier": 0.06921786969842762,
+      "historical_rate_brier": 0.09567251461988306,
+      "recorded_links": 2,
+      "supplier_rows": 19
+    },
+    {
+      "event": "Hero supply pause",
+      "kind": "production",
+      "actual_link_brier": 0.193191432705629,
+      "historical_rate_brier": 0.1939181286549708,
+      "recorded_links": 1,
+      "supplier_rows": 19
+    },
+    {
+      "event": "Bajaj magnet shortage update",
+      "kind": "production",
+      "actual_link_brier": 0.24207702630596248,
+      "historical_rate_brier": 0.2430409356725146,
+      "recorded_links": 1,
+      "supplier_rows": 19
+    }
+  ],
+  "split_audit": [
+    {
+      "date": "2021-05-12",
+      "latest_training_outcome_end": "2020-04-23",
+      "saved_probability_max_drift": 0.0
+    },
+    {
+      "date": "2024-02-15",
+      "latest_training_outcome_end": "2023-09-14",
+      "saved_probability_max_drift": 0.0
+    },
+    {
+      "date": "2024-07-25",
+      "latest_training_outcome_end": "2023-09-14",
+      "saved_probability_max_drift": 0.0
+    },
+    {
+      "date": "2024-09-28",
+      "latest_training_outcome_end": "2023-09-14",
+      "saved_probability_max_drift": 0.0
+    },
+    {
+      "date": "2025-04-16",
+      "latest_training_outcome_end": "2023-09-14",
+      "saved_probability_max_drift": 0.0
+    },
+    {
+      "date": "2025-08-06",
+      "latest_training_outcome_end": "2023-09-14",
+      "saved_probability_max_drift": 0.0
+    }
+  ],
+  "inputs_sha256": {
+    "checks/link-permutation-protocol.json": "c4071271ade08a9b5953ff12d3d2d1d335bcb2f133bcaf00dfbcad47ecb30d55",
+    "documentation/customer-share-predictions.csv": "c1e1ed2c1fc5e6fb00438c468cf6cae8e7ee33f2c76f3d3667f9bb48fca322b5",
+    "documentation/gnn-transfer-predictions.csv": "ccef542357a9624271a58db01c99c6938d55b7bdae65128ee73474a9d82dbf57"
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  },
+  "active_or_frozen_model_changed": false
+}

@@ -1,8 +1,8 @@
 {
   "method": "Exact ISIN reconciliation against every saved raw exchange archive; no symbol substitutions or price imputation",
   "active_equities": 5743,
-  "unclassified_sectors": 15,
-  "provisional_sectors": 164,
+  "unclassified_sectors": 13,
+  "provisional_sectors": 163,
   "missing_history_equities": 78,
   "raw_archives": 998,
   "sessions_by_venue": {
@@ -13,6 +13,6 @@
   "findings": {
     "no matched archived observation": 78
   },
-  "directory_sha256": "0fdf6b5cf70025f608e7636daae7cebec3f4b1fe51d859ff9a71bc25053aa7d1",
+  "directory_sha256": "ee86ab1cc3f0de5b99327593406761fbb88cf67c16204e19d9454b8222d99643",
   "limits": "Absence in this archive window does not prove a listing never traded. Zero-volume reported closes are not executed trades and remain excluded from valuations. Changed ISINs require separately verified corporate-action mappings."
 }

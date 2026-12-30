@@ -1,0 +1,414 @@
+{
+  "protocol": "Seven previously reviewed original scanned pages. Literal labels unchanged; every page is a post-fix regression, not held-out evidence. Numeric source review is evaluated separately from recognizer outputs.",
+  "recognizer_sha256": "ef7abd8bd3629ae57ea2c28b425c1bd258a871b93fd2fe7c433946ade9b5d9ea",
+  "stage": "Post-fix regression; original first-pass files preserved",
+  "protocol_sha256": "420ba18bdf4cc6578031ef28038cc27b9b00fa6f2122bd9b8b21968d31191c40",
+  "first_english_run": "documentation/natural-scan-english-first-pass.json",
+  "historical_baseline": "documentation/natural-scan-baseline.json (0/2, preserved)",
+  "cases": [
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=44",
+      "page": 44,
+      "cohort": "known regression",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "balance sheet": true,
+        "hundreds": true,
+        "42,488.30": true
+      },
+      "passed": true,
+      "numeric_retries": [
+        {
+          "original_text": "42.488.30",
+          "retry_text": "42,488.30",
+          "original_confidence": 0.9420739346080356,
+          "retry_confidence": 0.9532809986008538,
+          "method": "numeric-only bounding-box re-recognition; no digit changes",
+          "review_required": true
+        },
+        {
+          "original_text": "43.410.23",
+          "retry_text": "43,410.23",
+          "original_confidence": 0.9284133911132812,
+          "retry_confidence": 0.9636240601539612,
+          "method": "numeric-only bounding-box re-recognition; no digit changes",
+          "review_required": true
+        },
+        {
+          "original_text": "3.912.66",
+          "retry_text": "3,912.66",
+          "original_confidence": 0.9466171786189079,
+          "retry_confidence": 0.9775143936276436,
+          "method": "numeric-only bounding-box re-recognition; no digit changes",
+          "review_required": true
+        }
+      ],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": [
+        "1.703.41",
+        "1.999.35",
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    },
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=51",
+      "page": 51,
+      "cohort": "known regression",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "did not have any borrowings": true,
+        "no borrowing costs": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=45",
+      "page": 45,
+      "cohort": "known regression",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "profit and loss": true,
+        "hundreds": true,
+        "9,729.97": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": [
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    },
+    {
+      "issuer": "woodsvilla",
+      "source": "https://woodsvilla.in/__l5e/assets-v1/3654ff10-f773-4848-9b30-dcfe804b6527/annual-report-2025-26.pdf#page=50",
+      "page": 50,
+      "cohort": "known regression",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "deferred tax": true,
+        "straight-line basis": true,
+        "30 years": true,
+        "3 years": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "sihora",
+      "source": "https://sihoragroup.com/wp-content/uploads/2026/09/Sihora-Annual-Report_2025-26.pdf#page=1",
+      "page": 1,
+      "cohort": "known regression",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "annual report": true,
+        "woven elastic": true,
+        "zipper": true,
+        "garment accessories": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "SIHORAINDUSTIRES LIMITED",
+          "original_confidence": 0.9763121580084165,
+          "retry_text": "SIHORA INDUSTIRES LIMITED",
+          "candidates": [
+            {
+              "text": "SIHORA INDUSTIRES LIMITED",
+              "confidence": 0.9667890882492065,
+              "crop": [
+                115,
+                1393,
+                509,
+                1420
+              ]
+            },
+            {
+              "text": "SIHORA INDUSTIRES LIMITED",
+              "confidence": 0.9925260663032531,
+              "crop": [
+                111,
+                1389,
+                513,
+                1424
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "bhavik",
+      "source": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=1",
+      "page": 1,
+      "cohort": "known regression",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "bhavik enterprises": true,
+        "annual": true,
+        "report": true,
+        "2025-26": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "bhavik",
+      "source": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=2",
+      "page": 2,
+      "cohort": "known regression",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "contents of the report": true,
+        "product portfolio": true,
+        "financial statements": true,
+        "independent auditor": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "CONTENTS OFTHE REPORT",
+          "original_confidence": 0.9621678079877581,
+          "retry_text": "CONTENTS OF THE REPORT",
+          "candidates": [
+            {
+              "text": "CONTENTS OF THE REPORT",
+              "confidence": 0.9478947682814165,
+              "crop": [
+                123,
+                194,
+                660,
+                227
+              ]
+            },
+            {
+              "text": "CONTENTS OF THE REPORT",
+              "confidence": 0.945973128080368,
+              "crop": [
+                119,
+                190,
+                664,
+                231
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "MILESTONES&CORPORATE INFORMATION",
+          "original_confidence": 0.9787262491881847,
+          "retry_text": "MILESTONES & CORPORATE INFORMATION",
+          "candidates": [
+            {
+              "text": "MILESTONES & CORPORATE INFORMATION",
+              "confidence": 0.9629910675918355,
+              "crop": [
+                303,
+                743,
+                818,
+                770
+              ]
+            },
+            {
+              "text": "MILESTONES & CORPORATE INFORMATION",
+              "confidence": 0.9905965801547555,
+              "crop": [
+                299,
+                739,
+                822,
+                774
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "ANNEXURE-A-RELATED PARTY TRANSACTIONS",
+          "original_confidence": 0.9726073306960028,
+          "retry_text": "ANNEXURE-A- RELATED PARTY TRANSACTIONS",
+          "candidates": [
+            {
+              "text": "ANNEXURE-A- RELATED PARTY TRANSACTIONS",
+              "confidence": 0.9785123279220179,
+              "crop": [
+                325,
+                1067,
+                748,
+                1090
+              ]
+            },
+            {
+              "text": "ANNEXURE-A- RELATED PARTY TRANSACTIONS",
+              "confidence": 0.9966908316863211,
+              "crop": [
+                321,
+                1063,
+                752,
+                1094
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "ANNEXURE-C CONSERVATION OF ENERGY,TECHNOLOGY",
+          "original_confidence": 0.9598739540035074,
+          "retry_text": "ANNEXURE-C CONSERVATION OF ENERGY, TECHNOLOGY",
+          "candidates": [
+            {
+              "text": "ANNEXURE-C CONSERVATION OF ENERGY, TECHNOLOGY",
+              "confidence": 0.9846300337049696,
+              "crop": [
+                324,
+                1136,
+                828,
+                1161
+              ]
+            },
+            {
+              "text": "ANNEXURE-C CONSERVATION OF ENERGY, TECHNOLOGY",
+              "confidence": 0.9949457671907213,
+              "crop": [
+                320,
+                1132,
+                832,
+                1165
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "ABSORPTION &FOREIGN EXCHANGE",
+          "original_confidence": 0.9657402868781771,
+          "retry_text": "ABSORPTION & FOREIGN EXCHANGE",
+          "candidates": [
+            {
+              "text": "ABSORPTION & FOREIGN EXCHANGE",
+              "confidence": 0.9576025502435093,
+              "crop": [
+                325,
+                1162,
+                655,
+                1184
+              ]
+            },
+            {
+              "text": "ABSORPTION & FOREIGN EXCHANGE",
+              "confidence": 0.9623881825085344,
+              "crop": [
+                321,
+                1158,
+                659,
+                1188
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "ANNEXURE-D-REMUNERATION OF MANAGERIAL PERSONNEL",
+          "original_confidence": 0.96774870537697,
+          "retry_text": "ANNEXURE-D- REMUNERATION OF MANAGERIAL PERSONNEL",
+          "candidates": [
+            {
+              "text": "ANNEXURE-D- REMUNERATION OF MANAGERIAL PERSONNEL",
+              "confidence": 0.9719197526574135,
+              "crop": [
+                325,
+                1198,
+                865,
+                1219
+              ]
+            },
+            {
+              "text": "ANNEXURE-D- REMUNERATION OF MANAGERIAL PERSONNEL",
+              "confidence": 0.9834389624496301,
+              "crop": [
+                321,
+                1194,
+                869,
+                1223
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "NOTICE OF ANNUALGENERALMEETING",
+          "original_confidence": 0.9627101918061575,
+          "retry_text": "NOTICE OF ANNUAL GENERAL MEETING",
+          "candidates": [
+            {
+              "text": "NOTICE OF ANNUAL GENERAL MEETING",
+              "confidence": 0.9537734687328339,
+              "crop": [
+                325,
+                1605,
+                709,
+                1625
+              ]
+            },
+            {
+              "text": "NOTICE OF ANNUAL GENERAL MEETING",
+              "confidence": 0.9688509088009596,
+              "crop": [
+                321,
+                1601,
+                713,
+                1629
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": []
+    }
+  ],
+  "summary": {
+    "known regression / english": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "limits": "Small convenience sample with cohorts declared in the frozen manifest. Recognition does not verify numbers, signs, columns or units. Literal phrase checks also expose spacing errors. No OCR output enters financial features automatically.",
+  "metadata_note": "Phase description corrected; measured cases and results unchanged."
+}

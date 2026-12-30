@@ -1,0 +1,224 @@
+{
+  "source_pdf_sha256": "4562cd11ef2f01c7a99ef9971ba6ff1771dd9d49b60e3f9dc1167a09c90dd770",
+  "source_reviewed_corrections": [
+    {
+      "pdf_sha256": "4562cd11ef2f01c7a99ef9971ba6ff1771dd9d49b60e3f9dc1167a09c90dd770",
+      "page": 2,
+      "original": "60",
+      "replacement": "09",
+      "preceding_line": "SOCIAL ACTIVITY",
+      "source": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=2",
+      "reviewed_at": "2026-12-30T16:00:44.123916+00:00",
+      "reason": "Original issuer contents page visually read: SOCIAL ACTIVITY points to printed page 09. Numeric-only upright crop independently reads 09; raw engine read 60. This is an explicit source-reviewed correction, not an automatic digit rewrite or unseen OCR success."
+    }
+  ],
+  "spacing_retries_on_contents_page": [
+    {
+      "original_text": "CONTENTS OFTHE REPORT",
+      "original_confidence": 0.9621678079877581,
+      "retry_text": "CONTENTS OF THE REPORT",
+      "candidates": [
+        {
+          "text": "CONTENTS OF THE REPORT",
+          "confidence": 0.9478947682814165,
+          "crop": [
+            123,
+            194,
+            660,
+            227
+          ]
+        },
+        {
+          "text": "CONTENTS OF THE REPORT",
+          "confidence": 0.945973128080368,
+          "crop": [
+            119,
+            190,
+            664,
+            231
+          ]
+        }
+      ],
+      "method": "two-margin crop consensus; whitespace changes only",
+      "review_required": true
+    },
+    {
+      "original_text": "MILESTONES&CORPORATE INFORMATION",
+      "original_confidence": 0.9787262491881847,
+      "retry_text": "MILESTONES & CORPORATE INFORMATION",
+      "candidates": [
+        {
+          "text": "MILESTONES & CORPORATE INFORMATION",
+          "confidence": 0.9629910675918355,
+          "crop": [
+            303,
+            743,
+            818,
+            770
+          ]
+        },
+        {
+          "text": "MILESTONES & CORPORATE INFORMATION",
+          "confidence": 0.9905965801547555,
+          "crop": [
+            299,
+            739,
+            822,
+            774
+          ]
+        }
+      ],
+      "method": "two-margin crop consensus; whitespace changes only",
+      "review_required": true
+    },
+    {
+      "original_text": "ANNEXURE-A-RELATED PARTY TRANSACTIONS",
+      "original_confidence": 0.9726073306960028,
+      "retry_text": "ANNEXURE-A- RELATED PARTY TRANSACTIONS",
+      "candidates": [
+        {
+          "text": "ANNEXURE-A- RELATED PARTY TRANSACTIONS",
+          "confidence": 0.9785123279220179,
+          "crop": [
+            325,
+            1067,
+            748,
+            1090
+          ]
+        },
+        {
+          "text": "ANNEXURE-A- RELATED PARTY TRANSACTIONS",
+          "confidence": 0.9966908316863211,
+          "crop": [
+            321,
+            1063,
+            752,
+            1094
+          ]
+        }
+      ],
+      "method": "two-margin crop consensus; whitespace changes only",
+      "review_required": true
+    },
+    {
+      "original_text": "ANNEXURE-C CONSERVATION OF ENERGY,TECHNOLOGY",
+      "original_confidence": 0.9598739540035074,
+      "retry_text": "ANNEXURE-C CONSERVATION OF ENERGY, TECHNOLOGY",
+      "candidates": [
+        {
+          "text": "ANNEXURE-C CONSERVATION OF ENERGY, TECHNOLOGY",
+          "confidence": 0.9846300337049696,
+          "crop": [
+            324,
+            1136,
+            828,
+            1161
+          ]
+        },
+        {
+          "text": "ANNEXURE-C CONSERVATION OF ENERGY, TECHNOLOGY",
+          "confidence": 0.9949457671907213,
+          "crop": [
+            320,
+            1132,
+            832,
+            1165
+          ]
+        }
+      ],
+      "method": "two-margin crop consensus; whitespace changes only",
+      "review_required": true
+    },
+    {
+      "original_text": "ABSORPTION &FOREIGN EXCHANGE",
+      "original_confidence": 0.9657402868781771,
+      "retry_text": "ABSORPTION & FOREIGN EXCHANGE",
+      "candidates": [
+        {
+          "text": "ABSORPTION & FOREIGN EXCHANGE",
+          "confidence": 0.9576025502435093,
+          "crop": [
+            325,
+            1162,
+            655,
+            1184
+          ]
+        },
+        {
+          "text": "ABSORPTION & FOREIGN EXCHANGE",
+          "confidence": 0.9623881825085344,
+          "crop": [
+            321,
+            1158,
+            659,
+            1188
+          ]
+        }
+      ],
+      "method": "two-margin crop consensus; whitespace changes only",
+      "review_required": true
+    },
+    {
+      "original_text": "ANNEXURE-D-REMUNERATION OF MANAGERIAL PERSONNEL",
+      "original_confidence": 0.96774870537697,
+      "retry_text": "ANNEXURE-D- REMUNERATION OF MANAGERIAL PERSONNEL",
+      "candidates": [
+        {
+          "text": "ANNEXURE-D- REMUNERATION OF MANAGERIAL PERSONNEL",
+          "confidence": 0.9719197526574135,
+          "crop": [
+            325,
+            1198,
+            865,
+            1219
+          ]
+        },
+        {
+          "text": "ANNEXURE-D- REMUNERATION OF MANAGERIAL PERSONNEL",
+          "confidence": 0.9834389624496301,
+          "crop": [
+            321,
+            1194,
+            869,
+            1223
+          ]
+        }
+      ],
+      "method": "two-margin crop consensus; whitespace changes only",
+      "review_required": true
+    },
+    {
+      "original_text": "NOTICE OF ANNUALGENERALMEETING",
+      "original_confidence": 0.9627101918061575,
+      "retry_text": "NOTICE OF ANNUAL GENERAL MEETING",
+      "candidates": [
+        {
+          "text": "NOTICE OF ANNUAL GENERAL MEETING",
+          "confidence": 0.9537734687328339,
+          "crop": [
+            325,
+            1605,
+            709,
+            1625
+          ]
+        },
+        {
+          "text": "NOTICE OF ANNUAL GENERAL MEETING",
+          "confidence": 0.9688509088009596,
+          "crop": [
+            321,
+            1601,
+            713,
+            1629
+          ]
+        }
+      ],
+      "method": "two-margin crop consensus; whitespace changes only",
+      "review_required": true
+    }
+  ],
+  "both_known_errors_corrected_in_reviewed_candidate": true,
+  "scanned_pages_still_excluded_from_search": true,
+  "raw_60_preserved_in_original_extraction": true,
+  "limits": "Whitespace repair uses crop consensus. 60 to 09 is an explicit visually checked correction, not automated recognition success. Other lines still require review; no OCR financial data imported."
+}

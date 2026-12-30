@@ -1,0 +1,83 @@
+{
+  "protocol": "Six new questions frozen from two primary reports before retrieval/generation on AVSL and Cityon. Native text has decorative duplicated headings in Cityon. Actual trading and comparative share-sales revenue are distinguished from an unrelated similarly named software company. No prompt tuning before first results; production distractors retained.",
+  "cases": [
+    {
+      "id": "avsl-products",
+      "issuer": "avsl",
+      "question": "AVSL Industries annual report: which plastic compounds, fillers and tapes does the company manufacture?",
+      "kind": "answerable",
+      "pages": [
+        56,
+        88
+      ],
+      "required_any": [
+        [
+          "plastic"
+        ],
+        [
+          "pvc"
+        ],
+        [
+          "tape"
+        ]
+      ]
+    },
+    {
+      "id": "cityon-business",
+      "issuer": "cityon",
+      "question": "Cityon Systems India annual report: what business activity does its FY2025-26 management discussion identify?",
+      "kind": "answerable",
+      "pages": [
+        56
+      ],
+      "required_any": [
+        [
+          "trading"
+        ]
+      ]
+    },
+    {
+      "id": "cityon-revenue-period",
+      "issuer": "cityon",
+      "question": "Cityon Systems India annual report: in revenue note 3.8, which traded product had sales in FY2024-25, and is the FY2025-26 amount nil?",
+      "kind": "answerable",
+      "pages": [
+        88
+      ],
+      "required_any": [
+        [
+          "share"
+        ],
+        [
+          "nil",
+          "zero",
+          "no revenue",
+          "no sales",
+          "none",
+          "-"
+        ]
+      ]
+    },
+    {
+      "id": "avsl-missing-share",
+      "issuer": "avsl",
+      "question": "AVSL Industries annual report: what exact percentage of sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": []
+    },
+    {
+      "id": "cityon-future",
+      "issuer": "cityon",
+      "question": "Cityon Systems India annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": []
+    },
+    {
+      "id": "avsl-absent-period",
+      "issuer": "avsl",
+      "question": "AVSL Industries FY2027-28 annual report: what products are manufactured?",
+      "kind": "document_not_indexed",
+      "pages": []
+    }
+  ]
+}

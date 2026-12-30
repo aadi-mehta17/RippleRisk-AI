@@ -62,5 +62,46 @@
     "url": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf",
     "pdf_sha256": "4562cd11ef2f01c7a99ef9971ba6ff1771dd9d49b60e3f9dc1167a09c90dd770",
     "reviewed_business_page": 7
+  },
+  {
+    "id": "avishkar",
+    "issuer": "Avishkar Infra Realty",
+    "aliases": [
+      "Avishkar Infra Realty",
+      "Avishkar"
+    ],
+    "title": "Avishkar Infra Realty FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://www.avishkardevelopers.com/admin/uploads/Annual%20Report_25-26.pdf",
+    "pdf_sha256": "aee6244ad9a55cbdf5b2126c1c8f2debcf02bd8f834191796635de49fae649db",
+    "reviewed_business_page": 38
+  },
+  {
+    "id": "avsl",
+    "issuer": "AVSL Industries",
+    "aliases": [
+      "AVSL Industries",
+      "AVSL"
+    ],
+    "title": "AVSL Industries FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://avsl.co.in/wp-content/uploads/2026/09/Annual-Report-2026.pdf",
+    "pdf_sha256": "55e872352c4090d0c40b51e1fe6ffa3a2d9243e80d1b8d280588ecc184784f04",
+    "reviewed_business_page": 88
+  },
+  {
+    "id": "cityon",
+    "issuer": "Cityon Systems India",
+    "aliases": [
+      "Cityon Systems India",
+      "Cityon Systems (India)",
+      "Cityon Systems",
+      "Cityon"
+    ],
+    "title": "Cityon Systems India FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf",
+    "pdf_sha256": "3c30351926994b0aae7a5df3f1b652cbb865e10af4a6a45dd0d4895cac9a6544",
+    "reviewed_business_page": 56
   }
 ]

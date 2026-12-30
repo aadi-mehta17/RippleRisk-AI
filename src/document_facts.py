@@ -3,7 +3,7 @@ import re
 
 CORE = re.compile(r"\b(?P<activity>(?:production|manufacturing|manufacture|sale|trading|processing|provision)\b[^.!?]{5,240}?)\s+(?:has been|is)\s+(?:the\s+)?core business(?:\s+of\s+(?P<owner>[^.!?]{2,80}))?[.!?]", re.I)
 QUESTION = re.compile(r"\b(?:core business|business|products?|manufactur\w*|traded|trade)\b", re.I)
-UNSUPPORTED = re.compile(r"\b(?:how|why|not|customer|recall|supplier|percentage|sales|revenue|guarantee\w*|tomorrow|price|margin|office|city)\b", re.I)
+UNSUPPORTED = re.compile(r"\b(?:how|why|not|customer|recall|supplier|percentage|sales|revenue|guarantee\w*|tomorrow|price|margin|office|city|propos\w*|plans?|planned|planning|resolution|amend\w*|diversif\w*|future)\b", re.I)
 OTHER_ENTITY = re.compile(r"\b(?:subsidiar\w*|associat\w*|competitor\w*|joint venture|propos\w*|plan\w*)\b", re.I)
 
 

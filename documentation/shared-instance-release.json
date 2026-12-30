@@ -1,7 +1,7 @@
 {
   "scope": "Persistent clean public instance and automatic saved-data refresh; not permanent cloud hosting or live NSE/BSE quotes",
   "backend_tests": {
-    "passed": 171,
+    "passed": 186,
     "result": "OK"
   },
   "frontend_tests": {

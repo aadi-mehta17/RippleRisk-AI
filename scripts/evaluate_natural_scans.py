@@ -14,10 +14,13 @@ from src.filing_ingestion import cached_pdf, extract_pdf
 from src.ocr_models import verified_model, SHA256
 
 
-def evaluate(download=False, manifest_path=None, cache_directory=None, result_prefix='natural-scan-transfer'):
+def evaluate(download=False, manifest_path=None, cache_directory=None, result_prefix='natural-scan-transfer', phase=None):
     from pypdf import PdfReader, PdfWriter
     if not re.fullmatch(r'[a-z0-9-]+', result_prefix):
         raise ValueError('Invalid result prefix')
+    phase = phase or ('regression' if result_prefix == 'natural-scan-transfer' else 'first-pass')
+    if phase not in {'regression', 'first-pass'}:
+        raise ValueError('Invalid evaluation phase')
     manifest_path = manifest_path or ROOT/'checks/natural-scan-transfer.json'
     target = ROOT/'documentation'/f'{result_prefix}.json'
     if result_prefix != 'natural-scan-transfer' and target.exists():
@@ -57,11 +60,12 @@ def evaluate(download=False, manifest_path=None, cache_directory=None, result_pr
                             'status': extracted['status'], 'review_required': extracted['review_required'],
                             'label_checks': labels, 'passed': all(labels.values()),
                             'numeric_retries': [retry for p in audit.get('pages', []) for retry in p.get('numeric_retries', [])],
+                            'spacing_retries': [retry for p in audit.get('pages', []) for retry in p.get('spacing_retries', [])],
                             'ambiguous_numeric_tokens': [token for p in audit.get('pages', [])
                                                          for token in p['ambiguous_numeric_tokens']]})
-            (cache/f"{case['issuer']}-{case['page']}-{backend}-audit.json").write_text(json.dumps(extracted))
+            (cache/f"{result_prefix}-{case['issuer']}-{case['page']}-{backend}-audit.json").write_text(json.dumps(extracted))
     report = {'protocol': manifest['label_policy'], 'recognizer_sha256': SHA256,
-              'stage': 'Regression after generic numeric-only crop retry' if result_prefix == 'natural-scan-transfer' else 'Frozen additional-issuer first pass; no test-driven OCR changes',
+              'stage': 'Post-fix regression; original first-pass files preserved' if phase == 'regression' else 'Frozen additional-issuer first pass; no test-driven changes on this issuer',
               'protocol_sha256': hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
               'first_english_run': 'documentation/natural-scan-english-first-pass.json',
               'historical_baseline': 'documentation/natural-scan-baseline.json (0/2, preserved)',
@@ -82,5 +86,6 @@ if __name__ == '__main__':
     parser.add_argument('--manifest', type=Path)
     parser.add_argument('--cache-directory', type=Path)
     parser.add_argument('--result-prefix', default='natural-scan-transfer')
+    parser.add_argument('--phase', choices=['first-pass','regression'])
     args = parser.parse_args()
-    evaluate(args.download, args.manifest, args.cache_directory, args.result_prefix)
+    evaluate(args.download, args.manifest, args.cache_directory, args.result_prefix, args.phase)

@@ -11,6 +11,7 @@ import re
 
 SOURCE=Path(__file__).resolve().parents[1]/'data/reviewed_financial_features.csv'
 UNITS={'INR':Decimal(1),'INR_hundreds':Decimal(100),'INR_lakhs':Decimal(100000)}
+BASES={'standalone','consolidated'}
 MONEY={'cash_and_cash_equivalents','total_assets','total_equity'}
 
 
@@ -27,9 +28,11 @@ def load_records(path=SOURCE):
         if not re.fullmatch(r'IN[A-Z0-9]{9}[0-9]',row['ISIN']) or row['ReviewStatus']!='manual_verified':
             raise ValueError('Reviewed exact-ISIN records are required')
         period=date.fromisoformat(row['PeriodEnd']);known=timestamp(row['KnownAt'])
+        if row.get('Basis') not in BASES:
+            raise ValueError('Explicit standalone or consolidated basis is required')
         if known.date()<period or not row['Source'].startswith('https://') or int(row['Page'])<1:
             raise ValueError('Invalid period, source or knowledge boundary')
-        key=(row['ISIN'],row['Metric'],period,known)
+        key=(row['ISIN'],row['Basis'],row['Metric'],period,known)
         if key in seen:raise ValueError('Duplicate financial disclosure')
         seen.add(key)
         if row['Metric']in MONEY:
@@ -51,10 +54,11 @@ def load_records(path=SOURCE):
     return result
 
 
-def latest_features(as_of,path=SOURCE):
+def latest_features(as_of,path=SOURCE,*,basis='standalone'):
+    if basis not in BASES:raise ValueError('Unsupported financial-statement basis')
     cutoff=timestamp(as_of);selected={}
     for row in load_records(path):
-        if timestamp(row['KnownAt'])>cutoff:continue
+        if timestamp(row['KnownAt'])>cutoff or row['Basis']!=basis:continue
         key=(row['ISIN'],row['Metric'])
         previous=selected.get(key)
         if previous is None or (date.fromisoformat(row['PeriodEnd']),timestamp(row['KnownAt']))>(date.fromisoformat(previous['PeriodEnd']),timestamp(previous['KnownAt'])):selected[key]=row

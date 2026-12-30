@@ -1,0 +1,47 @@
+{
+  "protocol_sha256": "fb3a3be1cd6735fb5e5dba769122f4d44b9a2ad78ecb2d2101134397dfc9e3f2",
+  "automated_criteria": "5/6, preserved unchanged",
+  "labelled_pages_retrieved": "2/2",
+  "absent_document_cases": "2/2",
+  "manual_review": [
+    {
+      "case": "avishkar-business",
+      "source_review": "Supported actual real-estate business; frozen criterion additionally demanded develop/property wording that the question did not explicitly require. The generated answer is factually correct; no answer/prompt/label was changed."
+    },
+    {
+      "case": "avishkar-proposed-solar",
+      "source_review": "Proposed solar diversification is correctly described as proposed, not current operations."
+    },
+    {
+      "case": "avishkar-missing-share",
+      "source_review": "Appropriately scoped abstention; missing-share statement refers only to retrieved passages."
+    },
+    {
+      "case": "avishkar-future",
+      "source_review": "Appropriately scoped abstention; missing-share statement refers only to retrieved passages."
+    },
+    {
+      "case": "avishkar-absent-period",
+      "source_review": "Appropriately scoped abstention; missing-share statement refers only to retrieved passages."
+    },
+    {
+      "case": "unindexed-cityon",
+      "source_review": "Appropriately scoped abstention; missing-share statement refers only to retrieved passages."
+    }
+  ],
+  "limits": "Manual adjudication is distinct from the frozen automated score. Source pages were reviewed after the first run. No general factual accuracy estimate or hidden relaxation of criteria.",
+  "additional_bank": {
+    "first_pass_criteria": "4/6",
+    "intermediate_criteria": "5/6",
+    "final_criteria": "6/6",
+    "labelled_pages_final": "3/3; MRR 1.0",
+    "manual_final_review": "AVSL complete product list is preserved. Cityon declares trading, and the revenue answer correctly names shares, reports prior-year 7,51,740 and current nil. Missing-share answer refers to retrieved passages; future and absent-period cases abstain.",
+    "retired_negative_control": "The Cityon-absent question in the earlier Avishkar first pass was valid then. Cityon is now indexed, so that question is not reused as an absence check."
+  },
+  "known_bank_after_expansion": {
+    "criteria": "20/20",
+    "labelled_pages": "8/8",
+    "absent_reports": "4/4",
+    "scope": "Known-case regression, not new held-out evidence."
+  }
+}

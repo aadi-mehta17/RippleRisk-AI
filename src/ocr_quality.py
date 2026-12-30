@@ -3,6 +3,52 @@ import re
 from datetime import datetime
 
 
+def _same_spacing_content(original, candidate):
+    negation = r"\b(?:no|not|never|without|neither|nor|\w+n['’]t)\b"
+    return (re.sub(r'\s', '', candidate) == re.sub(r'\s', '', original)
+            and re.findall(negation, original.casefold()) == re.findall(negation, candidate.casefold()))
+
+
+def retry_spacing_lines(image, engine, result):
+    """Accept crop consensus only when every non-whitespace character agrees.
+
+    This cannot alter a number, letter, punctuation mark or negation. Two crop
+    margins must independently produce the same spacing at confidence >= .9.
+    Original text, scores and crop bounds remain available for source review.
+    """
+    recovered, audit = [], []
+    for box, original, confidence in result or []:
+        text, score = original, confidence
+        if len(original) >= 12 and original.isascii() and not any(c.isdigit() for c in original):
+            xs, ys = [p[0] for p in box], [p[1] for p in box]
+            candidates = []
+            for margin in (0, 4):
+                x1, x2 = max(0, int(min(xs))-margin), min(image.shape[1], int(max(xs))+margin+1)
+                y1, y2 = max(0, int(min(ys))-margin), min(image.shape[0], int(max(ys))+margin+1)
+                if x2 <= x1 or y2 <= y1:
+                    break
+                rows, _ = engine(image[y1:y2, x1:x2], use_det=False, use_cls=False)
+                if not rows or len(rows) != 1:
+                    break
+                candidate, candidate_score = rows[0]
+                candidates.append({'text': candidate, 'confidence': float(candidate_score),
+                                   'crop': [x1, y1, x2, y2]})
+                # Avoid a second recognition call when the first cannot qualify.
+                if (candidate == original or float(candidate_score) < .9 or
+                        not _same_spacing_content(original, candidate)):
+                    break
+            if (len(candidates) == 2 and candidates[0]['text'] == candidates[1]['text']
+                    and all(c['confidence'] >= .9 and _same_spacing_content(original,c['text']) for c in candidates)):
+                text = candidates[0]['text']
+                score = min(c['confidence'] for c in candidates)
+                audit.append({'original_text': original, 'original_confidence': float(confidence),
+                              'retry_text': text, 'candidates': candidates,
+                              'method': 'two-margin crop consensus; whitespace changes only',
+                              'review_required': True})
+        recovered.append([box, text, score])
+    return recovered, audit
+
+
 def monetary_candidate(text):
     return bool(re.fullmatch(r'[+-]?(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})\.\d{2}', text))
 

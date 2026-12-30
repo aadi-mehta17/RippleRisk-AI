@@ -79,7 +79,7 @@ def extract_pdf(payload, *, ocr=False):
             import pypdfium2 as pdfium
             from rapidocr_onnxruntime import RapidOCR
             from .ocr_models import verified_model
-            from .ocr_quality import recognized_page, retry_numeric_lines
+            from .ocr_quality import recognized_page, retry_numeric_lines, retry_spacing_lines
             model = verified_model()
             options = {'rec_model_path': str(model)} if model else {}
             engine = RapidOCR(intra_op_num_threads=1, inter_op_num_threads=1, **options)
@@ -95,9 +95,11 @@ def extract_pdf(payload, *, ocr=False):
                         try:
                             image = np.asarray(bitmap.to_pil())
                             result, _ = engine(image)
+                            result, spacing = retry_spacing_lines(image, engine, result) if model else (result, [])
                             result, retries = retry_numeric_lines(image, engine, result) if model else (result, [])
                             pages[i], quality = recognized_page(result)
                             quality['numeric_retries'] = retries
+                            quality['spacing_retries'] = spacing
                             audit['pages'].append({'page': i+1, **quality})
                         finally:
                             bitmap.close()
