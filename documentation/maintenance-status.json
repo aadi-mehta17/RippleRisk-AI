@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-30",
+  "checked_on": "2026-12-31",
   "exchange_snapshot": "2026-12-30",
   "archive_start": "2024-12-26",
   "venue_end": {
@@ -63,8 +63,8 @@
     }
   },
   "sector_review_check": {
-    "last_attempt": "2026-12-29",
-    "identifiers_attempted": 4
+    "last_attempt": "2026-12-25",
+    "identifiers_attempted": 1
   },
   "frozen_model": {
     "as_of": "2026-12-22",
