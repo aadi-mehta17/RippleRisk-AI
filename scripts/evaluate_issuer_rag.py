@@ -28,8 +28,12 @@ def build_evaluation_index(sources_path=None, cache_directory=None):
         payload = cached_pdf(source['url'], cached)
         if hashlib.sha256(payload).hexdigest() != source['pdf_sha256']:
             raise ValueError('Source PDF changed; freeze a new protocol before evaluation')
-        for page, sheet in enumerate(PdfReader(io.BytesIO(payload)).pages, 1):
-            words = (sheet.extract_text() or '').split()
+        from src.pdf_text_quality import native_pages
+        native, mixed = native_pages(PdfReader(io.BytesIO(payload)))
+        for page, text in enumerate(native, 1):
+            if page in mixed:
+                continue
+            words = text.split()
             for start in range(0, len(words), 110):
                 chunk = words[start:start + 145]
                 if len(chunk) >= 18:

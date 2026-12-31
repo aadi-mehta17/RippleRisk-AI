@@ -59,3 +59,19 @@ def draft_completion_answer(question, pages):
             'Draft terms or statements about required approvals do not by themselves prove transaction completion; '
             'a dated completion disclosure would be needed. Sources: '
             + ' | '.join(dict.fromkeys(page['url'] for page in drafts)))
+
+
+def proposal_fields_answer(question, pages):
+    """Keep both explicitly unknown fields in a compound purchaser question."""
+    if not (re.search(r'\b(purchaser|buyer)\b', question, re.I)
+            and re.search(r'\bagreement\b', question, re.I)):
+        return None
+    text=' '.join(page['text'] for page in pages).replace('(s)', 's')
+    unknown=re.search(r'identity\s+of\s+(?:the\s+)?(?:purchasers?|buyers?).{0,40}?not\s+ascertainable',text,re.I)
+    unsigned=re.search(r'(?:not\s+entered\s+into\s+any\s+definitive\s+agreement|no\s+definitive\s+sale\s+agreement\s+has\s+been\s+executed)',text,re.I)
+    if not (unknown and unsigned):
+        return None
+    return ('As of the retrieved notice, the purchaser identity is not ascertainable and no definitive '
+            'sale agreement has been executed. These are the notice\'s qualifications, not verification '
+            'of the transaction\'s current status. Sources: '
+            + ' | '.join(dict.fromkeys(page['url'] for page in pages)))

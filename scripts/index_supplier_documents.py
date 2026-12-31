@@ -45,8 +45,12 @@ def build():
             if source and hashlib.sha256(payload).hexdigest() != source['pdf_sha256']:
                 raise ValueError('Reviewed PDF changed; review the source registry before indexing')
             reader = PdfReader(io.BytesIO(payload))
-            for page, sheet in enumerate(reader.pages, 1):
-                words = (sheet.extract_text() or "").split()
+            from src.pdf_text_quality import native_pages
+            native, mixed = native_pages(reader)
+            for page, text in enumerate(native, 1):
+                if page in mixed:
+                    continue
+                words = text.split()
                 for start in range(0, len(words), 110):
                     chunk = words[start:start + 145]
                     if len(chunk) >= 18:

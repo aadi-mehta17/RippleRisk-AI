@@ -223,5 +223,19 @@
       ],
       "caution": "Investment activity does not verify an RBI licence. Note 43 reports registration cancellation and a pending writ petition; financial statement qualifications were not independently resolved."
     }
+  },
+  {
+    "id": "city-online",
+    "issuer": "City Online Services",
+    "aliases": [
+      "City Online Services",
+      "City Online",
+      "City Onlines"
+    ],
+    "title": "City Online Services FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf",
+    "pdf_sha256": "44c0adf12a1fb83ee70479769a66405dec38e2d5caf213454e0e402aa93d0401",
+    "reviewed_business_page": 87
   }
 ]

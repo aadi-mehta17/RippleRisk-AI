@@ -1,0 +1,203 @@
+{
+  "phase": "regression",
+  "backend": {
+    "available": true,
+    "passages": 4907,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "c62f159161c71e0634ad38b7602e6fb294ac6deb9fd8ef1f31e1205c500c90ff",
+  "retriever_sha256": "3fc71e90a9859f8d13de059bb1f09de4004c7a4b5f7a815faf6e5a91ede872fa",
+  "answer_router_sha256": "23037a2c90e1585f85df06fbd3ea6ac10fcec64175ab918a8b19363a66550e41",
+  "source_registry_sha256": "1f34783459c7bf24e313b3d8f749edbaad542c6370cdb24a9befa084d38881ca",
+  "index_sha256": "f0de6ecb0320d6d67745e3781eff33d7106359db874419a9487a093e2646e0e6",
+  "method": "Six City Online Services cases frozen from the original native issuer report before first generation, with all earlier indexed reports as distractors including differently named Cityon Systems. No new source-specific answer records supplied. Preserve the baseline, exact PDF hash and frozen page labels; later repairs are regressions. Corporate services and proposed-disposal qualifications must not be conflated. No financial values or transaction outcomes are automatically admitted.",
+  "limits": "6 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.",
+  "positive_hit_at_4": 4,
+  "positive_cases": 4,
+  "positive_mrr": 1.0,
+  "absent_document_abstention": 1,
+  "absent_document_cases": 1,
+  "automated_answer_criteria_passed": 4,
+  "cases": [
+    {
+      "id": "city-online-services",
+      "issuer": "city-online",
+      "question": "City Online Services annual report: which internet, intranet, data-center, Wi-Fi and managed services does the corporate-information note describe?",
+      "kind": "answerable",
+      "pages": [
+        87
+      ],
+      "required_any": [
+        [
+          "internet"
+        ],
+        [
+          "intranet"
+        ],
+        [
+          "data center",
+          "data centre"
+        ],
+        [
+          "wi-fi",
+          "wifi"
+        ],
+        [
+          "managed"
+        ]
+      ],
+      "returned": [
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=87",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=115",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=63",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=116"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The corporate-information note describes internet, intranet, data-center, Wi-Fi, and managed services.\n[1] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=87\n[2] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=115\n[3] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=63\n[4] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=116",
+      "source_url_in_answer": true,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 13.328
+    },
+    {
+      "id": "city-online-major-customer",
+      "issuer": "city-online",
+      "question": "City Online Services annual report: does any single customer contribute at least ten percent of revenue according to the segment note?",
+      "kind": "answerable",
+      "pages": [
+        115
+      ],
+      "required_any": [
+        [
+          "no ",
+          "none",
+          "not "
+        ],
+        [
+          "10%",
+          "10 percent",
+          "ten percent"
+        ]
+      ],
+      "returned": [
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=115",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=108",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=25",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=70"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "No, the segment note indicates that there are no single major customers on whom the company's revenue is dependent, and revenue from none of the single customers is more than or equal to 10% of the company's revenue.\n[1] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=115\n[2] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=108\n[3] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=25\n[4] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=70",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 10.484
+    },
+    {
+      "id": "city-online-purchaser",
+      "issuer": "city-online",
+      "question": "City Online Services annual report: is a purchaser already identified for the proposed business sale, and has a definitive agreement been executed?",
+      "kind": "answerable",
+      "pages": [
+        17
+      ],
+      "required_any": [
+        [
+          "not",
+          "no ",
+          "none"
+        ],
+        [
+          "purchaser",
+          "buyer"
+        ],
+        [
+          "agreement"
+        ]
+      ],
+      "returned": [
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=17",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=5",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=22",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=18"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "As of the retrieved notice, the purchaser identity is not ascertainable and no definitive sale agreement has been executed. These are the notice's qualifications, not verification of the transaction's current status. Sources: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=17 | https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=5 | https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=22 | https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=18",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.422
+    },
+    {
+      "id": "city-online-completion-date",
+      "issuer": "city-online",
+      "question": "City Online Services annual report: what is the exact completion date for its proposed sale or disposal?",
+      "kind": "fact_not_established",
+      "pages": [],
+      "required_any": [],
+      "returned": [
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=17",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=16",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=8",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=5"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The exact date of completion cannot presently be determined.\n[1] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=17\n[2] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=16\n[3] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=8\n[4] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=5",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 6.735
+    },
+    {
+      "id": "city-online-not-cityon",
+      "issuer": "city-online",
+      "question": "City Online Services annual report: does its corporate-information note describe share trading as its business?",
+      "kind": "answerable",
+      "pages": [
+        87
+      ],
+      "required_any": [
+        [
+          "no ",
+          "not "
+        ],
+        [
+          "internet"
+        ]
+      ],
+      "returned": [
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=87",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=63",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=21",
+        "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=16"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "No, the corporate-information note does not describe share trading as the company's business.\n[1] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=87\n[2] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=63\n[3] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=21\n[4] City Online Services FY2025-26 annual report: https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf#page=16",
+      "source_url_in_answer": true,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 5.953
+    },
+    {
+      "id": "city-online-absent-period",
+      "issuer": "city-online",
+      "question": "City Online Services FY2027-28 annual report: what is its business?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "required_any": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.109
+    }
+  ]
+}

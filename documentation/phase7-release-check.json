@@ -1,0 +1,70 @@
+{
+  "backend_tests": {
+    "passed": 215,
+    "seconds": 320.23,
+    "result": "OK"
+  },
+  "frontend_tests": {
+    "passed": 21,
+    "typescript": "passed in unchanged phase6 release",
+    "production_build": "passed in unchanged phase6 release",
+    "frontend_source_changed": false
+  },
+  "coverage": {
+    "active": 5743,
+    "classified": 5731,
+    "unclassified": 12,
+    "provisional": 160,
+    "missing_histories": 78,
+    "active_issuer_reviews": 73,
+    "total_issuer_review_rows": 74,
+    "price_end": "2026-12-30"
+  },
+  "new_rag": {
+    "cases": 6,
+    "baseline_automated": 5,
+    "baseline_manual_adequate": 5,
+    "regression_automated": 4,
+    "regression_manual_adequate": 6,
+    "positive_page_hit_at_4": 4,
+    "positive_cases": 4,
+    "absent_report_abstention": 1,
+    "production_passages": 4907,
+    "public_pdfs": 16,
+    "scorer_redefined": false
+  },
+  "known_rag": {
+    "automated_criteria_passed": 20,
+    "cases": 20
+  },
+  "ocr": {
+    "controlled_mixed_native_regression": "passed with mandatory review retained",
+    "new_unseen_natural_scan_accuracy_claimed": false,
+    "table_cell_alignment_validated": false,
+    "direct_image_gate_excluded_pages": 1
+  },
+  "new_recall_validation": {
+    "dates": 4,
+    "supplier_rows": 76,
+    "alignments": 2,
+    "baseline_wins_both": true,
+    "active_or_frozen_model_changed": false
+  },
+  "source_hashes": {
+    "src/document_fields.py": "fc3b7de2ecc53c4a430d87027addea07f34bcad47321139ddea89e40d0c7a769",
+    "src/supplier_documents.py": "3fc71e90a9859f8d13de059bb1f09de4004c7a4b5f7a815faf6e5a91ede872fa",
+    "src/private_providers.py": "23037a2c90e1585f85df06fbd3ea6ac10fcec64175ab918a8b19363a66550e41",
+    "src/filing_ingestion.py": "dddafb0fde8b509dc74de09a12704f3a6cd86407a7cd9bfa46eb0c1623bbf488",
+    "src/pdf_text_quality.py": "a638fee203c26e30438f7dc341319e6e049263d0c85c7982709c051fe4a7b9bc",
+    "scripts/index_supplier_documents.py": "918490a3e6d0eda841bb5402f789107521bbe05082147886c0d883c447aea24c",
+    "scripts/evaluate_issuer_rag.py": "41a358ad684040b37c74346cf6e30e0a0c6770cc5e02654d21005732a19fe971",
+    "frontend/web/src/Workspace.tsx": "25b020a1bf0fb54a8e4246d0d342b9b009d0ffa07fd1e2090f0c4a251acca168"
+  },
+  "limits": [
+    "Manual post-failure RAG review is not general factual accuracy.",
+    "The mixed-page OCR fixture is a software regression, not natural table recognition accuracy.",
+    "New manufacturer dates are retrospective recall-only evidence; no active model was promoted.",
+    "Missing prices and unsupported classifications remain unresolved."
+  ],
+  "publication": "Local results. GitHub CI and public rollout are checked separately after push."
+}

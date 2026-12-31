@@ -15,6 +15,7 @@ def searchable_pages(result):
     if status == 'ocr_extracted' and not result.get('ocr', {}).get('pages'):
         return []  # No page provenance means no automatic admission.
     scanned = {row['page'] for row in result.get('ocr', {}).get('pages', [])}
+    scanned.update(result.get('image_review_pages', []))
     return [(page, text) for page, text in enumerate(result.get('pages', []), 1)
             if text.strip() and page not in scanned]
 
@@ -70,10 +71,12 @@ def extract_pdf(payload, *, ocr=False):
         reader = PdfReader(io.BytesIO(payload))
         if reader.is_encrypted and not reader.decrypt(""):
             return {"status": "encrypted", "pages": [], "review_required": True}
-        pages = [" ".join((page.extract_text() or "").split()) for page in reader.pages]
+        from .pdf_text_quality import native_pages
+        pages, mixed = native_pages(reader)
     except Exception as exc:
         return {"status": "invalid_pdf", "pages": [], "review_required": True, "error_type": type(exc).__name__}
-    if ocr and any(not p for p in pages):
+    needs_ocr = {i for i, text in enumerate(pages) if not text} | {page-1 for page in mixed}
+    if ocr and needs_ocr:
         try:
             import numpy as np
             import pypdfium2 as pdfium
@@ -89,7 +92,7 @@ def extract_pdf(payload, *, ocr=False):
             document = pdfium.PdfDocument(payload)
             try:
                 for i, text in enumerate(pages):
-                    if not text:
+                    if i in needs_ocr:
                         page = document[i]
                         bitmap = page.render(scale=2)
                         try:
@@ -100,7 +103,8 @@ def extract_pdf(payload, *, ocr=False):
                             pages[i], quality = recognized_page(result)
                             quality['numeric_retries'] = retries
                             quality['spacing_retries'] = spacing
-                            audit['pages'].append({'page': i+1, **quality})
+                            audit['pages'].append({'page': i+1, 'native_text_before_ocr': text,
+                                                   'source_kind': 'mixed_native_image' if i+1 in mixed else 'scan', **quality})
                         finally:
                             bitmap.close()
                             page.close()
@@ -109,11 +113,11 @@ def extract_pdf(payload, *, ocr=False):
         except (ImportError, OSError, RuntimeError, ValueError) as exc:
             return {"status": "ocr_failed", "pages": pages, "review_required": True, "error_type": type(exc).__name__}
         if all(pages):
-            return {"status": "ocr_extracted", "pages": pages, "review_required": True, "ocr": audit}
+            return {"status": "ocr_extracted", "pages": pages, "review_required": True, "ocr": audit, "image_review_pages": mixed}
         return {"status": "partial_text" if any(pages) else "ocr_required", "pages": pages,
                 "review_required": True, "blank_pages": [i+1 for i,p in enumerate(pages) if not p], "ocr": audit}
     if not any(pages):
         return {"status": "ocr_required", "pages": pages, "review_required": True}
     blank = [i+1 for i,p in enumerate(pages) if not p]
-    return {"status": "partial_text" if blank else "text_extracted", "pages": pages,
-            "review_required": bool(blank), "blank_pages": blank}
+    return {"status": "partial_text" if blank or mixed else "text_extracted", "pages": pages,
+            "review_required": bool(blank or mixed), "blank_pages": blank, "image_review_pages": mixed}

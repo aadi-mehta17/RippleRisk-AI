@@ -1,0 +1,11 @@
+{
+  "protocol":"Six City Online Services cases frozen from the original native issuer report before first generation, with all earlier indexed reports as distractors including differently named Cityon Systems. No new source-specific answer records supplied. Preserve the baseline, exact PDF hash and frozen page labels; later repairs are regressions. Corporate services and proposed-disposal qualifications must not be conflated. No financial values or transaction outcomes are automatically admitted.",
+  "cases":[
+    {"id":"city-online-services","issuer":"city-online","question":"City Online Services annual report: which internet, intranet, data-center, Wi-Fi and managed services does the corporate-information note describe?","kind":"answerable","pages":[87],"required_any":[["internet"],["intranet"],["data center","data centre"],["wi-fi","wifi"],["managed"]]},
+    {"id":"city-online-major-customer","issuer":"city-online","question":"City Online Services annual report: does any single customer contribute at least ten percent of revenue according to the segment note?","kind":"answerable","pages":[115],"required_any":[["no ","none","not "],["10%","10 percent","ten percent"]]},
+    {"id":"city-online-purchaser","issuer":"city-online","question":"City Online Services annual report: is a purchaser already identified for the proposed business sale, and has a definitive agreement been executed?","kind":"answerable","pages":[17],"required_any":[["not","no ","none"],["purchaser","buyer"],["agreement"]]},
+    {"id":"city-online-completion-date","issuer":"city-online","question":"City Online Services annual report: what is the exact completion date for its proposed sale or disposal?","kind":"fact_not_established","pages":[],"required_any":[]},
+    {"id":"city-online-not-cityon","issuer":"city-online","question":"City Online Services annual report: does its corporate-information note describe share trading as its business?","kind":"answerable","pages":[87],"required_any":[["no ","not "],["internet"]]},
+    {"id":"city-online-absent-period","issuer":"city-online","question":"City Online Services FY2027-28 annual report: what is its business?","kind":"document_not_indexed","pages":[],"required_any":[]}
+  ]
+}

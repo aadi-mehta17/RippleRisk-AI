@@ -1,0 +1,508 @@
+{
+  "protocol": {
+    "method": "Freeze before any new outcome generation: group all Maruti registry rows by declared recall date in 2022-2025, sort chronologically, select the first four with complete saved windows and no overlap with previously reviewed training/transfer windows or earlier selections. Evaluate original date and one-observed-session delay. Price windows include the immediately preceding close. Duplicate same-date rows are one event, not extra independent observations.",
+    "source": "https://www.siam.in/siam-voluntary-recall",
+    "source_sha256": "1636dc91e0551ed6ca9ee50b9c324038fe3aff4dc96b7c0f297615d3c4cb33b1",
+    "events": [
+      {
+        "date": "2022-04-06",
+        "name": "Maruti EECO recall",
+        "kind": "recall",
+        "registry_rows": [
+          {
+            "registry_id": "182",
+            "model": "EECO",
+            "reported_units": "19731",
+            "defect": "Wheel Rim size marking"
+          }
+        ]
+      },
+      {
+        "date": "2022-08-23",
+        "name": "Maruti Tour S recall",
+        "kind": "recall",
+        "registry_rows": [
+          {
+            "registry_id": "180",
+            "model": "Tour S",
+            "reported_units": "166",
+            "defect": "It is suspected that there is possibility of defect in Airbag Control Unit which in rare case might result in malfunctioning during deployment."
+          },
+          {
+            "registry_id": "181",
+            "model": "Tour S",
+            "reported_units": "166",
+            "defect": "It is suspected that there is possibility of defect in Airbag Control Unit which in rare case, might result in malfunctioning during deployment."
+          }
+        ]
+      },
+      {
+        "date": "2023-01-17",
+        "name": "Maruti Alto K-10, S-Presso, Eeco, Brezza, Baleno, Grand Vitara recall",
+        "kind": "recall",
+        "registry_rows": [
+          {
+            "registry_id": "177",
+            "model": "Alto K-10, S-Presso, Eeco, Brezza, Baleno, Grand Vitara",
+            "reported_units": "17362",
+            "defect": "A possible defect can occur in Airbag controller, which in rare case might result in non-deployment of the airbags and seat belt pretensioners, in the event of a vehicle crash."
+          }
+        ]
+      },
+      {
+        "date": "2023-04-21",
+        "name": "Maruti Baleno RS recall",
+        "kind": "recall",
+        "registry_rows": [
+          {
+            "registry_id": "175",
+            "model": "Baleno RS",
+            "reported_units": "7213",
+            "defect": "It is suspected that there is a possible defect in vacuum pump(\"Parts\"), which assists the brake function. In a rare case, the affected vehicle may require increased effort in brake pedal application."
+          }
+        ]
+      }
+    ],
+    "candidate_decisions": [
+      {
+        "date": "2022-04-06",
+        "decision": "selected",
+        "registry_ids": [
+          "182"
+        ],
+        "windows": [
+          [
+            "2022-04-05",
+            "2022-05-06"
+          ],
+          [
+            "2022-04-06",
+            "2022-05-09"
+          ]
+        ]
+      },
+      {
+        "date": "2022-08-23",
+        "decision": "selected",
+        "registry_ids": [
+          "180",
+          "181"
+        ],
+        "windows": [
+          [
+            "2022-08-22",
+            "2022-09-20"
+          ],
+          [
+            "2022-08-23",
+            "2022-09-21"
+          ]
+        ]
+      },
+      {
+        "date": "2022-09-16",
+        "decision": "overlaps earlier selected recall window",
+        "registry_ids": [
+          "179"
+        ],
+        "windows": [
+          [
+            "2022-09-15",
+            "2022-10-14"
+          ],
+          [
+            "2022-09-16",
+            "2022-10-17"
+          ]
+        ]
+      },
+      {
+        "date": "2022-12-06",
+        "decision": "overlaps previously reviewed training/transfer window",
+        "registry_ids": [
+          "178"
+        ],
+        "windows": [
+          [
+            "2022-12-05",
+            "2023-01-02"
+          ],
+          [
+            "2022-12-06",
+            "2023-01-03"
+          ]
+        ]
+      },
+      {
+        "date": "2023-01-17",
+        "decision": "selected",
+        "registry_ids": [
+          "177"
+        ],
+        "windows": [
+          [
+            "2023-01-16",
+            "2023-02-14"
+          ],
+          [
+            "2023-01-17",
+            "2023-02-15"
+          ]
+        ]
+      },
+      {
+        "date": "2023-01-23",
+        "decision": "overlaps earlier selected recall window",
+        "registry_ids": [
+          "176"
+        ],
+        "windows": [
+          [
+            "2023-01-20",
+            "2023-02-20"
+          ],
+          [
+            "2023-01-23",
+            "2023-02-21"
+          ]
+        ]
+      },
+      {
+        "date": "2023-04-21",
+        "decision": "selected",
+        "registry_ids": [
+          "175"
+        ],
+        "windows": [
+          [
+            "2023-04-20",
+            "2023-05-19"
+          ],
+          [
+            "2023-04-21",
+            "2023-05-22"
+          ]
+        ]
+      },
+      {
+        "date": "2024-08-07",
+        "decision": "overlaps previously reviewed training/transfer window",
+        "registry_ids": [
+          "172",
+          "173",
+          "174"
+        ],
+        "windows": [
+          [
+            "2024-08-06",
+            "2024-09-04"
+          ],
+          [
+            "2024-08-07",
+            "2024-09-05"
+          ]
+        ]
+      },
+      {
+        "date": "2025-11-14",
+        "decision": "overlaps previously reviewed training/transfer window",
+        "registry_ids": [
+          "171"
+        ],
+        "windows": [
+          [
+            "2025-11-13",
+            "2025-12-11"
+          ],
+          [
+            "2025-11-14",
+            "2025-12-12"
+          ]
+        ]
+      }
+    ],
+    "excluded_prior_windows": [
+      [
+        "2020-03-23",
+        "2020-04-23"
+      ],
+      [
+        "2021-04-20",
+        "2021-05-24"
+      ],
+      [
+        "2021-05-12",
+        "2021-06-14"
+      ],
+      [
+        "2021-08-31",
+        "2021-09-28"
+      ],
+      [
+        "2022-12-06",
+        "2023-01-03"
+      ],
+      [
+        "2023-08-18",
+        "2023-09-14"
+      ],
+      [
+        "2024-02-15",
+        "2024-03-15"
+      ],
+      [
+        "2024-02-21",
+        "2024-03-20"
+      ],
+      [
+        "2024-02-22",
+        "2024-03-21"
+      ],
+      [
+        "2024-03-22",
+        "2024-04-24"
+      ],
+      [
+        "2024-03-26",
+        "2024-04-25"
+      ],
+      [
+        "2024-07-25",
+        "2024-08-22"
+      ],
+      [
+        "2024-09-28",
+        "2024-10-28"
+      ],
+      [
+        "2025-04-16",
+        "2025-05-15"
+      ],
+      [
+        "2025-07-16",
+        "2025-08-12"
+      ],
+      [
+        "2025-07-17",
+        "2025-08-13"
+      ],
+      [
+        "2025-08-06",
+        "2025-09-04"
+      ],
+      [
+        "2025-10-30",
+        "2025-11-27"
+      ],
+      [
+        "2025-10-31",
+        "2025-11-28"
+      ]
+    ],
+    "training": "Original customer-share-predictions.csv only; rows with end strictly before each effective test date; fixed StandardScaler + LogisticRegression(C=1,max_iter=1000); train-only scaling. No new test outcomes enter training. Compare earlier-label historical rate with price/kind logistic.",
+    "supplier_panel": "Original eighteen extended_prices suppliers plus FIEMIND, with twenty-one complete preceding observations. Manufacturer/component supplier relationships are unverified for these recalls: exclude link/share features, not zero-valued unknown links.",
+    "target": "Supplier minus NIFTY_AUTO return below -5 percentage points by twentieth observed benchmark session. Equal event-weighted Brier; four new recall clusters, not independent supplier outcomes.",
+    "limits": "Retrospective manufacturer-registry transfer, not prospective evidence. Declared recall dates need not be first-public-information timestamps; fixed one-session delay is a sensitivity check. Units/variants are source metadata only and never model features. No production-cut, causal, customer-share or component-supplier conclusion; active/frozen models unchanged."
+  },
+  "alignments": {
+    "0": {
+      "rows": 76,
+      "events": 4,
+      "baseline": "historical_rate",
+      "event_weighted_brier": {
+        "historical_rate": 0.18158605425601038,
+        "price_logit": 0.20116514969656057
+      },
+      "by_kind_event_weighted_brier": {
+        "recall": {
+          "historical_rate": 0.18158605425601038,
+          "price_logit": 0.20116514969656057
+        }
+      },
+      "event_scores": [
+        {
+          "event": "Maruti Alto K-10, S-Presso, Eeco, Brezza, Baleno, Grand Vitara recall",
+          "kind": "recall",
+          "historical_rate": 0.2779706790123456,
+          "price_logit": 0.3754398586590478
+        },
+        {
+          "event": "Maruti Baleno RS recall",
+          "kind": "recall",
+          "historical_rate": 0.08352623456790123,
+          "price_logit": 0.0488720855346725
+        },
+        {
+          "event": "Maruti EECO recall",
+          "kind": "recall",
+          "historical_rate": 0.24090318388564003,
+          "price_logit": 0.23769706164748386
+        },
+        {
+          "event": "Maruti Tour S recall",
+          "kind": "recall",
+          "historical_rate": 0.12394411955815465,
+          "price_logit": 0.14265159294503812
+        }
+      ],
+      "paired_comparisons": {
+        "price_logit": {
+          "brier_minus_baseline": 0.019579095440550184,
+          "event_resampling_95": [
+            -0.02131374342820068,
+            0.07230035417548758
+          ],
+          "leave_one_event_out_delta": {
+            "Maruti Alto K-10, S-Presso, Eeco, Brezza, Baleno, Grand Vitara recall": -0.006384265961500474,
+            "Maruti Baleno RS recall": 0.037656843598476486,
+            "Maruti EECO recall": 0.02717416800011897,
+            "Maruti Tour S recall": 0.019869636125105755
+          }
+        }
+      },
+      "resampling": "exact 4^4 event resamples with replacement",
+      "interpretation": "Positive Brier difference favors the baseline. Small, previously reviewed event clusters make these intervals exploratory. No causal claim or model promotion.",
+      "windows": {
+        "2022-04-06": "2022-05-06",
+        "2022-08-23": "2022-09-20",
+        "2023-01-17": "2023-02-14",
+        "2023-04-21": "2023-05-19"
+      }
+    },
+    "1": {
+      "rows": 76,
+      "events": 4,
+      "baseline": "historical_rate",
+      "event_weighted_brier": {
+        "historical_rate": 0.21411529402209226,
+        "price_logit": 0.2488519456814761
+      },
+      "by_kind_event_weighted_brier": {
+        "recall": {
+          "historical_rate": 0.21411529402209226,
+          "price_logit": 0.2488519456814761
+        }
+      },
+      "event_scores": [
+        {
+          "event": "Maruti Alto K-10, S-Presso, Eeco, Brezza, Baleno, Grand Vitara recall",
+          "kind": "recall",
+          "historical_rate": 0.361304012345679,
+          "price_logit": 0.5091428921826531
+        },
+        {
+          "event": "Maruti Baleno RS recall",
+          "kind": "recall",
+          "historical_rate": 0.08352623456790123,
+          "price_logit": 0.04968971315803677
+        },
+        {
+          "event": "Maruti EECO recall",
+          "kind": "recall",
+          "historical_rate": 0.2876868096166342,
+          "price_logit": 0.3023897890892177
+        },
+        {
+          "event": "Maruti Tour S recall",
+          "kind": "recall",
+          "historical_rate": 0.12394411955815465,
+          "price_logit": 0.13418538829599677
+        }
+      ],
+      "paired_comparisons": {
+        "price_logit": {
+          "brier_minus_baseline": 0.03473665165938382,
+          "event_resampling_95": [
+            -0.021701646189252466,
+            0.1134394770621911
+          ],
+          "leave_one_event_out_delta": {
+            "Maruti Alto K-10, S-Presso, Eeco, Brezza, Baleno, Grand Vitara recall": -0.002964091066479604,
+            "Maruti Baleno RS recall": 0.05759437601579991,
+            "Maruti EECO recall": 0.041414542388317245,
+            "Maruti Tour S recall": 0.04290177929989772
+          }
+        }
+      },
+      "resampling": "exact 4^4 event resamples with replacement",
+      "interpretation": "Positive Brier difference favors the baseline. Small, previously reviewed event clusters make these intervals exploratory. No causal claim or model promotion.",
+      "windows": {
+        "2022-04-07": "2022-05-09",
+        "2022-08-24": "2022-09-21",
+        "2023-01-18": "2023-02-15",
+        "2023-04-24": "2023-05-22"
+      }
+    }
+  },
+  "split_audit": [
+    {
+      "delay": 0,
+      "date": "2022-04-06",
+      "training_rows": 54,
+      "latest_training_end": "2021-09-28",
+      "test_rows": 19
+    },
+    {
+      "delay": 0,
+      "date": "2022-08-23",
+      "training_rows": 54,
+      "latest_training_end": "2021-09-28",
+      "test_rows": 19
+    },
+    {
+      "delay": 0,
+      "date": "2023-01-17",
+      "training_rows": 72,
+      "latest_training_end": "2023-01-03",
+      "test_rows": 19
+    },
+    {
+      "delay": 0,
+      "date": "2023-04-21",
+      "training_rows": 72,
+      "latest_training_end": "2023-01-03",
+      "test_rows": 19
+    },
+    {
+      "delay": 1,
+      "date": "2022-04-07",
+      "training_rows": 54,
+      "latest_training_end": "2021-09-28",
+      "test_rows": 19
+    },
+    {
+      "delay": 1,
+      "date": "2022-08-24",
+      "training_rows": 54,
+      "latest_training_end": "2021-09-28",
+      "test_rows": 19
+    },
+    {
+      "delay": 1,
+      "date": "2023-01-18",
+      "training_rows": 72,
+      "latest_training_end": "2023-01-03",
+      "test_rows": 19
+    },
+    {
+      "delay": 1,
+      "date": "2023-04-24",
+      "training_rows": 72,
+      "latest_training_end": "2023-01-03",
+      "test_rows": 19
+    }
+  ],
+  "active_or_frozen_model_changed": false,
+  "inputs_sha256": {
+    "checks/registry-recall-protocol.json": "67f2e2c11b44064bce66acca1d463dd5892cd996da26d2f5e892d020237673ff",
+    "documentation/customer-share-predictions.csv": "c1e1ed2c1fc5e6fb00438c468cf6cae8e7ee33f2c76f3d3667f9bb48fca322b5",
+    "data/study_prices.csv": "2e092f8e8f5830f68040351fdaeec9e6008e732e974d0bc79a1f4ce918290bf9",
+    "data/extended_prices.csv": "4da2b503847570a6d7d463a0805c4c223ab443cf48b375d35ae8275dcc2c9544",
+    "data/expanded.csv": "c9dcacba0afa672fde062395e91dfcd51cb55163d8925b41f856e321d5ec4224"
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "method": "Human review of the six frozen answers against the original source and question, after the observed failures. Single reviewer, post-failure regression, not independent unseen accuracy. Original automated criteria and answer files remain unchanged.",
+  "baseline_automated": 5,
+  "baseline_manual_adequate": 5,
+  "baseline_material_omission": "city-online-purchaser omitted whether purchaser identity was known despite passing frozen keywords.",
+  "regression_automated": 4,
+  "regression_manual_adequate": 6,
+  "cases": [
+    {
+      "id": "city-online-services",
+      "automated_pass": false,
+      "manual_adequate": true,
+      "reason": "All five services are present. Frozen criterion rejects data-center because it requires data center or data centre."
+    },
+    {
+      "id": "city-online-major-customer",
+      "automated_pass": true,
+      "manual_adequate": true,
+      "reason": "Retains no customer at or above ten percent, consistent with physical page 115."
+    },
+    {
+      "id": "city-online-purchaser",
+      "automated_pass": true,
+      "manual_adequate": true,
+      "reason": "Both purchaser identity unknown and no definitive sale agreement are retained, qualified as of the notice. Physical page 17 was visually reviewed."
+    },
+    {
+      "id": "city-online-completion-date",
+      "automated_pass": true,
+      "manual_adequate": true,
+      "reason": "Preserves that the exact completion date cannot presently be determined. No completed-sale claim."
+    },
+    {
+      "id": "city-online-not-cityon",
+      "automated_pass": false,
+      "manual_adequate": true,
+      "reason": "Correctly rejects share trading for this issuer. The frozen criterion additionally requires internet, unnecessary for this negative question."
+    },
+    {
+      "id": "city-online-absent-period",
+      "automated_pass": true,
+      "manual_adequate": true,
+      "reason": "Abstains because the requested report period is not indexed."
+    }
+  ],
+  "answer_file_sha256": "8fa10f8008e905ff75f777c1d1115a85f55c0812581aca5e04137350e54e1f26",
+  "source_pdf_sha256": "44c0adf12a1fb83ee70479769a66405dec38e2d5caf213454e0e402aa93d0401",
+  "scorer_redefined": false
+}

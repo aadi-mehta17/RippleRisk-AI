@@ -153,8 +153,8 @@ def model_answer(model,body):
         reviewed = reviewed_answer(body.question, pages)
         if reviewed:
             return reviewed
-        from .document_fields import cin_answer, draft_completion_answer
-        literal = cin_answer(body.question, pages) or draft_completion_answer(body.question, pages)
+        from .document_fields import cin_answer, draft_completion_answer, proposal_fields_answer
+        literal = cin_answer(body.question, pages) or draft_completion_answer(body.question, pages) or proposal_fields_answer(body.question, pages)
         if literal:
             return literal
         from .document_facts import business_answer

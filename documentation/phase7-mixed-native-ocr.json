@@ -1,0 +1,23 @@
+{
+  "case": "Controlled synthetic image body plus selectable header; post-fix regression, not natural-scan accuracy",
+  "source_sha256": "bf2a604deb16c79de0babfd3b0793ecdf35874f88dd6aaa8b2d5978be32003c5",
+  "original_baseline": {
+    "case": "Controlled synthetic page: large scanned body plus short selectable header; no financial admission",
+    "source_sha256": "bf2a604deb16c79de0babfd3b0793ecdf35874f88dd6aaa8b2d5978be32003c5",
+    "extractor_sha256": "ed1b9f578417d6e138abe4a81797cb6f0e63feec3c4f30f2684f67c4c83459dc",
+    "observed_status": "text_extracted",
+    "review_required": false,
+    "image_amount_recovered": false,
+    "header_admitted_as_native": true
+  },
+  "status": "ocr_extracted",
+  "review_required": true,
+  "ocr_pages": [
+    1
+  ],
+  "source_kind": [
+    "mixed_native_image"
+  ],
+  "image_amount_recovered": true,
+  "unreviewed_output_searchable": false
+}

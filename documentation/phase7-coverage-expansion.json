@@ -1,0 +1,25 @@
+{
+  "promoted_isin": "INE158C01014",
+  "active_issuer_reviews": 73,
+  "total_issuer_review_rows": 74,
+  "unclassified": 12,
+  "provisional": 160,
+  "missing_histories": 78,
+  "saved_price_file_unchanged": true,
+  "identity_and_trade_fields_unchanged": true,
+  "directory_sha256": "f0b749a9823908e220dc42ecc8675326f5076d74029279d2ecc29e8f8b02378b",
+  "source": {
+    "id": "city-online",
+    "issuer": "City Online Services",
+    "aliases": [
+      "City Online Services",
+      "City Online",
+      "City Onlines"
+    ],
+    "title": "City Online Services FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf",
+    "pdf_sha256": "44c0adf12a1fb83ee70479769a66405dec38e2d5caf213454e0e402aa93d0401",
+    "reviewed_business_page": 87
+  }
+}

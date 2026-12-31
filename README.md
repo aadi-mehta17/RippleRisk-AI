@@ -220,3 +220,15 @@ The next [OCR, coverage and supplier-transfer follow-up](documentation/ocr-cover
 The [additional issuer/manufacturer validation](documentation/phase3-validation.md) records one more sector review, two new natural scans, six first-pass RAG questions and four additional Toyota recall dates. The historical-rate comparator remains better; OCR failures remain explicit.
 
 The [next validation continuation](documentation/phase4-validation.md) records three more issuer reviews, audited OCR repairs, mandatory financial-statement basis, two corrected Cityon RAG failures and a frozen link-shuffle negative control. Production has 2,851 native passages across eleven reports. The historical comparator remains better.
+
+The [latest validation continuation](documentation/phase7-validation.md) records
+the current 4,907-passage, sixteen-PDF corpus, City Online sector review, a
+controlled mixed-image OCR repair and four additional recall dates. The six
+new RAG answers pass manual review while two frozen keyword checks reject
+correct wording. Original results and limitations remain available. Twelve
+companies remain unclassified, 160 labels provisional and 78 histories missing.
+
+New to the project? Start with the [beginner handbook](documentation/RippleRisk-Beginners-Guide.md)
+or its [18-page PDF](output/pdf/RippleRisk-Beginners-Guide.pdf). It explains the
+project flow, terminology, actual stack, model metrics, RAG and OCR, with worked
+examples and exercises.

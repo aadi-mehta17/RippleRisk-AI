@@ -1,0 +1,12 @@
+{
+  "prior_temporary_passages": 4908,
+  "current_passages": 4907,
+  "removed_from_automatic_native_index": [
+    {
+      "title": "Lumax Industries investor presentation, May 2023",
+      "url": "https://www.lumaxworld.in/lumaxindustries/pdf/InvestorPresentation29052023.pdf#page=11",
+      "native_excerpt": "Diversified Product Range \u2013 Farm Equipment Sector (FES) 10 Head Lamp Front Fender Lamp Rear Fender Lamp Revolving Lamp Engine lamp Work Lamp Gear Shifter"
+    }
+  ],
+  "limits": "Short native text plus a large direct image is a review signal, not proof of image text content. No source text is repaired or deleted from the original PDF."
+}

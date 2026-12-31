@@ -1,0 +1,13 @@
+{
+  "missing_history_equities": 78,
+  "cached_diagnostic_counts": {
+    "cached positive quote diagnostic": 42,
+    "no positive quote in cached diagnostic": 31,
+    "no mapped instrument in cached diagnostic": 3,
+    "not in cached diagnostic": 2,
+    "unrecognized audit status": 0
+  },
+  "prices_published": false,
+  "historical_observations_added": 0,
+  "limits": "Aggregate optional cached diagnostic only, not a public/live feed, current quote check or archived trading history. No prices, timestamps, personal holdings or provider credentials are emitted. A prior positive quote cannot fill a historical return series or establish public redistribution permission."
+}

@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from src.document_fields import cin_answer, draft_completion_answer, cin_field_priority
+from src.document_fields import cin_answer, draft_completion_answer, cin_field_priority, proposal_fields_answer
 
 
 class DocumentFieldTests(unittest.TestCase):
@@ -12,6 +12,16 @@ class DocumentFieldTests(unittest.TestCase):
         p=self.page('The CIN of the Target Company is L12345MH2001PLC123456.')
         answer=cin_answer('Example Issuer filing: what is the target company CIN?',[p])
         for value in ['L12345MH2001PLC123456','does not independently verify',p['url']]:self.assertIn(value,answer)
+
+    def test_compound_proposal_answer_retains_both_explicit_unknowns(self):
+        p=self.page('The identity of the purchaser(s) is not ascertainable. The Company has not entered into any definitive agreement.')
+        answer=proposal_fields_answer('Is a buyer identified and has a definitive agreement been executed?',[p])
+        for term in ['purchaser identity is not ascertainable','no definitive sale agreement','As of','not verification']:
+            self.assertIn(term,answer)
+
+    def test_no_agreement_does_not_imply_no_identified_buyer(self):
+        p=self.page('A buyer has been identified. The Company has not entered into any definitive agreement.')
+        self.assertIsNone(proposal_fields_answer('Is a buyer identified and has an agreement been executed?',[p]))
 
     def test_invalid_number_and_conflicting_codes_abstain(self):
         for text in ['CIN is 11111111111111111111.', 'CIN: L12345MH2001PLC123456. CIN: U54321DL2002PTC654321.']:
