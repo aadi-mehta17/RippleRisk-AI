@@ -1,0 +1,26 @@
+{
+  "checked_on": "2026-12-31",
+  "method": "Ordinary unauthenticated HTTPS requests with certificate verification enabled. No classification or price updates from search snippets or unreachable sources.",
+  "checks": [
+    {
+      "issuer": "Pithampur Poly Products",
+      "url": "https://www.ppplonline.com/",
+      "domain_evidence": "Older issuer letterhead identifies ppplonline.com; not proof of current domain ownership.",
+      "result": "TLS verification failed",
+      "label_changed": false
+    },
+    {
+      "issuer": "Pithampur Poly Products",
+      "url": "https://www.pithampurpoly.in/",
+      "result": "TLS verification failed",
+      "label_changed": false
+    },
+    {
+      "issuer": "Seshachal Technologies",
+      "url": "https://seshachal.com/wp-content/uploads/2026/09/1788866421001-32nd_Annual_Report-_2025-26-BSE_seshachal.pdf",
+      "result": "HTTP 406",
+      "label_changed": false
+    }
+  ],
+  "limits": "These checks establish access outcomes only. They do not establish business activities, current listing status, report contents, domain ownership or missing trading history. No certificate checks or access restrictions were bypassed. Other candidate domains remain unverified."
+}

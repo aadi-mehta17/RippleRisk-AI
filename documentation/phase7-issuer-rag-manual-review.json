@@ -1,5 +1,5 @@
 {
-  "method": "Human review of the six frozen answers against the original source and question, after the observed failures. Single reviewer, post-failure regression, not independent unseen accuracy. Original automated criteria and answer files remain unchanged.",
+  "method": "Assistant review of the six frozen answers against the original source and question, after the observed failures. Single reviewer, post-failure regression, not independent unseen accuracy. Original automated criteria and answer files remain unchanged.",
   "baseline_automated": 5,
   "baseline_manual_adequate": 5,
   "baseline_material_omission": "city-online-purchaser omitted whether purchaser identity was known despite passing frozen keywords.",

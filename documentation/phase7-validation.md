@@ -31,6 +31,8 @@ copies of issuer reports hosted by aggregators, but no new classification was
 admitted from search snippets or an unverified host/identity match. An attempted
 candidate Turner domain was unreachable and is not established as the issuer's
 current official website. These access checks do not resolve either company.
+Seshachal's original FY2025-26 PDF again returns HTTP 406. The additional access
+outcomes are retained in phase7-source-access-followup.json without changing labels.
 
 All 78 missing histories remain unresolved after the 998-archive exact-ISIN and
 499-archive BSE-code audits. An additional aggregate-only comparison with an
