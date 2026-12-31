@@ -1,18 +1,18 @@
 {
-  "checked_on": "2026-12-31",
-  "exchange_snapshot": "2026-12-31",
+  "checked_on": "2027-01-01",
+  "exchange_snapshot": "2027-01-01",
   "archive_start": "2024-12-26",
   "venue_end": {
-    "BSE": "2026-12-30",
-    "NSE": "2026-12-30"
+    "BSE": "2026-12-31",
+    "NSE": "2026-12-31"
   },
   "sessions": {
-    "BSE": 499,
-    "NSE": 499
+    "BSE": 500,
+    "NSE": 500
   },
   "active_equities": 5743,
   "provisional_sectors": 160,
-  "missing_historical_equities": 78,
+  "missing_historical_equities": 77,
   "invalid_prices": 0,
   "duplicate_quote_keys": 0,
   "broker_coverage": {
@@ -63,18 +63,18 @@
     }
   },
   "sector_review_check": {
-    "last_attempt": "2026-12-29",
-    "identifiers_attempted": 4
+    "last_attempt": "2026-12-25",
+    "identifiers_attempted": 1
   },
   "frozen_model": {
     "as_of": "2026-12-22",
-    "available_sessions": 5,
+    "available_sessions": 6,
     "required_sessions": 20,
     "result": null
   },
   "cloud_maintenance": {
     "reference_status": "reference source unavailable; previous directory retained",
-    "new_archive_files": 0,
+    "new_archive_files": 2,
     "weekly_checks_attempted": false,
     "frozen_evaluation_check_exit": 0
   },
