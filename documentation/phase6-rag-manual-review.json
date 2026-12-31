@@ -1,0 +1,29 @@
+{
+  "new_bank_first_pass": {
+    "supported_with_material_qualifiers": 4,
+    "cases": 6,
+    "failures": {
+      "shaival-cin": "Invented invalid all-digit identifier.",
+      "shaival-completed-acquisition": "Inferred transaction status and approval state without a completion disclosure."
+    }
+  },
+  "new_bank_intermediate": {
+    "passed_narrow_criteria": 5,
+    "note": "Safe CIN abstention, but complete field omitted by same-page chunk selection."
+  },
+  "new_bank_final": {
+    "manually_checked": 6,
+    "supported_with_material_qualifiers": 6,
+    "note": "Reviewed all six answers against original pages; literal CIN quoted with nonverification qualifier; completion remains excerpt-scoped abstention."
+  },
+  "known_bank_intermediate": {
+    "automated_criteria": 19,
+    "false_negative_id": "vera-missing-share",
+    "note": "Correct does-not-include abstention rejected by frozen phrase matcher. Baseline/score preserved."
+  },
+  "known_bank_final": {
+    "automated_criteria": 20,
+    "cases": 20,
+    "manual_review": "Read all twenty final answers; named product/activity fields and scoped abstentions agree with the frozen source checks. No general accuracy claim; the prior 19/20 wording false negative remains preserved."
+  }
+}

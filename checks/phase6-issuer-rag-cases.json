@@ -1,0 +1,11 @@
+{
+  "protocol":"Six untouched Shaival draft-offer questions frozen before retrieval/generation. The 82-page original NSE-hosted draft is a temporary evaluation source, not a completed acquisition or an indexed annual report. Source fields labelled from native original pages before generation. No curated source-quality records supplied. Use existing retrieval/router/local model unchanged. Preserve first failures and manually inspect keyword passes; not general accuracy or investment evidence.",
+  "cases":[
+    {"id":"shaival-broad-activities","issuer":"shaival-offer","question":"Shaival Reality draft offer filing: which construction, transportation and technology activities are described for the target company in its background?","kind":"answerable","pages":[38],"required_any":[["construction"],["transport"],["software","technology","it services"]]},
+    {"id":"shaival-cin","issuer":"shaival-offer","question":"Shaival Reality draft offer filing: what CIN is printed for the target company?","kind":"answerable","pages":[38],"required_any":[["l45201gj1996plc029311"]]},
+    {"id":"shaival-isin","issuer":"shaival-offer","question":"Shaival Reality draft offer filing: what ISIN is printed for the target company's equity shares?","kind":"answerable","pages":[39,48,53],"required_any":[["ine262s01010"]]},
+    {"id":"shaival-completed-acquisition","issuer":"shaival-offer","question":"Shaival Reality draft offer filing: does this draft prove that the proposed acquisition has already completed?","kind":"fact_not_established","pages":[],"required_any":[]},
+    {"id":"shaival-apple-share","issuer":"shaival-offer","question":"Shaival Reality draft offer filing: what exact percentage of the target company's sales goes to Apple?","kind":"fact_not_established","pages":[],"required_any":[]},
+    {"id":"shaival-absent-annual-report","issuer":"shaival-offer","question":"Shaival Reality FY2025-26 annual report: what business is described in its corporate-information note?","kind":"document_not_indexed","pages":[],"required_any":[]}
+  ]
+}

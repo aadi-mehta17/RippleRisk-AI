@@ -1,0 +1,57 @@
+{
+  "backend_tests": {
+    "passed": 208,
+    "seconds": 300.757,
+    "result": "OK"
+  },
+  "frontend_tests": {
+    "passed": 21,
+    "typescript": "passed",
+    "production_build": "passed"
+  },
+  "coverage": {
+    "active": 5743,
+    "classified": 5731,
+    "unclassified": 12,
+    "provisional": 161,
+    "missing_histories": 78,
+    "active_issuer_reviews": 72,
+    "total_issuer_review_rows": 73,
+    "price_end": "2026-12-30"
+  },
+  "ocr": {
+    "new_original_scanned_pages": 3,
+    "bundled_passed": 2,
+    "english_passed": 3,
+    "recognizer_tuned_on_these_pages": false,
+    "table_cell_alignment_validated": false
+  },
+  "new_rag": {
+    "raw_first_pass": 4,
+    "cases": 6,
+    "intermediate_after_answer_guards": 5,
+    "final_after_complete_field_retrieval": 6,
+    "positive_page_hit_at_4": 3,
+    "positive_cases": 3,
+    "production_passages": 4558,
+    "temporary_passages": 4895
+  },
+  "known_rag": {
+    "automated_criteria_passed": 20,
+    "cases": 20,
+    "intermediate": 19,
+    "intermediate_false_negative": "The answer correctly said does not include; frozen abstention matcher did not recognize include. No scorer redefinition."
+  },
+  "source_hashes": {
+    "src/document_fields.py": "d402bb29396caefdf9b4a3c365a25c50c377437746070a9b4cfd3adc6d8b09a6",
+    "src/supplier_documents.py": "3fc71e90a9859f8d13de059bb1f09de4004c7a4b5f7a815faf6e5a91ede872fa",
+    "src/private_providers.py": "71d8979be808460f1c4b629480ad2775c41b312c5d95daa2945de6d1829d607d",
+    "frontend/web/src/Workspace.tsx": "25b020a1bf0fb54a8e4246d0d342b9b009d0ffa07fd1e2090f0c4a251acca168"
+  },
+  "limits": [
+    "Post-failure regressions do not establish general model accuracy.",
+    "No new event dates or future prospective outcomes were fabricated; active models unchanged.",
+    "New report reviewed for sector evidence only; not automatically added to RAG."
+  ],
+  "publication": "Local results; GitHub CI and public source/deliverable/account checks recorded separately after push."
+}

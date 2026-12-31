@@ -1,13 +1,13 @@
 {
-  "snapshot": "2026-12-30",
+  "snapshot": "2026-12-31",
   "active": 5743,
   "classified": 5731,
   "recent": 5665,
   "by_source": {
     "TradingView \u00b7 ISIN": 4204,
     "NSE Indices \u00b7 ISIN": 1279,
-    "Community list \u00b7 provisional": 143,
-    "Issuer disclosure \u00b7 reviewed": 71,
+    "Community list \u00b7 provisional": 142,
+    "Issuer disclosure \u00b7 reviewed": 72,
     "Yahoo Finance \u00b7 ticker and name": 14,
     "Business description \u00b7 provisional": 12,
     "Pending": 12,

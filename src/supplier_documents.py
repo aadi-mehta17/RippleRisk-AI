@@ -98,6 +98,11 @@ def search_pages(question, limit=4):
     if note and titles is not None:
         heading = re.compile(r'(?<![\w.])(?:note\s*)?'+re.escape(note[1])+r'\s+[A-Za-z]{2}', re.I)
         note_pages = {i for i in eligible if heading.search(pages[i]['text'])}
+    # A correct page URL is insufficient when diversity deduplication keeps an
+    # overlapping chunk that omits the requested identifier field.
+    from .document_fields import cin_field_priority
+    cin_fields = {i: cin_field_priority(question, pages[i]['text']) for i in eligible} if titles is not None else {}
+    cin_pages = {i for i, priority in cin_fields.items() if priority}
     terms = re.sub(r"\b(transcript|document|filing|presentation|say|said|endurance|lumax|fiem)\b", "", question, flags=re.I)
     terms = re.sub(r"\bannual\s+report\b", "", terms, flags=re.I)
     for alias in sorted(names, key=len, reverse=True):
@@ -119,18 +124,18 @@ def search_pages(question, limit=4):
     selected_indices = []
     # Greedy diversity reranking reduces overlapping chunks while retaining
     # the hybrid relevance score and explicit issuer filter.
-    ranked = sorted(eligible, key=lambda i: (i in note_pages, i in declared, float(scores[i])), reverse=True)[:40]
+    ranked = sorted(eligible, key=lambda i: (i in note_pages, cin_fields.get(i, 0), i in declared, float(scores[i])), reverse=True)[:40]
     while ranked:
         def rank_score(i):
             redundancy = max(((word_matrix[i] @ word_matrix[j].T).toarray()[0, 0]
                               for j in selected_indices), default=0)
-            return (i in note_pages, i in declared, float(scores[i]) - .08 * redundancy)
+            return (i in note_pages, cin_fields.get(i, 0), i in declared, float(scores[i]) - .08 * redundancy)
         i = max(ranked, key=rank_score)
         ranked.remove(i)
         page = pages[i]
-        if i not in declared | note_pages and lexical_scores[i] < .055 and semantic_scores[i] < .4:
+        if i not in declared | note_pages | cin_pages and lexical_scores[i] < .055 and semantic_scores[i] < .4:
             continue
-        if i not in declared | note_pages and scores[i] < .055:
+        if i not in declared | note_pages | cin_pages and scores[i] < .055:
             continue
         if any(existing["url"] == page["url"] for existing in selected):
             continue
@@ -141,6 +146,8 @@ def search_pages(question, limit=4):
             result['retrieval_evidence'] = 'complete scoped issuer business declaration'
         if i in note_pages:
             result['retrieval_evidence'] = 'explicit scoped financial-note heading'
+        if i in cin_pages:
+            result['retrieval_evidence'] = 'complete scoped literal CIN field'
         selected.append(result)
         selected_indices.append(i)
         if len(selected) == limit:

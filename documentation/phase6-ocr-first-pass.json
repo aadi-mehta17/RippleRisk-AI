@@ -1,0 +1,343 @@
+{
+  "protocol": "Three untouched original scanned Shaival results pages visually labelled before OCR. Physical page 9 is standalone FY2025-26 profit/loss; page 10 contains its operating-activity note; page 18 is consolidated profit/loss. Check printed phrases and numbers only, not table-cell alignment or general financial extraction. Keep raw outputs, original frozen labels and first failures. No tuning on these pages before the first run. No OCR values are automatically admitted to financial features or RAG.",
+  "recognizer_sha256": "ef7abd8bd3629ae57ea2c28b425c1bd258a871b93fd2fe7c433946ade9b5d9ea",
+  "stage": "Frozen additional-issuer first pass; no test-driven changes on this issuer",
+  "protocol_sha256": "1e66b91d9dc779bc05f24c995200c1eaa43c5fd7bcae73b51e2c4a3240e8e18a",
+  "first_english_run": "documentation/natural-scan-english-first-pass.json",
+  "historical_baseline": "documentation/natural-scan-baseline.json (0/2, preserved)",
+  "cases": [
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=9",
+      "page": 9,
+      "cohort": "new original scanned standalone financial table",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "standalone": true,
+        "3.15": true,
+        "676.64": true,
+        "679.79": true,
+        "580.73": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": [
+        "30.09.2025",
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=9",
+      "page": 9,
+      "cohort": "new original scanned standalone financial table",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "standalone": true,
+        "3.15": true,
+        "676.64": true,
+        "679.79": true,
+        "580.73": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "E-mail:shaivalgroup@gmail.com,Website:www.shalvalgroup.ooo",
+          "original_confidence": 0.9681174621499818,
+          "retry_text": "E-mail: shaivalgroup@gmail.com, Website: www.shalvalgroup.ooo",
+          "candidates": [
+            {
+              "text": "E-mail: shaivalgroup@gmail.com, Website: www.shalvalgroup.ooo",
+              "confidence": 0.971762704067543,
+              "crop": [
+                363,
+                173,
+                837,
+                195
+              ]
+            },
+            {
+              "text": "E-mail: shaivalgroup@gmail.com, Website: www.shalvalgroup.ooo",
+              "confidence": 0.9801735790049444,
+              "crop": [
+                359,
+                169,
+                841,
+                199
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "(a)Net sales/income from operations(Net of excise duty)",
+          "original_confidence": 0.9661774017594077,
+          "retry_text": "(a) Net sales/income from operations (Net of excise duty)",
+          "candidates": [
+            {
+              "text": "(a) Net sales/income from operations (Net of excise duty)",
+              "confidence": 0.9603509045483773,
+              "crop": [
+                128,
+                400,
+                525,
+                418
+              ]
+            },
+            {
+              "text": "(a) Net sales/income from operations (Net of excise duty)",
+              "confidence": 0.9790222268355521,
+              "crop": [
+                124,
+                396,
+                529,
+                422
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "(d)Employee benefits expense",
+          "original_confidence": 0.9535854426877839,
+          "retry_text": "(d) Employee benefits expense",
+          "candidates": [
+            {
+              "text": "(d) Employee benefits expense",
+              "confidence": 0.9424615091290968,
+              "crop": [
+                128,
+                608,
+                344,
+                626
+              ]
+            },
+            {
+              "text": "(d) Employee benefits expense",
+              "confidence": 0.9965610935770232,
+              "crop": [
+                124,
+                604,
+                348,
+                630
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "(e)Finance Cost",
+          "original_confidence": 0.9008267839749654,
+          "retry_text": "(e) Finance Cost",
+          "candidates": [
+            {
+              "text": "(e) Finance Cost",
+              "confidence": 0.9859409220516682,
+              "crop": [
+                127,
+                630,
+                243,
+                651
+              ]
+            },
+            {
+              "text": "(e) Finance Cost",
+              "confidence": 0.9378549139946699,
+              "crop": [
+                123,
+                626,
+                247,
+                655
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "Net Profit(loss)from discontinuing Operations after Tax",
+          "original_confidence": 0.9591974995353005,
+          "retry_text": "Net Profit(loss) from discontinuing Operations after Tax",
+          "candidates": [
+            {
+              "text": "Net Profit(loss) from discontinuing Operations after Tax",
+              "confidence": 0.9452627205422947,
+              "crop": [
+                128,
+                1140,
+                514,
+                1158
+              ]
+            },
+            {
+              "text": "Net Profit(loss) from discontinuing Operations after Tax",
+              "confidence": 0.9734220994370324,
+              "crop": [
+                124,
+                1136,
+                518,
+                1162
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": [
+        "30.09.2025",
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=10",
+      "page": 10,
+      "cohort": "new original scanned business note",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "renting of immovable property": false,
+        "other income": false
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=10",
+      "page": 10,
+      "cohort": "new original scanned business note",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "renting of immovable property": true,
+        "other income": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=18",
+      "page": 18,
+      "cohort": "new original scanned consolidated financial table",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "consolidated": true,
+        "3.60": true,
+        "676.64": true,
+        "680.24": true,
+        "580.73": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": [
+        "30.09.2025",
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=18",
+      "page": 18,
+      "cohort": "new original scanned consolidated financial table",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "consolidated": true,
+        "3.60": true,
+        "676.64": true,
+        "680.24": true,
+        "580.73": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "Tax Expense(net)",
+          "original_confidence": 0.93605762347579,
+          "retry_text": "Tax Expense (net)",
+          "candidates": [
+            {
+              "text": "Tax Expense (net)",
+              "confidence": 0.9970702038091772,
+              "crop": [
+                146,
+                885,
+                270,
+                903
+              ]
+            },
+            {
+              "text": "Tax Expense (net)",
+              "confidence": 0.9987252424744999,
+              "crop": [
+                142,
+                881,
+                274,
+                907
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": [
+        "30.09.2025",
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    }
+  ],
+  "summary": {
+    "new original scanned business note / bundled": {
+      "passed": 0,
+      "total": 1
+    },
+    "new original scanned business note / english": {
+      "passed": 1,
+      "total": 1
+    },
+    "new original scanned consolidated financial table / bundled": {
+      "passed": 1,
+      "total": 1
+    },
+    "new original scanned consolidated financial table / english": {
+      "passed": 1,
+      "total": 1
+    },
+    "new original scanned standalone financial table / bundled": {
+      "passed": 1,
+      "total": 1
+    },
+    "new original scanned standalone financial table / english": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "limits": "Small convenience sample with cohorts declared in the frozen manifest. Recognition does not verify numbers, signs, columns or units. Literal phrase checks also expose spacing errors. No OCR output enters financial features automatically."
+}

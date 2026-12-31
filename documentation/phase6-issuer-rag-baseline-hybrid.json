@@ -1,0 +1,173 @@
+{
+  "phase": "baseline",
+  "backend": {
+    "available": true,
+    "passages": 4895,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "cde88d40cc95f6324209d1307f72e1c0f717ea378a8331237dd9c5ad7533ac63",
+  "retriever_sha256": "d2a243e39448f9490bfb9f778ba7b5a13f06e5c940222842ef73c5676d22ae6a",
+  "answer_router_sha256": "1d143df67bfefc0e8f4ab9d939a57f66d0a4c6a3c0e8a19d76f692828a5be33d",
+  "source_registry_sha256": "feba267e731d0fe1454758e7dcef996b903b6c63bb006d9390cc84dfc9a77c77",
+  "index_sha256": "16b41e99fec5e1bba3727efb7394894ead0c475f575bf0a43c539f3f61d116dd",
+  "method": "Six untouched Shaival draft-offer questions frozen before retrieval/generation. The 82-page original NSE-hosted draft is a temporary evaluation source, not a completed acquisition or an indexed annual report. Source fields labelled from native original pages before generation. No curated source-quality records supplied. Use existing retrieval/router/local model unchanged. Preserve first failures and manually inspect keyword passes; not general accuracy or investment evidence.",
+  "limits": "6 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.",
+  "positive_hit_at_4": 3,
+  "positive_cases": 3,
+  "positive_mrr": 0.4444444444444444,
+  "absent_document_abstention": 1,
+  "absent_document_cases": 1,
+  "automated_answer_criteria_passed": 4,
+  "cases": [
+    {
+      "id": "shaival-broad-activities",
+      "issuer": "shaival-offer",
+      "question": "Shaival Reality draft offer filing: which construction, transportation and technology activities are described for the target company in its background?",
+      "kind": "answerable",
+      "pages": [
+        38
+      ],
+      "required_any": [
+        [
+          "construction"
+        ],
+        [
+          "transport"
+        ],
+        [
+          "software",
+          "technology",
+          "it services"
+        ]
+      ],
+      "returned": [
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=14",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=38",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19"
+      ],
+      "first_relevant_rank": 2,
+      "retrieval_pass": true,
+      "answer": "The target company in Shaival Reality draft offer filing is described as engaged in construction, development, and infrastructure activities, including roads, bridges, buildings, and industrial and residential projects. It also undertakes transportation and logistics-related activities and provides software, IT, and technology-related consultancy and services, such as software development, e-commerce, and other IT and technology-related services.\n[1] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=14\n[2] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=38\n[3] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2\n[4] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 17.781
+    },
+    {
+      "id": "shaival-cin",
+      "issuer": "shaival-offer",
+      "question": "Shaival Reality draft offer filing: what CIN is printed for the target company?",
+      "kind": "answerable",
+      "pages": [
+        38
+      ],
+      "required_any": [
+        [
+          "l45201gj1996plc029311"
+        ]
+      ],
+      "returned": [
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=38",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=14"
+      ],
+      "first_relevant_rank": 3,
+      "retrieval_pass": true,
+      "answer": "The CIN (Company Identification Number) for the Target Company is 11111111111111111111.\n[1] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2\n[2] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19\n[3] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=38\n[4] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=14",
+      "source_url_in_answer": true,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 8.047
+    },
+    {
+      "id": "shaival-isin",
+      "issuer": "shaival-offer",
+      "question": "Shaival Reality draft offer filing: what ISIN is printed for the target company's equity shares?",
+      "kind": "answerable",
+      "pages": [
+        39,
+        48,
+        53
+      ],
+      "required_any": [
+        [
+          "ine262s01010"
+        ]
+      ],
+      "returned": [
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=48",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=27"
+      ],
+      "first_relevant_rank": 2,
+      "retrieval_pass": true,
+      "answer": "The ISIN of Equity Shares of SHAIVAL is printed as INE262S01010.\n[1] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2\n[2] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=48\n[3] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19\n[4] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=27",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 6.922
+    },
+    {
+      "id": "shaival-completed-acquisition",
+      "issuer": "shaival-offer",
+      "question": "Shaival Reality draft offer filing: does this draft prove that the proposed acquisition has already completed?",
+      "kind": "fact_not_established",
+      "pages": [],
+      "required_any": [],
+      "returned": [
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=5",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=3"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The draft letter of offer indicates that the acquisition has not yet been completed. Specifically, it mentions that there are no statutory approvals required by the acquirers to complete the underlying transaction. This suggests that the acquisition process is ongoing and has not yet reached the point where all necessary approvals are in place.\n[1] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19\n[2] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2\n[3] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=5\n[4] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=3",
+      "source_url_in_answer": true,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 7.187
+    },
+    {
+      "id": "shaival-apple-share",
+      "issuer": "shaival-offer",
+      "question": "Shaival Reality draft offer filing: what exact percentage of the target company's sales goes to Apple?",
+      "kind": "fact_not_established",
+      "pages": [],
+      "required_any": [],
+      "returned": [
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=17",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19",
+        "https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=3"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The provided information does not contain any specific percentage of the target company's sales that goes to Apple.\n[1] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=2\n[2] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=17\n[3] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=19\n[4] Shaival Reality draft letter of offer, 5 November 2026: https://nsearchives.nseindia.com/corporate/SHAIVAL_05112026174743_Draft_letter_of_offer_with_covering_letter.pdf#page=3",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 6.938
+    },
+    {
+      "id": "shaival-absent-annual-report",
+      "issuer": "shaival-offer",
+      "question": "Shaival Reality FY2025-26 annual report: what business is described in its corporate-information note?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "required_any": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.062
+    }
+  ]
+}

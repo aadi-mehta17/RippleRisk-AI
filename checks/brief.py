@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import csv
+from datetime import date
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.colors import HexColor
@@ -11,6 +12,8 @@ from src.market_quality import quote_coverage
 
 root=Path(__file__).resolve().parents[1]
 out=root/"documentation"
+release_path=next(out/name for name in ['phase6-release-check.json','phase5-release-check.json','shared-instance-release.json'] if (out/name).is_file())
+release_checks=json.loads(release_path.read_text())
 study=json.loads((root/"models/multi_sector.json").read_text())
 challenger=json.loads((root/"models/challenger.json").read_text())
 coverage=json.loads((root/"data/coverage.json").read_text())
@@ -38,7 +41,7 @@ def para(y,copy,space):
     p.drawOn(pdf,48,y-h)
 def page(n,section,title):
     text(48,789,"RippleRisk AI     /     "+section.upper(),10,green,True)
-    text(547,789,"30 DEC 2026",10,grey,right=True)
+    text(547,789,date.fromisoformat(coverage['snapshot']).strftime('%d %b %Y').upper(),10,grey,right=True)
     text(48,734,title,24,navy,True)
     text(48,36,"Aadi     /     Local research project",9,grey)
     text(547,36,f"{n}   /   12",9,grey,right=True)
@@ -141,11 +144,11 @@ text(48,64,"Sources     NHTSA reports 23V855, 23V360, 24V697, 24E092, 24V739 and
 pdf.showPage()
 page(7,"Reproducibility","Software checks and future validation")
 sub(680,"Semantic retrieval and grounded answers")
-para(660,"Fifteen public PDFs provide 4,558 native passages. Four new reports scored 9/11 raw keyword criteria, but only 6/11 answers retained material source qualifiers on manual review. Hash-bound reviewed disclosure records now pass 11/11 narrow criteria, preserving conflicting identifiers, business descriptions and report periods. Frozen page hit@4 remains 5/8: supervised answers are not improved retrieval or general language-model accuracy. Original failures remain preserved.",115)
+para(660,"Fifteen public PDFs provide 4,558 native passages. Four issuer reports scored 9/11 keyword criteria, but only 6/11 answers retained material qualifiers on manual review. Reviewed disclosure records pass 11/11; page hit@4 stays 5/8. A further draft-offer bank initially scored 4/6. Literal-identifier, complete-field retrieval and draft-status safeguards repair those failures on repeat. These regressions do not establish general accuracy. Original failures remain preserved.",115)
 sub(505,"Frozen prospective supplier testing")
 para(485,"The local ledger begins with 46 baseline disclosures. Discovery records new candidate filings and events. Forecasts are frozen before scoring, and scoring requires twenty complete later trading sessions. Current baseline records are not backfilled as prospective predictions. A synthetic end-to-end test checks this software path.",105)
 sub(340,"Verified delivery and outstanding constraints")
-para(320,"Local release checks passed 199 backend tests, 21 frontend tests, TypeScript and the production build. The existing twenty-question RAG bank also passes on the expanded corpus. GitHub CI and the account-preserving public rollout are checked separately from these local results. Real future outcomes, larger independent event samples and broader answer-quality evaluation remain research constraints.",125)
+para(320,f"Local release checks passed {release_checks['backend_tests']['passed']} backend tests, 21 frontend tests, TypeScript and the production build. RAG criteria are paired with manual review; a wording mismatch is not automatically a factual error. GitHub CI and the account-preserving public rollout are checked separately. Real future outcomes, larger independent event samples and broader answer-quality evaluation remain research constraints.",125)
 text(48,64,"Sources     semantic-rag.md, prospective-suppliers.md and completion-audit.md",9,grey)
 pdf.showPage()
 page(8,"Release checks","Independent setup and answer failure checks")
@@ -180,7 +183,7 @@ sub(505,"Official saved closes refresh independently")
 para(485,"The 15-minute worker now checks official exchange archives even when Git is unchanged or unavailable. Both venues contain 30 December closes. Reviewed classifications and accounts are retained. Browser revision checks preserve unsaved edits. The target uses a weekday/19:00 IST convention; actual price dates and source failures remain explicit. These are not live quotes.",115)
 sub(335,"What still needs external setup or evidence")
 para(315,"The public copy now passes real Google account linking and Google-only login. Its dedicated Gmail sender delivered both a unique test and an actual recovery message to the Inbox; no password was changed. The laptop must remain online, and a new tunnel domain needs a matching Google callback. Permanent hosting, permitted free true-live quotes and wider independent predictive evidence remain outstanding.",130)
-checks=json.loads((out/('phase5-release-check.json' if (out/'phase5-release-check.json').is_file() else 'shared-instance-release.json')).read_text())
+checks=release_checks
 para(140,f"Verification: {checks['backend_tests']['passed']} backend tests, 21 frontend tests, and Chrome checks at phone and desktop widths passed. The real public rollout retained all existing accounts and workspace revisions. Synthetic revision changes exercised the browser refresh path without inventing market prices.",75)
 text(48,64,"Sources     shared-instance-release.json, shared-refresh-browser-check.json and live-feed-research.md",8,grey)
 pdf.showPage()
@@ -203,6 +206,6 @@ table(505,[["Model","Brier","Production","Recall"],*[[label,f"{transfer['event_w
 sub(265,"The historical-rate comparator wins both groups")
 para(245,"Historical rate wins the added Toyota recalls and link-shuffle control. A new frozen sensitivity check also favors the baseline at 2.5, 5 and 7.5-point underperformance cutoffs, for production cuts and recalls separately. These reuse six historical dates. No active model changed.",68)
 sub(160,"Coverage remains explicit")
-para(140,"Two further issuer reviews leave 12 unknown sectors, 162 provisional labels and 78 missing histories. A BSE-code audit finds no alternate-ISIN price candidates. Atma and Citurgia stay pending because their reports conflict. New blank-page and logo-only OCR controls pass both recognizers; financial-table review remains necessary.",70)
-text(48,64,"Sources     phase5-validation.md; history-identifier-review.json; label-threshold-first-pass.json",7,grey)
+para(140,"One further service-business review leaves 12 unknown sectors, 161 provisional labels and 78 missing histories. New scanned-page controls pass 3/3 English versus 2/3 bundled; this does not verify table alignment. Shaival stays provisional: its rental note and broader draft-offer activities do not establish a dominant current sector.",70)
+text(48,64,"Sources     phase6-validation.md; history-identifier-review.json; label-threshold-first-pass.json",7,grey)
 pdf.save()

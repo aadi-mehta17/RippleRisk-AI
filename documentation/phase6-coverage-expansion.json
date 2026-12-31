@@ -1,0 +1,11 @@
+{
+  "promoted_isin": "INE0NY101012",
+  "changed_issuer_rows": 1,
+  "saved_price_file_unchanged": true,
+  "identities_and_trade_observations_unchanged": true,
+  "snapshot": "2026-12-31",
+  "price_end": "2026-12-30",
+  "directory_sha256": "187d2e1787ca8861fec34131735adbf510f3006c0d5b70b6a6800addb1643031",
+  "total_issuer_review_rows": 73,
+  "active_issuer_reviews": 72
+}

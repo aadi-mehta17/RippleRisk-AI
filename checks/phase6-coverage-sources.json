@@ -1,0 +1,11 @@
+{
+  "reviewed_at":"2026-12-31",
+  "issuer":"Automobile Products of India Ltd",
+  "ISIN":"INE0NY101012",
+  "source":"https://www.apimumbai.com/uploads/Investor-relations/pdfs/annual-report--2025--26-3365.pdf",
+  "pdf_sha256":"94052521b7b6b6771962ed7c9ca68dbf749a931fbd85c2920c7d2c251fe02392",
+  "identity":"Original issuer-hosted cover, exact company name/CIN L34103MH1949PLC326977 and BSE code 505032. Exact ISIN is supplied by the current directory, not printed in the reviewed report.",
+  "physical_pages":[1,19,64],
+  "review":"Management discussion calls its single segment Management Services and describes limited/negligible operations. Note 27 calls the single segment Consultancy Services. Both support the broad Commercial Services classification, rather than an inferred current automotive manufacturing business. Future vehicle-management/trading opportunities are not verified current expansion. Financial values and the precise management-versus-consultancy naming difference are not resolved by this sector review.",
+  "decision":"Replace one provisional Automobile and Auto Components label with reviewed Commercial Services. Do not map the other directory ISIN or join price histories. This PDF is not automatically added to the production RAG index in this batch."
+}

@@ -87,7 +87,8 @@ export default function Workspace({ marketSource, page, dark, toggleTheme, updat
   const minutes = Number(clock.find(p => p.type === 'hour')?.value) * 60 + Number(clock.find(p => p.type === 'minute')?.value)
   const open = !['Sat', 'Sun'].includes(clock.find(p => p.type === 'weekday')?.value ?? '') && minutes >= 555 && minutes < 930
   const marketStatus = marketSource ? 'NSE / BSE' : `NSE/BSE hours: ${open ? 'open' : 'closed'}`
-  const source = marketMode === 'demo' ? 'Demo data' : 'Catalog mode'
+  const accountPage = ['Settings', 'Profile', 'Preferences', 'Notifications', 'Privacy'].includes(page)
+  const source = accountPage ? 'Account settings' : marketMode === 'demo' ? 'Demo data' : 'Catalog mode'
   const navItems = (narrow: boolean) => <nav aria-label="Main navigation" className="grid gap-3">
     {groups.map(([group, entries], index) => <div key={group} className={`grid ${index > 0 ? 'border-t border-white/12 pt-2' : ''}`}>
       {!narrow && index > 0 && <p className="px-2.5 pb-1 text-sm font-medium text-mist">{group}</p>}

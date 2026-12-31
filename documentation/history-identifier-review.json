@@ -25,7 +25,7 @@
     "MT": 2,
     "ZP": 1
   },
-  "directory_sha256": "8f3f62e0b0cd7075679f3439b684baf1259390c36e374f4214970179966bc242",
+  "directory_sha256": "187d2e1787ca8861fec34131735adbf510f3006c0d5b70b6a6800addb1643031",
   "bse_archive_inventory_sha256": "36f2411675c8a679118a623f557913a56cdd2c88dca6d05454a8326119ffe764",
   "limits": "A cached Active listing is not an executed trade. Conflicting cached status does not establish current suspension. Absence in this saved window is not evidence that a security never traded. Other-ISIN matches would require dated primary corporate-action evidence; NSE identifiers are a separate namespace. No price, security type or active status was changed."
 }
