@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-31T02:20:02+05:30",
+  "checked_at": "2027-01-01T02:27:59+05:30",
   "status": "complete",
   "venues": {
     "NSE": {
       "checked": 3266,
-      "quotes": 3251,
+      "quotes": 3250,
       "unmapped": 11,
-      "no_price": 4,
+      "no_price": 5,
       "failed": 0,
-      "latest_quote_date": "2026-12-30",
-      "latest_date_quotes": 3251,
+      "latest_quote_date": "2026-12-31",
+      "latest_date_quotes": 3250,
       "undated_quotes": 0
     },
     "BSE": {
@@ -18,7 +18,7 @@
       "unmapped": 6,
       "no_price": 32,
       "failed": 0,
-      "latest_quote_date": "2026-12-30",
+      "latest_quote_date": "2026-12-31",
       "latest_date_quotes": 4853,
       "undated_quotes": 0
     }
