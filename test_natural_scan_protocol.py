@@ -11,6 +11,15 @@ SPEC.loader.exec_module(scans)
 
 
 class NaturalScanProtocolTests(unittest.TestCase):
+    def test_blank_control_fails_if_ocr_hallucinates_text(self):
+        case={'expected':[],'expected_blank':True}
+        self.assertTrue(all(scans.case_labels(case,'').values()))
+        self.assertFalse(all(scans.case_labels(case,'invented company').values()))
+
+    def test_unlabelled_and_contradictory_controls_are_rejected(self):
+        for case in [{'expected':[]},{'expected':[' ']},{'expected':['company'],'expected_blank':True}]:
+            with self.assertRaises(ValueError):scans.case_labels(case,'')
+
     def test_result_prefix_cannot_escape_documentation_directory(self):
         with self.assertRaises(ValueError):
             scans.evaluate(result_prefix='../escape')

@@ -14,6 +14,17 @@ from src.filing_ingestion import cached_pdf, extract_pdf
 from src.ocr_models import verified_model, SHA256
 
 
+def case_labels(case, text):
+    expected = case.get('expected', [])
+    if case.get('expected_blank') is True:
+        if expected:
+            raise ValueError('A blank-page control cannot also require text')
+        return {'blank_source_has_no_recognized_text': not text.strip()}
+    if not expected or any(not isinstance(label,str) or not label.strip() for label in expected):
+        raise ValueError('Text recognition cases require nonempty frozen labels')
+    return {label: label.lower().replace(',', '') in text for label in expected}
+
+
 def evaluate(download=False, manifest_path=None, cache_directory=None, result_prefix='natural-scan-transfer', phase=None):
     from pypdf import PdfReader, PdfWriter
     if not re.fullmatch(r'[a-z0-9-]+', result_prefix):
@@ -26,6 +37,8 @@ def evaluate(download=False, manifest_path=None, cache_directory=None, result_pr
     if result_prefix != 'natural-scan-transfer' and target.exists():
         raise FileExistsError('Frozen first-pass result cannot be overwritten')
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    for case in manifest['cases']:
+        case_labels(case, '')  # Reject vacuous all([]) passes before running OCR.
     if not verified_model():
         raise ValueError('Run scripts/setup_ocr.py before comparing recognizers')
     results = []
@@ -53,7 +66,7 @@ def evaluate(download=False, manifest_path=None, cache_directory=None, result_pr
             else:
                 extracted = extract_pdf(page, ocr=True)
             text = ' '.join(' '.join(extracted['pages']).lower().split()).replace(',', '')
-            labels = {label: label.lower().replace(',', '') in text for label in case['expected']}
+            labels = case_labels(case, text)
             audit = extracted.get('ocr', {})
             results.append({'issuer': case['issuer'], 'source': case['url']+f"#page={case['page']}",
                             'page': case['page'], 'cohort': case['cohort'], 'backend': backend,

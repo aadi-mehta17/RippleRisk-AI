@@ -1,0 +1,24 @@
+{
+  "label_policy": "Two original source pages visually labelled before first OCR: a genuinely blank older Citurgia final page must produce no text; a Williamson logo-only back cover contains WM. Not a financial-table or long-text recognition estimate.",
+  "cases": [
+    {
+      "issuer": "citurgia25",
+      "page": 69,
+      "expected": [],
+      "expected_blank": true,
+      "cohort": "new blank-page control",
+      "url": "https://citurgiabiochemicals.com/wp-content/uploads/2026/12/Annual-Report-2025.pdf",
+      "sha256": "2bcbde298717aa3607c254b0266103078b2a93102d371e1da2a408062a6fc6a4"
+    },
+    {
+      "issuer": "williamson",
+      "page": 201,
+      "expected": [
+        "wm"
+      ],
+      "cohort": "new logo-only page",
+      "url": "https://wmtea.com/images/WILLIAMSON%20MAGOR_Annual%20Report_2025-26.pdf",
+      "sha256": "e942e3c5ed9a6264e128798f3d3266ed58c629683bd03895ad75328b975ac241"
+    }
+  ]
+}

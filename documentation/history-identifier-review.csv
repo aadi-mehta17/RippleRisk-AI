@@ -1,0 +1,79 @@
+ISIN,Company,BSE,BSE_group,cached_BSE_status,cached_reference_conflict,code_matched_rows,code_positive_volume_rows,positive_current_isin_rows,different_or_blank_raw_isins,action
+INE067R01015,Adhiraj Distributors Ltd,780018,IP,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE07I701011,Alna Trading & Exports Ltd,506120,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE758W01019,Apex Capital And Finance Ltd,541133,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE0LKP01014,Ardi Alliances Ltd,504370,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE508W01018,Asutosh Enterprise Ltd,512433,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE471D01019,Avon Mercantile Ltd,512265,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE553H01015,Bajaj Global Ltd,512261,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE523W01017,Bengal Steel Industries Ltd,512404,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE496M01017,Bentley Commercial Enterprises Ltd,512195,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE06AE01018,Bombay Potteries & Tiles Ltd,502216,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE669W01018,Chadha Papers Ltd,531946,X,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE324P01014,Cityon Systems (India) Ltd,780013,IP,Active / Suspended,True,0,0,0,,Review cached listing-status conflict; retain missing price
+INE495D01018,Coromandel Agro Products & Oils Ltd,507543,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE218T01010,Craftroot Retail Ltd,526349,Z,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE07LH01016,Devinsu Trading Ltd,512445,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE407F01018,Easy Fincorp Ltd,511074,Z,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE0HMN01013,Esquire Money Guarantees Ltd,512439,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE219D01012,Hariyana Ventures Ltd,506024,ZP,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE888Q01016,Has Lifestyle Ltd,780014,IP,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE160N01017,Healthy Investments Ltd,503689,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE083O01019,Hindustan Housing Company Ltd,509650,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE582K01018,Hindusthan Udyog Ltd,513039,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE190P01019,Jaisukh Dealers Ltd,780001,IP,Active / Suspended,True,0,0,0,,Review cached listing-status conflict; retain missing price
+INE987E01012,Jeet Machine Tools Ltd,513012,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE122N01017,Jumbo Finance Ltd,511060,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE926E01010,Kabra Commercial Ltd,539393,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE956V01011,Kajal Synthetics & Silk Mills Ltd,512147,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE175Q01018,Kusam Electrical Industries Ltd,511048,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE994N01019,Malt Land Distilleries Ltd,539560,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE800W01019,Manas Properties Ltd,540402,MT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE776V01013,Mansoon Trading Company Ltd,512303,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE721V01019,Meenakshi Steel Industries Ltd,512505,Z,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE809F01015,Microse India Ltd,523343,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE046M01036,Midland Polymers Ltd,531597,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE886E01016,Multiplus Holdings Ltd,505594,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE582V01015,Nilkanth Engineering Ltd,512004,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE552F01011,Nivi Trading Ltd,512245,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE880P01015,Oseaspre Consultants Ltd,509782,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE615W01011,PB Global Ltd,506580,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE704F01018,Pet Plastics Ltd,524046,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE821R01015,Prabhu Steel Industries Ltd,506042,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE07NX01019,Punctual Trading Ltd,512461,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE883L01018,Pyxis Finvest Ltd,534109,MT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE836D01013,Real Growth Corporation Ltd,539691,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE07LK01010,Ridhi Synthetics Ltd,504365,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE771Z01015,Sagar Systech Ltd,511254,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE978L01016,Sarvamangal Mercantile Company Ltd,506190,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE07MC01015,Satyam Silk Mills Ltd,503893,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE495M01019,Sheraton Properties & Finance Ltd,512367,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE02BV01019,Shikhar Leasing & Trading Ltd,507952,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE429R01017,Shivkamal Impex Ltd,539683,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE403L01015,Sidh Automobiles Ltd,539983,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE440E01012,SMC Credits Ltd,532138,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE268X01017,Sophia Traexpo Ltd,541633,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE497M01015,Speedage Commercials Ltd,512291,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE985Q01010,Sri Amarnath Finance Ltd,538863,X,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE249U01013,Sueryaa Knitwear Ltd,540318,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE446E01019,Surya India Ltd,539253,X,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE763K01014,SVA India Ltd,531885,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE552H01017,Tashi India Ltd,512271,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE122V01010,Terraform Magnum Ltd,506162,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE123V01018,Terraform Realstate Ltd,512157,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE027S01017,Tirupati Finlease Ltd,539488,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE747V01014,Tivoli Construction Ltd,511096,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE331E01013,Triochem Products Ltd,512101,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE664X01025,TTL Enterprises Ltd,514236,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE436U01016,Twin Roses Trades & Agencies Ltd,512117,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE2L3M01012,Typhoon Holdings Ltd,512307,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE832E01010,UFM Industries Ltd,531610,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE130N01010,Unijolly Investments Company Ltd,503671,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE728J01019,Uniworth Securities Ltd,512408,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE834E01016,Valley Magnesite Company Ltd,539543,X,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE139J01019,Ventura Guaranty Ltd,512060,P,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE132V01019,Vinayak Vanijya Ltd,512517,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE489F01016,VSD Confin Ltd,531696,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE562Q01017,Web Element Solutions Ltd,780016,IP,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE416X01012,White Hall Commercial Company Ltd,512431,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution
+INE837E01019,Winro Commercial India Ltd,512022,XT,Active,False,0,0,0,,Retain missing price; no identity/price substitution

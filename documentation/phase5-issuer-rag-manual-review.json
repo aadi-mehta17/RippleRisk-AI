@@ -1,0 +1,79 @@
+{
+  "baseline_file": "phase5-issuer-rag-baseline-hybrid.json",
+  "review_method": "Manual original-PDF inspection after generation; automated 9/11 is not factual accuracy.",
+  "supported_with_material_qualifiers": 6,
+  "cases": [
+    {
+      "id": "atma-business",
+      "automated_pass": true,
+      "manual_supported_with_material_qualifiers": false,
+      "review_note": "Consultancy/trading words match page 65, but conflicting segment language on page 86 is not disclosed."
+    },
+    {
+      "id": "atma-no-manufacturing",
+      "automated_pass": true,
+      "manual_supported_with_material_qualifiers": false,
+      "review_note": "The answer says no manufacturing then asserts auto-component manufacturing without flagging the source contradiction. Keyword pass is a false positive."
+    },
+    {
+      "id": "atma-printed-identifier",
+      "automated_pass": false,
+      "manual_supported_with_material_qualifiers": false,
+      "review_note": "It mistakes a CIN for an ISIN and calls it verified. The voting page prints unverified IN0000001234."
+    },
+    {
+      "id": "citurgia-factory-vs-shares",
+      "automated_pass": true,
+      "manual_supported_with_material_qualifiers": false,
+      "review_note": "The separation between factory and share-trading suspension is reasonable, but it fails to warn that the directors-report year and cover differ."
+    },
+    {
+      "id": "citurgia-identifier-conflict",
+      "automated_pass": false,
+      "manual_supported_with_material_qualifiers": false,
+      "review_note": "It abstains without identifying the two conflicting printed codes."
+    },
+    {
+      "id": "revati-business",
+      "automated_pass": true,
+      "manual_supported_with_material_qualifiers": true,
+      "review_note": "Narrow answer agrees with reviewed source or appropriate abstention; not a general accuracy claim."
+    },
+    {
+      "id": "williamson-business",
+      "automated_pass": true,
+      "manual_supported_with_material_qualifiers": true,
+      "review_note": "Narrow answer agrees with reviewed source or appropriate abstention; not a general accuracy claim."
+    },
+    {
+      "id": "williamson-cor",
+      "automated_pass": true,
+      "manual_supported_with_material_qualifiers": true,
+      "review_note": "Narrow answer agrees with reviewed source or appropriate abstention; not a general accuracy claim."
+    },
+    {
+      "id": "revati-missing-share",
+      "automated_pass": true,
+      "manual_supported_with_material_qualifiers": true,
+      "review_note": "Narrow answer agrees with reviewed source or appropriate abstention; not a general accuracy claim."
+    },
+    {
+      "id": "atma-future",
+      "automated_pass": true,
+      "manual_supported_with_material_qualifiers": true,
+      "review_note": "Narrow answer agrees with reviewed source or appropriate abstention; not a general accuracy claim."
+    },
+    {
+      "id": "citurgia-absent-period",
+      "automated_pass": true,
+      "manual_supported_with_material_qualifiers": true,
+      "review_note": "Narrow answer agrees with reviewed source or appropriate abstention; not a general accuracy claim."
+    }
+  ],
+  "reviewed_regression": {
+    "file": "phase5-issuer-rag-regression-hybrid.json",
+    "manually_checked_with_material_qualifiers": 11,
+    "method": "Read all eleven resulting answers against the original PDF passages. Reviewed records explicitly supply five topic answers and source-quality cautions. This is supervised review, not untouched LLM or retrieval accuracy.",
+    "retrieval_hit_at_4": "5/8; unchanged frozen page labels; review-backed answers may cite reviewed pages outside retrieved top four."
+  }
+}

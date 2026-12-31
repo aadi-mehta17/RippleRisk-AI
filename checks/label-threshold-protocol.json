@@ -1,0 +1,7 @@
+{
+  "method":"Target-definition sensitivity frozen before scores: refit the same price/kind and link logistic models on completed original training labels using underperformance cutoffs of 2.5, 5 and 7.5 percentage points. Keep all nineteen eligible test suppliers at each of the same six reviewed event dates. Reproduce saved 5-point labels and probabilities before interpreting alternate targets.",
+  "cutoffs":[0.025,0.05,0.075],
+  "fixed_model":"StandardScaler + LogisticRegression(C=1,max_iter=1000). Features, training cutoffs and chronological splits unchanged. Alternate labels are recomputed from the saved excess returns for training and testing. Fit with training-only scaling. If a training split has one class, report that split and do not invent logistic probabilities.",
+  "metric":"Mean supplier Brier per event, then equal event mean, with production cuts and recalls separate. Compare each target's models with its own earlier-label historical-rate baseline; probabilities across different targets are not estimates of the same event.",
+  "limits":"Sensitivity analysis on six already reviewed retrospective dates, not new events or prospective evidence. No cutoff is selected based on these results. Does not establish causality, current customer links or model superiority. Active and frozen models unchanged."
+}

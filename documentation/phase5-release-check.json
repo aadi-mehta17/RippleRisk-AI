@@ -1,0 +1,120 @@
+{
+  "backend_tests": {
+    "passed": 199,
+    "seconds": 376.163,
+    "result": "OK"
+  },
+  "frontend_tests": {
+    "passed": 21,
+    "typescript": "passed",
+    "production_build": "passed",
+    "warning": "Existing bundle-size advisory remains; no UI redesign."
+  },
+  "coverage": {
+    "approved_this_batch": [
+      "Revati Media: current film-rights/media business",
+      "Williamson Magor: investment activity; not a verified RBI licence"
+    ],
+    "pending_due_to_source_conflicts": [
+      "Atma: consultancy/no-manufacturing versus auto-component segment; unverified identifier",
+      "Citurgia: report-period and printed-ISIN contradictions"
+    ],
+    "active": 5743,
+    "classified": 5731,
+    "unclassified": 12,
+    "provisional": 162,
+    "issuer_reviewed": 71,
+    "missing_histories": 78,
+    "remaining_unclassified": [
+      {
+        "ISIN": "INE805R01018",
+        "Company": "Atma Industries Ltd",
+        "BSE": "539246"
+      },
+      {
+        "ISIN": "INE919M01026",
+        "Company": "Axentra Corp Ltd",
+        "BSE": "511634"
+      },
+      {
+        "ISIN": "INE081B01028",
+        "Company": "Carnation Industries Ltd",
+        "BSE": "530609"
+      },
+      {
+        "ISIN": "INE795B01031",
+        "Company": "Citurgia Biochemicals Ltd",
+        "BSE": "506373"
+      },
+      {
+        "ISIN": "INE552Q01018",
+        "Company": "Encash Entertainment Ltd",
+        "BSE": "538684"
+      },
+      {
+        "ISIN": "INE190P01019",
+        "Company": "Jaisukh Dealers Ltd",
+        "BSE": "780001"
+      },
+      {
+        "ISIN": "INE091E01039",
+        "Company": "Jaybharat Textiles and Real Estate Ltd",
+        "BSE": "512233"
+      },
+      {
+        "ISIN": "INE995E01015",
+        "Company": "Laser Diamonds Ltd",
+        "BSE": "531164"
+      },
+      {
+        "ISIN": "INE643D01013",
+        "Company": "ND Metal Industries Ltd",
+        "BSE": "512024"
+      },
+      {
+        "ISIN": "INE747D01012",
+        "Company": "Pithampur Poly Products Ltd",
+        "BSE": "530683"
+      },
+      {
+        "ISIN": "INE331F01028",
+        "Company": "Seshachal Technologies Ltd",
+        "BSE": "531794"
+      },
+      {
+        "ISIN": "INE182E01010",
+        "Company": "TMT India Ltd",
+        "BSE": "522171"
+      }
+    ],
+    "directory_sha256": "8f3f62e0b0cd7075679f3439b684baf1259390c36e374f4214970179966bc242",
+    "limits": "Only two defensible review rows were promoted. Other companies and provisional labels were not declared fully reviewed. No prices, active status, financial values or model predictions were imputed."
+  },
+  "ocr_controls": {
+    "blank_page": {
+      "bundled": "passed",
+      "english": "passed"
+    },
+    "logo_only": {
+      "bundled": "passed",
+      "english": "passed"
+    },
+    "financial_tables_validated": false
+  },
+  "new_rag_bank": {
+    "raw_automated": 9,
+    "raw_manual_with_material_qualifiers": 6,
+    "cases": 11,
+    "reviewed_regression": 11,
+    "retrieval_hit_at_4": "5/8; unchanged"
+  },
+  "model_sensitivity": "Historical rate wins three frozen label definitions, production cuts and recalls separately; same six retrospective dates; active/frozen models unchanged.",
+  "source_hashes": {
+    "src\\document_reviews.py": "6abfa42b682cf9540f6c8f8348bd500d82bd76be430bdf7c76bfa8c77c742825",
+    "src\\private_providers.py": "1d143df67bfefc0e8f4ab9d939a57f66d0a4c6a3c0e8a19d76f692828a5be33d",
+    "data\\issuer_document_sources.json": "412ec25d5723180ef9d1ff16e5b7d76bab79a4b4d5f6d878c130b33e24a1db47",
+    "checks\\phase5-issuer-rag-cases.json": "4875785e1f8cd9676010cf29d1d116a06fd2232b961e54e123329ba9ad70ed32"
+  },
+  "publication": "Source/document checks before commit; public rollout and GitHub CI verified separately after push.",
+  "help_needed_for_this_batch": null
+}

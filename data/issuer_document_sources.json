@@ -103,5 +103,125 @@
     "url": "https://www.cityonsystems.co.in/_files/ugd/619d50_115f29de403c4a73822139dfda69076f.pdf",
     "pdf_sha256": "3c30351926994b0aae7a5df3f1b652cbb865e10af4a6a45dd0d4895cac9a6544",
     "reviewed_business_page": 56
+  },
+  {
+    "id": "atma",
+    "issuer": "Atma Industries",
+    "aliases": [
+      "Atma Industries",
+      "Atma",
+      "Jyotirgamya Enterprises"
+    ],
+    "title": "Atma Industries FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf",
+    "pdf_sha256": "e38cd219b5edef9f6acf3bd775a6e395427747c17fe3bfc90c6f9c589fc8a5f9",
+    "reviewed_business_page": 65,
+    "disclosure_review": {
+      "pdf_sha256": "e38cd219b5edef9f6acf3bd775a6e395427747c17fe3bfc90c6f9c589fc8a5f9",
+      "reviewed_at": "2026-12-30",
+      "method": "Manual review of original PDF pages; supervised disclosure intervention after frozen raw-source first pass.",
+      "records": [
+        {
+          "topic": "identifiers",
+          "pages": [
+            11
+          ],
+          "statement": "The voting instructions print IN0000001234. This is an unverified, template-like printed identifier, not a verified current issuer ISIN. The report also contains an unrelated website; do not use these fields to join price histories."
+        },
+        {
+          "topic": "manufacturing",
+          "pages": [
+            23,
+            65,
+            86
+          ],
+          "statement": "The energy-conservation disclosure says the company is not engaged in any manufacturing activity. However, page 86 describes an auto-components manufacturing segment, conflicting with that statement and the consultancy/trading note on page 65. This source conflict prevents an unqualified manufacturing or sector conclusion."
+        }
+      ],
+      "caution": "The report contains conflicting manufacturing versus consultancy/trading descriptions (physical pages 23, 65 and 86), an unverified printed identifier and an unrelated website in its voting instructions. Do not infer a uniquely verified sector or identifier from it."
+    }
+  },
+  {
+    "id": "citurgia",
+    "issuer": "Citurgia Biochemicals",
+    "aliases": [
+      "Citurgia Biochemicals",
+      "Citurgia"
+    ],
+    "title": "Citurgia Biochemicals FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://citurgiabiochemicals.com/wp-content/uploads/2026/12/Citurgia-Annual-Report.pdf",
+    "pdf_sha256": "79cfe280d4e5e3875671427c4789c0a8aaf0841f9dcf71d0804803aaa0e4d6c8",
+    "reviewed_business_page": 16,
+    "disclosure_review": {
+      "pdf_sha256": "79cfe280d4e5e3875671427c4789c0a8aaf0841f9dcf71d0804803aaa0e4d6c8",
+      "reviewed_at": "2026-12-30",
+      "method": "Manual review of original PDF pages; supervised disclosure intervention after frozen raw-source first pass.",
+      "records": [
+        {
+          "topic": "identifiers",
+          "pages": [
+            26,
+            56,
+            59
+          ],
+          "statement": "This PDF prints conflicting ISIN entries: INE795B01031 on physical page 26 and INE795B01023 on physical pages 56 and 59. These different entries do not establish which identifier is currently valid; a separately verified exchange/corporate-action source is required before joining histories."
+        },
+        {
+          "topic": "manufacturing",
+          "pages": [
+            1,
+            16,
+            18,
+            32
+          ],
+          "statement": "The PDF cover says March 2026, but the directors report on page 16 says year ended March 2025 and its table is labelled 2024-25/2023-24. That section says calcium-carbonate operations remained suspended and revenue was nil; page 32 describes the continuing factory lockout. Page 18 separately reports revocation of equity-share trading suspension on 9 February 2026. This does not establish manufacturing resumption in FY2025-26, and the internally inconsistent report periods need clarification."
+        }
+      ],
+      "caution": "Cover period March 2026 conflicts with the directors-report year March 2025 and comparative table on physical page 16. ISIN entries also conflict across pages 26, 56 and 59. No financial values, sector promotion, historical identifier mapping or new disruption event was imported."
+    }
+  },
+  {
+    "id": "revati",
+    "issuer": "Revati Media",
+    "aliases": [
+      "Revati Media",
+      "Revati"
+    ],
+    "title": "Revati Media FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://revatimedia.in/wp-content/uploads/2026/09/REVATI-MEDIA-LTD-ANNUAL-REPORT-ALL-PAGES-final.pdf",
+    "pdf_sha256": "e09fa7eef9d89abf10ef54680edf20f5644e8e7229247d7c37a9f449fd8e7719",
+    "reviewed_business_page": 24
+  },
+  {
+    "id": "williamson",
+    "issuer": "Williamson Magor",
+    "aliases": [
+      "Williamson Magor & Company",
+      "Williamson Magor & Co",
+      "Williamson Magor"
+    ],
+    "title": "Williamson Magor FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://wmtea.com/images/WILLIAMSON%20MAGOR_Annual%20Report_2025-26.pdf",
+    "pdf_sha256": "e942e3c5ed9a6264e128798f3d3266ed58c629683bd03895ad75328b975ac241",
+    "reviewed_business_page": 114,
+    "disclosure_review": {
+      "pdf_sha256": "e942e3c5ed9a6264e128798f3d3266ed58c629683bd03895ad75328b975ac241",
+      "reviewed_at": "2026-12-30",
+      "method": "Manual review of original PDF pages; supervised disclosure intervention after frozen raw-source first pass.",
+      "records": [
+        {
+          "topic": "registration",
+          "pages": [
+            114
+          ],
+          "statement": "Note 43 discloses RBI cancellation of the Certificate of Registration in July 2022, rejection of the restoration appeal in May 2023 and a pending writ petition. Investment activity in Note 44 is not proof of a currently valid RBI registration; the report says the matter is subjudice."
+        }
+      ],
+      "caution": "Investment activity does not verify an RBI licence. Note 43 reports registration cancellation and a pending writ petition; financial statement qualifications were not independently resolved."
+    }
   }
 ]

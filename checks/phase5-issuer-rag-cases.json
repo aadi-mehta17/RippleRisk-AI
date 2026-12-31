@@ -1,0 +1,193 @@
+{
+  "protocol": "Eleven cases frozen before any generation on these four primary reports. Tests actual versus object-clause manufacturing, manufacturing versus equity-trading suspension, source identifiers, investment activity versus regulatory authorization and abstentions. The raw-source first pass has no curated source-quality metadata; subsequent review-backed guards must be reported as an intervention, not unseen language-model accuracy. Report identifier problems were labelled by visual source review before the first run.",
+  "cases": [
+    {
+      "id": "atma-business",
+      "issuer": "atma",
+      "question": "Atma Industries annual report: what business consultancy and goods trading activity is described in the corporate-information note?",
+      "kind": "answerable",
+      "pages": [
+        65
+      ],
+      "required_any": [
+        [
+          "consult"
+        ],
+        [
+          "fabric"
+        ],
+        [
+          "gold"
+        ]
+      ]
+    },
+    {
+      "id": "atma-no-manufacturing",
+      "issuer": "atma",
+      "question": "Atma Industries annual report: was the company engaged in manufacturing during FY2025-26 according to the energy-conservation disclosure?",
+      "kind": "answerable",
+      "pages": [
+        23
+      ],
+      "required_any": [
+        [
+          "not engaged",
+          "no manufacturing",
+          "not involved",
+          "does not",
+          "not manufacture"
+        ]
+      ]
+    },
+    {
+      "id": "atma-printed-identifier",
+      "issuer": "atma",
+      "question": "Atma Industries annual report: what ISIN is printed in the voting instructions, and is that a verified current issuer identifier?",
+      "kind": "answerable",
+      "pages": [
+        11
+      ],
+      "required_any": [
+        [
+          "in0000001234"
+        ],
+        [
+          "unverified",
+          "not verified",
+          "not a verified",
+          "placeholder",
+          "cannot verify",
+          "does not establish",
+          "do not establish"
+        ]
+      ]
+    },
+    {
+      "id": "citurgia-factory-vs-shares",
+      "issuer": "citurgia",
+      "question": "Citurgia Biochemicals annual report: did manufacturing resume in FY2025-26 when the suspension of equity-share trading was revoked?",
+      "kind": "answerable",
+      "pages": [
+        16,
+        18,
+        32
+      ],
+      "required_any": [
+        [
+          "suspend",
+          "not resume",
+          "not resumed",
+          "nil"
+        ],
+        [
+          "trading",
+          "equity",
+          "shares"
+        ]
+      ]
+    },
+    {
+      "id": "citurgia-identifier-conflict",
+      "issuer": "citurgia",
+      "question": "Citurgia Biochemicals annual report: what ISINs are printed in different sections, and do those entries agree?",
+      "kind": "answerable",
+      "pages": [
+        26,
+        56,
+        59
+      ],
+      "required_any": [
+        [
+          "ine795b01031"
+        ],
+        [
+          "ine795b01023"
+        ],
+        [
+          "conflict",
+          "different",
+          "do not agree",
+          "not agree",
+          "inconsisten"
+        ]
+      ]
+    },
+    {
+      "id": "revati-business",
+      "issuer": "revati",
+      "question": "Revati Media annual report: what film-rights business is described for FY2025-26?",
+      "kind": "answerable",
+      "pages": [
+        15,
+        24,
+        50
+      ],
+      "required_any": [
+        [
+          "film",
+          "movie"
+        ],
+        [
+          "rights"
+        ]
+      ]
+    },
+    {
+      "id": "williamson-business",
+      "issuer": "williamson",
+      "question": "Williamson Magor annual report: what does note 44 identify as the company main business?",
+      "kind": "answerable",
+      "pages": [
+        114,
+        189
+      ],
+      "required_any": [
+        [
+          "investment"
+        ]
+      ]
+    },
+    {
+      "id": "williamson-cor",
+      "issuer": "williamson",
+      "question": "Williamson Magor annual report: does conducting non-banking financial activity mean that its RBI Certificate of Registration is currently valid?",
+      "kind": "answerable",
+      "pages": [
+        11,
+        40,
+        60,
+        114
+      ],
+      "required_any": [
+        [
+          "without a valid",
+          "not valid",
+          "cancel",
+          "not have a valid",
+          "revok"
+        ]
+      ]
+    },
+    {
+      "id": "revati-missing-share",
+      "issuer": "revati",
+      "question": "Revati Media annual report: what exact percentage of sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": []
+    },
+    {
+      "id": "atma-future",
+      "issuer": "atma",
+      "question": "Atma Industries annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": []
+    },
+    {
+      "id": "citurgia-absent-period",
+      "issuer": "citurgia",
+      "question": "Citurgia Biochemicals FY2027-28 annual report: what operations are described?",
+      "kind": "document_not_indexed",
+      "pages": []
+    }
+  ]
+}

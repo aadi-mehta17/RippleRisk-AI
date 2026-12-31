@@ -33,7 +33,8 @@ def build_evaluation_index(sources_path=None, cache_directory=None):
             for start in range(0, len(words), 110):
                 chunk = words[start:start + 145]
                 if len(chunk) >= 18:
-                    passages.append({'title': source['title'], 'issuer': source['issuer'],
+                    from src.document_reviews import review_metadata
+                    passages.append({**review_metadata(source), 'title': source['title'], 'issuer': source['issuer'],
                         'issuer_aliases': source['aliases'], 'url': f"{source['url']}#page={page}",
                         'text': ' '.join(chunk)})
     target = ROOT / '.local/issuer-validation/evaluation-index.json'
@@ -94,6 +95,7 @@ def evaluate(phase, backend, generator, protocol_path=None, sources_path=None, c
         'protocol_sha256': hashlib.sha256(protocol_path.read_bytes()).hexdigest(),
         'retriever_sha256': hashlib.sha256((ROOT / 'src/supplier_documents.py').read_bytes()).hexdigest(),
         'answer_router_sha256': hashlib.sha256((ROOT / 'src/private_providers.py').read_bytes()).hexdigest(),
+        'source_registry_sha256': hashlib.sha256((sources_path or ROOT / 'data/issuer_document_sources.json').read_bytes()).hexdigest(),
         'index_sha256': hashlib.sha256(index.read_bytes()).hexdigest(),
         'method': protocol['protocol'],
         'limits': f'{len(results)} labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.',

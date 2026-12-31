@@ -1,0 +1,56 @@
+[
+  {
+    "id": "atma",
+    "issuer": "Atma Industries",
+    "aliases": [
+      "Atma Industries",
+      "Atma",
+      "Jyotirgamya Enterprises"
+    ],
+    "title": "Atma Industries FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf",
+    "pdf_sha256": "e38cd219b5edef9f6acf3bd775a6e395427747c17fe3bfc90c6f9c589fc8a5f9",
+    "reviewed_business_page": 65
+  },
+  {
+    "id": "citurgia",
+    "issuer": "Citurgia Biochemicals",
+    "aliases": [
+      "Citurgia Biochemicals",
+      "Citurgia"
+    ],
+    "title": "Citurgia Biochemicals FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://citurgiabiochemicals.com/wp-content/uploads/2026/12/Citurgia-Annual-Report.pdf",
+    "pdf_sha256": "79cfe280d4e5e3875671427c4789c0a8aaf0841f9dcf71d0804803aaa0e4d6c8",
+    "reviewed_business_page": 16
+  },
+  {
+    "id": "revati",
+    "issuer": "Revati Media",
+    "aliases": [
+      "Revati Media",
+      "Revati"
+    ],
+    "title": "Revati Media FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://revatimedia.in/wp-content/uploads/2026/09/REVATI-MEDIA-LTD-ANNUAL-REPORT-ALL-PAGES-final.pdf",
+    "pdf_sha256": "e09fa7eef9d89abf10ef54680edf20f5644e8e7229247d7c37a9f449fd8e7719",
+    "reviewed_business_page": 24
+  },
+  {
+    "id": "williamson",
+    "issuer": "Williamson Magor",
+    "aliases": [
+      "Williamson Magor & Company",
+      "Williamson Magor & Co",
+      "Williamson Magor"
+    ],
+    "title": "Williamson Magor FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://wmtea.com/images/WILLIAMSON%20MAGOR_Annual%20Report_2025-26.pdf",
+    "pdf_sha256": "e942e3c5ed9a6264e128798f3d3266ed58c629683bd03895ad75328b975ac241",
+    "reviewed_business_page": 114
+  }
+]

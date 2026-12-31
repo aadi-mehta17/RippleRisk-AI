@@ -1,0 +1,93 @@
+{
+  "protocol": "Two original source pages visually labelled before first OCR: a genuinely blank older Citurgia final page must produce no text; a Williamson logo-only back cover contains WM. Not a financial-table or long-text recognition estimate.",
+  "recognizer_sha256": "ef7abd8bd3629ae57ea2c28b425c1bd258a871b93fd2fe7c433946ade9b5d9ea",
+  "stage": "Frozen additional-issuer first pass; no test-driven changes on this issuer",
+  "protocol_sha256": "3c45579063f05fb956ca30c514c48e39fcaa95a1bc5814a584a9133ab639bbd1",
+  "first_english_run": "documentation/natural-scan-english-first-pass.json",
+  "historical_baseline": "documentation/natural-scan-baseline.json (0/2, preserved)",
+  "cases": [
+    {
+      "issuer": "citurgia25",
+      "source": "https://citurgiabiochemicals.com/wp-content/uploads/2026/12/Annual-Report-2025.pdf#page=69",
+      "page": 69,
+      "cohort": "new blank-page control",
+      "backend": "bundled",
+      "status": "ocr_required",
+      "review_required": true,
+      "label_checks": {
+        "blank_source_has_no_recognized_text": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "citurgia25",
+      "source": "https://citurgiabiochemicals.com/wp-content/uploads/2026/12/Annual-Report-2025.pdf#page=69",
+      "page": 69,
+      "cohort": "new blank-page control",
+      "backend": "english",
+      "status": "ocr_required",
+      "review_required": true,
+      "label_checks": {
+        "blank_source_has_no_recognized_text": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "williamson",
+      "source": "https://wmtea.com/images/WILLIAMSON%20MAGOR_Annual%20Report_2025-26.pdf#page=201",
+      "page": 201,
+      "cohort": "new logo-only page",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "wm": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "williamson",
+      "source": "https://wmtea.com/images/WILLIAMSON%20MAGOR_Annual%20Report_2025-26.pdf#page=201",
+      "page": 201,
+      "cohort": "new logo-only page",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "wm": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    }
+  ],
+  "summary": {
+    "new blank-page control / bundled": {
+      "passed": 1,
+      "total": 1
+    },
+    "new blank-page control / english": {
+      "passed": 1,
+      "total": 1
+    },
+    "new logo-only page / bundled": {
+      "passed": 1,
+      "total": 1
+    },
+    "new logo-only page / english": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "limits": "Small convenience sample with cohorts declared in the frozen manifest. Recognition does not verify numbers, signs, columns or units. Literal phrase checks also expose spacing errors. No OCR output enters financial features automatically."
+}

@@ -53,6 +53,8 @@ def build():
                         passage = dict(title=title, url=f"{url}#page={page}", text=" ".join(chunk))
                         if source:
                             passage.update(issuer=source['issuer'], issuer_aliases=source['aliases'])
+                            from src.document_reviews import review_metadata
+                            passage.update(review_metadata(source))
                         passages.append(passage)
     if not set(documents).issubset({p["title"] for p in passages}):
         raise ValueError("All documents must contain searchable text")

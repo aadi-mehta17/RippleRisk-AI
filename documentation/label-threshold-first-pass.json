@@ -1,0 +1,328 @@
+{
+  "protocol": {
+    "method": "Target-definition sensitivity frozen before scores: refit the same price/kind and link logistic models on completed original training labels using underperformance cutoffs of 2.5, 5 and 7.5 percentage points. Keep all nineteen eligible test suppliers at each of the same six reviewed event dates. Reproduce saved 5-point labels and probabilities before interpreting alternate targets.",
+    "cutoffs": [
+      0.025,
+      0.05,
+      0.075
+    ],
+    "fixed_model": "StandardScaler + LogisticRegression(C=1,max_iter=1000). Features, training cutoffs and chronological splits unchanged. Alternate labels are recomputed from the saved excess returns for training and testing. Fit with training-only scaling. If a training split has one class, report that split and do not invent logistic probabilities.",
+    "metric": "Mean supplier Brier per event, then equal event mean, with production cuts and recalls separate. Compare each target's models with its own earlier-label historical-rate baseline; probabilities across different targets are not estimates of the same event.",
+    "limits": "Sensitivity analysis on six already reviewed retrospective dates, not new events or prospective evidence. No cutoff is selected based on these results. Does not establish causality, current customer links or model superiority. Active and frozen models unchanged."
+  },
+  "targets": {
+    "0.025": {
+      "rows": 114,
+      "events": 6,
+      "baseline": "historical_rate",
+      "event_weighted_brier": {
+        "historical_rate": 0.24274962096599526,
+        "price_logit": 0.2939597957565179,
+        "link_logit": 0.3024499789373107
+      },
+      "by_kind_event_weighted_brier": {
+        "production": {
+          "historical_rate": 0.2373121074290665,
+          "price_logit": 0.27011425999351024,
+          "link_logit": 0.28594809182066977
+        },
+        "recall": {
+          "historical_rate": 0.24818713450292398,
+          "price_logit": 0.3178053315195257,
+          "link_logit": 0.31895186605395165
+        }
+      },
+      "event_scores": [
+        {
+          "event": "Bajaj magnet shortage update",
+          "kind": "production",
+          "historical_rate": 0.256374269005848,
+          "price_logit": 0.3065044150096359,
+          "link_logit": 0.30889883258230505
+        },
+        {
+          "event": "Hero supply pause",
+          "kind": "production",
+          "historical_rate": 0.2458479532163743,
+          "price_logit": 0.25715183548729664,
+          "link_logit": 0.2586583622170593
+        },
+        {
+          "event": "Royal Enfield reflector recall",
+          "kind": "recall",
+          "historical_rate": 0.22830409356725148,
+          "price_logit": 0.18255163386909593,
+          "link_logit": 0.18463861205988344
+        },
+        {
+          "event": "Royal Enfield shutdown",
+          "kind": "production",
+          "historical_rate": 0.20971410006497726,
+          "price_logit": 0.24668652948359815,
+          "link_logit": 0.2902870806626449
+        },
+        {
+          "event": "Suzuki Access recall",
+          "kind": "recall",
+          "historical_rate": 0.2458479532163743,
+          "price_logit": 0.28129865882954314,
+          "link_logit": 0.28328035721944955
+        },
+        {
+          "event": "Yamaha brake recall",
+          "kind": "recall",
+          "historical_rate": 0.2704093567251462,
+          "price_logit": 0.4895657018599381,
+          "link_logit": 0.48893662888252204
+        }
+      ],
+      "paired_comparisons": {
+        "price_logit": {
+          "brier_minus_baseline": 0.05121017479052272,
+          "event_resampling_95": [
+            -0.004282200802661419,
+            0.12572562821537578
+          ],
+          "leave_one_event_out_delta": {
+            "Bajaj magnet shortage update": 0.05142618054786968,
+            "Hero supply pause": 0.059191433294442784,
+            "Royal Enfield reflector recall": 0.07060270168825837,
+            "Royal Enfield shutdown": 0.05405772386490308,
+            "Suzuki Access recall": 0.054362068625993486,
+            "Yamaha brake recall": 0.017620940721668886
+          }
+        },
+        "link_logit": {
+          "brier_minus_baseline": 0.05970035797131546,
+          "event_resampling_95": [
+            0.0021924438321307416,
+            0.13049519800912254
+          ],
+          "leave_one_event_out_delta": {
+            "Bajaj magnet shortage update": 0.06113551685028714,
+            "Hero supply pause": 0.06907834776544156,
+            "Royal Enfield reflector recall": 0.08037352586705217,
+            "Royal Enfield shutdown": 0.055525833446045024,
+            "Suzuki Access recall": 0.0641539487649635,
+            "Yamaha brake recall": 0.02793497513410339
+          }
+        }
+      },
+      "resampling": "exact 6^6 event resamples with replacement",
+      "interpretation": "Positive Brier difference favors the baseline. Small, previously reviewed event clusters make these intervals exploratory. No causal claim or model promotion."
+    },
+    "0.05": {
+      "rows": 114,
+      "events": 6,
+      "baseline": "historical_rate",
+      "event_weighted_brier": {
+        "historical_rate": 0.20272363006281138,
+        "price_logit": 0.22166084709487902,
+        "link_logit": 0.22788710804163545
+      },
+      "by_kind_event_weighted_brier": {
+        "production": {
+          "historical_rate": 0.18696772796188002,
+          "price_logit": 0.20978195745916903,
+          "link_logit": 0.22110131569747607
+        },
+        "recall": {
+          "historical_rate": 0.21847953216374272,
+          "price_logit": 0.23353973673058906,
+          "link_logit": 0.2346729003857948
+        }
+      },
+      "event_scores": [
+        {
+          "event": "Bajaj magnet shortage update",
+          "kind": "production",
+          "historical_rate": 0.24304093567251464,
+          "price_logit": 0.2389884336785067,
+          "link_logit": 0.24207702630596242
+        },
+        {
+          "event": "Hero supply pause",
+          "kind": "production",
+          "historical_rate": 0.1939181286549708,
+          "price_logit": 0.19085201373034008,
+          "link_logit": 0.193191432705629
+        },
+        {
+          "event": "Royal Enfield reflector recall",
+          "kind": "recall",
+          "historical_rate": 0.09567251461988305,
+          "price_logit": 0.06686794675971963,
+          "link_logit": 0.06921786969842762
+        },
+        {
+          "event": "Royal Enfield shutdown",
+          "kind": "production",
+          "historical_rate": 0.12394411955815465,
+          "price_logit": 0.19950542496866028,
+          "link_logit": 0.22803548808083687
+        },
+        {
+          "event": "Suzuki Access recall",
+          "kind": "recall",
+          "historical_rate": 0.21847953216374272,
+          "price_logit": 0.22845874432904822,
+          "link_logit": 0.23108169832285566
+        },
+        {
+          "event": "Yamaha brake recall",
+          "kind": "recall",
+          "historical_rate": 0.3412865497076024,
+          "price_logit": 0.4052925191029993,
+          "link_logit": 0.4037191331361012
+        }
+      ],
+      "paired_comparisons": {
+        "price_logit": {
+          "brier_minus_baseline": 0.018937217032067657,
+          "event_resampling_95": [
+            -0.009635775899715116,
+            0.0496004971445981
+          ],
+          "leave_one_event_out_delta": {
+            "Bajaj magnet shortage update": 0.023535160837282777,
+            "Hero supply pause": 0.02333788342340733,
+            "Royal Enfield reflector recall": 0.02848557401051387,
+            "Royal Enfield shutdown": 0.0076123993563800615,
+            "Suzuki Access recall": 0.020728818005420084,
+            "Yamaha brake recall": 0.009923466559401812
+          }
+        },
+        "link_logit": {
+          "brier_minus_baseline": 0.025163477978824084,
+          "event_resampling_95": [
+            -0.007160273061040691,
+            0.06220888284964363
+          ],
+          "leave_one_event_out_delta": {
+            "Bajaj magnet shortage update": 0.030388955447899345,
+            "Hero supply pause": 0.030341512764457255,
+            "Royal Enfield reflector recall": 0.035487102558879983,
+            "Royal Enfield shutdown": 0.009377899870052456,
+            "Suzuki Access recall": 0.02767574034276631,
+            "Yamaha brake recall": 0.017709656888889144
+          }
+        }
+      },
+      "resampling": "exact 6^6 event resamples with replacement",
+      "interpretation": "Positive Brier difference favors the baseline. Small, previously reviewed event clusters make these intervals exploratory. No causal claim or model promotion."
+    },
+    "0.075": {
+      "rows": 114,
+      "events": 6,
+      "baseline": "historical_rate",
+      "event_weighted_brier": {
+        "historical_rate": 0.14370803552090103,
+        "price_logit": 0.15124005670333115,
+        "link_logit": 0.15884261395009383
+      },
+      "by_kind_event_weighted_brier": {
+        "production": {
+          "historical_rate": 0.14098332250379034,
+          "price_logit": 0.14930824275008184,
+          "link_logit": 0.16450951957122886
+        },
+        "recall": {
+          "historical_rate": 0.14643274853801172,
+          "price_logit": 0.15317187065658047,
+          "link_logit": 0.15317570832895877
+        }
+      },
+      "event_scores": [
+        {
+          "event": "Bajaj magnet shortage update",
+          "kind": "production",
+          "historical_rate": 0.2107602339181287,
+          "price_logit": 0.2148317086525556,
+          "link_logit": 0.21561914503219565
+        },
+        {
+          "event": "Hero supply pause",
+          "kind": "production",
+          "historical_rate": 0.1335672514619883,
+          "price_logit": 0.12931861503187123,
+          "link_logit": 0.1297679128721671
+        },
+        {
+          "event": "Royal Enfield reflector recall",
+          "kind": "recall",
+          "historical_rate": 0.017777777777777778,
+          "price_logit": 0.007525691589219584,
+          "link_logit": 0.007786118751585939
+        },
+        {
+          "event": "Royal Enfield shutdown",
+          "kind": "production",
+          "historical_rate": 0.07862248213125406,
+          "price_logit": 0.1037744045658187,
+          "link_logit": 0.14814150080932387
+        },
+        {
+          "event": "Suzuki Access recall",
+          "kind": "recall",
+          "historical_rate": 0.09497076023391814,
+          "price_logit": 0.095711861437971,
+          "link_logit": 0.09601762588942742
+        },
+        {
+          "event": "Yamaha brake recall",
+          "kind": "recall",
+          "historical_rate": 0.3265497076023392,
+          "price_logit": 0.3562780589425508,
+          "link_logit": 0.3557233803458629
+        }
+      ],
+      "paired_comparisons": {
+        "price_logit": {
+          "brier_minus_baseline": 0.007532021182430126,
+          "event_resampling_95": [
+            -0.003645367982127986,
+            0.019650582836401056
+          ],
+          "leave_one_event_out_delta": {
+            "Bajaj magnet shortage update": 0.008224130472030772,
+            "Hero supply pause": 0.009888152704939568,
+            "Royal Enfield reflector recall": 0.01108884265662779,
+            "Royal Enfield shutdown": 0.004008040932003223,
+            "Suzuki Access recall": 0.008890205178105579,
+            "Yamaha brake recall": 0.0030927551508738264
+          }
+        },
+        "link_logit": {
+          "brier_minus_baseline": 0.015134578429192786,
+          "event_resampling_95": [
+            -0.003215990580772816,
+            0.038766330144268044
+          ],
+          "leave_one_event_out_delta": {
+            "Bajaj magnet shortage update": 0.017189711892217956,
+            "Hero supply pause": 0.018921361832995583,
+            "Royal Enfield reflector recall": 0.02015982592026971,
+            "Royal Enfield shutdown": 0.004257690379417381,
+            "Suzuki Access recall": 0.01795212098392949,
+            "Yamaha brake recall": 0.012326759566326598
+          }
+        }
+      },
+      "resampling": "exact 6^6 event resamples with replacement",
+      "interpretation": "Positive Brier difference favors the baseline. Small, previously reviewed event clusters make these intervals exploratory. No causal claim or model promotion."
+    }
+  },
+  "skipped_splits": [],
+  "canonical_probability_max_drift": 0.0,
+  "active_or_frozen_model_changed": false,
+  "inputs_sha256": {
+    "checks/label-threshold-protocol.json": "59454ff1a783f88b12289f3a9246e4a9c30a35aff29eb1cf373c404d9cabcdde",
+    "documentation/customer-share-predictions.csv": "c1e1ed2c1fc5e6fb00438c468cf6cae8e7ee33f2c76f3d3667f9bb48fca322b5",
+    "documentation/gnn-transfer-predictions.csv": "ccef542357a9624271a58db01c99c6938d55b7bdae65128ee73474a9d82dbf57"
+  },
+  "package_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0"
+  }
+}

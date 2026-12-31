@@ -1,0 +1,31 @@
+{
+  "method": "Supplement the all-venue exact-ISIN audit with every saved BSE security code, allowing alternate/blank raw ISINs only as review candidates. No automatic corporate-action or price mapping.",
+  "missing_history_equities": 78,
+  "bse_archives": 499,
+  "raw_code_identity_candidates": 0,
+  "code_positive_volume_rows": 0,
+  "cached_reference_conflicts": [
+    {
+      "ISIN": "INE324P01014",
+      "Company": "Cityon Systems (India) Ltd",
+      "status": "Active / Suspended"
+    },
+    {
+      "ISIN": "INE190P01019",
+      "Company": "Jaisukh Dealers Ltd",
+      "status": "Active / Suspended"
+    }
+  ],
+  "groups": {
+    "XT": 48,
+    "P": 15,
+    "IP": 5,
+    "X": 4,
+    "Z": 3,
+    "MT": 2,
+    "ZP": 1
+  },
+  "directory_sha256": "8f3f62e0b0cd7075679f3439b684baf1259390c36e374f4214970179966bc242",
+  "bse_archive_inventory_sha256": "36f2411675c8a679118a623f557913a56cdd2c88dca6d05454a8326119ffe764",
+  "limits": "A cached Active listing is not an executed trade. Conflicting cached status does not establish current suspension. Absence in this saved window is not evidence that a security never traded. Other-ISIN matches would require dated primary corporate-action evidence; NSE identifiers are a separate namespace. No price, security type or active status was changed."
+}

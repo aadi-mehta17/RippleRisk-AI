@@ -1,0 +1,80 @@
+{
+  "approved_this_batch": [
+    "Revati Media: current film-rights/media business",
+    "Williamson Magor: investment activity; not a verified RBI licence"
+  ],
+  "pending_due_to_source_conflicts": [
+    "Atma: consultancy/no-manufacturing versus auto-component segment; unverified identifier",
+    "Citurgia: report-period and printed-ISIN contradictions"
+  ],
+  "active": 5743,
+  "classified": 5731,
+  "unclassified": 12,
+  "provisional": 162,
+  "issuer_reviewed": 71,
+  "missing_histories": 78,
+  "remaining_unclassified": [
+    {
+      "ISIN": "INE805R01018",
+      "Company": "Atma Industries Ltd",
+      "BSE": "539246"
+    },
+    {
+      "ISIN": "INE919M01026",
+      "Company": "Axentra Corp Ltd",
+      "BSE": "511634"
+    },
+    {
+      "ISIN": "INE081B01028",
+      "Company": "Carnation Industries Ltd",
+      "BSE": "530609"
+    },
+    {
+      "ISIN": "INE795B01031",
+      "Company": "Citurgia Biochemicals Ltd",
+      "BSE": "506373"
+    },
+    {
+      "ISIN": "INE552Q01018",
+      "Company": "Encash Entertainment Ltd",
+      "BSE": "538684"
+    },
+    {
+      "ISIN": "INE190P01019",
+      "Company": "Jaisukh Dealers Ltd",
+      "BSE": "780001"
+    },
+    {
+      "ISIN": "INE091E01039",
+      "Company": "Jaybharat Textiles and Real Estate Ltd",
+      "BSE": "512233"
+    },
+    {
+      "ISIN": "INE995E01015",
+      "Company": "Laser Diamonds Ltd",
+      "BSE": "531164"
+    },
+    {
+      "ISIN": "INE643D01013",
+      "Company": "ND Metal Industries Ltd",
+      "BSE": "512024"
+    },
+    {
+      "ISIN": "INE747D01012",
+      "Company": "Pithampur Poly Products Ltd",
+      "BSE": "530683"
+    },
+    {
+      "ISIN": "INE331F01028",
+      "Company": "Seshachal Technologies Ltd",
+      "BSE": "531794"
+    },
+    {
+      "ISIN": "INE182E01010",
+      "Company": "TMT India Ltd",
+      "BSE": "522171"
+    }
+  ],
+  "directory_sha256": "8f3f62e0b0cd7075679f3439b684baf1259390c36e374f4214970179966bc242",
+  "limits": "Only two defensible review rows were promoted. Other companies and provisional labels were not declared fully reviewed. No prices, active status, financial values or model predictions were imputed."
+}
