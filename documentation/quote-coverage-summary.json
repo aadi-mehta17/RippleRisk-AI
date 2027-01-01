@@ -5,18 +5,18 @@
     "unmapped": 11,
     "no_price": 5,
     "failed": 0,
-    "latest_quote_date": "2026-12-31",
+    "latest_quote_date": "2027-01-01",
     "latest_date_quotes": 3250,
     "undated_quotes": 0
   },
   "BSE": {
     "checked": 4891,
-    "quotes": 4853,
-    "unmapped": 6,
+    "quotes": 4852,
+    "unmapped": 7,
     "no_price": 32,
     "failed": 0,
-    "latest_quote_date": "2026-12-31",
-    "latest_date_quotes": 4853,
+    "latest_quote_date": "2027-01-01",
+    "latest_date_quotes": 4852,
     "undated_quotes": 0
   }
 }
