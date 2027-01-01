@@ -17,6 +17,14 @@ See [sharing and refresh](deploy/free-sharing.md),
 [public Google/email setup](documentation/shared-login-setup.md), and
 [true-live feed findings](documentation/live-feed-research.md).
 
+The [latest validation batch](documentation/phase9-validation.md) adds one
+reviewed public report, cover/section retrieval fixes, explicit conflicting
+business disclosures, a new scanned-filing test and two non-overlapping Suzuki
+Motorcycle recall dates. Its eight-case repaired RAG replay is supervised
+regression evidence; the service-available raw-source retry passed six cases.
+Coverage remains 12 unclassified, 159 provisional and 77 missing histories.
+No active model was promoted and no public live-feed permission was obtained.
+
 The private integrated application includes account-owned portfolios and watchlists, Google OAuth, password recovery and opt-in alerts, read-only Kotak Neo quotes, historical equity research, an on-device research assistant and a source-linked company network.
 
 ## Run locally

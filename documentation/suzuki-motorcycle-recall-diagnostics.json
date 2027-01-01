@@ -1,0 +1,46 @@
+{
+  "method": "Paired Brier difference price/kind minus historical rate within each recall event, then equal event weights. Negative favors price/kind. Leave-one-event-out and all4 event-sign flips are exploratory diagnostics of two already observed clusters, not fresh outcomes or causal tests. No target/model selection or active prediction changes.",
+  "source_predictions_sha256": "58ada6a239743070e14b06dd7b87ed165740b482482904792f17bb1c3c894fde",
+  "alignments": {
+    "0": {
+      "events": 2,
+      "rows": 38,
+      "per_event_difference": {
+        "2022-07-15": 0.033561604018720055,
+        "2023-02-21": -0.030092086851438448
+      },
+      "equal_event_difference": 0.0017347585836408035,
+      "leave_one_event_out_means": {
+        "2022-07-15": -0.030092086851438448,
+        "2023-02-21": 0.033561604018720055
+      },
+      "all_event_sign_flip_means": [
+        -0.0017347585836408035,
+        -0.03182684543507925,
+        0.03182684543507925,
+        0.0017347585836408035
+      ],
+      "events_favoring_price": 1
+    },
+    "1": {
+      "events": 2,
+      "rows": 38,
+      "per_event_difference": {
+        "2022-07-18": 0.022602464983729254,
+        "2023-02-22": -0.029768448887988252
+      },
+      "equal_event_difference": -0.003582991952129499,
+      "leave_one_event_out_means": {
+        "2022-07-18": -0.029768448887988252,
+        "2023-02-22": 0.022602464983729254
+      },
+      "all_event_sign_flip_means": [
+        0.003582991952129499,
+        -0.026185456935858754,
+        0.026185456935858754,
+        -0.003582991952129499
+      ],
+      "events_favoring_price": 1
+    }
+  }
+}

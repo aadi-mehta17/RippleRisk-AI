@@ -1,0 +1,8 @@
+{
+ "label_policy":"Three original image-only Atma September2026 filing pages, visually labelled from rendered original PDF before any OCR run. Both issuer annual report and results are new this batch, although issuer identity/business review precedes OCR. This is a new filing/issuer convenience transfer, not a random population sample. Freeze source hash/pages/literal phrases first. Lower-case text, whitespace normalization and commas ignored. Numeric token presence does not verify table alignment, sign, columns, currency units or financial truth. Review-required OCR is not admitted to RAG or financial features.",
+ "cases":[
+  {"issuer":"atma-results","url":"https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf","sha256":"ed122014f61924b2366170cc2e4bd406d520817cd7a37fef20c0a295475fa584","page":1,"cohort":"new Atma image-only filing","expected":["atma industries limited","539246","04.11.2026","financial results"]},
+  {"issuer":"atma-results","url":"https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf","sha256":"ed122014f61924b2366170cc2e4bd406d520817cd7a37fef20c0a295475fa584","page":2,"cohort":"new Atma image-only filing","expected":["independent auditor","limited review","not express an audit opinion","conclusion is not modified"]},
+  {"issuer":"atma-results","url":"https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf","sha256":"ed122014f61924b2366170cc2e4bd406d520817cd7a37fef20c0a295475fa584","page":3,"cohort":"new Atma image-only filing","expected":["balance sheet","500.84","500.26","302.54","amount"]}
+ ]
+}

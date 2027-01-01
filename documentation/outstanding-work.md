@@ -9,12 +9,21 @@ were too broad. Future status summaries must check each of those separately.
 
 The detailed table below retains earlier audit evidence; its dated counts are
 historical, not the latest coverage totals. The latest completed release is
-documented in [phase-eight validation](phase8-validation.md). It records 5,743
+documented in [phase-nine validation](phase9-validation.md). It records 5,743
 active listings, 5,731 classified, 12 unclassified, 159 provisional labels and
-77 missing histories, with 5,421 RAG passages across 17 public PDFs. Broader
+77 missing histories, with 5,764 RAG passages across 18 public PDFs. Broader
 coverage, independent OCR/RAG tests, relationship evidence and predictive
 validation remain research work. No general accuracy or model superiority is
 claimed, and future observed trading sessions cannot be supplied in advance.
+
+The new eight-question regression passes its frozen criteria after retrieval
+fixes and explicit source-conflict reviews. Its service-available raw retry
+passed 6/8; the earlier connection-error/duplicate-source run remains preserved.
+Atma was previously reviewed, so it is not a new annual-report issuer sample.
+Three pages of its newly evaluated scanned results filing score 2/3 English
+and 0/3 bundled before supervised repair. Two new Suzuki Motorcycle recall
+dates give opposite aggregate model winners at the two timing alignments.
+No sector label or active model was promoted on that evidence.
 
 The [expanded live-feed investigation](live-feed-research.md) adds TrueData,
 QuantXpress, current FYERS terms, NSE usage policy and the SEBI May 2026

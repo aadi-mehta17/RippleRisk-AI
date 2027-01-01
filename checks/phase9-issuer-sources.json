@@ -1,0 +1,27 @@
+[
+  {
+    "id": "atma",
+    "issuer": "Atma Industries",
+    "aliases": [
+      "Atma Industries",
+      "Jyotirgamya Enterprises"
+    ],
+    "title": "Atma Industries FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://www.atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf",
+    "reviewed_business_page": 65,
+    "pdf_sha256": "e38cd219b5edef9f6acf3bd775a6e395427747c17fe3bfc90c6f9c589fc8a5f9"
+  },
+  {
+    "id": "aceedu",
+    "issuer": "ACE Edutrend",
+    "aliases": [
+      "ACE Edutrend"
+    ],
+    "title": "ACE Edutrend FY2024-25 annual report",
+    "period": "FY2024-25",
+    "url": "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf",
+    "reviewed_business_page": 68,
+    "pdf_sha256": "63fa3be353ad09cc159da645ce3fa1d7cd84c92a16bcc8708846636f3442fba4"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "method": "One visually source-reviewed missing-line repair on first-pass English extraction. Hash/page/timestamp/unique two-sided adjacent anchors bound; raw extraction and original recognition scores retained. No new recognition success claimed.",
+  "pdf_sha256": "ed122014f61924b2366170cc2e4bd406d520817cd7a37fef20c0a295475fa584",
+  "reviewed_pages": [
+    2
+  ],
+  "known_page_candidates_passing": 3,
+  "known_page_candidates_total": 3,
+  "review_required": true,
+  "ocr_pages_admitted_to_search": false,
+  "checks": [
+    {
+      "page": 1,
+      "label_checks": {
+        "atma industries limited": true,
+        "539246": true,
+        "04.11.2026": true,
+        "financial results": true
+      }
+    },
+    {
+      "page": 2,
+      "label_checks": {
+        "independent auditor": true,
+        "limited review": true,
+        "not express an audit opinion": true,
+        "conclusion is not modified": true
+      }
+    },
+    {
+      "page": 3,
+      "label_checks": {
+        "balance sheet": true,
+        "500.84": true,
+        "500.26": true,
+        "302.54": true,
+        "amount": true
+      }
+    }
+  ],
+  "limits": "Supervised convenience-page review, not general OCR or financial table accuracy. Other unlabelled missed lines may remain; zero low-confidence omissions does not mean complete detection."
+}

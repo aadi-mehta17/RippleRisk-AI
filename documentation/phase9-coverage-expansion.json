@@ -1,0 +1,14 @@
+{
+  "promoted_isin": null,
+  "active": 5743,
+  "classified": 5731,
+  "unclassified": 12,
+  "provisional": 159,
+  "missing_histories": 77,
+  "active_issuer_reviews": 74,
+  "total_issuer_review_rows": 75,
+  "atma": "Retain unclassified. Already reviewed in phase5; full report physical86 conflicts with physical23/65. Candidate local promotion withdrawn before commit/public rollout. No new issuer classification claimed.",
+  "ace_edutrend": "Retain provisional. First review this batch finds conflicting IT versus education descriptions on physical27/68.",
+  "price_file_unchanged_by_review": true,
+  "identity_and_trade_fields_unchanged": true
+}

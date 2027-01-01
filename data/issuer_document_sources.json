@@ -119,7 +119,7 @@
     "reviewed_business_page": 65,
     "disclosure_review": {
       "pdf_sha256": "e38cd219b5edef9f6acf3bd775a6e395427747c17fe3bfc90c6f9c589fc8a5f9",
-      "reviewed_at": "2026-12-30",
+      "reviewed_at": "2027-01-01T05:05:18.824441+00:00",
       "method": "Manual review of original PDF pages; supervised disclosure intervention after frozen raw-source first pass.",
       "records": [
         {
@@ -137,6 +137,15 @@
             86
           ],
           "statement": "The energy-conservation disclosure says the company is not engaged in any manufacturing activity. However, page 86 describes an auto-components manufacturing segment, conflicting with that statement and the consultancy/trading note on page 65. This source conflict prevents an unqualified manufacturing or sector conclusion."
+        },
+        {
+          "topic": "business",
+          "pages": [
+            23,
+            65,
+            86
+          ],
+          "statement": "Note 1 describes business consultancy and trading of fabrics, gold, metals and precious stones. This conflicts with the auto-components manufacturing segment on page86 and the no-manufacturing statement on page23. These inconsistent disclosures do not establish a uniquely verified current sector."
         }
       ],
       "caution": "The report contains conflicting manufacturing versus consultancy/trading descriptions (physical pages 23, 65 and 86), an unverified printed identifier and an unrelated website in its voting instructions. Do not infer a uniquely verified sector or identifier from it."
@@ -251,5 +260,33 @@
     "url": "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf",
     "pdf_sha256": "77c0f3fadf15b310a6470b7c8b649de2b224ee063ae49c40542ff918c3b6d687",
     "reviewed_business_page": 33
+  },
+  {
+    "id": "aceedu",
+    "issuer": "ACE Edutrend",
+    "aliases": [
+      "ACE Edutrend"
+    ],
+    "title": "ACE Edutrend FY2024-25 annual report",
+    "period": "FY2024-25",
+    "url": "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf",
+    "reviewed_business_page": 68,
+    "pdf_sha256": "63fa3be353ad09cc159da645ce3fa1d7cd84c92a16bcc8708846636f3442fba4",
+    "disclosure_review": {
+      "pdf_sha256": "63fa3be353ad09cc159da645ce3fa1d7cd84c92a16bcc8708846636f3442fba4",
+      "reviewed_at": "2027-01-01T05:05:18.824441+00:00",
+      "method": "Assistant review of original rendered PDF pages27 and68; supervised source-conflict intervention after the preserved service-available raw-source evaluation. Not unseen generator accuracy.",
+      "records": [
+        {
+          "topic": "business",
+          "pages": [
+            27,
+            68
+          ],
+          "statement": "The report contains different, inconsistent business descriptions: the nature-of-industry field on physical page27 describes IT solutions, website design and web development, while management discussion on physical page68 describes educational institutes, tutoring and coaching. Neither description alone resolves the company business or verifies one current sector; corroboration is required."
+        }
+      ],
+      "caution": "Physical pages27 and68 describe materially different IT versus education businesses. The report does not establish one unambiguous sector; retain the provisional label pending corroboration."
+    }
   }
 ]

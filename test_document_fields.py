@@ -4,6 +4,13 @@ from src.document_fields import cin_answer, draft_completion_answer, cin_field_p
 
 
 class DocumentFieldTests(unittest.TestCase):
+    def test_guaranteed_market_returns_are_not_historical_issue_figures(self):
+        page=self.page('Shares were issued at Rs.22.', 'Example Issuer FY2025-26 annual report')
+        for question in ['What stock-market return is guaranteed in 2028?', 'What share return will be earned next year?']:
+            self.assertIn('do not establish',future_market_price_answer(question,[page]))
+        for question in ['What historical stock return did the report disclose?', 'When was the annual return filed?']:
+            self.assertIsNone(future_market_price_answer(question,[page]))
+
     def page(self, text, title='Example Issuer draft letter of offer'):
         return {'text':text,'title':title,'url':'https://issuer.test/report.pdf#page=8',
                 'issuer_aliases':['Example Issuer']}

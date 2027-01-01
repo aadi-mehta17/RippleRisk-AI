@@ -1,0 +1,26 @@
+{
+  "report": {
+    "file": "RippleRisk.pdf",
+    "pages": 12,
+    "sha256": "a056b4fbf900a4da94f3a019d86ef2d142aaa5fa6449129de5d8042cf42b333c",
+    "rendered_pages_reviewed": 12
+  },
+  "slides": {
+    "file": "RippleRisk-final.pptx",
+    "slides": 17,
+    "sha256": "b25eaaa1d89ba77c4738068ec8e897d43b97f54ca2959de4f90ba12aa1bd470f",
+    "native_tables": 12,
+    "original_table_values_preserved": true,
+    "new_table_values_match_evaluation_files": true,
+    "package_integrity": "pass",
+    "layout_findings": 0,
+    "final_deck_reimport_and_render": "passed",
+    "disposable_cell_edit_save_reopen": "passed",
+    "native_powerpoint_application": "not tested"
+  },
+  "validation_limits": [
+    "Small reviewed RAG and OCR cases do not establish general factual or table accuracy; OCR still requires review",
+    "Supplier-holdout and GNN comparisons reuse retrospective dates; future predictive validity remains unproven",
+    "Native PowerPoint application behavior was not tested"
+  ]
+}

@@ -9,6 +9,7 @@ import re
 import sys
 from time import monotonic
 from unittest.mock import patch
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -16,13 +17,31 @@ from src import supplier_documents as docs
 from src.filing_ingestion import cached_pdf
 
 
+def source_key(url):
+    """Match the known www/non-www spelling variant without merging periods."""
+    parts = urlsplit(url)
+    host = parts.netloc.lower()
+    if host.startswith('www.'):
+        host = host[4:]
+    return urlunsplit((parts.scheme.lower(), host, parts.path, parts.query, ''))
+
+
+def evaluation_base(passages, sources, approved_urls):
+    """Exclude local-only material and all aliases of reports being rebuilt."""
+    approved = {source_key(url) for url in approved_urls}
+    replaced = {source_key(row['url']) for row in sources}
+    return [row for row in passages
+            if source_key(row['url']) in approved - replaced]
+
+
 def build_evaluation_index(sources_path=None, cache_directory=None):
     from pypdf import PdfReader
     sources = json.loads((sources_path or ROOT / 'data/issuer_document_sources.json').read_text(encoding='utf-8'))
     original = ROOT / '.local/supplier-document-index.json'
     passages = json.loads(original.read_text(encoding='utf-8')) if original.is_file() else []
-    source_urls = {row['url'] for row in sources}
-    passages = [row for row in passages if row['url'].split('#')[0] not in source_urls]
+    from scripts.index_supplier_documents import DOCUMENTS
+    registry = json.loads((ROOT / 'data/issuer_document_sources.json').read_text(encoding='utf-8'))
+    passages = evaluation_base(passages, sources, [*DOCUMENTS.values(), *(row['url'] for row in registry)])
     for source in sources:
         cached = (cache_directory or ROOT / '.local/issuer-validation') / (source['id'] + '.pdf')
         payload = cached_pdf(source['url'], cached)
@@ -102,7 +121,8 @@ def evaluate(phase, backend, generator, protocol_path=None, sources_path=None, c
         'source_registry_sha256': hashlib.sha256((sources_path or ROOT / 'data/issuer_document_sources.json').read_bytes()).hexdigest(),
         'index_sha256': hashlib.sha256(index.read_bytes()).hexdigest(),
         'method': protocol['protocol'],
-        'limits': f'{len(results)} labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.',
+        'generation_errors': sum('generation_error' in row for row in results),
+        'limits': f'{len(results)} labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate. Connection/service failures are operational failures, not generated factual errors.',
         'positive_hit_at_4': sum(row['retrieval_pass'] for row in positives), 'positive_cases': len(positives),
         'positive_mrr': sum(1 / row['first_relevant_rank'] if row['first_relevant_rank'] else 0 for row in positives) / len(positives),
         'absent_document_abstention': sum(row['retrieval_pass'] for row in negatives), 'absent_document_cases': len(negatives),

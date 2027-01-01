@@ -30,5 +30,17 @@
     "following_line": "and year to date Financial Results of the Company Pursuant to the Regulation 33 of the",
     "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=13",
     "reason": "Assistant visually read the missing first heading line in the original scanned audit opinion. One low-confidence line was omitted by English OCR. This explicit source-bound insertion uses unique adjacent accepted lines; it has no model confidence and does not auto-admit OCR to search."
+  },
+  {
+    "pdf_sha256": "ed122014f61924b2366170cc2e4bd406d520817cd7a37fef20c0a295475fa584",
+    "reviewed_at": "2027-01-01T04:56:11.680638+00:00",
+    "page": 2,
+    "action": "insert_missing_line",
+    "original": "",
+    "replacement": "Independent Auditor's Limited Review Report on the Unaudited Quarterly Standalone Financial Results of Atma",
+    "preceding_line": "Chartered Accountants",
+    "following_line": "Industries Limited (formerly known as Jyotirgamya Enterprises Limited) for the Quarter ended on 30/09/2026",
+    "source": "https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf#page=2",
+    "reason": "Assistant visually reviewed original scanned physical page2 before supervised repair. First heading line is absent from accepted OCR lines, despite zero low-confidence omissions reported. This is an observed missing line, not evidence of low-confidence filtering. Unique adjacent anchors bind insertion; original text/confidence retained, inserted line has no confidence and remains quarantined."
   }
 ]

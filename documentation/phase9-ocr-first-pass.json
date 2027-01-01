@@ -1,0 +1,205 @@
+{
+  "protocol": "Three original image-only Atma September2026 filing pages, visually labelled from rendered original PDF before any OCR run. Both issuer annual report and results are new this batch, although issuer identity/business review precedes OCR. This is a new filing/issuer convenience transfer, not a random population sample. Freeze source hash/pages/literal phrases first. Lower-case text, whitespace normalization and commas ignored. Numeric token presence does not verify table alignment, sign, columns, currency units or financial truth. Review-required OCR is not admitted to RAG or financial features.",
+  "recognizer_sha256": "ef7abd8bd3629ae57ea2c28b425c1bd258a871b93fd2fe7c433946ade9b5d9ea",
+  "stage": "Frozen first pass on the declared cohort; see protocol for prior issuer/page exposure",
+  "protocol_sha256": "b88ca12ab053492d004e8b3ad97cf7750940098a31607bb98009d243b3110f75",
+  "first_english_run": "documentation/natural-scan-english-first-pass.json",
+  "historical_baseline": "documentation/natural-scan-baseline.json (0/2, preserved)",
+  "cases": [
+    {
+      "issuer": "atma-results",
+      "source": "https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf#page=1",
+      "page": 1,
+      "cohort": "new Atma image-only filing",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "atma industries limited": false,
+        "539246": true,
+        "04.11.2026": true,
+        "financial results": true
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": [
+        "04.11.2026"
+      ]
+    },
+    {
+      "issuer": "atma-results",
+      "source": "https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf#page=1",
+      "page": 1,
+      "cohort": "new Atma image-only filing",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "atma industries limited": true,
+        "539246": true,
+        "04.11.2026": true,
+        "financial results": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": [
+        "04.11.2026"
+      ]
+    },
+    {
+      "issuer": "atma-results",
+      "source": "https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf#page=2",
+      "page": 2,
+      "cohort": "new Atma image-only filing",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "independent auditor": false,
+        "limited review": false,
+        "not express an audit opinion": true,
+        "conclusion is not modified": false
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": [
+        "04.11.2026"
+      ]
+    },
+    {
+      "issuer": "atma-results",
+      "source": "https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf#page=2",
+      "page": 2,
+      "cohort": "new Atma image-only filing",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "independent auditor": true,
+        "limited review": false,
+        "not express an audit opinion": true,
+        "conclusion is not modified": true
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "Place:Lucknow",
+          "original_confidence": 0.9622480869293213,
+          "retry_text": "Place: Lucknow",
+          "candidates": [
+            {
+              "text": "Place: Lucknow",
+              "confidence": 0.9527937344142369,
+              "crop": [
+                132,
+                1386,
+                264,
+                1407
+              ]
+            },
+            {
+              "text": "Place: Lucknow",
+              "confidence": 0.9943135636193412,
+              "crop": [
+                128,
+                1382,
+                268,
+                1411
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": [
+        "04.11.2026"
+      ]
+    },
+    {
+      "issuer": "atma-results",
+      "source": "https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf#page=3",
+      "page": 3,
+      "cohort": "new Atma image-only filing",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "balance sheet": false,
+        "500.84": true,
+        "500.26": true,
+        "302.54": true,
+        "amount": true
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "atma-results",
+      "source": "https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf#page=3",
+      "page": 3,
+      "cohort": "new Atma image-only filing",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "balance sheet": true,
+        "500.84": true,
+        "500.26": true,
+        "302.54": true,
+        "amount": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "FORMERLY KNOWN ASJYOTIRGAMYA ENTERPRISES LIMITED",
+          "original_confidence": 0.9556927879651388,
+          "retry_text": "FORMERLY KNOWN AS JYOTIRGAMYA ENTERPRISES LIMITED",
+          "candidates": [
+            {
+              "text": "FORMERLY KNOWN AS JYOTIRGAMYA ENTERPRISES LIMITED",
+              "confidence": 0.9493649176188877,
+              "crop": [
+                414,
+                180,
+                797,
+                198
+              ]
+            },
+            {
+              "text": "FORMERLY KNOWN AS JYOTIRGAMYA ENTERPRISES LIMITED",
+              "confidence": 0.9421707999949552,
+              "crop": [
+                410,
+                176,
+                801,
+                202
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": []
+    }
+  ],
+  "summary": {
+    "new Atma image-only filing / bundled": {
+      "passed": 0,
+      "total": 3
+    },
+    "new Atma image-only filing / english": {
+      "passed": 2,
+      "total": 3
+    }
+  },
+  "limits": "Small convenience sample with cohorts declared in the frozen manifest. Recognition does not verify numbers, signs, columns or units. Literal phrase checks also expose spacing errors. No OCR output enters financial features automatically."
+}

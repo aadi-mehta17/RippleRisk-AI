@@ -8,6 +8,25 @@ from src import supplier_documents as docs
 
 
 class RagPortabilityTests(unittest.TestCase):
+    def test_requested_cover_and_comparison_sections_beat_boilerplate(self):
+        rows=[{'title':'Example FY2024-25 annual report','issuer_aliases':['Example'],
+            'url':f'https://issuer.test/report#page={page}','text':text} for page,text in [
+                (1,'ISIN: INE715F01014. Filing letter to the exchange.'),
+                (27,'Nature of Industry: The Company is engaged in IT solutions and website design.'),
+                (68,'MANAGEMENT DISCUSSION AND ANALYSIS REPORT 1. INDUSTRY STRUCTURE AND DEVELOPMENTS The Company provides education and coaching.'),
+                (51,'The management discussion business description and nature-of-industry disclosure refer to various business reporting requirements. Cover filing letter ISIN disclosure is discussed.')]]
+        with tempfile.TemporaryDirectory()as folder:
+            path=Path(folder)/'index.json';path.write_text(json.dumps(rows))
+            docs.load_index.cache_clear()
+            try:
+                with patch.object(docs,'INDEX',path),patch.object(docs,'_embedding_backend',return_value=None):
+                    cover=docs.search_pages('Example FY2024-25 annual report: quote the ISIN on the cover filing letter.',limit=1)
+                    self.assertTrue(cover[0]['url'].endswith('#page=1'))
+                    comparison=docs.search_pages('Example FY2024-25 annual report: compare nature-of-industry with the management discussion business description.',limit=2)
+                    self.assertEqual({p['url'].split('#')[-1]for p in comparison},{'page=27','page=68'})
+                    self.assertEqual(docs.search_pages('Other FY2024-25 annual report: quote the ISIN on the cover.'),[])
+            finally:docs.load_index.cache_clear()
+
     def test_issuer_scope_precedes_top_k_and_unknown_reports_abstain(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'index.json'

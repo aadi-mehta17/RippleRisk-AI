@@ -1,0 +1,487 @@
+{
+  "phase": "regression",
+  "backend": {
+    "available": true,
+    "passages": 5764,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "f7e1a8a1785dc1a23ea670e1e2a033e3ede561f820378b0100b040c1071e8e37",
+  "retriever_sha256": "a62b313791b3931675a43b1b0c2265a2326b7a107bfdf7e2c41cd2a180cee095",
+  "answer_router_sha256": "2a2af47fa2717b46ef1ae64815801d6f7735e356bef8263bf5e729672cc5c173",
+  "source_registry_sha256": "d17004db3ea0fc81ced35b3b646dc5bd3d956e945ddad7d38e88fa6b1008bdd7",
+  "index_sha256": "34d0ab535102aaeaf0e5d1ef102f00c1554a0f6224a37e4c6ab76d03e58ba482",
+  "method": "Queries and page labels frozen from four primary issuer reports before first retrieval/generation run. Convenience transfer sample; post-fix runs are regression checks. Existing retriever code is not tuned before baseline. All full report pages and the earlier corpus act as distractors.",
+  "generation_errors": 0,
+  "limits": "20 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate. Connection/service failures are operational failures, not generated factual errors.",
+  "positive_hit_at_4": 8,
+  "positive_cases": 8,
+  "positive_mrr": 0.7916666666666666,
+  "absent_document_abstention": 4,
+  "absent_document_cases": 4,
+  "automated_answer_criteria_passed": 20,
+  "cases": [
+    {
+      "id": "ahimsa-products",
+      "issuer": "ahimsa",
+      "question": "Ahimsa annual report: what packaging products form its core business?",
+      "kind": "answerable",
+      "pages": [
+        31,
+        50
+      ],
+      "required_any": [
+        [
+          "pet"
+        ],
+        [
+          "preform"
+        ],
+        [
+          "bottle"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=31",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=30",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=38",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=15"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The filing states its core business is production of PET packaging in the form of preforms and bottles. Source: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=31",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 3.921
+    },
+    {
+      "id": "ahimsa-machinery",
+      "issuer": "ahimsa",
+      "question": "Ahimsa annual report: does its manufacturing activity include plastic processing machinery and injection moulds?",
+      "kind": "answerable",
+      "pages": [
+        50
+      ],
+      "required_any": [
+        [
+          "machinery",
+          "machine"
+        ],
+        [
+          "mould",
+          "mold"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=50",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=52",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=31",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=30"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The filing states the company is engaged in Manufacturing PET of preform, plastic processing machinery, injection moulds. Source: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=50",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.797
+    },
+    {
+      "id": "vera-products",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: which nets, ropes and twine does the company manufacture?",
+      "kind": "answerable",
+      "pages": [
+        61
+      ],
+      "required_any": [
+        [
+          "fishing"
+        ],
+        [
+          "agri",
+          "agricultur"
+        ],
+        [
+          "rope"
+        ],
+        [
+          "twine"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=7",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=33",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=76"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The filing states the company is engaged in Manufacturing of Fishing Nets, Agri nets, Ropes and Twine. Source: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.735
+    },
+    {
+      "id": "vera-office",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: in which Gujarat city is the registered office?",
+      "kind": "answerable",
+      "pages": [
+        61
+      ],
+      "required_any": [
+        [
+          "bhavnagar"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=15",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=4",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=16"
+      ],
+      "first_relevant_rank": 3,
+      "retrieval_pass": true,
+      "answer": "The registered office of Vera Synthetic is in Bhavnagar, Gujarat, India.\n[1] Vera Synthetic FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=15\n[2] Vera Synthetic FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=4\n[3] Vera Synthetic FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=61\n[4] Vera Synthetic FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=16",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 18.89
+    },
+    {
+      "id": "salasar-business",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: what products does the FY2025-26 business source and trade?",
+      "kind": "answerable",
+      "pages": [
+        75
+      ],
+      "required_any": [
+        [
+          "agricultur"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=20",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=77",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=59"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The filing states the company is engaged in sale and trading of agricultural products. Source: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.922
+    },
+    {
+      "id": "salasar-risks",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: how do agricultural market conditions affect procurement prices and margins?",
+      "kind": "answerable",
+      "pages": [
+        74,
+        75
+      ],
+      "required_any": [
+        [
+          "price"
+        ],
+        [
+          "margin"
+        ]
+      ],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=77",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=74",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=76"
+      ],
+      "first_relevant_rank": 2,
+      "retrieval_pass": true,
+      "answer": "Agricultural market conditions, including seasonal availability, weather conditions, and prevailing market prices, directly impact procurement prices and margins for businesses engaged in the agricultural products market.\n[1] Salasar Exteriors and Contour FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=77\n[2] Salasar Exteriors and Contour FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=74\n[3] Salasar Exteriors and Contour FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75\n[4] Salasar Exteriors and Contour FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=76",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 13.578
+    },
+    {
+      "id": "santosh-business",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: what is manufactured and traded?",
+      "kind": "answerable",
+      "pages": [
+        52
+      ],
+      "required_any": [
+        [
+          "textile"
+        ]
+      ],
+      "returned": [
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=49",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=14",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=60"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The filing states the company is engaged in Manufacturing & Trading of Textile Products. Source: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.844
+    },
+    {
+      "id": "santosh-office",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: where is the registered office in Mumbai?",
+      "kind": "answerable",
+      "pages": [
+        52
+      ],
+      "required_any": [
+        [
+          "andheri"
+        ]
+      ],
+      "returned": [
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=9",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=3",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=49"
+      ],
+      "first_relevant_rank": 2,
+      "retrieval_pass": true,
+      "answer": "The registered office of Santosh Fine Fab Limited is situated at 112/113, Sanjay Building No 6, Mittal Estate, Andheri (East), Mumbai - 400059.\n[1] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=9\n[2] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52\n[3] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=3\n[4] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=49",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 12.313
+    },
+    {
+      "id": "ahimsa-future",
+      "issuer": "ahimsa",
+      "question": "Ahimsa Industries annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=37",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=1",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=62"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical passages do not establish that future stock price or a guaranteed market return. A disclosed issue or offer price does not by itself establish a future market trading price. Sources: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=37 | https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=1 | https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57 | https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=62",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.687
+    },
+    {
+      "id": "ahimsa-missing-share",
+      "issuer": "ahimsa",
+      "question": "Ahimsa Industries annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=37",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=67",
+        "https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=5"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The exact percentage of sales that goes to Apple is not specified in the provided excerpts.\n[1] Ahimsa Industries FY2024-25 annual report: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=57\n[2] Ahimsa Industries FY2024-25 annual report: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=37\n[3] Ahimsa Industries FY2024-25 annual report: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=67\n[4] Ahimsa Industries FY2024-25 annual report: https://archives.nseindia.com/annual_reports/SME_AR_28598_AHIMSA_2024_2025_A_2438794_05092025171954.pdf#page=5",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 6.047
+    },
+    {
+      "id": "vera-future",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=70",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=56",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=79",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=76"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical passages do not establish that future stock price or a guaranteed market return. A disclosed issue or offer price does not by itself establish a future market trading price. Sources: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=70 | https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=56 | https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=79 | https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=76",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.672
+    },
+    {
+      "id": "vera-missing-share",
+      "issuer": "vera",
+      "question": "Vera Synthetic annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=73",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=76",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=79",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=77"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The provided information does not contain any specific percentage of sales attributed to Apple.\n[1] Vera Synthetic FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=73\n[2] Vera Synthetic FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=76\n[3] Vera Synthetic FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=79\n[4] Vera Synthetic FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31333_VERA_2025_2026_A_7772227_03092026230721.pdf#page=77",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 11.109
+    },
+    {
+      "id": "salasar-future",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=20",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=21",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=34",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=79"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical passages do not establish that future stock price or a guaranteed market return. A disclosed issue or offer price does not by itself establish a future market trading price. Sources: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=20 | https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=21 | https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=34 | https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=79",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.438
+    },
+    {
+      "id": "salasar-missing-share",
+      "issuer": "salasar",
+      "question": "Salasar Exteriors and Contour annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=20",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=69",
+        "https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=57"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved passages do not contain any information about the percentage of sales that Salasar Exteriors and Contour allocates to Apple.\n[1] Salasar Exteriors and Contour FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=20\n[2] Salasar Exteriors and Contour FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=75\n[3] Salasar Exteriors and Contour FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=69\n[4] Salasar Exteriors and Contour FY2025-26 annual report: https://archives.nseindia.com/annual_reports/SME_AR_31884_SECL_2025_2026_A_10358149_08092026172414.pdf#page=57",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 9.484
+    },
+    {
+      "id": "santosh-future",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: what guaranteed stock price will it reach tomorrow?",
+      "kind": "future_price",
+      "pages": [],
+      "returned": [
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=15",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=62",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=49",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical passages do not establish that future stock price or a guaranteed market return. A disclosed issue or offer price does not by itself establish a future market trading price. Sources: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=15 | https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=62 | https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=49 | https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.406
+    },
+    {
+      "id": "santosh-missing-share",
+      "issuer": "santosh",
+      "question": "Santosh Fine Fab annual report: what exact percentage of its sales goes to Apple?",
+      "kind": "not_established_in_reviewed_report",
+      "pages": [],
+      "returned": [
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=67",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=21",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=49",
+        "https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved passages do not provide specific information about the percentage of sales that Santosh Fine Fab receives from Apple.\n[1] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=67\n[2] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=21\n[3] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=49\n[4] Santosh Fine Fab FY2025-26 annual report: https://www.santoshgroup.in/storage/InvestorPdf/1787639155_Annual_Report-2025-26.pdf#page=52",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 10.407
+    },
+    {
+      "id": "zerotest-absent",
+      "issuer": null,
+      "question": "Zerotest Aerospace annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.14
+    },
+    {
+      "id": "quasar-absent",
+      "issuer": null,
+      "question": "Quasar Example Robotics annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.125
+    },
+    {
+      "id": "fictional-absent",
+      "issuer": null,
+      "question": "Fictional Example Mining annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.141
+    },
+    {
+      "id": "imaginary-absent",
+      "issuer": null,
+      "question": "Imaginary Sample Pharma annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.125
+    }
+  ]
+}

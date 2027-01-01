@@ -1,0 +1,100 @@
+{
+  "method": "Ordinary public HTTPS with certificate validation; no restriction bypass. Access is not proof of business or redistribution rights.",
+  "checks": [
+    {
+      "id": "aceedu",
+      "url": "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf",
+      "http_status": 200,
+      "final_url": "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf",
+      "sha256": "63fa3be353ad09cc159da645ce3fa1d7cd84c92a16bcc8708846636f3442fba4",
+      "pages": 110,
+      "native_blank_pages": []
+    },
+    {
+      "id": "pppl-home",
+      "url": "https://www.ppplonline.com/",
+      "error_type": "ReadTimeout"
+    },
+    {
+      "id": "pithampur-home",
+      "url": "https://ppplonline.com/",
+      "error_type": "SSLError"
+    },
+    {
+      "id": "atma-home",
+      "url": "https://www.atmaindustries.com/",
+      "http_status": 200,
+      "final_url": "https://www.atmaindustries.com/",
+      "sha256": "6209af0ed55355226dc1414f6105ec16192e71e540831bd68c16dcdd7eb21968",
+      "links": [
+        {
+          "label": "Investors",
+          "url": "https://www.atmaindustries.com/investors.html"
+        }
+      ]
+    },
+    {
+      "id": "globaldatafeeds",
+      "url": "https://globaldatafeeds.in/",
+      "http_status": 403,
+      "final_url": "https://globaldatafeeds.in/"
+    },
+    {
+      "id": "icharts",
+      "url": "https://www.icharts.in/",
+      "http_status": 200,
+      "final_url": "https://www.icharts.in/",
+      "sha256": "8e3d9cac4b625f63a77fb09f129a4d229246f7799501e746e6aadd7116efa9aa",
+      "links": []
+    },
+    {
+      "id": "atma-annual",
+      "url": "https://www.atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf",
+      "http_status": 200,
+      "sha256": "e38cd219b5edef9f6acf3bd775a6e395427747c17fe3bfc90c6f9c589fc8a5f9",
+      "pages": 92,
+      "prior_exposure": "same PDF hash as phase5; www variant is not a new document"
+    },
+    {
+      "id": "atma-results",
+      "url": "https://www.atmaindustries.com/FINENCIAL-RESULT/Financials-30092026-final.pdf",
+      "http_status": 200,
+      "sha256": "ed122014f61924b2366170cc2e4bd406d520817cd7a37fef20c0a295475fa584",
+      "pages": 6,
+      "native_blank_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "bentley",
+      "url": "https://bentleycommercialent.in/wp-content/uploads/investor/Annual%20Reports/Annual-report-2026.pdf",
+      "http_status": 200,
+      "sha256": "12b66bccff3d6673fa87bb6cfac67becd56e4e98a4e97a2e7332419e82f23664",
+      "pages": 106,
+      "native_blank_pages": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "review_status": "Physical57 exact ISIN binds issuer; native policy/investment text insufficient for sector promotion. Scanned accounts not automatically admitted."
+    }
+  ]
+}

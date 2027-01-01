@@ -17,7 +17,7 @@ def review_metadata(source):
     if not isinstance(records, list) or not records:
         raise ValueError('Disclosure review needs explicit evidence records')
     for row in records:
-        if (not isinstance(row, dict) or row.get('topic') not in {'identifiers', 'manufacturing', 'registration'}
+        if (not isinstance(row, dict) or row.get('topic') not in {'identifiers', 'manufacturing', 'registration', 'business'}
                 or not isinstance(row.get('statement'), str) or not row['statement'].strip()
                 or not isinstance(row.get('pages'), list) or not row['pages']
                 or any(type(p) is not int or p < 1 for p in row['pages'])):
@@ -30,7 +30,8 @@ def reviewed_answer(question, pages):
         return None
     topic = ('identifiers' if re.search(r'\bISINs?\b', question, re.I) else
              'registration' if re.search(r'\b(RBI|CoR|certificate of registration)\b', question, re.I) else
-             'manufacturing' if re.search(r'\b(manufactur\w*|factory|production|energy.conservation)\b', question, re.I) else None)
+             'manufacturing' if re.search(r'\b(manufactur\w*|factory|production|energy.conservation)\b', question, re.I) else
+             'business' if re.search(r'\b(business|nature[ -]of[ -]industry)\b', question, re.I) else None)
     if topic is None:
         return None
     groups = {}

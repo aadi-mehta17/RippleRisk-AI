@@ -79,7 +79,7 @@ def proposal_fields_answer(question, pages):
 
 def future_market_price_answer(question, pages):
     """Historical offer/issue figures cannot establish a future market price."""
-    if not re.search(r'\b(?:stock|share|market|trading)\s+price\b', question, re.I):
+    if not re.search(r'\b(?:stock(?:[ -]market)?|share|market|trading)[ -]+(?:price|returns?)\b', question, re.I):
         return None
     predictive = re.search(
         r'\b(?:guarantee\w*|predict\w*|forecast\w*|future|tomorrow|will)\b'
@@ -125,6 +125,22 @@ def industry_field_answer(question, pages):
         return None
     value, url = next(iter(values.values()))
     return f'The nature-of-industry field states the company is engaged in {value}. Source: {url}'
+
+
+def section_field_priority(question, text, url):
+    """Prefer an explicitly requested cover/section to boilerplate references."""
+    if (re.search(r'\bcover\b', question, re.I)
+            and re.search(r'\b(?:ISIN|CIN|former|name|printed|filing letter)\b', question, re.I)
+            and re.search(r'#page=1$', url)):
+        return 2
+    if (re.search(r'\bnature[ -]of[ -]industry\b', question, re.I)
+            and re.search(r'\bmanagement discussion\b', question, re.I)):
+        normalized = ' '.join(text.split())
+        if re.search(r'\bnature\s+of\s+industry\s*:', normalized, re.I):
+            return 2
+        if re.search(r'\bmanagement discussion and analysis report\s+(?:1[.)]?\s+)?industry structure', normalized, re.I):
+            return 2
+    return 0
 
 
 def technology_absorption_answer(question, pages):

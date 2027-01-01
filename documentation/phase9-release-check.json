@@ -1,0 +1,71 @@
+{
+  "backend_tests": {
+    "passed": 229,
+    "seconds": 511.475,
+    "result": "OK"
+  },
+  "frontend_tests": {
+    "passed": 21,
+    "source": "Previous unchanged frontend CI run53087429174; new CI checked separately after push.",
+    "frontend_source_changed": false
+  },
+  "coverage": {
+    "promoted_isin": null,
+    "active": 5743,
+    "classified": 5731,
+    "unclassified": 12,
+    "provisional": 159,
+    "missing_histories": 77,
+    "active_issuer_reviews": 74,
+    "total_issuer_review_rows": 75,
+    "atma": "Retain unclassified. Already reviewed in phase5; full report physical86 conflicts with physical23/65. Candidate local promotion withdrawn before commit/public rollout. No new issuer classification claimed.",
+    "ace_edutrend": "Retain provisional. First review this batch finds conflicting IT versus education descriptions on physical27/68.",
+    "price_file_unchanged_by_review": true,
+    "identity_and_trade_fields_unchanged": true
+  },
+  "new_rag": {
+    "compromised_initial_automated": 1,
+    "initial_connection_failures": 6,
+    "service_available_raw_retry_automated": 6,
+    "regression_automated": 8,
+    "cases": 8,
+    "assistant_review_adequate": 8,
+    "positive_page_hit_at_4": 6,
+    "positive_cases": 6,
+    "production_passages": 5764,
+    "public_pdfs": 18,
+    "scorer_redefined": false,
+    "exposure_note": "Atma annual report seen in phase5, new questions only; ACE annual report newly reviewed. See checks/phase9-cohort-notes.md."
+  },
+  "known_rag": {
+    "automated_criteria_passed": 20,
+    "cases": 20,
+    "positive_page_hit_at_4": 8,
+    "absent_reports_rejected": 4
+  },
+  "ocr": {
+    "new_filing_pages": 3,
+    "bundled_first_pass": 0,
+    "english_first_pass": 2,
+    "reviewed_known_candidates": 3,
+    "automatic_admission": false
+  },
+  "recall_transfer": {
+    "manufacturer": "Suzuki Motorcycle",
+    "events": 2,
+    "rows_per_alignment": 38,
+    "active_or_frozen_model_changed": false,
+    "conclusion": "Winner depends on timing; each alignment has one event favoring each model. No promotion."
+  },
+  "owner_dependencies": [
+    "Provider/exchange agreement for free public live prices, including applicable use category; no new credential needed before eligibility",
+    "Deferred stable hosting and physical-device checks",
+    "Actual future observed sessions for prospective scoring"
+  ],
+  "limits": [
+    "Scope correction and original operational failures retained",
+    "Source-reviewed interventions are supervised, not untouched accuracy",
+    "No sector promoted; broader coverage remains incomplete",
+    "New source and corpus are public-only; no private accounts or credentials exported"
+  ]
+}

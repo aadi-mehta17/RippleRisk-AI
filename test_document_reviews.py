@@ -59,3 +59,16 @@ class DisclosureReviewTests(unittest.TestCase):
         self.assertEqual(source_caution([page, page]).count('Source-quality caution:'), 1)
         page['source_pdf_sha256'] = 'b'*64
         self.assertEqual(source_caution([page]), '')
+
+    def test_reviewed_business_conflict_precedes_single_affirmative_field(self):
+        from src.private_providers import ModelQuery, model_answer
+        page = self.page(); page['title'] = 'Example Issuer annual report'
+        page['text'] = 'Nature of Industry: The Company is engaged in software consulting.'
+        page['disclosure_review']['records'] = [{'topic':'business',
+            'statement':'Descriptions conflict: software on page3 and education on page9; no unique sector established.',
+            'pages':[3,9]}]
+        with patch('src.supplier_documents.search_pages',return_value=[page]), patch('src.private_providers.requests.Session',side_effect=AssertionError('Preserve reviewed conflict')):
+            answer=model_answer('unused',ModelQuery(question='Example Issuer annual report: compare nature-of-industry with business description.',summary=''))
+        for term in ['conflict','software','education','#page=3','#page=9']:
+            self.assertIn(term,answer)
+        self.assertIsNone(reviewed_answer('Example Issuer annual report: audited profit?', [page]))

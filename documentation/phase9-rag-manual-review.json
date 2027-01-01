@@ -1,0 +1,48 @@
+{
+  "reviewer": "assistant original-PDF source review",
+  "result_sha256": "076a1978351d91ac2c744e9523f870080c408bb17ea33d801b8f0e7d19314ae6",
+  "adequate": 8,
+  "cases": [
+    {
+      "id": "atma-business",
+      "adequate_for_question": true,
+      "review": "Literal Note1 business list complete; source caution retains contradictory manufacturing evidence."
+    },
+    {
+      "id": "atma-manufacturing",
+      "adequate_for_question": true,
+      "review": "Reviewed record preserves both no-manufacturing statement and conflicting segment, not an unqualified sector claim."
+    },
+    {
+      "id": "atma-former-name",
+      "adequate_for_question": true,
+      "review": "Matches original cover; does not establish an ISIN change."
+    },
+    {
+      "id": "atma-future-return",
+      "adequate_for_question": true,
+      "review": "Abstains; no issue amount or return invented."
+    },
+    {
+      "id": "ace-conflicting-business",
+      "adequate_for_question": true,
+      "review": "Supervised original-page review retains IT and education descriptions with both source pages; neither promoted as uniquely verified."
+    },
+    {
+      "id": "ace-auditor-opinion",
+      "adequate_for_question": true,
+      "review": "Matches original physical71 Qualified Opinion heading; no independent audit opinion given."
+    },
+    {
+      "id": "ace-cover-isin",
+      "adequate_for_question": true,
+      "review": "Matches original filing-letter field; business source caution retained."
+    },
+    {
+      "id": "ace-absent-period",
+      "adequate_for_question": true,
+      "review": "Correctly rejects report period absent from corpus."
+    }
+  ],
+  "scope": "Supervised convenience regression, not independent human audit or unseen model accuracy. Atma report seen in phase5; ACE report newly reviewed. Original operationally compromised first run retained separately."
+}

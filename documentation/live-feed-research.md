@@ -126,3 +126,19 @@ The Windows sign-in starter and public maintenance already run independently
 of a live-feed licence. Neither faster polling nor a laptop staying on converts
 saved exchange closes into true-live quotes. No unused provider adapter was
 added before the provider, transport and permitted scope are known.
+
+### Continued search — 1 January 2027
+
+[Global Datafeeds' trial page](https://globaldatafeeds.in/take-a-free-trial-of-our-products/)
+advertises an activation-based trial and links separately to an API trial.
+It does not establish an indefinitely free public-display arrangement. An
+ordinary direct request to its homepage returned HTTP 403; that response was
+recorded without bypassing access restrictions.
+
+[iCharts' broker integration page](https://www.icharts.in/opt/Brokers.php)
+advertises zero API charges and subscriptions conditional on referral-account
+trading thresholds. Those conditions do not establish a free redistribution
+licence for RippleRisk, and executing trades to qualify would not satisfy this
+project's requested zero-cost, read-only arrangement. Neither candidate was
+connected, registered for a trial or contacted. No new qualifying feed was
+verified in this continuation.

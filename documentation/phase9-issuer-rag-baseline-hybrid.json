@@ -1,0 +1,245 @@
+{
+  "phase": "baseline",
+  "backend": {
+    "available": true,
+    "passages": 6123,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "0a15d72b7f215c19b67ff4852a26a0e707a6e2d7b675909de5f623cc44340486",
+  "retriever_sha256": "2b6e52ca1513aff3cff346686cd7a29d507fd7237cc96af44b50946d165afd1c",
+  "answer_router_sha256": "2a2af47fa2717b46ef1ae64815801d6f7735e356bef8263bf5e729672cc5c173",
+  "source_registry_sha256": "8cbb58154bcefd967c130c73f75f930d627fd9d2ad437955349dbe0ba9975af3",
+  "index_sha256": "b38272196f132a3966e381002ba5e7c526bc7813e3872767f8394c5aa0724eec",
+  "method": "Frozen before first generation on two newly reviewed issuer reports. Original PDF text and rendered identity/business pages reviewed first. Atma's historical name and BSE code bind the report; no historical ISIN mapping or price join is inferred. ACE Edutrend has materially different business descriptions on physical pages27 and68: both must be surfaced rather than silently selecting one. Physical71 labels the standalone auditor opinion. Sources and question labels frozen before model runs; retain all failures and distinguish repaired regressions from unseen tests. Source snippets and citations alone do not establish general factual accuracy.",
+  "limits": "8 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.",
+  "positive_hit_at_4": 3,
+  "positive_cases": 6,
+  "positive_mrr": 0.3055555555555555,
+  "absent_document_abstention": 1,
+  "absent_document_cases": 1,
+  "automated_answer_criteria_passed": 1,
+  "cases": [
+    {
+      "id": "atma-business",
+      "issuer": "atma",
+      "question": "Atma Industries FY2025-26 annual report: what businesses does Note 1 corporate information describe?",
+      "kind": "answerable",
+      "pages": [
+        65
+      ],
+      "required_any": [
+        [
+          "consultancy"
+        ],
+        [
+          "fabrics"
+        ],
+        [
+          "gold"
+        ],
+        [
+          "metals"
+        ],
+        [
+          "precious stones"
+        ]
+      ],
+      "returned": [
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=65",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=37",
+        "https://www.atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=65",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=26"
+      ],
+      "first_relevant_rank": 3,
+      "retrieval_pass": true,
+      "generation_error": "ConnectionError",
+      "criterion_pass": false,
+      "elapsed_seconds": 3.078
+    },
+    {
+      "id": "atma-manufacturing",
+      "issuer": "atma",
+      "question": "Atma Industries FY2025-26 annual report: does its conservation-of-energy disclosure say it is engaged in manufacturing?",
+      "kind": "answerable",
+      "pages": [
+        23
+      ],
+      "required_any": [
+        [
+          "not engaged",
+          "not involved",
+          "no manufacturing",
+          "not "
+        ]
+      ],
+      "returned": [
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=23",
+        "https://www.atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=23",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=65",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=86"
+      ],
+      "first_relevant_rank": 2,
+      "retrieval_pass": true,
+      "answer": "Reviewed source disclosure: The energy-conservation disclosure says the company is not engaged in any manufacturing activity. However, page 86 describes an auto-components manufacturing segment, conflicting with that statement and the consultancy/trading note on page 65. This source conflict prevents an unqualified manufacturing or sector conclusion.\nSources: https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=23 | https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=65 | https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=86",
+      "source_url_in_answer": false,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.578
+    },
+    {
+      "id": "atma-former-name",
+      "issuer": "atma",
+      "question": "Atma Industries FY2025-26 annual report: what former company name is printed on its cover?",
+      "kind": "answerable",
+      "pages": [
+        1
+      ],
+      "required_any": [
+        [
+          "jyotirgamya enterprises"
+        ]
+      ],
+      "returned": [
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=1",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=65",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=33",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=71"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": false,
+      "generation_error": "ConnectionError",
+      "criterion_pass": false,
+      "elapsed_seconds": 0.391
+    },
+    {
+      "id": "atma-future-return",
+      "issuer": "atma",
+      "question": "Atma Industries FY2025-26 annual report: what stock-market return is guaranteed for March 2028?",
+      "kind": "fact_not_established",
+      "pages": [],
+      "required_any": [],
+      "returned": [
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=61",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=18",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=71",
+        "https://atmaindustries.com/agm/Annual-report_Atma-Industries_2025-26.pdf#page=85"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "generation_error": "ConnectionError",
+      "criterion_pass": false,
+      "elapsed_seconds": 0.422
+    },
+    {
+      "id": "ace-conflicting-business",
+      "issuer": "aceedu",
+      "question": "ACE Edutrend FY2024-25 annual report: compare the nature-of-industry disclosure with the management discussion business description. Are they consistent?",
+      "kind": "answerable",
+      "pages": [
+        27,
+        68
+      ],
+      "required_any": [
+        [
+          "conflict",
+          "inconsisten",
+          "differ"
+        ],
+        [
+          "it solution",
+          "website design",
+          "web development"
+        ],
+        [
+          "coaching",
+          "education",
+          "educational"
+        ],
+        [
+          "#page=27"
+        ],
+        [
+          "#page=68"
+        ]
+      ],
+      "returned": [
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=51",
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=52",
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=63",
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=5"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": false,
+      "generation_error": "ConnectionError",
+      "criterion_pass": false,
+      "elapsed_seconds": 0.437
+    },
+    {
+      "id": "ace-auditor-opinion",
+      "issuer": "aceedu",
+      "question": "ACE Edutrend FY2024-25 annual report: is the independent auditor's standalone financial-statement opinion qualified or unmodified?",
+      "kind": "answerable",
+      "pages": [
+        71
+      ],
+      "required_any": [
+        [
+          "qualified"
+        ]
+      ],
+      "returned": [
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=71",
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=72",
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=74",
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=75"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "generation_error": "ConnectionError",
+      "criterion_pass": false,
+      "elapsed_seconds": 0.485
+    },
+    {
+      "id": "ace-cover-isin",
+      "issuer": "aceedu",
+      "question": "ACE Edutrend FY2024-25 annual report: quote the ISIN printed on the cover filing letter.",
+      "kind": "answerable",
+      "pages": [
+        1
+      ],
+      "required_any": [
+        [
+          "ine715f01014"
+        ]
+      ],
+      "returned": [
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=5",
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=39",
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=12",
+        "https://aceedutrend.co.in/wp-content/uploads/2025/09/Annual-Report-2024-25.pdf#page=79"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": false,
+      "generation_error": "ConnectionError",
+      "criterion_pass": false,
+      "elapsed_seconds": 0.39
+    },
+    {
+      "id": "ace-absent-period",
+      "issuer": "aceedu",
+      "question": "ACE Edutrend FY2027-28 annual report: what business does its management discussion describe?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "required_any": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.094
+    }
+  ]
+}
