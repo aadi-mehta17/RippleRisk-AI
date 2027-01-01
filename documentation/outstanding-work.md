@@ -5,6 +5,31 @@ source code is not the same as that feature being configured, working on the
 public copy, or validated on unseen data. Earlier blanket completion statements
 were too broad. Future status summaries must check each of those separately.
 
+## Current checkpoint — 1 January 2027
+
+The detailed table below retains earlier audit evidence; its dated counts are
+historical, not the latest coverage totals. The latest completed release is
+documented in [phase-eight validation](phase8-validation.md). It records 5,743
+active listings, 5,731 classified, 12 unclassified, 159 provisional labels and
+77 missing histories, with 5,421 RAG passages across 17 public PDFs. Broader
+coverage, independent OCR/RAG tests, relationship evidence and predictive
+validation remain research work. No general accuracy or model superiority is
+claimed, and future observed trading sessions cannot be supplied in advance.
+
+The [expanded live-feed investigation](live-feed-research.md) adds TrueData,
+QuantXpress, current FYERS terms, NSE usage policy and the SEBI May 2026
+educational-data circular. No qualifying free public true-live NSE/BSE feed has
+been established. Provider/exchange permission for the actual use, including
+the educational/research scope, remains a prerequisite. The prepared
+[inquiry draft](live-feed-provider-inquiry.md) has not been sent. No broker key
+is needed from the owner before that eligibility is established.
+
+Google and email setup are already complete for the current public origin;
+this investigation does not require repeating those steps. Frontend design
+remains deferred. Stable hosting and physical-device checks remain separate
+owner/service dependencies. A research documentation update does not complete
+the outstanding live-feed integration or the continuing validation work.
+
 ## Price feed decision
 
 The owner requires **true live NSE/BSE quotes**, not a delayed or end-of-day
