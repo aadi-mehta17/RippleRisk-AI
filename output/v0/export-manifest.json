@@ -1,0 +1,20 @@
+{
+  "source_commit": "2f0faaac9f2da80c9507717bb97bc38993c5e238",
+  "frontend_files": 74,
+  "api_paths": 54,
+  "api_operations": 61,
+  "openapi_version": "3.1.0",
+  "archive_integrity": "passed",
+  "registered_route_coverage": "passed",
+  "private_state_included": false,
+  "files": {
+    "RippleRisk-Clean-Frontend.zip": {
+      "bytes": 18908276,
+      "sha256": "d3b2f7df50252a59507061b0ce90a53e1b349ed09a0b991b0728ef0f5db61897"
+    },
+    "RippleRisk-Backend-OpenAPI.json": {
+      "bytes": 68763,
+      "sha256": "5c75a41c36978d01910b1641b789d525be2a45cfa1464d46443acb95e8436dba"
+    }
+  }
+}

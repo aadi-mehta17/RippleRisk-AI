@@ -90,9 +90,10 @@ def search_pages(question, limit=4):
         eligible = [i for i in eligible if period in pages[i]["title"].replace("–", "-")]
     if not eligible:
         return []
-    from .document_facts import business_answer
-    declaration = business_answer(question, [pages[i] for i in eligible])
-    declared = {i for i in eligible if declaration and business_answer(question, [pages[i]]) == declaration}
+    from .document_facts import business_answer, business_retrieval_question
+    business_question = business_retrieval_question(question)
+    declaration = business_answer(business_question, [pages[i] for i in eligible])
+    declared = {i for i in eligible if declaration and business_answer(business_question, [pages[i]]) == declaration}
     note = re.search(r'\bnote\s+(\d+(?:\.\d+)+)\b', question, re.I)
     note_pages = set()
     if note and titles is not None:

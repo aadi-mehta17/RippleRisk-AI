@@ -1,0 +1,44 @@
+{
+  "method": "Assistant source-reviewed spelling and omitted-heading repairs applied to the preserved first-pass English candidates. Raw PDFs, first-run scores and recognizer confidence remain unchanged. Missing line insertion binds the original PDF hash, physical page and two adjacent accepted lines. No new recognition run or automatic language-based correction.",
+  "pdf_sha256": "68d62fa848973267ba609c2b44a745f9604bea9006deed1da995e54ef8c391ba",
+  "reviewed_pages": [
+    11,
+    13
+  ],
+  "source_reviewed_repairs": 2,
+  "known_page_candidates_passing": 3,
+  "known_page_candidates_total": 3,
+  "review_required": true,
+  "ocr_pages_admitted_to_search": false,
+  "checks": [
+    {
+      "page": 11,
+      "label_checks": {
+        "statement of assets and liabilities": true,
+        "amount in lakhs": true,
+        "2,288.38": true,
+        "1,617.29": true,
+        "1,844.39": true
+      }
+    },
+    {
+      "page": 13,
+      "label_checks": {
+        "unmodified opinion": true,
+        "consolidated financial results": true,
+        "unaudited separate financial": true,
+        "joint ventures": true
+      }
+    },
+    {
+      "page": 20,
+      "label_checks": {
+        "statement of consolidated assets and liabilities": true,
+        "23.22": true,
+        "27.85": true,
+        "1,647.51": true
+      }
+    }
+  ],
+  "limits": "Supervised source review on known pages, not unseen OCR or table-cell alignment accuracy. Page20 already passed the first English run. No financial values admitted."
+}

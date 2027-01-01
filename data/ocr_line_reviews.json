@@ -8,5 +8,27 @@
     "source": "https://bhavikenterprises.com/wp-content/uploads/2026/08/BEL_ANNUAL-REPORT_FY-2025-26.pdf#page=2",
     "reviewed_at": "2026-12-30T16:00:44.123916+00:00",
     "reason": "Original issuer contents page visually read: SOCIAL ACTIVITY points to printed page 09. Numeric-only upright crop independently reads 09; raw engine read 60. This is an explicit source-reviewed correction, not an automatic digit rewrite or unseen OCR success."
+  },
+  {
+    "pdf_sha256": "68d62fa848973267ba609c2b44a745f9604bea9006deed1da995e54ef8c391ba",
+    "reviewed_at": "2027-01-01T03:47:28.891637+00:00",
+    "page": 11,
+    "original": "Statement of Assets and Liabilitles for the year ended 31.03.2026",
+    "replacement": "Statement of Assets and Liabilities for the year ended 31.03.2026",
+    "preceding_line": "Part-2",
+    "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=11",
+    "reason": "Assistant visually reviewed the original assets/liabilities heading. English OCR reads Liabilitles; source prints Liabilities. One source-bound spelling correction; raw output and confidence retained. Not an unseen recognition success."
+  },
+  {
+    "pdf_sha256": "68d62fa848973267ba609c2b44a745f9604bea9006deed1da995e54ef8c391ba",
+    "reviewed_at": "2027-01-01T03:47:28.891637+00:00",
+    "page": 13,
+    "action": "insert_missing_line",
+    "original": "",
+    "replacement": "Independent Auditor's Report (Unmodified Opinion) on Consolidated Audited Half Yearly",
+    "preceding_line": "Phone:26406452M.:9825044362*E-mail:jdeliwala@gmail.com",
+    "following_line": "and year to date Financial Results of the Company Pursuant to the Regulation 33 of the",
+    "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=13",
+    "reason": "Assistant visually read the missing first heading line in the original scanned audit opinion. One low-confidence line was omitted by English OCR. This explicit source-bound insertion uses unique adjacent accepted lines; it has no model confidence and does not auto-admit OCR to search."
   }
 ]

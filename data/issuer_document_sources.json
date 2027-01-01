@@ -237,5 +237,19 @@
     "url": "https://www.cityonlines.com/wp-content/uploads/2026/09/CityOnlines_AnnualReport_FY2025-26.pdf",
     "pdf_sha256": "44c0adf12a1fb83ee70479769a66405dec38e2d5caf213454e0e402aa93d0401",
     "reviewed_business_page": 87
+  },
+  {
+    "id": "deshrakshak",
+    "issuer": "Desh Rakshak Aushdhalaya",
+    "aliases": [
+      "Desh Rakshak Aushdhalaya",
+      "Desh Rakshak Aushadhalaya",
+      "Desh Rakshak"
+    ],
+    "title": "Desh Rakshak Aushdhalaya FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf",
+    "pdf_sha256": "77c0f3fadf15b310a6470b7c8b649de2b224ee063ae49c40542ff918c3b6d687",
+    "reviewed_business_page": 33
   }
 ]

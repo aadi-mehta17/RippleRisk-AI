@@ -1,0 +1,326 @@
+{
+  "protocol": "Three original image-only pages, visually labelled before first OCR execution on these pages: physical11 assets/liabilities,13 consolidated audit opinion and20 consolidated assets/liabilities. The Shaival filing and its other pages were seen in phase6, so this is a new-page transfer within a previously seen issuer/PDF, not unseen-issuer accuracy. Literal lower-case phrases with whitespace normalized and commas ignored. Preserve first failures, numeric/spacing retry provenance and both recognizer outputs. Repeated amounts on standalone/consolidated pages are correlated, not independent accuracy observations. Checks do not validate table-cell alignment, signs or financial meaning. No OCR values enter RAG or financial features.",
+  "recognizer_sha256": "ef7abd8bd3629ae57ea2c28b425c1bd258a871b93fd2fe7c433946ade9b5d9ea",
+  "stage": "Frozen first pass on the declared cohort; see protocol for prior issuer/page exposure",
+  "protocol_sha256": "9c036848b097770a5cdecb0a6df56bfc36713d03641d72eac3bd83d4e2781c85",
+  "first_english_run": "documentation/natural-scan-english-first-pass.json",
+  "historical_baseline": "documentation/natural-scan-baseline.json (0/2, preserved)",
+  "cases": [
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=11",
+      "page": 11,
+      "cohort": "new pages from previously seen Shaival filing",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "statement of assets and liabilities": false,
+        "amount in lakhs": false,
+        "2,288.38": true,
+        "1,617.29": true,
+        "1,844.39": true
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": [
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=11",
+      "page": 11,
+      "cohort": "new pages from previously seen Shaival filing",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "statement of assets and liabilities": false,
+        "amount in lakhs": true,
+        "2,288.38": true,
+        "1,617.29": true,
+        "1,844.39": true
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "(a)Share capital",
+          "original_confidence": 0.9285940639674664,
+          "retry_text": "(a) Share capital",
+          "candidates": [
+            {
+              "text": "(a) Share capital",
+              "confidence": 0.945561408996582,
+              "crop": [
+                133,
+                288,
+                247,
+                309
+              ]
+            },
+            {
+              "text": "(a) Share capital",
+              "confidence": 0.9828693410929512,
+              "crop": [
+                129,
+                284,
+                251,
+                313
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "-Inventories",
+          "original_confidence": 0.9487396428982416,
+          "retry_text": "- Inventories",
+          "candidates": [
+            {
+              "text": "- Inventories",
+              "confidence": 0.9752440911072952,
+              "crop": [
+                136,
+                1044,
+                225,
+                1065
+              ]
+            },
+            {
+              "text": "- Inventories",
+              "confidence": 0.9626887394831731,
+              "crop": [
+                132,
+                1040,
+                229,
+                1069
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": [
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=13",
+      "page": 13,
+      "cohort": "new pages from previously seen Shaival filing",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "unmodified opinion": false,
+        "consolidated financial results": false,
+        "unaudited separate financial": true,
+        "joint ventures": false
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=13",
+      "page": 13,
+      "cohort": "new pages from previously seen Shaival filing",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "unmodified opinion": false,
+        "consolidated financial results": true,
+        "unaudited separate financial": true,
+        "joint ventures": true
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "TO THE BOARD OFDIRECTORS OF",
+          "original_confidence": 0.932163088409989,
+          "retry_text": "TO THE BOARD OF DIRECTORS OF",
+          "candidates": [
+            {
+              "text": "TO THE BOARD OF DIRECTORS OF",
+              "confidence": 0.9213993357760566,
+              "crop": [
+                151,
+                441,
+                513,
+                465
+              ]
+            },
+            {
+              "text": "TO THE BOARD OF DIRECTORS OF",
+              "confidence": 0.9571200630494526,
+              "crop": [
+                147,
+                437,
+                517,
+                469
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "a.includes the results of the following entities:",
+          "original_confidence": 0.9860783766727058,
+          "retry_text": "a. includes the results of the following entities:",
+          "candidates": [
+            {
+              "text": "a. includes the results of the following entities:",
+              "confidence": 0.9971142673492431,
+              "crop": [
+                173,
+                1029,
+                691,
+                1058
+              ]
+            },
+            {
+              "text": "a. includes the results of the following entities:",
+              "confidence": 0.9924548292160034,
+              "crop": [
+                169,
+                1025,
+                695,
+                1062
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": []
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=20",
+      "page": 20,
+      "cohort": "new pages from previously seen Shaival filing",
+      "backend": "bundled",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "statement of consolidated assets and liabilities": false,
+        "23.22": true,
+        "27.85": true,
+        "1,647.51": true
+      },
+      "passed": false,
+      "numeric_retries": [],
+      "spacing_retries": [],
+      "ambiguous_numeric_tokens": [
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    },
+    {
+      "issuer": "shaival-results",
+      "source": "https://nsearchives.nseindia.com/corporate/SHAIVAL_24042026154009_Shaival_outcome_signed.pdf#page=20",
+      "page": 20,
+      "cohort": "new pages from previously seen Shaival filing",
+      "backend": "english",
+      "status": "ocr_extracted",
+      "review_required": true,
+      "label_checks": {
+        "statement of consolidated assets and liabilities": true,
+        "23.22": true,
+        "27.85": true,
+        "1,647.51": true
+      },
+      "passed": true,
+      "numeric_retries": [],
+      "spacing_retries": [
+        {
+          "original_text": "-Trade payables",
+          "original_confidence": 0.9581450661023457,
+          "retry_text": "- Trade payables",
+          "candidates": [
+            {
+              "text": "- Trade payables",
+              "confidence": 0.9441527053713799,
+              "crop": [
+                157,
+                603,
+                270,
+                624
+              ]
+            },
+            {
+              "text": "- Trade payables",
+              "confidence": 0.9844801425933838,
+              "crop": [
+                153,
+                599,
+                274,
+                628
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        },
+        {
+          "original_text": "TOTALEQUITY AND LIABILITIES:",
+          "original_confidence": 0.9604705997875759,
+          "retry_text": "TOTAL EQUITY AND LIABILITIES :",
+          "candidates": [
+            {
+              "text": "TOTAL EQUITY AND LIABILITIES :",
+              "confidence": 0.9400077680746715,
+              "crop": [
+                311,
+                717,
+                534,
+                734
+              ]
+            },
+            {
+              "text": "TOTAL EQUITY AND LIABILITIES :",
+              "confidence": 0.9768752495447794,
+              "crop": [
+                307,
+                713,
+                538,
+                738
+              ]
+            }
+          ],
+          "method": "two-margin crop consensus; whitespace changes only",
+          "review_required": true
+        }
+      ],
+      "ambiguous_numeric_tokens": [
+        "31.03.2025",
+        "31.03.2026"
+      ]
+    }
+  ],
+  "summary": {
+    "new pages from previously seen Shaival filing / bundled": {
+      "passed": 0,
+      "total": 3
+    },
+    "new pages from previously seen Shaival filing / english": {
+      "passed": 1,
+      "total": 3
+    }
+  },
+  "limits": "Small convenience sample with cohorts declared in the frozen manifest. Recognition does not verify numbers, signs, columns or units. Literal phrase checks also expose spacing errors. No OCR output enters financial features automatically."
+}

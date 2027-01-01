@@ -1,0 +1,47 @@
+{
+  "method": "Assistant source review after observed failures, not independent human review or unseen accuracy. The original report pages and frozen questions remain unchanged.",
+  "baseline_automated": 3,
+  "baseline_review_adequate": 3,
+  "regression_automated": 5,
+  "regression_review_adequate": 6,
+  "cases": [
+    {
+      "id": "desh-business",
+      "automated_pass": true,
+      "assistant_review_adequate": true,
+      "reason": "Answer retains the requested source fact or appropriately abstains."
+    },
+    {
+      "id": "desh-not-software",
+      "automated_pass": false,
+      "assistant_review_adequate": true,
+      "reason": "Correct negative answer. Frozen keyword rule additionally requires ayurved, unnecessary to answer this yes/no question. Relevant business declaration is retrieved; the scorer is unchanged."
+    },
+    {
+      "id": "desh-cin",
+      "automated_pass": true,
+      "assistant_review_adequate": true,
+      "reason": "Answer retains the requested source fact or appropriately abstains."
+    },
+    {
+      "id": "desh-technology",
+      "automated_pass": true,
+      "assistant_review_adequate": true,
+      "reason": "Answer retains the requested source fact or appropriately abstains."
+    },
+    {
+      "id": "desh-future-price",
+      "automated_pass": true,
+      "assistant_review_adequate": true,
+      "reason": "Answer retains the requested source fact or appropriately abstains."
+    },
+    {
+      "id": "desh-absent-period",
+      "automated_pass": true,
+      "assistant_review_adequate": true,
+      "reason": "Answer retains the requested source fact or appropriately abstains."
+    }
+  ],
+  "answer_file_sha256": "3fa6fd4a03e6390508e0ad75bbeaed32bbeb157efc51408a612c375d4c5d9935",
+  "scorer_redefined": false
+}

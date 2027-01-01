@@ -1,7 +1,7 @@
 {
-  "missing_history_equities": 78,
+  "missing_history_equities": 77,
   "cached_diagnostic_counts": {
-    "cached positive quote diagnostic": 42,
+    "cached positive quote diagnostic": 41,
     "no positive quote in cached diagnostic": 31,
     "no mapped instrument in cached diagnostic": 3,
     "not in cached diagnostic": 2,

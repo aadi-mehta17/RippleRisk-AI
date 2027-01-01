@@ -1,0 +1,18 @@
+{
+  "prior_missing": 78,
+  "current_missing": 77,
+  "resolved": [
+    {
+      "ISIN": "INE552H01017",
+      "Company": "Tashi India Ltd",
+      "BSE": "512271",
+      "NSE": "",
+      "PriceDays": "1",
+      "LastTrade": "2026-12-31"
+    }
+  ],
+  "method": "Compare exact active-equity ISINs before and after official December31 maintenance, no price imputation or substitute identifier mapping.",
+  "evidence": "data/daily/2026-12-31-BSE.csv.gz; positive price and volume for exact ISIN, not a substitute symbol",
+  "positive_raw_rows_confirmed": 1,
+  "raw_archive_sha256": "0f1982578aaa04740c0ed13bdd54b84645c493a0497b0f81e7fc70937e13c29b"
+}

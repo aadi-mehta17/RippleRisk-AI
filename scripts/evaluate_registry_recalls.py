@@ -1,6 +1,6 @@
 """Frozen manufacturer-registry transfer, separate from active predictions."""
 from pathlib import Path
-import hashlib,json,sys,warnings
+import argparse,hashlib,json,re,sys,warnings
 from importlib.metadata import version
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
@@ -14,10 +14,14 @@ from scripts.evaluate_supplier_holdout import features
 from src.model_validation import check_temporal_split,event_comparison,shifted_event_date
 
 
-def evaluate():
-    target=ROOT/'documentation/registry-recall-first-pass.json'
+def evaluate(protocol_path=None, result_prefix='registry-recall'):
+    if not re.fullmatch(r'[a-z0-9-]+', result_prefix):
+        raise ValueError('Invalid result prefix')
+    protocol_path=Path(protocol_path).resolve() if protocol_path else ROOT/'checks/registry-recall-protocol.json'
+    if not protocol_path.is_relative_to(ROOT/'checks'):
+        raise ValueError('Use a frozen public protocol under checks/')
+    target=ROOT/f'documentation/{result_prefix}-first-pass.json'
     if target.exists():raise FileExistsError('Preserve the frozen first pass')
-    protocol_path=ROOT/'checks/registry-recall-protocol.json'
     protocol=json.loads(protocol_path.read_text(encoding='utf-8'))
     train=pd.read_csv(ROOT/'documentation/customer-share-predictions.csv')
     sessions=pd.read_csv(ROOT/'data/study_prices.csv',usecols=['Date']).Date.tolist()
@@ -42,13 +46,18 @@ def evaluate():
         reports[str(delay)]=event_comparison(test,['historical_rate','price_logit'])
         reports[str(delay)]['windows']=windows.to_dict()
         outputs.append(test.assign(delay_sessions=delay))
-    files=['checks/registry-recall-protocol.json','documentation/customer-share-predictions.csv','data/study_prices.csv','data/extended_prices.csv','data/expanded.csv']
+    files=[protocol_path.relative_to(ROOT).as_posix(),'documentation/customer-share-predictions.csv','data/study_prices.csv','data/extended_prices.csv','data/expanded.csv']
     result={'protocol':protocol,'alignments':reports,'split_audit':split_audit,'active_or_frozen_model_changed':False,
             'inputs_sha256':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest()for p in files},
             'package_versions':{p:version(p)for p in ['numpy','pandas','scikit-learn']}}
-    pd.concat(outputs,ignore_index=True).to_csv(ROOT/'documentation/registry-recall-predictions.csv',index=False)
+    pd.concat(outputs,ignore_index=True).to_csv(ROOT/f'documentation/{result_prefix}-predictions.csv',index=False)
     target.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({key:{'rows':r['rows'],'events':r['events'],'brier':r['event_weighted_brier']}for key,r in reports.items()},indent=2))
 
 
-if __name__=='__main__':evaluate()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--protocol',type=Path)
+    parser.add_argument('--result-prefix',default='registry-recall')
+    args=parser.parse_args()
+    evaluate(args.protocol,args.result_prefix)

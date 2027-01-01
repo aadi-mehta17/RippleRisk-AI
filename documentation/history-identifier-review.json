@@ -1,7 +1,7 @@
 {
   "method": "Supplement the all-venue exact-ISIN audit with every saved BSE security code, allowing alternate/blank raw ISINs only as review candidates. No automatic corporate-action or price mapping.",
-  "missing_history_equities": 78,
-  "bse_archives": 499,
+  "missing_history_equities": 77,
+  "bse_archives": 500,
   "raw_code_identity_candidates": 0,
   "code_positive_volume_rows": 0,
   "cached_reference_conflicts": [
@@ -17,7 +17,7 @@
     }
   ],
   "groups": {
-    "XT": 48,
+    "XT": 47,
     "P": 15,
     "IP": 5,
     "X": 4,
@@ -25,7 +25,7 @@
     "MT": 2,
     "ZP": 1
   },
-  "directory_sha256": "f0b749a9823908e220dc42ecc8675326f5076d74029279d2ecc29e8f8b02378b",
-  "bse_archive_inventory_sha256": "36f2411675c8a679118a623f557913a56cdd2c88dca6d05454a8326119ffe764",
+  "directory_sha256": "dcdb0be1a73a8f019aad4f269cdd4962ce8f58419118b8bab63c4b424a8a9726",
+  "bse_archive_inventory_sha256": "856dd90ef81fc2f680d7c12ee89c7ea0b3c56344807d10b5b55fdfbb676df8dc",
   "limits": "A cached Active listing is not an executed trade. Conflicting cached status does not establish current suspension. Absence in this saved window is not evidence that a security never traded. Other-ISIN matches would require dated primary corporate-action evidence; NSE identifiers are a separate namespace. No price, security type or active status was changed."
 }

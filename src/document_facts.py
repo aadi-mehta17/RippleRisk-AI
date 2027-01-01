@@ -11,9 +11,22 @@ def named(value, text):
     return bool(value and re.search(r"(?<!\w)"+re.escape(value)+r"(?!\w)", text, re.I))
 
 
+def business_retrieval_question(question):
+    """A proposed-activity contrast still needs the actual business declaration."""
+    if re.search(r'\bbusiness\b', question, re.I):
+        return re.sub(r'\bdoes\s+(?:it|the\s+(?:report|filing|company))\s+describe\b.*$',
+                      'what is the company business?', question, flags=re.I)
+    return question
+
+
 def business_answer(question, passages):
     """Return only a complete declaration for the requested issuer; else defer."""
     if not QUESTION.search(question) or UNSUPPORTED.search(question):
+        return None
+    # An affirmative declaration alone does not resolve a yes/no contrast
+    # about another activity. Let the source-grounded generator handle that
+    # question rather than return an affirmative-looking unrelated statement.
+    if re.search(r'\bdoes\s+(?:it|the\s+(?:report|filing|company))\s+describe\b', question, re.I):
         return None
     core_only=bool(re.search(r"\bcore business\b",question,re.I))
     found={}

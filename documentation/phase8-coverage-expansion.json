@@ -1,0 +1,27 @@
+{
+  "promoted_isin": "INE971E01016",
+  "active": 5743,
+  "classified": 5731,
+  "unclassified": 12,
+  "provisional": 159,
+  "missing_histories": 77,
+  "active_issuer_reviews": 74,
+  "total_issuer_review_rows": 75,
+  "price_file_unchanged_by_promotion": true,
+  "identity_and_trade_fields_unchanged": true,
+  "directory_sha256": "dcdb0be1a73a8f019aad4f269cdd4962ce8f58419118b8bab63c4b424a8a9726",
+  "source": {
+    "id": "deshrakshak",
+    "issuer": "Desh Rakshak Aushdhalaya",
+    "aliases": [
+      "Desh Rakshak Aushdhalaya",
+      "Desh Rakshak Aushadhalaya",
+      "Desh Rakshak"
+    ],
+    "title": "Desh Rakshak Aushdhalaya FY2025-26 annual report",
+    "period": "FY2025-26",
+    "url": "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf",
+    "pdf_sha256": "77c0f3fadf15b310a6470b7c8b649de2b224ee063ae49c40542ff918c3b6d687",
+    "reviewed_business_page": 33
+  }
+}

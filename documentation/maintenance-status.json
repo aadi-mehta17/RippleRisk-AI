@@ -11,19 +11,19 @@
     "NSE": 500
   },
   "active_equities": 5743,
-  "provisional_sectors": 160,
+  "provisional_sectors": 159,
   "missing_historical_equities": 77,
   "invalid_prices": 0,
   "duplicate_quote_keys": 0,
   "broker_coverage": {
     "NSE": {
       "checked": 3266,
-      "quotes": 3251,
+      "quotes": 3250,
       "unmapped": 11,
-      "no_price": 4,
+      "no_price": 5,
       "failed": 0,
-      "latest_quote_date": "2026-12-30",
-      "latest_date_quotes": 3251,
+      "latest_quote_date": "2026-12-31",
+      "latest_date_quotes": 3250,
       "undated_quotes": 0
     },
     "BSE": {
@@ -32,7 +32,7 @@
       "unmapped": 6,
       "no_price": 32,
       "failed": 0,
-      "latest_quote_date": "2026-12-30",
+      "latest_quote_date": "2026-12-31",
       "latest_date_quotes": 4853,
       "undated_quotes": 0
     }
@@ -63,8 +63,8 @@
     }
   },
   "sector_review_check": {
-    "last_attempt": "2026-12-25",
-    "identifiers_attempted": 1
+    "last_attempt": "2026-12-29",
+    "identifiers_attempted": 4
   },
   "frozen_model": {
     "as_of": "2026-12-22",

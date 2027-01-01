@@ -2,13 +2,13 @@
   "report": {
     "file": "RippleRisk.pdf",
     "pages": 12,
-    "sha256": "06de99a7596ad8af06778a082eb7ae966e6c669527f0895c5b2047653cd47940",
+    "sha256": "c5dc3f9fc421693ea38c41808cccc88614487e3b9ed2006fb41daa126df1bc2e",
     "rendered_pages_reviewed": 12
   },
   "slides": {
     "file": "RippleRisk-final.pptx",
     "slides": 17,
-    "sha256": "71f27973ca5940f44911986941cf93d64f92ec5d196361ab4f3556516c625d2d",
+    "sha256": "81cde9ce3b68c748fe77a1bffb6ccdff6a9b55223823b20371f710f9dcb16e76",
     "native_tables": 12,
     "original_table_values_preserved": true,
     "new_table_values_match_evaluation_files": true,

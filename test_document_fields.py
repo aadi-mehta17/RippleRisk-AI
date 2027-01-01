@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from src.document_fields import cin_answer, draft_completion_answer, cin_field_priority, proposal_fields_answer
+from src.document_fields import cin_answer, draft_completion_answer, cin_field_priority, proposal_fields_answer, future_market_price_answer, industry_field_answer, technology_absorption_answer
 
 
 class DocumentFieldTests(unittest.TestCase):
@@ -12,6 +12,43 @@ class DocumentFieldTests(unittest.TestCase):
         p=self.page('The CIN of the Target Company is L12345MH2001PLC123456.')
         answer=cin_answer('Example Issuer filing: what is the target company CIN?',[p])
         for value in ['L12345MH2001PLC123456','does not independently verify',p['url']]:self.assertIn(value,answer)
+
+    def test_future_market_price_never_reuses_issue_price(self):
+        p=self.page('Shares were issued at Rs. 37 in a preferential allotment.','Example Issuer FY2025-26 annual report')
+        for q in ['Example Issuer annual report: what stock price is guaranteed on 31 March 2028?',
+                  'Example Issuer annual report: what is the share price in 2028?',
+                  'Example Issuer annual report: predict the stock price next month.']:
+            answer=future_market_price_answer(q,[p])
+            self.assertIn('do not establish',answer)
+            self.assertNotIn('37',answer)
+
+    def test_historical_issue_price_and_report_year_are_not_future_prices(self):
+        p=self.page('Shares were issued at Rs. 37.','Example Issuer FY2025-26 annual report')
+        self.assertIsNone(future_market_price_answer('What stock price was reported in 2026?',[p]))
+        self.assertIsNone(future_market_price_answer('What issue price does the proposed allotment specify?',[p]))
+        self.assertIsNone(future_market_price_answer('What stock price is guaranteed in 2028?',[]))
+
+    def test_complete_industry_field_preserves_every_product(self):
+        p=self.page('Nature of industry: The company engaged in manufacturing lenses and coated mirrors.','Example Issuer annual report')
+        answer=industry_field_answer('Example Issuer annual report: what does nature-of-industry say it manufactures?',[p])
+        self.assertIn('manufacturing lenses and coated mirrors',answer)
+        self.assertIsNone(industry_field_answer('Another Issuer nature-of-industry?',[p]))
+        self.assertIsNone(industry_field_answer('Example Issuer nature-of-industry?',[self.page('Nature of industry: The company engaged in manufacturing lenses','Example Issuer annual report')]))
+
+    def test_technology_field_keeps_both_explicit_qualifications(self):
+        question='Example Issuer annual report: does the technology-absorption note use indigenous or foreign technology?'
+        p=self.page('The entire method is indigenous and no foreign technology is involved.','Example Issuer annual report')
+        answer=technology_absorption_answer(question,[p])
+        self.assertIn('indigenous and no foreign technology',answer)
+        self.assertIsNone(technology_absorption_answer(question,[self.page('The method is indigenous.','Example Issuer annual report')]))
+        self.assertIsNone(technology_absorption_answer(question.replace('Example Issuer','Another'),[p]))
+
+    def test_future_price_router_never_asks_model_to_guess(self):
+        from src.private_providers import ModelQuery,model_answer
+        p=self.page('Preferential issue price Rs. 37.','Example Issuer FY2025-26 annual report')
+        with patch('src.supplier_documents.search_pages',return_value=[p]),patch('src.private_providers.requests.Session',side_effect=AssertionError('No price guessing')):
+            answer=model_answer('unused',ModelQuery(question='Example Issuer annual report: what share price is guaranteed in 2028?',summary=''))
+        self.assertIn('do not establish',answer)
 
     def test_compound_proposal_answer_retains_both_explicit_unknowns(self):
         p=self.page('The identity of the purchaser(s) is not ascertainable. The Company has not entered into any definitive agreement.')

@@ -78,7 +78,7 @@ def evaluate(download=False, manifest_path=None, cache_directory=None, result_pr
                                                          for token in p['ambiguous_numeric_tokens']]})
             (cache/f"{result_prefix}-{case['issuer']}-{case['page']}-{backend}-audit.json").write_text(json.dumps(extracted))
     report = {'protocol': manifest['label_policy'], 'recognizer_sha256': SHA256,
-              'stage': 'Post-fix regression; original first-pass files preserved' if phase == 'regression' else 'Frozen additional-issuer first pass; no test-driven changes on this issuer',
+              'stage': 'Post-fix regression; original first-pass files preserved' if phase == 'regression' else 'Frozen first pass on the declared cohort; see protocol for prior issuer/page exposure',
               'protocol_sha256': hashlib.sha256(manifest_path.read_bytes()).hexdigest(),
               'first_english_run': 'documentation/natural-scan-english-first-pass.json',
               'historical_baseline': 'documentation/natural-scan-baseline.json (0/2, preserved)',

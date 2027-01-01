@@ -1,0 +1,343 @@
+{
+  "method": "Frozen before outcome generation: Honda Motorcycle & Scooter India Pvt Ltd only, all declared 2022-2025 dates grouped chronologically. Select the first up to four complete, non-overlapping dates excluding all prior training, GNN, Toyota and Maruti windows. Same-day variants remain one event. Selection uses dates/availability only, not returns or labels. Evaluate declaration date and one observed-session delay.",
+  "source": "https://www.siam.in/siam-voluntary-recall",
+  "source_sha256": "c6098260555bcb81d6710fcf5d0d5f9469718501594b84cac8971f0c6504af56",
+  "events": [
+    {
+      "date": "2022-02-08",
+      "name": "Honda Motorcycle 2 Wheeler recall",
+      "kind": "recall",
+      "registry_rows": [
+        {
+          "registry_id": "122",
+          "model": "2 Wheeler",
+          "reported_units": "7",
+          "defect": "While riding in 1st gear at 5000 rpm due to excessive heat generation and less heat dissipation, oil cooler outlet pipe may deform, and damage thus result in cracks in hose and engine oil leakage."
+        }
+      ]
+    },
+    {
+      "date": "2023-12-01",
+      "name": "Honda Motorcycle CB350 RS DUALTONE; CB350 RS MONOTONE; H'NESS CB350 DLX1; H'NESS CB350 DLX2 DUALTONE; H'N recall",
+      "kind": "recall",
+      "registry_rows": [
+        {
+          "registry_id": "118",
+          "model": "CB350 RS DUALTONE; CB350 RS MONOTONE; H'NESS CB350 DLX1; H'NESS CB350 DLX2 DUALTONE; H'N",
+          "reported_units": "77012",
+          "defect": "DUE TO AN IMPROPER PROCESS BEING FOLLOWED TO MANUFACTURE THE RUBBER PARTS OF REAR STOP LIGHT SWITCH MAY LEAD TO THE DEVELOPMENT OF CRACK ON THE RUBBER PARTS. THIS MIGHT CAUSE WATER ENTRY AND CORROSION"
+        },
+        {
+          "registry_id": "119",
+          "model": "CB350 RS DUALTONE; CB350 RS MONOTONE; H'NESS CB350 DLX1; H'NESS CB350 DLX2 DUALTONE; H'N",
+          "reported_units": "40526",
+          "defect": "DUE TO AN INAPPROPRIATE MOLDING PROCEDURE OF SENSOR HOUSING CAUSE WATER ENTRY INSIDE THE BANK ANGLE SENSOR LEADS MALFUNCTION AND VEHICLE STALLING IN WORST SITUATION"
+        }
+      ]
+    },
+    {
+      "date": "2024-11-24",
+      "name": "Honda Motorcycle AFRICA TWIN WITH DTC & AFRICA TWIN WITH MT recall",
+      "kind": "recall",
+      "registry_rows": [
+        {
+          "registry_id": "115",
+          "model": "AFRICA TWIN WITH DTC & AFRICA TWIN WITH MT",
+          "reported_units": "100",
+          "defect": "HONDA HAS IDENTIFIED A CONCERN WITH THE MOTORCYCLE'S THROTTLE OPERATION. DURING ACCELERATION, THE WHEELIE CONTROL SYSTEM MAY GET ACTIVATED UNEXPECTEDLY WHICH IN SOME CASES MAY LED TO LOSS OF BALANCE"
+        }
+      ]
+    },
+    {
+      "date": "2025-02-28",
+      "name": "Honda Motorcycle CBR1000RA; CBR1000S1; GL1800; GL1800D; GL1800DA, GL1800 & GL1800DA recall",
+      "kind": "recall",
+      "registry_rows": [
+        {
+          "registry_id": "113",
+          "model": "GL1800 & GL1800DA",
+          "reported_units": "12",
+          "defect": "A potential issue has been identified in the primary drive gear fastening bolt of certain engines, under some conditions, the bolt may break causing subsequent engine stoppage"
+        },
+        {
+          "registry_id": "114",
+          "model": "CBR1000RA; CBR1000S1; GL1800; GL1800D; GL1800DA",
+          "reported_units": "52",
+          "defect": "Fuel Pump (F.P) impellers may have been improperly molded, can cause deform & result in F.P Failure. if F.P module becomes inoperative, Eng. may not start or can stall without indication while riding"
+        }
+      ]
+    }
+  ],
+  "candidate_decisions": [
+    {
+      "date": "2022-02-08",
+      "decision": "selected",
+      "registry_ids": [
+        "122"
+      ],
+      "windows": [
+        [
+          "2022-02-07",
+          "2022-03-08"
+        ],
+        [
+          "2022-02-08",
+          "2022-03-09"
+        ]
+      ]
+    },
+    {
+      "date": "2022-09-03",
+      "decision": "overlaps previously reviewed date window",
+      "registry_ids": [
+        "121"
+      ],
+      "windows": [
+        [
+          "2022-09-02",
+          "2022-09-30"
+        ],
+        [
+          "2022-09-05",
+          "2022-10-03"
+        ]
+      ]
+    },
+    {
+      "date": "2023-04-15",
+      "decision": "overlaps previously reviewed date window",
+      "registry_ids": [
+        "120"
+      ],
+      "windows": [
+        [
+          "2023-04-13",
+          "2023-05-15"
+        ],
+        [
+          "2023-04-17",
+          "2023-05-16"
+        ]
+      ]
+    },
+    {
+      "date": "2023-12-01",
+      "decision": "selected",
+      "registry_ids": [
+        "118",
+        "119"
+      ],
+      "windows": [
+        [
+          "2023-11-30",
+          "2023-12-29"
+        ],
+        [
+          "2023-12-01",
+          "2024-01-01"
+        ]
+      ]
+    },
+    {
+      "date": "2024-09-16",
+      "decision": "overlaps previously reviewed date window",
+      "registry_ids": [
+        "116",
+        "117"
+      ],
+      "windows": [
+        [
+          "2024-09-13",
+          "2024-10-14"
+        ],
+        [
+          "2024-09-16",
+          "2024-10-15"
+        ]
+      ]
+    },
+    {
+      "date": "2024-11-24",
+      "decision": "selected",
+      "registry_ids": [
+        "115"
+      ],
+      "windows": [
+        [
+          "2024-11-22",
+          "2024-12-20"
+        ],
+        [
+          "2024-11-25",
+          "2024-12-23"
+        ]
+      ]
+    },
+    {
+      "date": "2025-02-28",
+      "decision": "selected",
+      "registry_ids": [
+        "113",
+        "114"
+      ],
+      "windows": [
+        [
+          "2025-02-27",
+          "2025-03-28"
+        ],
+        [
+          "2025-02-28",
+          "2025-04-01"
+        ]
+      ]
+    },
+    {
+      "date": "2025-04-09",
+      "decision": "overlaps previously reviewed date window",
+      "registry_ids": [
+        "112"
+      ],
+      "windows": [
+        [
+          "2025-04-08",
+          "2025-05-12"
+        ],
+        [
+          "2025-04-09",
+          "2025-05-13"
+        ]
+      ]
+    },
+    {
+      "date": "2025-11-12",
+      "decision": "overlaps previously reviewed date window",
+      "registry_ids": [
+        "111"
+      ],
+      "windows": [
+        [
+          "2025-11-11",
+          "2025-12-09"
+        ],
+        [
+          "2025-11-12",
+          "2025-12-10"
+        ]
+      ]
+    }
+  ],
+  "excluded_prior_windows": [
+    [
+      "2020-03-23",
+      "2020-04-23"
+    ],
+    [
+      "2021-04-20",
+      "2021-05-24"
+    ],
+    [
+      "2021-05-12",
+      "2021-06-14"
+    ],
+    [
+      "2021-08-31",
+      "2021-09-28"
+    ],
+    [
+      "2022-04-06",
+      "2022-05-06"
+    ],
+    [
+      "2022-04-07",
+      "2022-05-09"
+    ],
+    [
+      "2022-08-23",
+      "2022-09-20"
+    ],
+    [
+      "2022-08-24",
+      "2022-09-21"
+    ],
+    [
+      "2022-12-06",
+      "2023-01-03"
+    ],
+    [
+      "2023-01-17",
+      "2023-02-14"
+    ],
+    [
+      "2023-01-18",
+      "2023-02-15"
+    ],
+    [
+      "2023-04-21",
+      "2023-05-19"
+    ],
+    [
+      "2023-04-24",
+      "2023-05-22"
+    ],
+    [
+      "2023-08-18",
+      "2023-09-14"
+    ],
+    [
+      "2024-02-15",
+      "2024-03-15"
+    ],
+    [
+      "2024-02-21",
+      "2024-03-20"
+    ],
+    [
+      "2024-02-22",
+      "2024-03-21"
+    ],
+    [
+      "2024-03-22",
+      "2024-04-24"
+    ],
+    [
+      "2024-03-26",
+      "2024-04-25"
+    ],
+    [
+      "2024-07-25",
+      "2024-08-22"
+    ],
+    [
+      "2024-09-28",
+      "2024-10-28"
+    ],
+    [
+      "2025-04-16",
+      "2025-05-15"
+    ],
+    [
+      "2025-07-16",
+      "2025-08-12"
+    ],
+    [
+      "2025-07-17",
+      "2025-08-13"
+    ],
+    [
+      "2025-08-06",
+      "2025-09-04"
+    ],
+    [
+      "2025-10-30",
+      "2025-11-27"
+    ],
+    [
+      "2025-10-31",
+      "2025-11-28"
+    ]
+  ],
+  "training": "Original customer-share-predictions.csv only, completed end strictly before each effective date. Fixed StandardScaler plus LogisticRegression(C=1,max_iter=1000), training-only scaling. Historical rate from the same earlier labels. New test outcomes never enter training.",
+  "supplier_panel": "Same original eighteen suppliers plus FIEMIND with complete preceding observations. This is a generic automotive-supplier panel, not a claim that every company supplies this manufacturer or recalled component. Unknown links and customer shares are excluded, not zeros.",
+  "target": "Supplier minus NIFTY_AUTO return below -5 percentage points by twentieth observed benchmark session. Equal event-weighted Brier, supplier rows clustered by event.",
+  "limits": "Retrospective two-wheeler-manufacturer transfer. Registry declaration dates may not be first-public timestamps. No production-cut, named component supplier, revenue-share value or causal conclusion. Two alignments reuse the same events. Active models and frozen prospective forecasts unchanged."
+}

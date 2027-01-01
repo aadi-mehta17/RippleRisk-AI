@@ -30,6 +30,27 @@ Primary sources:
 
 ## Exact remaining confirmation
 
+### 1 January 2027: private streaming option rechecked
+
+Upstox's current Analytics Token documentation describes a free, read-only,
+one-year token supporting market quotes and WebSocket access without a static
+IP for market-data APIs. Its V3 feed supports streaming updates. This is a
+concrete candidate for an owner's private instance, subject to account
+authorization, token availability, actual instrument coverage and operational
+testing. Starting/reconnecting a feed when Windows signs in is technically
+separate from obtaining authorized data access.
+
+The current usage policy still prohibits showing those quotes to other website
+users, including free and educational platforms. This is not a verified free
+public redistribution solution. No broker credential was requested in chat,
+no live quote connection was enabled, and the shared dashboard still uses
+recorded exchange closes. Existing private quote panels can request supported
+configured providers; that does not make the public exchange-close catalog live.
+
+Sources: [Analytics Token](https://upstox.com/developer/api-documentation/announcements/analytics-token/),
+[V3 streaming](https://upstox.com/developer/api-documentation/v3/get-market-data-feed/),
+[usage policy](https://upstox.com/developer/api-documentation/api-usage-policy/).
+
 No paid resource was provisioned and no provider was contacted on the owner's
 behalf. If the owner wants to approach a candidate provider, ask:
 

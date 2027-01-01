@@ -129,8 +129,10 @@ def model_answer(model,body):
         # Preserve explicit issuer component statements and exclusions. Small
         # local generators can confuse winkers with wipers or reverse 'not'.
         source_text = " ".join(p["text"] for p in pages)
-        if re.search(r"tomorrow|next week", body.question, re.I) and re.search(r"stock price", body.question, re.I):
-            return "The retrieved historical documents do not establish that future stock price. Source: " + pages[0]["url"]
+        from .document_fields import future_market_price_answer
+        future_price = future_market_price_answer(body.question, pages)
+        if future_price:
+            return future_price
         if re.search(r"endurance", body.question, re.I) and re.search(r"chetak", body.question, re.I) and re.search(r"value|amount|compared", body.question, re.I):
             matching = [p for p in pages if "We do not have the figures now" in p["text"] and "not supplying scooter brakes to HMSI" in p["text"]]
             if matching:
@@ -153,8 +155,8 @@ def model_answer(model,body):
         reviewed = reviewed_answer(body.question, pages)
         if reviewed:
             return reviewed
-        from .document_fields import cin_answer, draft_completion_answer, proposal_fields_answer
-        literal = cin_answer(body.question, pages) or draft_completion_answer(body.question, pages) or proposal_fields_answer(body.question, pages)
+        from .document_fields import cin_answer, draft_completion_answer, proposal_fields_answer, industry_field_answer, technology_absorption_answer
+        literal = cin_answer(body.question, pages) or draft_completion_answer(body.question, pages) or proposal_fields_answer(body.question, pages) or industry_field_answer(body.question, pages) or technology_absorption_answer(body.question, pages)
         if literal:
             return literal
         from .document_facts import business_answer

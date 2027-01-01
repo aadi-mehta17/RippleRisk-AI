@@ -2,17 +2,17 @@
   "method": "Exact ISIN reconciliation against every saved raw exchange archive; no symbol substitutions or price imputation",
   "active_equities": 5743,
   "unclassified_sectors": 12,
-  "provisional_sectors": 160,
-  "missing_history_equities": 78,
-  "raw_archives": 998,
+  "provisional_sectors": 159,
+  "missing_history_equities": 77,
+  "raw_archives": 1000,
   "sessions_by_venue": {
-    "NSE": 499,
-    "BSE": 499
+    "NSE": 500,
+    "BSE": 500
   },
   "one_venue_only_dates": [],
   "findings": {
-    "no matched archived observation": 78
+    "no matched archived observation": 77
   },
-  "directory_sha256": "f0b749a9823908e220dc42ecc8675326f5076d74029279d2ecc29e8f8b02378b",
+  "directory_sha256": "dcdb0be1a73a8f019aad4f269cdd4962ce8f58419118b8bab63c4b424a8a9726",
   "limits": "Absence in this archive window does not prove a listing never traded. Zero-volume reported closes are not executed trades and remain excluded from valuations. Changed ISINs require separately verified corporate-action mappings."
 }

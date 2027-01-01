@@ -1,0 +1,81 @@
+{
+  "backend_tests": {
+    "passed": 224,
+    "seconds": 291.956,
+    "result": "OK"
+  },
+  "frontend_tests": {
+    "passed": 21,
+    "typescript": "previous unchanged frontend release passed; CI rechecks after push",
+    "production_build": "previous unchanged frontend release passed; CI rechecks after push",
+    "frontend_source_changed": false
+  },
+  "coverage": {
+    "active": 5743,
+    "classified": 5731,
+    "unclassified": 12,
+    "provisional": 159,
+    "missing_histories": 77,
+    "active_issuer_reviews": 74,
+    "total_issuer_review_rows": 75
+  },
+  "new_rag": {
+    "cases": 6,
+    "baseline_automated": 3,
+    "regression_automated": 5,
+    "assistant_review_adequate": 6,
+    "positive_page_hit_at_4": 4,
+    "positive_cases": 4,
+    "production_passages": 5421,
+    "public_pdfs": 17,
+    "scorer_redefined": false
+  },
+  "known_rag": {
+    "automated_criteria_passed": 20,
+    "cases": 20
+  },
+  "ocr": {
+    "new_pages": 3,
+    "previously_seen_issuer_and_pdf": true,
+    "bundled_first_pass": 0,
+    "english_first_pass": 1,
+    "source_reviewed_known_candidates": 3,
+    "source_reviewed_repairs": 2,
+    "review_required": true,
+    "ocr_auto_admitted_to_search": false
+  },
+  "new_manufacturer_validation": {
+    "new_recall_dates": 4,
+    "supplier_rows_per_alignment": 76,
+    "price_model_brier": [
+      0.14643822950781366,
+      0.1654669918231308
+    ],
+    "historical_brier": [
+      0.1515708252111761,
+      0.16999187784275505
+    ],
+    "leave_one_event_out_can_reverse_gain": true,
+    "active_or_frozen_models_changed": false
+  },
+  "source_hashes": {
+    "src/document_fields.py": "e941fbd0ed64c357b9dfd59f3640e10712ea9c8550490dda1ccc7756ec7b63b8",
+    "src/document_facts.py": "2aeef833326239c178e48ccfed704a887f2b5a0c984fd2119fc9199f410820af",
+    "src/supplier_documents.py": "2b6e52ca1513aff3cff346686cd7a29d507fd7237cc96af44b50946d165afd1c",
+    "src/private_providers.py": "2a2af47fa2717b46ef1ae64815801d6f7735e356bef8263bf5e729672cc5c173",
+    "src/ocr_review.py": "8a3fb0bf8f99a3dedf98daff696ac9a5422fd66182dc85c560ed9986ee91f8cc",
+    "src/pdf_text_quality.py": "a638fee203c26e30438f7dc341319e6e049263d0c85c7982709c051fe4a7b9bc",
+    "scripts/evaluate_registry_recalls.py": "d723d0acc148c3167b34338aba160fd1b8943e350e095769d1c42cf05e97c5b0",
+    "scripts/evaluate_natural_scans.py": "9367d24e58c5af34662edd2662b73c55c9d37d99e0122da3c635b4d10368b760",
+    "frontend/web/src/Workspace.tsx": "25b020a1bf0fb54a8e4246d0d342b9b009d0ffa07fd1e2090f0c4a251acca168"
+  },
+  "price_end": "2026-12-31",
+  "snapshot": "2027-01-01",
+  "publication": "Local results; GitHub CI and account-preserving shared rollout checked separately after push.",
+  "limits": [
+    "Post-failure source guards and assistant reviews do not establish general factual accuracy.",
+    "New OCR pages reuse a previously seen filing; reviewed candidates are supervised repairs, not recognizer improvements.",
+    "Four new recall clusters provide fragile retrospective evidence; no active model promotion.",
+    "A permitted free public true-live NSE/BSE feed remains unresolved."
+  ]
+}

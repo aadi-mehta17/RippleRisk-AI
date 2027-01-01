@@ -28,16 +28,36 @@ def reviewed_candidate(payload, result, reviews):
         if len(audits) != 1:
             raise ValueError('Exact OCR page provenance is required')
         lines = audits[0]['accepted_lines']
-        hits = [i for i, row in enumerate(lines) if row['text'] == review['original'] and i > 0
-                and lines[i-1]['text'] == review['preceding_line']]
-        if len(hits) != 1 or not review['replacement'].strip() or review['original'] == review['replacement']:
-            raise ValueError('Reviewed OCR line or context changed or is ambiguous')
-        line = lines[hits[0]]
-        line['original_text'] = line['text']
-        line['original_confidence'] = line['confidence']
-        line['confidence'] = None  # A source review has no model probability.
-        line['text'] = review['replacement']
-        line['source_reviewed_correction'] = True
+        if not review['replacement'].strip():
+            raise ValueError('A reviewed replacement cannot be empty')
+        action = review.get('action', 'replace')
+        if action == 'insert_missing_line':
+            # Explicitly source-checked omissions need two adjacent anchors.
+            # Never infer or auto-insert a line from linguistic plausibility.
+            following = review.get('following_line')
+            hits = [i for i in range(1, len(lines))
+                    if lines[i-1]['text'] == review['preceding_line']
+                    and lines[i]['text'] == following]
+            if review['original'] != '' or not following or len(hits) != 1 or any(
+                    row['text'] == review['replacement'] for row in lines):
+                raise ValueError('Missing-line review needs unique adjacent source anchors')
+            lines.insert(hits[0], {'text': review['replacement'], 'confidence': None,
+                                  'original_text': None, 'original_confidence': None,
+                                  'source_reviewed_correction': True,
+                                  'source_reviewed_insertion': True})
+        elif action == 'replace':
+            hits = [i for i, row in enumerate(lines) if row['text'] == review['original'] and i > 0
+                    and lines[i-1]['text'] == review['preceding_line']]
+            if len(hits) != 1 or review['original'] == review['replacement']:
+                raise ValueError('Reviewed OCR line or context changed or is ambiguous')
+            line = lines[hits[0]]
+            line['original_text'] = line['text']
+            line['original_confidence'] = line['confidence']
+            line['confidence'] = None  # A source review has no model probability.
+            line['text'] = review['replacement']
+            line['source_reviewed_correction'] = True
+        else:
+            raise ValueError('Unknown source-review action')
         output['pages'][page-1] = ' '.join(row['text'] for row in lines)
         applied.append(deepcopy(review))
     output['source_reviewed_corrections'] = applied

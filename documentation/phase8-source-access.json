@@ -1,0 +1,154 @@
+{
+  "checked_on": "2027-01-01",
+  "method": "Ordinary public HTTPS with certificate verification. Access outcomes are not issuer identity/business proof. Search snippets were not promoted to labels. No access restrictions bypassed.",
+  "checks": [
+    {
+      "id": "tmt-annuals",
+      "url": "https://www.tmtindia.in/agm.html",
+      "error_type": "ConnectionError"
+    },
+    {
+      "id": "tmt-report",
+      "url": "https://www.tmtindia.in/downloads/AGM/Annual_Reports/AR2025-26.pdf",
+      "error_type": "ConnectionError"
+    },
+    {
+      "id": "encash-home",
+      "url": "https://www.encashentertainment.com/",
+      "http_status": 403,
+      "final_url": "https://www.encashentertainment.com/"
+    },
+    {
+      "id": "ndmetal-home",
+      "url": "https://www.ndmetal.com/",
+      "http_status": 200,
+      "final_url": "https://www.ndmetal.com/",
+      "sha256": "6dc9c7fc93bb488bb0520a6c780a8d3c0fb5486a4711aca49b4c53fac7393023",
+      "links": []
+    },
+    {
+      "id": "siam-recalls",
+      "url": "https://www.siam.in/siam-voluntary-recall",
+      "http_status": 200,
+      "final_url": "https://www.siam.in/siam-voluntary-recall",
+      "sha256": "c6098260555bcb81d6710fcf5d0d5f9469718501594b84cac8971f0c6504af56",
+      "links": [
+        {
+          "label": "Knowledge",
+          "url": "https://www.siam.in/knowledge/annual-reports"
+        },
+        {
+          "label": "SIAM Reports/Publications",
+          "url": "https://www.siam.in/knowledge/siam-reports-publications"
+        },
+        {
+          "label": "Annual Reports",
+          "url": "https://www.siam.in/knowledge/annual-reports"
+        },
+        {
+          "label": "Statistical Services",
+          "url": "https://www.siam.in/statistical-services/subscription-based-report"
+        },
+        {
+          "label": "Published Reports",
+          "url": "https://www.siam.in/statistical-services/statistical-profile"
+        },
+        {
+          "label": "Subscription Based Report",
+          "url": "https://www.siam.in/statistical-services/subscription-based-report"
+        },
+        {
+          "label": "SIAM Annual Conventions",
+          "url": "https://www.siam.in/events/annual-conventions"
+        },
+        {
+          "label": "SIAM Reports/Publications",
+          "url": "https://www.siam.in/knowledge/siam-reports-publications"
+        },
+        {
+          "label": "Annual Report",
+          "url": "https://www.siam.in/knowledge/annual-reports"
+        },
+        {
+          "label": "Subscription Based Report",
+          "url": "https://www.siam.in/statistical-services/subscription-based-report"
+        },
+        {
+          "label": "Published Report",
+          "url": "https://www.siam.in/statistical-services/statistical-profile"
+        },
+        {
+          "label": "SIAM Annual Conventions",
+          "url": "https://www.siam.in/events/annual-conventions"
+        },
+        {
+          "label": "Knowledge",
+          "url": "https://www.siam.in/knowledge/annual-reports"
+        },
+        {
+          "label": "Statistical Services",
+          "url": "https://www.siam.in/statistical-services/subscription-based-report"
+        }
+      ]
+    },
+    {
+      "id": "deshrakshak",
+      "url": "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf",
+      "http_status": 200,
+      "final_url": "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf",
+      "sha256": "77c0f3fadf15b310a6470b7c8b649de2b224ee063ae49c40542ff918c3b6d687",
+      "pages": 159,
+      "native_blank_pages": []
+    },
+    {
+      "id": "ace-home",
+      "url": "https://www.aceengitech.com/",
+      "http_status": 200,
+      "final_url": "https://www.aceengitech.com/",
+      "sha256": "6dc9c7fc93bb488bb0520a6c780a8d3c0fb5486a4711aca49b4c53fac7393023",
+      "links": []
+    },
+    {
+      "id": "filtra-home",
+      "url": "https://www.filtra.in/",
+      "http_status": 406,
+      "final_url": "https://www.filtra.in/"
+    },
+    {
+      "id": "tmt-bse",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9ed71122-d813-4973-9265-b8c3c199a8b9.pdf",
+      "http_status": 403,
+      "final_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9ed71122-d813-4973-9265-b8c3c199a8b9.pdf"
+    },
+    {
+      "id": "marsons-voting",
+      "url": "https://nsearchives.nseindia.in/corporate/MARSONS_24122026204220_voting_result_and_scrutinizer_report_signed.pdf",
+      "error_type": "ConnectionError"
+    },
+    {
+      "id": "garuda-voting",
+      "url": "https://nsearchives.nseindia.in/corporate/GARUDACONSTRUCTION2010_24122026183108_Voting_results.pdf",
+      "error_type": "ReadTimeout"
+    },
+    {
+      "id": "krm-clarification",
+      "url": "https://nsearchives.nseindia.in/corporate/KRMIPO_19122026185452_Clarification_Letter_19122026.pdf",
+      "error_type": "ConnectionError"
+    },
+    {
+      "id": "marsons-voting",
+      "url": "https://nsearchives.nseindia.com/corporate/MARSONS_24122026204220_voting_result_and_scrutinizer_report_signed.pdf",
+      "error_type": "ReadTimeout"
+    },
+    {
+      "id": "garuda-voting",
+      "url": "https://nsearchives.nseindia.com/corporate/GARUDACONSTRUCTION2010_24122026183108_Voting_results.pdf",
+      "error_type": "ReadTimeout"
+    },
+    {
+      "id": "krm-clarification",
+      "url": "https://nsearchives.nseindia.com/corporate/KRMIPO_19122026185452_Clarification_Letter_19122026.pdf",
+      "error_type": "ReadTimeout"
+    }
+  ]
+}

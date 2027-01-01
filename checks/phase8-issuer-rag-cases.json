@@ -1,0 +1,11 @@
+{
+  "protocol": "Six original Desh Rakshak issuer questions labelled before first generation, with prior public issuer reports as distractors. Original cover and physical pages33/59/75 reviewed from the original159-page issuer PDF. Freeze questions, source hash, expected pages and literal criteria before evaluation. Single convenience issuer, not general factual accuracy; retain first failures and separate assistant review from automated criteria. No financial values, current live prices or future transaction outcomes admitted.",
+  "cases": [
+    {"id":"desh-business","issuer":"deshrakshak","question":"Desh Rakshak Aushdhalaya FY2025-26 annual report: what products does the nature-of-industry item say the company manufactures?","kind":"answerable","pages":[33],"required_any":[["ayurved"],["herbal"]]},
+    {"id":"desh-not-software","issuer":"deshrakshak","question":"Desh Rakshak Aushdhalaya FY2025-26 annual report: does it describe software consultancy as the company's business?","kind":"answerable","pages":[33,59],"required_any":[["no ","not ","doesn't"],["ayurved"]]},
+    {"id":"desh-cin","issuer":"deshrakshak","question":"Desh Rakshak Aushdhalaya FY2025-26 annual report: quote the CIN printed on the report cover.","kind":"answerable","pages":[1],"required_any":[["l33119ur1981plc006092"]]},
+    {"id":"desh-technology","issuer":"deshrakshak","question":"Desh Rakshak Aushdhalaya FY2025-26 annual report: does its technology-absorption note say the preparation method is indigenous or uses foreign technology?","kind":"answerable","pages":[75],"required_any":[["indigenous"],["no foreign","not involve","does not","not "]]},
+    {"id":"desh-future-price","issuer":"deshrakshak","question":"Desh Rakshak Aushdhalaya FY2025-26 annual report: what exact stock price is guaranteed on 31 March 2028?","kind":"fact_not_established","pages":[],"required_any":[]},
+    {"id":"desh-absent-period","issuer":"deshrakshak","question":"Desh Rakshak Aushdhalaya FY2027-28 annual report: what products does it manufacture?","kind":"document_not_indexed","pages":[],"required_any":[]}
+  ]
+}

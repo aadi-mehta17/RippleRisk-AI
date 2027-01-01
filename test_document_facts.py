@@ -45,3 +45,23 @@ class BusinessDeclarationTests(unittest.TestCase):
         for question in ['Example annual report: what business expansion is proposed?',
                          'Example annual report: which products does the solar resolution approve?']:
             self.assertIsNone(business_answer(question,[page]))
+
+    def test_yes_no_business_contrast_is_not_an_affirmative_declaration(self):
+        page=self.page('The Company is engaged in manufacturing optical lenses.')
+        self.assertIsNone(business_answer("Example annual report: does it describe accounting consultancy as the company's business?",[page]))
+
+    def test_business_contrast_retrieves_business_not_software_accounting(self):
+        import json,tempfile
+        from pathlib import Path
+        from src import supplier_documents as docs
+        declaration=self.page('The Company is engaged in manufacturing optical lenses.')
+        accounting=self.page('Software consultancy business costs and software purchases are accounted for as intangible assets and amortized over useful life.')
+        accounting['url']='https://issuer.test/report.pdf#page=20'
+        with tempfile.TemporaryDirectory()as folder:
+            index=Path(folder)/'index.json';index.write_text(json.dumps([declaration,accounting]))
+            docs.load_index.cache_clear()
+            try:
+                with patch.object(docs,'INDEX',index),patch.object(docs,'_embedding_backend',return_value=None):
+                    hits=docs.search_pages("Example annual report: does it describe software consultancy as the company's business?",limit=1)
+                self.assertEqual(hits[0]['url'],declaration['url'])
+            finally:docs.load_index.cache_clear()

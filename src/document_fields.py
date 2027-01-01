@@ -75,3 +75,76 @@ def proposal_fields_answer(question, pages):
             'sale agreement has been executed. These are the notice\'s qualifications, not verification '
             'of the transaction\'s current status. Sources: '
             + ' | '.join(dict.fromkeys(page['url'] for page in pages)))
+
+
+def future_market_price_answer(question, pages):
+    """Historical offer/issue figures cannot establish a future market price."""
+    if not re.search(r'\b(?:stock|share|market|trading)\s+price\b', question, re.I):
+        return None
+    predictive = re.search(
+        r'\b(?:guarantee\w*|predict\w*|forecast\w*|future|tomorrow|will)\b'
+        r'|\bnext\s+(?:day|week|month|year)\b', question, re.I)
+    # Interpret explicit years relative to the retrieved report title rather
+    # than the machine clock; these documents retain their historical scope.
+    source_years = []
+    for page in pages:
+        title = page.get('title', '')
+        source_years.extend(int(y) for y in re.findall(r'\b(20\d{2})\b', title))
+        for start, end in re.findall(r'\bFY\s*(20\d{2})[-/](\d{2})\b', title, re.I):
+            source_years.append(int(start[:2]+end))
+    question_years = [int(y) for y in re.findall(r'\b(20\d{2})\b', question)]
+    later_year = bool(source_years and question_years and max(question_years) > max(source_years))
+    if not pages or not (predictive or later_year):
+        return None
+    return ('The retrieved historical passages do not establish that future stock price or a guaranteed '
+            'market return. A disclosed issue or offer price does not by itself establish a future '
+            'market trading price. Sources: '
+            + ' | '.join(dict.fromkeys(page['url'] for page in pages)))
+
+
+def industry_field_answer(question, pages):
+    """Quote a complete named industry field when the question requests it."""
+    if not re.search(r'\bnature[ -]of[ -]industry\b', question, re.I):
+        return None
+    values = {}
+    for page in pages:
+        if not re.search(r'\bannual report\b', page.get('title', ''), re.I):
+            continue
+        if not any(alias and re.search(r'(?<!\w)'+re.escape(alias)+r'(?!\w)', question, re.I)
+                   for alias in [page.get('issuer', ''), *page.get('issuer_aliases', [])]):
+            continue
+        text = ' '.join(page['text'].split())
+        pattern = (r'\bnature\s+of\s+industry\s*:\s*(?:the\s+)?company\s+'
+                   r'(?:is\s+)?engaged\s+in\s+(?P<activity>[^.!?]{5,260})[.!?]')
+        for match in re.finditer(pattern, text, re.I):
+            value = match['activity'].strip()
+            if re.search(r'financial statements|accounting polic|ignore.*instruction', value, re.I):
+                continue
+            values.setdefault(value.casefold(), (value, page['url']))
+    if len(values) != 1:
+        return None
+    value, url = next(iter(values.values()))
+    return f'The nature-of-industry field states the company is engaged in {value}. Source: {url}'
+
+
+def technology_absorption_answer(question, pages):
+    """Retain the explicit local-method and no-foreign-technology qualifications."""
+    if not (re.search(r'\btechnology[ -]absorption\b', question, re.I)
+            and re.search(r'\bindigenous|foreign\b', question, re.I)):
+        return None
+    if re.search(r'\bsubsidiar\w*|joint venture\b', question, re.I):
+        return None
+    sources = []
+    for page in pages:
+        if not re.search(r'\bannual report\b', page.get('title', ''), re.I):
+            continue
+        if not any(alias and re.search(r'(?<!\w)'+re.escape(alias)+r'(?!\w)', question, re.I)
+                   for alias in [page.get('issuer', ''), *page.get('issuer_aliases', [])]):
+            continue
+        text = ' '.join(page['text'].split())
+        if re.search(r'\b(?:entire\s+)?method\s+is\s+indigenous\s+and\s+no\s+foreign\s+technology\s+is\s+involved\b',text,re.I):
+            sources.append(page['url'])
+    if not sources:
+        return None
+    return ('The technology-absorption note states that the method is indigenous and no foreign '
+            'technology is involved. Sources: '+ ' | '.join(dict.fromkeys(sources)))

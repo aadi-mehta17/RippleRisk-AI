@@ -40,3 +40,20 @@ class OcrReviewTests(unittest.TestCase):
     def test_review_requires_timezone(self):
         self.review['reviewed_at']='2026-12-30T16:00:00'
         with self.assertRaises(ValueError):reviewed_candidate(self.payload,self.result,[self.review])
+
+    def test_explicit_missing_line_insertion_retains_raw_and_quarantine(self):
+        self.review.update(action='insert_missing_line',original='',replacement='Reviewed source heading',
+                           following_line='60')
+        output=reviewed_candidate(self.payload,self.result,[self.review])
+        self.assertEqual(output['pages'],['SOCIAL ACTIVITY Reviewed source heading 60'])
+        self.assertEqual(self.result['pages'],['SOCIAL ACTIVITY 60'])
+        line=output['ocr']['pages'][0]['accepted_lines'][1]
+        self.assertTrue(line['source_reviewed_insertion'])
+        self.assertIsNone(line['confidence'])
+        self.assertEqual(searchable_pages(output),[])
+
+    def test_missing_line_insertion_requires_unchanged_two_sided_context(self):
+        self.review.update(action='insert_missing_line',original='',replacement='Reviewed source heading')
+        with self.assertRaises(ValueError):reviewed_candidate(self.payload,self.result,[self.review])
+        self.review['following_line']='Different following line'
+        with self.assertRaises(ValueError):reviewed_candidate(self.payload,self.result,[self.review])

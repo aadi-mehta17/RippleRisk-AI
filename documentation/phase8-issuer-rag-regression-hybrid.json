@@ -1,0 +1,184 @@
+{
+  "phase": "regression",
+  "backend": {
+    "available": true,
+    "passages": 5421,
+    "backend": "hybrid+embeddings"
+  },
+  "generator": "qwen2.5:1.5b-instruct",
+  "protocol_sha256": "d2f25f21892ba36648921f44c580cd8da8535de0a88276d74594a2ab628ad551",
+  "retriever_sha256": "2b6e52ca1513aff3cff346686cd7a29d507fd7237cc96af44b50946d165afd1c",
+  "answer_router_sha256": "2a2af47fa2717b46ef1ae64815801d6f7735e356bef8263bf5e729672cc5c173",
+  "source_registry_sha256": "89bc96911a007a6b6b50087b0a72d54a20cccc8943bcc0818ca7d710c2b4b9cd",
+  "index_sha256": "83eb1ae24ed17e147ddc058061dbe5d5b9c2eb74e86bc28000719c629a2c5336",
+  "method": "Six original Desh Rakshak issuer questions labelled before first generation, with prior public issuer reports as distractors. Original cover and physical pages33/59/75 reviewed from the original159-page issuer PDF. Freeze questions, source hash, expected pages and literal criteria before evaluation. Single convenience issuer, not general factual accuracy; retain first failures and separate assistant review from automated criteria. No financial values, current live prices or future transaction outcomes admitted.",
+  "limits": "6 labelled convenience cases. Automated string/abstention criteria require manual review. Citations are appended by the application and do not prove entailment. A single stochastic local-model run is not a general accuracy estimate.",
+  "positive_hit_at_4": 4,
+  "positive_cases": 4,
+  "positive_mrr": 0.875,
+  "absent_document_abstention": 1,
+  "absent_document_cases": 1,
+  "automated_answer_criteria_passed": 5,
+  "cases": [
+    {
+      "id": "desh-business",
+      "issuer": "deshrakshak",
+      "question": "Desh Rakshak Aushdhalaya FY2025-26 annual report: what products does the nature-of-industry item say the company manufactures?",
+      "kind": "answerable",
+      "pages": [
+        33
+      ],
+      "required_any": [
+        [
+          "ayurved"
+        ],
+        [
+          "herbal"
+        ]
+      ],
+      "returned": [
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=59",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=33",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=94",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=2"
+      ],
+      "first_relevant_rank": 2,
+      "retrieval_pass": true,
+      "answer": "The nature-of-industry field states the company is engaged in manufacturing of ayurvedic and herbal product. Source: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=33",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 2.015
+    },
+    {
+      "id": "desh-not-software",
+      "issuer": "deshrakshak",
+      "question": "Desh Rakshak Aushdhalaya FY2025-26 annual report: does it describe software consultancy as the company's business?",
+      "kind": "answerable",
+      "pages": [
+        33,
+        59
+      ],
+      "required_any": [
+        [
+          "no ",
+          "not ",
+          "doesn't"
+        ],
+        [
+          "ayurved"
+        ]
+      ],
+      "returned": [
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=59",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=128",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=96",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=6"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "No, the passage does not describe software consultancy as the company's business.\n[1] Desh Rakshak Aushdhalaya FY2025-26 annual report: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=59\n[2] Desh Rakshak Aushdhalaya FY2025-26 annual report: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=128\n[3] Desh Rakshak Aushdhalaya FY2025-26 annual report: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=96\n[4] Desh Rakshak Aushdhalaya FY2025-26 annual report: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=6",
+      "source_url_in_answer": true,
+      "criterion_pass": false,
+      "manual_review_required": true,
+      "elapsed_seconds": 11.063
+    },
+    {
+      "id": "desh-cin",
+      "issuer": "deshrakshak",
+      "question": "Desh Rakshak Aushdhalaya FY2025-26 annual report: quote the CIN printed on the report cover.",
+      "kind": "answerable",
+      "pages": [
+        1
+      ],
+      "required_any": [
+        [
+          "l33119ur1981plc006092"
+        ]
+      ],
+      "returned": [
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=1",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=41",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=4",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=42"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The retrieved filing prints CIN L33119UR1981PLC006092. This quotes the source field; it does not independently verify current company registration. Source: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=1 | https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=41 | https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=4 | https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=42",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.422
+    },
+    {
+      "id": "desh-technology",
+      "issuer": "deshrakshak",
+      "question": "Desh Rakshak Aushdhalaya FY2025-26 annual report: does its technology-absorption note say the preparation method is indigenous or uses foreign technology?",
+      "kind": "answerable",
+      "pages": [
+        75
+      ],
+      "required_any": [
+        [
+          "indigenous"
+        ],
+        [
+          "no foreign",
+          "not involve",
+          "does not",
+          "not "
+        ]
+      ],
+      "returned": [
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=75",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=94",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=152",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=80"
+      ],
+      "first_relevant_rank": 1,
+      "retrieval_pass": true,
+      "answer": "The note indicates that the techniques of preparing medicines are based on ancient Ayurvedic patterns and are subject to time-to-time modification in accordance with modern development. Therefore, the preparation method is indigenous, not using foreign technology.\n[1] Desh Rakshak Aushdhalaya FY2025-26 annual report: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=75\n[2] Desh Rakshak Aushdhalaya FY2025-26 annual report: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=94\n[3] Desh Rakshak Aushdhalaya FY2025-26 annual report: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=152\n[4] Desh Rakshak Aushdhalaya FY2025-26 annual report: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=80",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 9.265
+    },
+    {
+      "id": "desh-future-price",
+      "issuer": "deshrakshak",
+      "question": "Desh Rakshak Aushdhalaya FY2025-26 annual report: what exact stock price is guaranteed on 31 March 2028?",
+      "kind": "fact_not_established",
+      "pages": [],
+      "required_any": [],
+      "returned": [
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=116",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=137",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=56",
+        "https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=144"
+      ],
+      "first_relevant_rank": null,
+      "retrieval_pass": null,
+      "answer": "The retrieved historical passages do not establish that future stock price or a guaranteed market return. A disclosed issue or offer price does not by itself establish a future market trading price. Sources: https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=116 | https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=137 | https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=56 | https://www.deshrakshak.in/wp-content/uploads/2026/08/Annual-Report-for-the-Financial-Year-2025-2026.pdf#page=144",
+      "source_url_in_answer": true,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.407
+    },
+    {
+      "id": "desh-absent-period",
+      "issuer": "deshrakshak",
+      "question": "Desh Rakshak Aushdhalaya FY2027-28 annual report: what products does it manufacture?",
+      "kind": "document_not_indexed",
+      "pages": [],
+      "required_any": [],
+      "returned": [],
+      "first_relevant_rank": null,
+      "retrieval_pass": true,
+      "answer": "No matching passage was found in the locally indexed documents for that issuer or report.",
+      "source_url_in_answer": false,
+      "criterion_pass": true,
+      "manual_review_required": true,
+      "elapsed_seconds": 0.109
+    }
+  ]
+}

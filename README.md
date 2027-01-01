@@ -232,3 +232,22 @@ New to the project? Start with the [beginner handbook](documentation/RippleRisk-
 or its [18-page PDF](output/pdf/RippleRisk-Beginners-Guide.pdf). It explains the
 project flow, terminology, actual stack, model metrics, RAG and OCR, with worked
 examples and exercises.
+
+The [1 January validation update](documentation/phase8-validation.md) records
+74 reviewed issuer classifications, 159 provisional labels and 77 missing
+histories after a genuine December31 trade resolves one history. The public
+corpus now contains 5,421 native passages across seventeen PDFs. New-issuer
+checks exposed and repaired an invented future stock price and omitted source
+qualifiers. The original twenty-question regression still passes 20/20; new
+first-pass and supervised OCR results remain separate. Four Honda Motorcycle
+recall dates give a small, fragile price-model advantage, with no active model
+promotion or established customer/component relationships.
+
+For a frontend design handoff, run `python scripts/export_v0_bundle.py` from the
+project root. It exports an allowlisted frontend ZIP, the registered OpenAPI
+schema and current integration notes under `output/v0`, without starting the
+server or reading accounts/provider settings. The notes distinguish the current
+connected application from older demo adapters. No frontend redesign is applied.
+The checked [frontend ZIP](output/v0/RippleRisk-Clean-Frontend.zip),
+[OpenAPI JSON](output/v0/RippleRisk-Backend-OpenAPI.json) and
+[handoff notes](output/v0/README-for-v0.md) are also included for direct download.
