@@ -1,5 +1,5 @@
 {
-  "snapshot": "2027-01-01",
+  "snapshot": "2027-01-02",
   "active": 5743,
   "classified": 5731,
   "recent": 5666,
@@ -16,15 +16,15 @@
     "BSE \u00b7 ISIN": 1
   },
   "start": "2024-12-26",
-  "end": "2026-12-31",
+  "end": "2027-01-01",
   "sessions": {
-    "BSE": 500,
-    "NSE": 500
+    "BSE": 501,
+    "NSE": 501
   },
   "venue_end": {
-    "BSE": "2026-12-31",
-    "NSE": "2026-12-31"
+    "BSE": "2027-01-01",
+    "NSE": "2027-01-01"
   },
-  "latest_session": 4955,
-  "older_than_30_days": 110
+  "latest_session": 4873,
+  "older_than_30_days": 111
 }

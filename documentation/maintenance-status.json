@@ -1,14 +1,14 @@
 {
-  "checked_on": "2027-01-01",
-  "exchange_snapshot": "2027-01-01",
+  "checked_on": "2027-01-02",
+  "exchange_snapshot": "2027-01-02",
   "archive_start": "2024-12-26",
   "venue_end": {
-    "BSE": "2026-12-31",
-    "NSE": "2026-12-31"
+    "BSE": "2027-01-01",
+    "NSE": "2027-01-01"
   },
   "sessions": {
-    "BSE": 500,
-    "NSE": 500
+    "BSE": 501,
+    "NSE": 501
   },
   "active_equities": 5743,
   "provisional_sectors": 159,
@@ -63,12 +63,12 @@
     }
   },
   "sector_review_check": {
-    "last_attempt": "2026-12-29",
-    "identifiers_attempted": 4
+    "last_attempt": "2026-12-25",
+    "identifiers_attempted": 1
   },
   "frozen_model": {
     "as_of": "2026-12-22",
-    "available_sessions": 6,
+    "available_sessions": 7,
     "required_sessions": 20,
     "result": null
   },
